@@ -1,14 +1,53 @@
 \section{Dirac 记号与算符的基本性质}
 \subsection{右矢、左矢与内积}
-右矢 $\Ket{\psi}$ 属于 $\mathcal H$；对应的左矢 $\Bra{\psi}$ 是作用在右矢上的连续线性泛函。右矢与左矢的对应是反线性的：
+复 Hilbert 空间 $\mathcal{H} $ 中的矢量 $\Ket{\psi } $ 也称为右矢。
+
+复 Hilbert 空间 $\mathcal{H} $ 的连续对偶空间 $\mathcal{H}^* $ 定义为 $\mathcal{H}$ 上所有连续线性泛函\footnote{所谓复矢量空间上的线性泛函，就是把每个矢量都映射为一个复数，并满足线性关系的映射。}组成的复线性空间。
+
+$\mathcal{H} $ 中任意两个矢量 $\Ket{\psi } $ 与 $\Ket{\phi } $ 的内积记为 $\Braket{\psi|\phi } $。内积这种二元运算输入两个右矢，输出一个复数，并且应当满足如下三个条件：
+
+\begin{itemize}
+    \item 对第二个变量线性
+    \begin{equation}
+        \Braket{\psi|a\phi+b\chi }
+        =a\Braket{\psi|\phi } + b\Braket{\psi|\chi },\quad
+        \forall \Ket{\psi },\Ket{\phi },\Ket{\chi }\in \mathcal{H},\quad
+        \forall a,b\in \mathbb{C}.
+    \end{equation}
+    其中
+    \begin{equation}
+        \Ket{a\phi+b\chi }
+        \equiv a\Ket{\phi } + b\Ket{\chi }.
+    \end{equation}
+    \item 共轭对称性
+    \begin{equation}
+        \Braket{\psi|\phi }
+        =\Braket{\phi|\psi }^*,
+    \end{equation}
+    \item 正定性
+    \begin{equation}
+        \Braket{\psi|\psi } \geqslant 0,\qquad
+        \Braket{\psi|\psi } = 0 \Longleftrightarrow \Ket{\psi }=0.
+    \end{equation}
+\end{itemize}
+
+\begin{theorem}[Riesz表示定理]
+    设 $\mathcal{H} $ 是个复 Hilbert 空间，则对于$\mathcal{H} $ 上的任意连续线性泛函 $f:\mathcal{H}\to \mathbb{C} $，存在唯一的 $v_f\in \mathcal{H} $ 使得
+    \begin{equation}
+        f(h) = \Braket{v_f,h },\qquad \forall h\in \mathcal{H},
+    \end{equation}
+    其中 $\Braket{\cdot,\cdot } $ 为 $\mathcal{H} $ 上的内积。
+\end{theorem}
+
+对应的左矢 $\Bra{\psi}$ 是作用在右矢上的连续线性泛函。右矢与左矢的对应是反线性的：
 \begin{equation}
 \left(c\Ket{\psi}+d\Ket{\phi}\right)^\dagger
 =c^*\Bra{\psi}+d^*\Bra{\phi}.
 \end{equation}
-内积 $\Braket{\phi|\psi}\in\C$ 对右边的态线性、对左边的态反线性，满足
+内积 $\Braket{\phi|\psi}\in\mathbb{C}$ 对右边的态线性、对左边的态反线性，满足
 \begin{align}
 \Braket{\phi|\psi}&=\Braket{\psi|\phi}^*,\\
-\Braket{\psi|\psi}&\geq0,\qquad
+\Braket{\psi|\psi}&\geqslant 0,\qquad
 \Braket{\psi|\psi}=0\ \Longleftrightarrow\ \Ket{\psi}=0.
 \end{align}
 范数为 $\left\|\psi\right\|=\sqrt{\Braket{\psi|\psi}}$。两个非零态正交是指内积为零；归一化是指范数为一。

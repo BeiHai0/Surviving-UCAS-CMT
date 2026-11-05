@@ -1,0 +1,549 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+% inline 选项用于启用 enumerate* 行内列表环境。
+\usepackage[inline]{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ============================================================
+% 基本信息：只需修改下面几项
+% ============================================================
+\newcommand{\coursename}{密度泛函理论与应用}
+\newcommand{\assignmentnumber}{第 1 次作业}
+\newcommand{\teachername}{\underline{潘金波、杜世萱}}
+\newcommand{\studentname}{\underline{林照翔}}
+\newcommand{\studentid}{\underline{202628001207046}}
+
+% ============================================================
+% 数学公式书写规范
+% ============================================================
+% 1. 行内公式使用一对美元符号。
+% 2. 独立成行的公式统一使用 equation 环境，不使用反斜杠方括号形式。
+% 3. 虚数单位 i、自然常数 e 和微分符号 d 均使用直立体 \mathrm。
+%
+
+% 独立公式的推荐写法：
+% \begin{equation}
+%   ...
+% \end{equation}
+%
+
+% ============================================================
+% 页面样式
+% ============================================================
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{\assignmentnumber}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+% 列表参数
+% ============================================================
+% enumerate 是每个条目 另起一行 的普通编号列表。
+% label 决定编号格式：\alph* 依次产生 a、b、c，外加括号后显示为 (a)、(b)、(c)。
+\setlist[enumerate,1]{
+  label=(\alph*),
+  leftmargin=3.2em,
+  itemsep=0.55em,
+  topsep=0.45em
+}
+
+% inlineenum 是基于 enumerate* 定义的行内编号列表。
+% 所有格式均在此处统一设置，正文中不必为每一道题重复填写参数。
+% label 决定编号格式；labelsep 决定编号与本项正文之间的距离。
+% itemjoin 决定相邻条目之间插入的内容。
+% itemjoin* 决定最后两个条目之间插入的内容，通常与 itemjoin 保持一致。
+% 内容过长时，行内列表仍会自动换行。
+\newlist{inlineenum}{enumerate*}{1}
+\setlist[inlineenum,1]{
+  label=(\alph*),
+  labelsep=0.5em,
+  itemjoin={；\quad},
+  itemjoin*={；\quad}
+}
+
+% 其他常用 label 写法：
+%   label=\arabic*.     -> 1. 2. 3.
+%   label=(\arabic*)   -> (1) (2) (3)
+%   label=\alph*)      -> a) b) c)
+%   label=(\roman*)    -> (i) (ii) (iii)
+%   label=\Alph*.      -> A. B. C.
+
+% ============================================================
+% 题目与回答环境
+% ============================================================
+% problem 使用独立计数器，每次进入环境时自动加一。
+% \chinese{problem} 将题号显示为“一”“二”“三”等中文数字。
+% \refstepcounter 使题目可以配合 \label 和 \ref 进行交叉引用。
+% “题目一”等题目标识使用白底黑字描边框，与黑底白字的“回答”标签相区分。
+\newcounter{problem}
+\newenvironment{problem}
+  {\refstepcounter{problem}%
+   \par\medskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 题目\chinese{problem}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+% answer 环境用于书写答案。
+% “回答”使用黑底白字标签，保证黑白打印时仍有醒目的视觉区分；
+% 答案结束处会自动添加一条黑色细分隔线。
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{4pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 回答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\smallskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \coursename\quad \assignmentnumber}\par
+  \vspace{0.7em}
+  \small
+  教师：\teachername\qquad
+  姓名：\studentname\qquad
+  学号：\studentid
+\end{center}
+\vspace{0.4em}
+
+% 原题来源：作业原题/密度泛函理论与应用-习题1.docx
+% 本文件包含各题的初步回答，未编译。
+
+\begin{problem}
+阅读 ``A half century of density functional theory'' 文章，翻译几段你认为有意义的或重要的话。
+\end{problem}
+
+\begin{answer}
+\begin{enumerate}
+  \item \textbf{以密度泛函刻画基态：}
+  如今，用于计算原子、分子、液体、固体和等离子体电子结构的最流行方法，
+  起源于一个大胆的假设：电子密度分布能够完全表征多电子体系的基态。
+
+  \item \textbf{交换关联泛函的地位：}
+  这一理论的一个核心要素是交换关联能 $E_{\mathrm{xc}}[n(\bm{r})]$。
+  这个在形式上精确、却尚未知晓的量是密度的泛函。
+  换言之，它把电子密度函数 $n(\bm{r})$ 映射为一个标量能量
+  $E_{\mathrm{xc}}$，后者与全部交换和关联效应有关。
+
+  \item \textbf{理论对计算的意义：}
+  归根结底，密度泛函理论既为计算程序所用的算法提供了科学依据，
+  又为理解这些算法背后的含义奠定了基础。
+  即使使用者对密度泛函理论一无所知，这一点仍然成立。
+\end{enumerate}
+\end{answer}
+
+\begin{problem}
+写出静电场下单个氢气分子的精确哈密顿量（使用原子单位）。
+\end{problem}
+
+\begin{answer}
+设两个电子的位置为 $\bm{r}_1,\bm{r}_2$，两个质子的位置为
+$\bm{R}_A,\bm{R}_B$。质子质量以电子质量为单位记为 $m_p$。
+定义
+\begin{equation}
+  r_{12}=\lvert\bm{r}_1-\bm{r}_2\rvert,\qquad
+  R_{AB}=\lvert\bm{R}_A-\bm{R}_B\rvert,\qquad
+  r_{iI}=\lvert\bm{r}_i-\bm{R}_I\rvert.
+\end{equation}
+考虑均匀静电场 $\bm{E} $，取电势零点使得 $\phi_{\mathrm{ext}}(\bm{x})=-\bm{E}\cdot\bm{x} $，则处于 $\bm{x} $ 处电荷 $q $ 在外静电场中的势能为 $q\phi_{\mathrm{ext}}(\bm{x})=-q\bm{E}\cdot\bm{x} $。总哈密顿量为
+\begin{align}
+  \hat H={}&-\frac12\sum_{i=1}^{2}\nabla_{\bm{r}_i}^{2}
+  -\frac{1}{2m_p}\sum_{I=A,B} \nabla_{\bm{R}_I}^2+\frac{1}{r_{12}}+\frac{1}{R_{AB}}
+  -\sum_{i=1}^{2}\sum_{I=A,B}\frac{1}{r_{iI}}
+  -\bm{E}\cdot\left(\bm{R}_A+\bm{R}_B-\bm{r}_1-\bm{r}_2 \right).
+\end{align}
+\end{answer}
+
+\begin{problem}
+把上一题中的哈密顿量，利用绝热近似分成原子核部分和电子部分。
+\end{problem}
+
+\begin{answer}
+记 $\bm{R}=(\bm{R}_A,\bm{R}_B)$。先作算符分组
+\begin{equation}
+  \hat H
+  =\hat{H}_N(\bm{R}) + \hat{H}_e(\bm{R})
+  =\hat T_N+U_N(\bm{R})+\hat H_e(\bm{R}),
+\end{equation}
+其中
+\begin{align}
+  \hat T_N&=-\frac{1}{2m_p}\sum_{I=A,B}\nabla_{\bm{R}_I}^{2},\\
+  U_N(\bm{R})&=\frac{1}{R_{AB}}
+       -\bm{E}\cdot\left(\bm{R}_A+\bm{R}_B \right),\\
+  \hat H_e(\bm{R})&=-\frac12\sum_{i=1}^{2}\nabla_{\bm{r}_i}^{2}+\frac{1}{r_{12}}
+       -\sum_{i=1}^{2}\sum_{I=A,B}\frac{1}{r_{iI}}
+      +\bm{E}\cdot\left(\bm{r}_1+\bm{r}_2 \right).
+\end{align}
+电子哈密顿量中的核位置是参数。固定 $\bm{R}$，先求电子哈密顿量本征问题
+\begin{equation}
+  \hat H_e(\bm{R})\psi_n(\bm{r}_1,\bm{r}_2;\bm{R})
+  =E_n (\bm{R})\psi_n(\bm{r}_1,\bm{r}_2;\bm{R}),
+\end{equation}
+由于 $m_p\gg1$，核运动通常比电子运动慢；设总波函数可分离为
+\begin{equation}
+  \Psi(\bm{r}_1,\bm{r}_2,\bm{R})
+  \approx\psi_n(\bm{r}_1,\bm{r}_2;\bm{R})\chi_n(\bm{R}),
+\end{equation}
+可以得到原子核运动方程
+\begin{equation}
+  \left[\hat T_N+U_N(\bm{R})+E_n(\bm{R})\right]
+  \chi_n(\bm{R})=E\chi_n(\bm{R}).
+\end{equation}
+
+\end{answer}
+
+\begin{problem}
+在 Hartree-Fock 近似下，推导
+\begin{equation*}
+  \Braket{\Psi(\bm{r}_1,\bm{r}_2)|\frac{1}{\lvert\bm{r}_1-\bm{r}_2\rvert}|\Psi(\bm{r}_1,\bm{r}_2)}.
+\end{equation*}
+\end{problem}
+
+\begin{answer}
+  Hartree-Fock 近似下，总电子波函数由 Slater 行列式描述：
+  \begin{equation}
+    \Psi(\bm{r}_1,\bm{r}_2)
+    =\frac{1}{\sqrt{2}}\left[
+    \phi_1(\bm{r}_1)\phi_2(\bm{r}_2)
+    -\phi_2(\bm{r}_1)\phi_1(\bm{r}_2)\right],
+  \end{equation}
+  其中 $\phi_1,\phi_2$ 为正交归一的空间轨道。
+  记 $r_{12}=\lvert\bm{r}_1-\bm{r}_2\rvert$，将波函数代入并逐项展开：
+  \begin{equation}
+    \begin{aligned}
+      &\Braket{\Psi(\bm{r}_1,\bm{r}_2)|\frac{1}{\lvert\bm{r}_1-\bm{r}_2\rvert}|\Psi(\bm{r}_1,\bm{r}_2)} \\
+      ={}&\frac{1}{2}\iint\frac{\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2}{r_{12}}
+      \left[\phi_1^*(\bm{r}_1)\phi_2^*(\bm{r}_2)
+      -\phi_2^*(\bm{r}_1)\phi_1^*(\bm{r}_2)\right] \\
+      &\qquad\times\left[\phi_1(\bm{r}_1)\phi_2(\bm{r}_2)
+      -\phi_2(\bm{r}_1)\phi_1(\bm{r}_2)\right] \\
+      ={}&\frac{1}{2}\iint\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2
+      \frac{|\phi_1(\bm{r}_1)|^2|\phi_2(\bm{r}_2)|^2}{r_{12}} \\
+      -{}&\frac{1}{2}\iint\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2
+      \frac{\phi_1^*(\bm{r}_1)\phi_2^*(\bm{r}_2)
+            \phi_2(\bm{r}_1)\phi_1(\bm{r}_2)}{r_{12}} \\
+      -{}&\frac{1}{2}\iint\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2
+      \frac{\phi_2^*(\bm{r}_1)\phi_1^*(\bm{r}_2)
+            \phi_1(\bm{r}_1)\phi_2(\bm{r}_2)}{r_{12}} \\
+      +{}&\frac{1}{2}\iint\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2
+      \frac{|\phi_2(\bm{r}_1)|^2|\phi_1(\bm{r}_2)|^2}{r_{12}}.
+    \end{aligned}
+  \end{equation}
+  交换积分变量 $\bm{r}_1\leftrightarrow\bm{r}_2$ 时，积分区域、体积元与 $r_{12}$ 均不变，
+  因此第一项与第四项相等，第二项与第三项相等。
+  定义直接积分与交换积分为
+  \begin{align}
+    J_{12}&=\iint\frac{|\phi_1(\bm{r}_1)|^2|\phi_2(\bm{r}_2)|^2}{r_{12}}
+      \,\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2,\\
+    K_{12}&=\iint\frac{\phi_1^*(\bm{r}_1)\phi_2^*(\bm{r}_2)
+                            \phi_2(\bm{r}_1)\phi_1(\bm{r}_2)}{r_{12}}
+      \,\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2.
+  \end{align}
+  合并四项，得到
+  \begin{equation}
+    \Braket{\Psi|\frac{1}{r_{12}}|\Psi}
+    =\frac12J_{12}-\frac12K_{12}-\frac12K_{12}+\frac12J_{12}
+    =J_{12}-K_{12}.
+  \end{equation}
+\end{answer}
+
+\begin{problem}
+在 Hartree-Fock 近似下，说明关联能的来源及其定义，说明关联能不会大于零，并列举解决电子关联问题的常用方法。
+\end{problem}
+
+\begin{answer}
+HF 方法在单 Slater 行列式集合中变分，包含平均库仑场和反对称性产生的交换效应。
+实际电子会互相“躲避”，通过瞬时运动的相互调整来降低体系能量；
+关联能就是电子之间瞬时协同运动带来的额外能量修正，定义为
+\begin{equation}
+  E_{\mathrm{c}}=\Braket{H }_{\mathrm{GS}}-\Braket{H }_{\mathrm{HF}}.
+\end{equation}
+由变分原理，任意归一化试探态满足
+$\Braket{\Phi|\hat H|\Phi}\geq \Braket{H }_{\mathrm{GS}}$。
+HF 近似中的单行列式试探态只是全部允许态的子集，故 $\Braket{H }_{\mathrm{HF}}\geqslant \Braket{H }_{\mathrm{GS}} $。
+
+常用处理方法包括：
+\begin{enumerate}
+  \item configuration interaction(CI);
+  \item Coupled cluster(CC);
+  \item Moller-Plesset perturbation theory(MP2).
+\end{enumerate}
+\end{answer}
+
+\begin{problem}
+利用变分原理推导 Hartree-Fock 方法交换积分的变分导数。
+\end{problem}
+
+\begin{answer}
+沿用第四题的空间单 Slater 行列式形式，取正交归一的空间轨道 $\phi_i(\bm{r})$，
+每个占据轨道在求和中计数一次。
+将复轨道 $\phi_k$ 与 $\phi_k^*$ 作为独立变分变量，先求单个交换积分
+\begin{equation}
+  K_{ij}=\iint\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2\frac{\phi_i^*(\bm{r}_1)\phi_j^*(\bm{r}_2)\phi_j(\bm{r}_1)\phi_i(\bm{r}_2)}{\lvert\bm{r}_1-\bm{r}_2\rvert}\,.
+\end{equation}
+利用泛函导数的基本关系
+\begin{equation}
+  \frac{\delta\phi_i^*(\bm{r}_1)}{\delta\phi_a^*(\bm{r})}
+  =\delta_{ia}\delta^{(3)}(\bm{r}_1-\bm{r}),\qquad
+  \frac{\delta\phi_i(\bm{r}_1)}{\delta\phi_a^*(\bm{r})}=0,
+\end{equation}
+分别对 $K_{ij} $ 被积函数中的两个共轭轨道求泛函导数，得到
+\begin{equation}
+  \begin{aligned}
+    \frac{\delta K_{ij}}{\delta\phi_a^*(\bm{r})}
+    &=\iint\mathrm{d}^3\bm{r}_1\mathrm{d}^3\bm{r}_2 \left[\delta_{ia} \delta^{(3)}(\bm{r}_1-\bm{r})\phi_j^*(\bm{r}_2) + \delta_{ja} \delta^{(3)}(\bm{r}_2-\bm{r})\phi_i^*(\bm{r}_1) \right] \frac{\phi_j(\bm{r}_1)\phi_i(\bm{r}_2) }{\left|\bm{r}_1-\bm{r}_2 \right| }  \\
+    &=\delta_{ia} \phi_j(\bm{r}) \int\mathrm{d}^3\bm{r}_2 \frac{\phi_j^*(\bm{r}_2) \phi_i(\bm{r}_2) }{\left|\bm{r}-\bm{r}_2 \right| } + \delta_{ja} \phi_i(\bm{r}) \int\mathrm{d}^3\bm{r}_1 \frac{\phi_i^*(\bm{r}_1)\phi_j(\bm{r}_1) }{\left|\bm{r}_1-\bm{r} \right| }   \\
+    &=\delta_{ia}\phi_j(\bm{r})
+    \int\mathrm{d}^3\bm{r}'\frac{\phi_j^*(\bm{r}')\phi_i(\bm{r}')}
+    {\lvert\bm{r}-\bm{r}'\rvert}+\delta_{ja}\phi_i(\bm{r})
+    \int\mathrm{d}^3\bm{r}'\frac{\phi_i^*(\bm{r}')\phi_j(\bm{r}')}
+    {\lvert\bm{r}-\bm{r}'\rvert}.
+  \end{aligned}
+\end{equation}
+代入单个交换积分的导数，并分别完成 Kronecker $\delta$ 对应的求和，有
+\begin{equation}
+  \begin{aligned}
+    \frac{\delta \left(\frac{1 }{2 } \sum_{ij} K_{ij} \right) }{\delta \phi_a^*(\bm{r}) }
+    &=\frac{1 }{2 } \sum_{ij} \left[\delta_{ia}\phi_j(\bm{r})
+    \int\mathrm{d}^3\bm{r}'\frac{\phi_j^*(\bm{r}')\phi_i(\bm{r}')}
+    {\lvert\bm{r}-\bm{r}'\rvert}+\delta_{ja}\phi_i(\bm{r})
+    \int\mathrm{d}^3\bm{r}'\frac{\phi_i^*(\bm{r}')\phi_j(\bm{r}')}
+    {\lvert\bm{r}-\bm{r}'\rvert} \right] \\
+    &=\frac{1 }{2 } \sum_{j} \phi_j(\bm{r}) \int\mathrm{d}^3\bm{r}'\frac{\phi_j^*(\bm{r}')\phi_a(\bm{r}')}
+    {\lvert\bm{r}-\bm{r}'\rvert}
+    +\frac{1 }{2 } \sum_{i} \phi_i(\bm{r}) \int\mathrm{d}^3\bm{r}'\frac{\phi_i^*(\bm{r}')\phi_a(\bm{r}')}
+    {\lvert\bm{r}-\bm{r}'\rvert}.
+  \end{aligned}
+\end{equation}
+第二项将哑指标 $i$ 改名为 $j$ 后与第一项相同，故
+\begin{equation}
+  \frac{\delta \left(\frac{1 }{2 } \sum_{ij} K_{ij} \right) }{\delta\phi_a^*(\bm{r}) }
+  =\sum_{j} \phi_j(\bm{r}) \int\mathrm{d}^3\bm{r}'\frac{\phi_j^*(\bm{r}')\phi_a(\bm{r}')}
+  {\lvert\bm{r}-\bm{r}'\rvert}.
+\end{equation}
+\end{answer}
+
+\begin{problem}
+对比 Thomas-Fermi 理论和密度泛函理论，说明密度泛函理论在哪些方面做了改进。
+\end{problem}
+
+\begin{answer}
+  TF 理论提出总能量是电子密度的泛函，但其中电子动能项的密度泛函形式过于简单，导致计算误差较大。KS-DFT 使用辅助轨道计算无相互作用动能，这种方法计算精度高，避免动能项没有精确泛函的问题，同时把剩余贡献定义在交换关联能泛函中，这部分能量占比较小。
+\end{answer}
+
+\begin{problem}
+写出 Kohn-Sham 方程，详细说明其中每一项物理意义。
+\end{problem}
+
+\begin{answer}
+  Kohn-Sham 方程为
+  \begin{equation}
+    \left[-\frac{1 }{2 } \nabla^2 + \hat{V}_{\mathrm{ext}}(\bm{r}) + \hat{U}_{\mathrm{cl}}(\bm{r}) + \hat{V}_{\mathrm{xc}}(\bm{r}) \right] \phi_i(\bm{r})
+    =\varepsilon_i \phi_i(\bm{r}),
+  \end{equation}
+  其中 $\hat{T}=-\frac{1 }{2 } \nabla^2 $ 代表 Kohn–Sham 辅助体系中非相互作用电子的动能算符；Kohn–Sham 轨道 $\phi_i(\bm{r})$ 是辅助单粒子哈密顿量的本征函数，并不是真实多电子体系的严格波函数，其满足 $n(\bm{r})=\sum_{i} f_i\left|\phi_i(\bm{r}) \right|^2 $ ；$\hat{V}_{\mathrm{ext}}(\bm{r}) $ 表示电子受到的外场势；$\hat{U}_{\mathrm{cl}}(\bm{r}) $ 表示电子密度$n(\bm{r}) $ 产生的经典静电排斥势，即 Hartree 势；$\hat{V}_{\mathrm{xc}}(\bm{r}) $ 表示交换关联势，是交换关联能泛函 $E_{\mathrm{xc}}[\rho] $ 对电子密度的泛函导数，它集中包含了真实多电子体系中除经典平均库仑作用以外的全部复杂多体效应。
+\end{answer}
+
+\begin{problem}
+当前流行的交换关联函主要有哪些？试比较它们的各自应用特点。
+\end{problem}
+
+\begin{answer}
+\begin{enumerate}
+  \item \textbf{LDA/LSDA：}只使用局域总密度，或自旋密度；
+  典型组合为 Dirac 交换加 PW92、PZ81 或 VWN 关联。
+  代价低，对接近均匀电子气的体系有自然依据，可用作基准；
+  通常有过度结合、低估晶格常数的倾向，对强非均匀密度和自相互作用处理不足。
+
+  \item \textbf{GGA：}进一步使用密度梯度，代表有 PBE、PW91、BLYP、PBEsol。
+  PBE 广泛用于固体结构和能量计算；PBEsol 针对固体与表面的缓变密度行为作了调整；
+  BLYP 常见于分子计算。代价与 LDA 接近，通常改善成键能，
+  但普通半局域 GGA 仍不能正确给出长程色散，也常低估半导体带隙。
+
+  \item \textbf{meta-GGA：}在密度及其梯度之外，常使用轨道动能密度
+  \begin{equation}
+    \tau(\bm{r})=\frac12\sum_i f_i|\bm{\nabla}\varphi_i(\bm{r})|^2,
+  \end{equation}
+  或密度的 Laplacian。代表有 TPSS、SCAN、$\mathrm{r}^2$SCAN。
+  可区分更多局域成键环境，常用于改善结构与相对能；
+  $\mathrm{r}^2$SCAN 改善了 SCAN 的数值稳定性。
+  一般比 GGA 稍贵，且仍需检查网格收敛；其半局域形式不能单独提供正确的长程色散。
+
+  \item \textbf{全程杂化泛函：}将部分轨道精确交换混入半局域交换关联，
+  例如 PBE0 有
+  \begin{equation}
+    E_{\mathrm{xc}}^{\mathrm{PBE0}}
+      =\frac14E_{\mathrm x}^{\mathrm{HF}}+\frac34E_{\mathrm x}^{\mathrm{PBE}}
+        +E_{\mathrm c}^{\mathrm{PBE}}.
+  \end{equation}
+  B3LYP 也是常见分子杂化泛函，但采用另一种参数化组合。
+  这类方法常改善分子能量、局域态与部分带隙问题，
+  代价显著高于半局域泛函，对周期金属的全程精确交换尤其需谨慎\cite{vasphybrid}。
+
+  \item \textbf{屏蔽或长程分离杂化泛函：}按电子间距分拆库仑核。
+  HSE06 只在短程混合部分精确交换，常用于半导体带隙和缺陷态；
+  长程校正的 LC-$\omega$PBE、$\omega$B97 系列在长程增加精确交换，
+  常用于分子电荷转移等问题。范围参数和交换比例会影响结果。
+
+  \item \textbf{含非局域色散关联的泛函：}如 vdW-DF、rVV10，
+  通过非局域密度关联描述分离区域间的色散，适合层状材料、吸附和分子间弱相互作用。
+  D3、D4 则是常与泛函配合使用的附加色散能修正，
+  不应直接当作另一种半局域电子交换关联泛函。
+\end{enumerate}
+\end{answer}
+
+\begin{problem}
+以氢原子为例，根据量子力学求解出来的波函数，计算其在 LDA 下的动能、外势场能、库仑能、交换能和关联能（PW92）。
+\end{problem}
+
+\begin{answer}
+
+\textbf{轨道、密度与单电子能量。}归一化基态轨道及其密度为
+\begin{equation}
+  \psi_{1s}(\bm{r})=\frac{1}{\sqrt\pi}\mathrm{e}^{-r},\qquad
+  n(\bm{r})=\frac{1}{\pi}\mathrm{e}^{-2r},\qquad
+  4\pi\int_0^\infty r^2n(r)\,\mathrm{d}r=1,
+\end{equation}
+其中 $r=|\bm{r}|$。动能为
+\begin{equation}
+  \begin{aligned}
+    T_s
+    =-\frac{1 }{2 } \int \psi_{1s}^* \nabla^2 \psi_{1s}\mathrm{d}^3\bm{r} 
+    =-\frac{1 }{2 } \int \psi_{1s} \nabla^2 \psi_{1s}\mathrm{d}^3\bm{r}
+    =-\frac{1 }{2 } I. 
+  \end{aligned}
+\end{equation}
+注意到，$\left|\nabla\psi_{1s} \right|^2=\left|\psi_{1s} \right|^2 $，利用分部积分有
+\begin{equation}
+  \begin{aligned}
+    I
+    &=\int \psi_{1s} \nabla^2 \psi_{1s}\mathrm{d}^3\bm{r}
+    =\int \psi_{1s} \nabla\cdot (\nabla \psi_{1s})\mathrm{d}^3\bm{r} \\
+    &=\int \nabla\cdot(\psi_{1s}\nabla\psi_{1s})\mathrm{d}^3\bm{r} - \int \left|\nabla\psi_{1s} \right|^2\mathrm{d}^3\bm{r}
+    =-\int \left|\nabla\psi_{1s} \right|^2\mathrm{d}^3\bm{r} \\
+    &=-\int \left|\psi_{1s} \right|^2\mathrm{d}^3\bm{r}
+    =-1,
+  \end{aligned}
+\end{equation}
+于是动能为
+\begin{equation}
+  T_s = -\frac{1 }{2 }I = \frac{1 }{2 } . 
+\end{equation}
+外势场能为
+\begin{align}
+  V_{\mathrm{ext}}&=\int n(\bm{r})\left(-\frac1r\right)\,\mathrm{d}^{3}\bm{r}
+  =-4\int_0^\infty r\mathrm{e}^{-2r}\,\mathrm{d}r
+  =-1.
+\end{align}
+\textbf{Hartree 库仑能。}
+\begin{equation}
+  \begin{aligned}
+    U_{\mathrm{cl}}
+    =\frac{1 }{2 } \iint \frac{n(\bm{r}_1) n(\bm{r}_2)}{\left|\bm{r}_1-\bm{r}_2 \right| }\mathrm{d}^3\bm{r}_1\mathrm{d}^3\bm{r}_2,
+  \end{aligned}
+\end{equation}
+
+利用球对称电荷分布的静电势公式，
+球壳内部和外部贡献的静电势分别为
+\begin{align}
+  v(r)
+  &=\frac1r\int_0^r4\pi r'^2n(r')\,\mathrm{d}r'
+    +\int_r^\infty4\pi r' n(r')\,\mathrm{d}r'\\
+  &=\frac{1-(1+r)\mathrm{e}^{-2r}}{r}.
+\end{align}
+因此
+\begin{align}
+  U_{\mathrm{cl}}
+  &=\frac12\int n(\bm{r})v(r)\,\mathrm{d}^{3}\bm{r}\\
+  &=2\int_0^\infty r\mathrm{e}^{-2r}
+  \left[1-(1+r)\mathrm{e}^{-2r}\right]\,\mathrm{d}r\\
+  &=2\left(\frac14-\frac1{16}-\frac1{32}\right)
+  =\frac5{16}=0.3125.
+\end{align}
+
+\textbf{LDA 完全自旋极化近似下的交换能。}局域交换泛函的自旋分辨形式为
+\begin{equation}
+  E_{\mathrm x}^{\mathrm{LDA}}[n_\uparrow,n_\downarrow]
+  =-C_x^{\mathrm{pol}}\int\left[n_\uparrow(\bm{r})^{4/3}
+  +n_\downarrow(\bm{r})^{4/3}\right]\,\mathrm{d}^{3}\bm{r},
+  \qquad C_x^{\mathrm{pol}}=\frac34\left(\frac6\pi\right)^{1/3}.
+\end{equation}
+对具有确定自旋的氢原子，取 $n_\uparrow=n$、$n_\downarrow=0$，即完全自旋极化，故
+\begin{equation}
+  E_{\mathrm x}^{\mathrm{LDA}}[n,0]
+  =-C_x^{\mathrm{pol}}\int n(\bm{r})^{4/3}\,\mathrm{d}^{3}\bm{r}.
+\end{equation}
+利用 $\int_0^\infty r^2\mathrm{e}^{-ar}\,\mathrm{d}r=2/a^3$（$a>0$），有
+\begin{equation}
+  \int n^{4/3}\,\mathrm{d}^{3}\bm{r}
+  =4\pi^{-1/3}\int_0^\infty r^2\mathrm{e}^{-8r/3}\,\mathrm{d}r
+  =\frac{27}{64}\pi^{-1/3},
+\end{equation}
+从而
+\begin{equation}
+  E_{\mathrm x}^{\mathrm{LDA}}[n,0]
+  =-\frac34\left(\frac6\pi\right)^{1/3}\frac{27}{64}\pi^{-1/3}
+  =-\frac{81}{256}\frac{6^{1/3}}{\pi^{2/3}}
+  \approx-0.26803750\ \mathrm{Ha}.
+\end{equation}
+
+\textbf{完全自旋极化的 PW92 关联能。}
+对具有确定自旋的氢原子，选取量子化轴沿电子自旋方向，则
+\begin{equation}
+  n_\uparrow(\bm{r})=n(\bm{r}),\qquad n_\downarrow(\bm{r})=0,\qquad
+  \zeta=\frac{n_\uparrow-n_\downarrow}{n_\uparrow+n_\downarrow}=1.
+\end{equation}
+局域密度参数为
+\begin{equation}
+  r_s=\left(\frac{3}{4\pi n}\right)^{1/3}
+      =\left(\frac34\right)^{1/3}\mathrm{e}^{2r/3}.
+\end{equation}
+采用 PW92 的完全自旋极化端点，每电子关联能为
+\begin{align}
+  \varepsilon_{\mathrm c}^{\mathrm{PW92}}(r_s,1)
+   &=-2A(1+\alpha_1r_s)
+      \ln\left[1+\frac{1}{2A Q(r_s)}\right],\\
+  Q(r_s)&=\beta_1r_s^{1/2}+\beta_2r_s
+                    +\beta_3r_s^{3/2}+\beta_4r_s^2.
+\end{align}
+使用 PW92 在 $\zeta=1$ 时的参数：
+\begin{center}
+  \small
+  \begin{tabular}{c|rrrrrr}
+    $\zeta$ & $A$ & $\alpha_1$ & $\beta_1$ & $\beta_2$ & $\beta_3$ & $\beta_4$ \\
+    \hline
+    $1$ & 0.015545 & 0.20548 & 14.1189 & 6.1977 & 3.3662 & 0.62517
+  \end{tabular}
+\end{center}
+将每电子关联能乘以密度并作空间积分，得到
+\begin{align}
+  E_{\mathrm c}^{\mathrm{PW92}}[n,0]
+  &=\int n(\bm{r})\varepsilon_{\mathrm c}^{\mathrm{PW92}}(r_s(\bm{r}),1)
+                        \,\mathrm{d}^{3}\bm{r}\\
+  &=4\int_0^\infty r^2\mathrm{e}^{-2r}
+     \varepsilon_{\mathrm c}^{\mathrm{PW92}}(r_s(r),1)\,\mathrm{d}r.
+\end{align}
+对上述径向积分数值求积，得到
+\begin{equation}
+  E_{\mathrm c}^{\mathrm{PW92}}[n,0]\approx-0.02218396\ \mathrm{Ha}.
+\end{equation}
+
+\end{answer}
+
+\end{document}
+

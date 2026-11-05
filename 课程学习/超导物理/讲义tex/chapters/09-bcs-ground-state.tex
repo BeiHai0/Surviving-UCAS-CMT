@@ -1,0 +1,180 @@
+\chapter{BCS 基态、准粒子与零温性质}
+\label{chap:bcs}
+
+\section{约化哈密顿量与平均场假设}
+现在让费米面上下的电子共同参与配对。
+只有一对额外电子时，可以直接求两体本征方程；宏观体系中，同一个电子会与许多可能的反向动量态发生关联，必须寻找自洽的集体重组方式。
+这里先只保留 Cooper 问题已经表明最值得关注的低能配对通道，暂不追踪所有高能散射细节。
+假定 $\xi_{\bm{k}}=\xi_{-\bm{k}}$，在能窗 $|\xi_{\bm{k}}|<\Omega$ 中保留总动量为零、自旋相反的配对散射。
+记 $b_{\bm{k}}=c_{-\bm{k}\downarrow}c_{\bm{k}\uparrow}$，则约化模型为
+\begin{equation}
+    \hat{K}\coloneqq\hat{H}-\mu\hat{N}=\sum_{\bm{k},\sigma}\xi_{\bm{k}}c_{\bm{k}\sigma}^{\dag}c_{\bm{k}\sigma}-\frac{g}{\mathcal{V}}\sum_{\bm{k},\bm{k}'}b_{\bm{k}}^{\dag}b_{\bm{k}'}.
+\end{equation}
+本章相互作用和配对相关求和均限于能窗，窗外电子构成普通的占据背景。
+动量求和不额外求和自旋；一个 $\bm{k}$ 因子描述 $\bm{k}\uparrow$ 与 $-\bm{k}\downarrow$，另一个 $-\bm{k}$ 因子描述不同的两个自旋轨道，不重复占据同一单电子态。
+为什么改用 $\hat{K}=\hat{H}-\mu\hat{N}$？
+配对试探态将叠加不同偶粒子数的分量，若直接比较 $\langle\hat{H}\rangle$，还需同时约束 $\langle\hat{N}\rangle$ 为给定值。
+引入 Lagrange 乘子 $\mu$，对 $\langle\hat{H}-\mu\hat{N}\rangle$ 作变分，再用粒子数方程确定 $\mu$，就能把这个约束纳入同一个求解问题。
+在与粒子库平衡的表述中，同样的算符出现在巨正则权重 $\mathrm{e}^{-(\hat{H}-\mu\hat{N})/(k_{\mathrm{B}}T)}$ 中。
+所以 $\hat{K}$ 是约束下的变分算符，或固定化学势的统计算符；它的本征值不是固定粒子数的总内能。
+
+BCS 平均场的动机是：如果大量配对子空间共享相位，每一对所受的其余电子的影响可以先近似为一个自洽的平均配对场。
+只按普通密度平均 $\langle c^{\dag}c\rangle$ 分解相互作用，不能表达这种成对相干；因此还保留反常平均 $\langle cc\rangle$。
+“反常”在这里指它改变粒子数的算符结构，不表示不符合量子力学。
+定义复能隙
+\begin{equation}
+    \Delta\coloneqq\frac{g}{\mathcal{V}}\sum_{\bm{k}}\langle b_{\bm{k}}\rangle.
+\end{equation}
+尖括号在此表示所研究多体态中的期望值。
+令 $B_{\bm{k}}=\langle b_{\bm{k}}\rangle$，将每个算符分成平均与涨落：$b_{\bm{k}}=B_{\bm{k}}+\delta b_{\bm{k}}$。
+两个算符乘积的准确恒等式为
+\begin{align}
+    b_{\bm{k}}^{\dag}b_{\bm{k}'}&=B_{\bm{k}}^*b_{\bm{k}'}+b_{\bm{k}}^{\dag}B_{\bm{k}'}-B_{\bm{k}}^*B_{\bm{k}'}\\
+    &\quad+\delta b_{\bm{k}}^{\dag}\delta b_{\bm{k}'}.
+\end{align}
+平均场近似只丢弃最后一个涨落乘积，而保留前面的线性涨落效应。
+例如第一项求和后变为 $-(g/\mathcal{V})\sum_{\bm{k}}B_{\bm{k}}^*\sum_{\bm{k}'}b_{\bm{k}'}=-\Delta^*\sum_{\bm{k}'}b_{\bm{k}'}$。
+另外两项分别产生 $-\Delta\sum b^{\dag}$ 和 $+\mathcal{V}|\Delta|^2/g$，故得到配对平均场哈密顿量
+\begin{equation}
+    \hat{K}_{\mathrm{MF}}=\sum_{\bm{k},\sigma}\xi_{\bm{k}}c_{\bm{k}\sigma}^{\dag}c_{\bm{k}\sigma}-\sum_{\bm{k}}(\Delta b_{\bm{k}}^{\dag}+\Delta^*b_{\bm{k}})+\frac{\mathcal{V}|\Delta|^2}{g}.
+\end{equation}
+最后的常数项防止平均场相互作用能被重复计算，对自由能与凝聚能不可省略。
+平均场把相互作用问题变成待自洽确定 $\Delta$ 的二次型问题，暂时忽略了能隙场的涨落。
+
+\section{每个配对子空间的求解}
+先在均匀零电流态选择规范，使 $\Delta>0$ 为实数。
+对于给定 $\bm{k}$，偶粒子数子空间由空态 $\Ket{0}_{\bm{k}}$ 与成对占据态 $\Ket{2}_{\bm{k}}=c_{\bm{k}\uparrow}^{\dag}c_{-\bm{k}\downarrow}^{\dag}\Ket{0}_{\bm{k}}$ 张成。
+写归一化态 $u_{\bm{k}}\Ket{0}_{\bm{k}}+v_{\bm{k}}\Ket{2}_{\bm{k}}$，其中 $u_{\bm{k}},v_{\bm{k}}$ 取实数。
+为什么只用这两个基矢？
+给定的两个单电子轨道还有两个单占据态，但配对项只能把空态与双占据态相互转换，不能作用于已被一个电子阻塞的配对子空间。
+两个单占据态的能量各为 $\xi_{\bm{k}}$，下面求得的偶数子空间低能本征值为 $\xi_{\bm{k}}-E_{\bm{k}}<\xi_{\bm{k}}$，所以零温基态选择偶数子空间。
+有限温度的单占据激发则会通过准粒子统计重新计入。
+去掉共同的自洽常数后，本征方程为
+\begin{align}
+    -\Delta v_{\bm{k}}&=\mathcal{E}_{\bm{k}}u_{\bm{k}},\\
+    -\Delta u_{\bm{k}}+2\xi_{\bm{k}}v_{\bm{k}}&=\mathcal{E}_{\bm{k}}v_{\bm{k}}.
+\end{align}
+其特征方程为 $\mathcal{E}_{\bm{k}}^2-2\xi_{\bm{k}}\mathcal{E}_{\bm{k}}-\Delta^2=0$。
+取较低本征值并定义正的激发尺度
+\begin{equation}
+    \mathcal{E}_{\bm{k}}=\xi_{\bm{k}}-E_{\bm{k}},\qquad E_{\bm{k}}\coloneqq\sqrt{\xi_{\bm{k}}^2+\Delta^2}.
+\end{equation}
+利用 $v/u=(E-\xi)/\Delta$ 和 $u^2+v^2=1$，得到相干系数
+\begin{equation}
+    \label{eq:coherence-coefficients}
+    u_{\bm{k}}^2=\frac{1}{2}\left(1+\frac{\xi_{\bm{k}}}{E_{\bm{k}}}\right),\qquad v_{\bm{k}}^2=\frac{1}{2}\left(1-\frac{\xi_{\bm{k}}}{E_{\bm{k}}}\right),\qquad u_{\bm{k}}v_{\bm{k}}=\frac{\Delta}{2E_{\bm{k}}}.
+\end{equation}
+费米面深处 $v^2\to1$，高能侧 $v^2\to0$，而费米面处 $u^2=v^2=1/2$。
+超导态并未清空费米海，而是在费米面附近把空态与成对占据态相干混合。
+
+\section{多体基态与零温能隙方程}
+把所有独立配对子空间的低能态相乘，得到 BCS 基态
+\begin{equation}
+    \label{eq:bcs-state}
+    \Ket{\mathrm{BCS}}=\prod_{\bm{k}}\left(u_{\bm{k}}+v_{\bm{k}}c_{\bm{k}\uparrow}^{\dag}c_{-\bm{k}\downarrow}^{\dag}\right)\Ket{\mathrm{vac}}.
+\end{equation}
+这里 $\Ket{\mathrm{vac}}$ 是所写单粒子空间的真空；若只对能窗作乘积，需另外乘上窗下方已填满的费米海背景。
+各因子满足 $|u|^2+|v|^2=1$，所以乘积态归一化。
+若恢复复相位，可取 $u_{\bm{k}}$ 实数，$v_{\bm{k}}\propto\mathrm{e}^{\mathrm{i}\arg\Delta}$。
+对称的 $s$ 波轨道结构与自旋单态保证电子总态的反对称性，反对易产生算符已经自动实现费米统计。
+
+在单个配对子空间中，$b\Ket{0}=0$、$b\Ket{2}=\Ket{0}$，故 $b(u\Ket{0}+v\Ket{2})=v\Ket{0}$。
+再与同一个归一化态取内积，得到 $\langle b\rangle=u^*v$；在实系数规范中就是 $u_{\bm{k}}v_{\bm{k}}$。
+将式~\eqref{eq:coherence-coefficients} 代入 $\Delta$ 的定义，除去非零 $\Delta$，得到
+\begin{align}
+    1&=\frac{g}{\mathcal{V}}\sum_{\bm{k}}\frac{1}{2\sqrt{\xi_{\bm{k}}^2+\Delta_0^2}},\\
+    1&=gN_0\int_0^{\Omega}\frac{\mathrm{d}\xi}{\sqrt{\xi^2+\Delta_0^2}}=\lambda_{\mathrm{BCS}}\operatorname{arsinh}\left(\frac{\Omega}{\Delta_0}\right).
+\end{align}
+积分从对称能窗 $-\Omega<\xi<\Omega$ 化到正半轴，正好抵消分母中的 2。
+因此
+\begin{equation}
+    \label{eq:zero-gap}
+    \Delta_0=\frac{\Omega}{\sinh(1/\lambda_{\mathrm{BCS}})}\simeq2\Omega\mathrm{e}^{-1/\lambda_{\mathrm{BCS}}},\qquad \lambda_{\mathrm{BCS}}\ll1.
+\end{equation}
+这个非解析的指数不能由有限阶的 $g$ 幂级数得到。
+它说明弱吸引可形成远小于截止能的集体低能尺度。
+与 Cooper 问题的指数不同，是因为这里费米面上下两侧的态都参与自洽重组。
+
+BCS 态是不同偶粒子数态的叠加，其平均粒子数为
+\begin{equation}
+    \overline{N}=2\sum_{\bm{k}}v_{\bm{k}}^2=\sum_{\bm{k}}\left(1-\frac{\xi_{\bm{k}}}{E_{\bm{k}}}\right).
+\end{equation}
+若求和仅限能窗，需要加上窗外的粒子数。
+固定平均粒子数时，应把此式与能隙方程联立求解 $\mu$ 和 $\Delta$；弱耦合金属中常近似取 $\mu\simeq\epsilon_{\mathrm{F}}$。
+确定粒子数的孤立体系也可对式~\eqref{eq:bcs-state} 做粒子数投影，粒子数不守恒的试探态是处理宏观相位的有效方法，并不意味着实际电荷不守恒。
+
+\section{Bogoliubov 准粒子与激发能隙}
+定义实能隙规范下的准粒子湮灭算符
+\begin{align}
+    \gamma_{\bm{k}\uparrow}&=u_{\bm{k}}c_{\bm{k}\uparrow}-v_{\bm{k}}c_{-\bm{k}\downarrow}^{\dag},\\
+    \gamma_{-\bm{k}\downarrow}&=u_{\bm{k}}c_{-\bm{k}\downarrow}+v_{\bm{k}}c_{\bm{k}\uparrow}^{\dag}.
+\end{align}
+因为 $u^2+v^2=1$，它们仍满足费米反对易关系。
+作用到每个 $u\Ket{0}+v\Ket{2}$ 因子上时，两项相互抵消，所以 $\gamma\Ket{\mathrm{BCS}}=0$。
+反变换为 $c_{\bm{k}\uparrow}=u_{\bm{k}}\gamma_{\bm{k}\uparrow}+v_{\bm{k}}\gamma_{-\bm{k}\downarrow}^{\dag}$、$c_{-\bm{k}\downarrow}=u_{\bm{k}}\gamma_{-\bm{k}\downarrow}-v_{\bm{k}}\gamma_{\bm{k}\uparrow}^{\dag}$。
+代入平均场哈密顿量时，准粒子成对产生或湮灭项的系数，以及对角项的系数分别满足
+\begin{align}
+    2\xi_{\bm{k}}u_{\bm{k}}v_{\bm{k}}-\Delta(u_{\bm{k}}^2-v_{\bm{k}}^2)&=0,\\
+    \xi_{\bm{k}}(u_{\bm{k}}^2-v_{\bm{k}}^2)+2\Delta u_{\bm{k}}v_{\bm{k}}&=E_{\bm{k}}.
+\end{align}
+这两式直接由式~\eqref{eq:coherence-coefficients} 验证，因而反常项消失，剩下
+\begin{equation}
+    \hat{K}_{\mathrm{MF}}=K_0+\sum_{\bm{k}}E_{\bm{k}}\left(\gamma_{\bm{k}\uparrow}^{\dag}\gamma_{\bm{k}\uparrow}+\gamma_{-\bm{k}\downarrow}^{\dag}\gamma_{-\bm{k}\downarrow}\right),
+\end{equation}
+其中基态常数为
+\begin{equation}
+    K_0=\sum_{\bm{k}}(\xi_{\bm{k}}-E_{\bm{k}})+\frac{\mathcal{V}\Delta^2}{g}.
+\end{equation}
+所以单个准粒子的最小激发能为 $\Delta$。
+在保持总费米子宇称且从偶数基态破坏一对的过程中，通常至少产生两个准粒子，阈值为 $2\Delta$。
+单电子隧穿改变样品的粒子数与宇称，可以在 $\Delta$ 处探测到单粒子谱阈值。
+必须根据实验过程区分这两个能量，而不能把“超导能隙”一律写成 $2\Delta$。
+
+准粒子是电子和空穴的相干叠加。
+例如 $\gamma_{\bm{k}\uparrow}^{\dag}$ 激发的平均电荷相对基态改变为
+\begin{equation}
+    q_{\mathrm{qp}}=-e(u_{\bm{k}}^2-v_{\bm{k}}^2)=-e\frac{\xi_{\bm{k}}}{E_{\bm{k}}}.
+\end{equation}
+费米面处其平均电荷为零，但仍可携带能量和自旋。
+这个平均值不表示电荷守恒失效，而反映准粒子与凝聚体之间的电荷交换。
+
+\section{单粒子态密度及其边缘峰}
+考虑隧穿等单电子探针需要的单自旋电子谱态密度，能量 $E$ 以 $\mu$ 为零点。
+在平均场中它由电子谱权重给出
+\begin{equation}
+    N_{\mathrm{s}}(E)=\frac{1}{\mathcal{V}}\sum_{\bm{k}}\left[u_{\bm{k}}^2\delta(E-E_{\bm{k}})+v_{\bm{k}}^2\delta(E+E_{\bm{k}})\right].
+\end{equation}
+对 $E>\Delta$，$E=\sqrt{\xi^2+\Delta^2}$ 有两个根 $\xi=\pm\sqrt{E^2-\Delta^2}$。
+变量替换的 Jacobian 为 $|\mathrm{d}\xi/\mathrm{d}E|=E/\sqrt{E^2-\Delta^2}$，两根的 $u^2$ 权重相加为 1。
+在粒子--空穴对称、常数正常态密度近似下，有
+\begin{align}
+    N_{\mathrm{s}}(E)&=0,\qquad |E|<\Delta,\\
+    N_{\mathrm{s}}(E)&=N_0\frac{|E|}{\sqrt{E^2-\Delta^2}},\qquad |E|>\Delta.
+\end{align}
+能隙内没有连续单粒子态，边缘出现可积的平方根奇点，远离能隙则恢复 $N_0$。
+实际寿命展宽、温度卷积和各向异性会平滑边缘峰。
+如果数的是正能量准粒子模式而不是电子谱权重，两个自旋和正负 $\xi$ 都要计数，态密度为 $4N_0E/\sqrt{E^2-\Delta^2}$。
+这与本节单自旋的电子谱态密度不同；热力学求和与隧穿谱不能混用计数约定。
+
+\section{凝聚能与热力学临界场}
+在 $T=0$、相同化学势下，用 $K_0$ 减去正常费米海的值，得到巨势密度差
+\begin{equation}
+    \delta\omega=\frac{\Delta_0^2}{g}+N_0\int_{-\Omega}^{\Omega}\left(|\xi|-\sqrt{\xi^2+\Delta_0^2}\right)\mathrm{d}\xi.
+\end{equation}
+正常态的自旋因子已包含在 $\xi-|\xi|$ 的基态表达中，不应在此额外乘 2。
+用积分恒等式
+\begin{equation}
+    \int_0^{\Omega}\sqrt{\xi^2+\Delta_0^2}\,\mathrm{d}\xi=\frac{\Omega\sqrt{\Omega^2+\Delta_0^2}}{2}+\frac{\Delta_0^2}{2}\operatorname{arsinh}\left(\frac{\Omega}{\Delta_0}\right),
+\end{equation}
+以及 $1/g=N_0\operatorname{arsinh}(\Omega/\Delta_0)$，可得
+\begin{align}
+    \delta\omega&=N_0\left(\Omega^2-\Omega\sqrt{\Omega^2+\Delta_0^2}\right),\\
+    \delta\omega&\simeq-\frac{N_0\Delta_0^2}{2},\qquad \Delta_0\ll\Omega.
+\end{align}
+在弱耦合、近似粒子--空穴对称的金属中，固定粒子数的自由能差在这一阶相同。
+因此结合式~\eqref{eq:condensation-energy}，得到
+\begin{equation}
+    \frac{B_{\mathrm{c}}^2(0)}{2\mu_0}=\frac{N_0\Delta_0^2}{2},\qquad B_{\mathrm{c}}(0)=\Delta_0\sqrt{\mu_0N_0}.
+\end{equation}
+凝聚能只涉及费米面附近的一小部分能量重排，数量级为态密度乘以能隙平方，而不是所有电子的费米能总和。
+以上平均场基态与激发结构构成弱耦合 BCS 理论的核心。

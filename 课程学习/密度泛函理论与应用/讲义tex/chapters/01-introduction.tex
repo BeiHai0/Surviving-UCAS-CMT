@@ -1,0 +1,191 @@
+\chapter{材料计算的对象与基本语言}
+\label{chap:introduction}
+
+\section{从一个材料问题开始}
+为什么两种元素组成相同的晶体会有不同的导电性？为什么原子会停在某个键长上？
+这些问题同时涉及组成、空间结构、电子占据和外部条件。
+材料的性质并非只由元素名称决定，还取决于晶体对称性、缺陷、磁序、温度、压力及所处的相。
+计算的第一步因而是把问题写成明确的物理模型：研究什么体系、什么状态和什么可观测量。
+
+设所有核坐标组成构型 $\bm{R}=\{\bm{R}_I\}$，该构型下的电子基态能量为 $E_0(\bm{R})$。
+把核间排斥 $E_{nn}(\bm{R})$ 加入，得到势能面
+\begin{equation}
+  U(\bm{R})=E_0(\bm{R})+E_{nn}(\bm{R}).
+\end{equation}
+结构优化寻找 $U$ 的局部极小点；核所受的力为
+\begin{equation}
+  \bm{F}_I=-\nabla_{\bm{R}_I}U(\bm{R}).
+\end{equation}
+局部极小点不一定是全局最稳定结构。
+若比较不同组成、粒子数或有限温状态，还需引入相应化学势、熵和自由能，不能直接比较任意两个总能量。
+
+\begin{example}[从键长到振动]
+  双原子分子的核间距记为 $R$，平衡距离为 $R_0$。
+  在极小点附近作 Taylor 展开，得到
+  \begin{equation}
+    U(R)=U(R_0)+\frac{1}{2}K(R-R_0)^2+O\bigl((R-R_0)^3\bigr),\qquad K=U''(R_0)>0.
+  \end{equation}
+  约化质量为 $M_{\mathrm{red}}=M_1M_2/(M_1+M_2)$，于是小振动角频率为
+  \begin{equation}
+    \omega=\sqrt{\frac{K}{M_{\mathrm{red}}}}.
+  \end{equation}
+  电子计算给出势能曲线，曲线的导数再连接结构、受力和振动。
+\end{example}
+
+\section{计算、理论与实验如何相互检验}
+理论规定自由度和近似；算法在有限资源下求解模型；实验测量真实样品在具体条件下的响应。
+三者之间的差异需要拆开分析。例如，零温完美晶体的计算与室温含缺陷样品的测量，
+即使都准确，也可能得到不同的晶格常数。
+
+常见方法的关系可以按自由度理解，而不必给每种方法规定僵硬的空间和时间范围。
+\begin{table}[htbp]
+  \centering
+  \caption{不同模型保留的自由度与主要代价}
+  \label{tab:scales}
+  \begin{tabular}{p{0.18\textwidth}p{0.33\textwidth}p{0.34\textwidth}}
+    \toprule
+    方法 & 保留的主要自由度 & 主要限制 \\
+    \midrule
+    多体波函数方法 & 电子波函数及电子关联 & 多体空间随粒子数迅速增长 \\
+    Kohn--Sham DFT & 电子密度与辅助单粒子轨道 & 泛函近似和轨道计算代价 \\
+    紧束缚方法 & 少量局域轨道中的电子 & 参数、基组及模型适用范围 \\
+    原子势与分子动力学 & 原子位置、速度 & 势能面的准确性与采样时间 \\
+    连续介质模型 & 位移、密度等粗粒化场 & 本构关系和粗粒化假设 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+空间尺度扩大往往需要减少自由度；时间尺度扩大往往需要更便宜的力计算。
+跨尺度计算需要传递能量、力、弹性常数或输运系数，同时传递误差范围。
+
+\section{预备知识：复数、导数与矩阵}
+\subsection{复振幅与概率}
+量子态的系数一般为复数 $z=a+\mathrm{i}b$，其中 $a,b$ 为实数，$\mathrm{i}^2=-1$。
+复共轭为 $z^*=a-\mathrm{i}b$，模平方为 $|z|^2=z^*z=a^2+b^2$。
+Euler 公式 $\mathrm{e}^{\mathrm{i}\theta}=\cos\theta+\mathrm{i}\sin\theta$ 把模长与相位分开。
+概率由振幅的模平方给出，不是由振幅本身给出。
+
+例如归一化叠加态 $a\Ket{0}+b\Ket{1}$ 满足 $|a|^2+|b|^2=1$，
+但测量叠加基中的概率还会依赖 $a^*b$ 的相位。
+整个态同乘 $\mathrm{e}^{\mathrm{i}\theta}$ 不改变期望值；不同分量之间的相对相位则可影响干涉。
+恢复 SI 单位，含时薛定谔方程及能量本征态的演化为
+\begin{align}
+  \mathrm{i}\hbar\frac{\partial}{\partial t}\Ket{\psi(t)}&=\hat{H}\Ket{\psi(t)},\\
+  \Ket{\psi(t)}&=\mathrm{e}^{-\mathrm{i}Et/\hbar}\Ket{\psi(0)}\quad\text{当 }\hat{H}\Ket{\psi(0)}=E\Ket{\psi(0)}.
+\end{align}
+本征态的概率密度不随这个整体时间相位改变，多个能量的叠加一般会产生时间依赖。
+
+\subsection{梯度、Laplacian 与边界条件}
+对标量场 $f(\bm{r})$，梯度指向函数增加最快的方向，Laplacian 为梯度的散度：
+\begin{equation}
+  \nabla f=(\partial_xf,\partial_yf,\partial_zf),\qquad\nabla^2f=\partial_x^2f+\partial_y^2f+\partial_z^2f.
+\end{equation}
+同一微分表达式配上不同边界条件，会产生不同谱。
+孤立分子的束缚轨道在远处衰减；周期晶胞则要求相邻边界按周期或 Bloch 相位连接。
+动能中的分部积分满足
+\begin{equation}
+  \int_\mathcal{V}\psi^*(-\nabla^2\psi)\,\mathrm{d}^3r=\int_\mathcal{V}|\nabla\psi|^2\,\mathrm{d}^3r-\int_{\partial\mathcal{V}}\psi^*\nabla\psi\cdot\mathrm{d}\bm{S}.
+\end{equation}
+$\mathcal{V}$ 为积分区域，$\partial\mathcal{V}$ 为边界，$\mathrm{d}\bm{S}$ 指向外侧。
+无穷远衰减或相容的周期边界可消去表面项；这解释了后面轨道动能变分所需的条件。
+
+\subsection{Hermitian 矩阵和本征值问题}
+矩阵 $A$ 的 Hermitian 共轭 $A^\dag$ 是先复共轭再转置。
+若 $A=A^\dag$，则本征值为实数，并可选一组正交归一本征矢。
+对 $Ac=\lambda c$，左乘 $c^\dag$ 得 $\lambda=c^\dag Ac/(c^\dag c)$，
+分子等于其复共轭，故 $\lambda$ 为实数。
+不同本征值 $\lambda_a\ne\lambda_b$ 的本征矢满足
+\begin{equation}
+  (\lambda_b-\lambda_a)c_a^\dag c_b=0,
+\end{equation}
+所以正交；简并子空间内可再作正交化。
+酉矩阵满足 $U^\dag U=I$，表示保持内积的正交基变换。
+在非正交基中，归一化和本征方程都要引入重叠矩阵，第四章将从变分原理推导。
+
+\section{态、密度与期望值}
+\subsection{单粒子与多粒子描述}
+归一化单粒子态 $\Ket{\psi}$ 满足 $\Braket{\psi|\psi}=1$。
+在位置表象中，空间波函数记为 $\psi(\bm{r})$，无自旋自由度时的概率密度是 $|\psi(\bm{r})|^2$。
+算符 $\hat{A}$ 的期望值为
+\begin{equation}
+  \langle A\rangle=\Braket{\psi|\hat{A}|\psi}.
+\end{equation}
+算符是抽象对象，矩阵则依赖所选基底。选定正交基 $\{\Ket{a}\}$ 后才定义
+\begin{equation}
+  A_{ab}=\Braket{a|\hat{A}|b}.
+\end{equation}
+
+\subsection{空间轨道、自旋轨道与占据数}
+电子有两个独立自旋分量。选定量子化轴，以 $\Ket{\uparrow}$、$\Ket{\downarrow}$ 为一组自旋基。
+自旋是电子的内禀量子自由度，不是一个可以继续积分的空间坐标。
+一般单电子态有 $\psi_\uparrow(\bm{r})$ 和 $\psi_\downarrow(\bm{r})$ 两个复分量。
+只有在自旋与空间部分可分离时，才能写成 $\phi(\bm{r})\alpha(\sigma)$。
+
+空间轨道 $\phi(\bm{r})$ 不含自旋标签；自旋轨道 $\phi(\bm{r})\alpha(\sigma)$ 含有完整单电子标签。
+Pauli 原理规定每个正交自旋轨道至多占据一个电子。
+无磁自旋简并时，同一个空间轨道可分别容纳一个向上和一个向下自旋电子，故总占据可为二。
+后面出现占据数上限为一或二，来自这两种不同约定。
+
+对电子，把空间和自旋合写为 $x=(\bm{r},\sigma)$，并约定
+\begin{equation}
+  \int g(x)\,\mathrm{d}x\coloneqq\sum_{\sigma}\int g(\bm{r},\sigma)\,\mathrm{d}^3r.
+\end{equation}
+归一化 $N$ 电子波函数 $\Psi(x_1,\ldots,x_N)$ 满足
+\begin{equation}
+  \int |\Psi(x_1,\ldots,x_N)|^2\,\mathrm{d}x_1\cdots\mathrm{d}x_N=1.
+\end{equation}
+电子数密度是对其余粒子积分并对第一个电子的自旋求和：
+\begin{equation}
+  n(\bm{r})=N\sum_{\sigma_1}\int |\Psi(\bm{r},\sigma_1,x_2,\ldots,x_N)|^2\,\mathrm{d}x_2\cdots\mathrm{d}x_N.
+\end{equation}
+因此 $n\geq0$ 且 $\int n(\bm{r})\,\mathrm{d}^3r=N$。
+数密度的量纲是长度的负三次方，电荷密度则是 $-en$。
+密度不是多体波函数的模平方：二者分别定义在三维空间和多粒子构型空间。
+
+\subsection{Rayleigh--Ritz 变分原理}
+若哈密顿算符 $\hat{H}$ 自伴且有最低本征值 $E_0$，任意定义域内的归一化试探态都满足
+\begin{equation}
+  \Braket{\Psi|\hat{H}|\Psi}\geq E_0.
+\end{equation}
+对于离散谱，将 $\Ket{\Psi}=\sum_a c_a\Ket{\Psi_a}$ 展开在正交本征态上，便有
+\begin{align}
+  \Braket{\Psi|\hat{H}|\Psi}&=\sum_a |c_a|^2E_a,\\
+  \Braket{\Psi|\hat{H}|\Psi}-E_0&=\sum_a |c_a|^2(E_a-E_0)\geq0.
+\end{align}
+这里使用了归一化条件 $\sum_a|c_a|^2=1$。
+等号成立当且仅当试探态完全位于基态子空间；有简并时不要求它是某一个指定的基态矢量。
+限制试探态的形式会抬高最小能量，这正是许多近似方法的出发点。
+
+\section{泛函和带约束的变分}
+普通函数把数映射为数；泛函把整个函数映射为数。
+设 $E[n]$ 对允许的密度变化可微，定义泛函导数为
+\begin{equation}
+  E[n+\eta\delta n]-E[n]=\eta\int\frac{\delta E}{\delta n(\bm{r})}\delta n(\bm{r})\,\mathrm{d}^3r+o(\eta).
+\end{equation}
+其中 $\eta$ 为趋于零的实参数，$\delta n$ 是一条允许的变化方向。
+泛函导数本身通常是位置的函数。
+例如，外势能与局域幂次泛函分别满足
+\begin{align}
+  E_{\mathrm{ext}}[n]&=\int v(\bm{r})n(\bm{r})\,\mathrm{d}^3r,& \frac{\delta E_{\mathrm{ext}}}{\delta n(\bm{r})}&=v(\bm{r}),\\
+  A[n]&=C\int n(\bm{r})^p\,\mathrm{d}^3r,& \frac{\delta A}{\delta n(\bm{r})}&=Cp\,n(\bm{r})^{p-1}.
+\end{align}
+求第二式时把 $(n+\eta\delta n)^p$ 展开到 $\eta$ 的一阶，再与定义比较即可。
+
+如果要求粒子数固定，就不能独立改变所有密度值。
+引入 Lagrange 乘子 $\mu$，对
+\begin{equation}
+  \mathcal{L}[n]=E[n]-\mu\left(\int n(\bm{r})\,\mathrm{d}^3r-N\right)
+\end{equation}
+取驻值，在密度为正、变分可微的区域得到
+\begin{equation}
+  \frac{\delta E}{\delta n(\bm{r})}=\mu.
+\end{equation}
+$n\geq0$ 的边界还需满足相应不等式条件，不能把负密度当作合法解。
+这里 $\mu$ 在空间上为常数，物理上对应增添粒子的能量代价；
+有限体系整数粒子数处可能只有单侧导数，后文的光滑变分须在相应适用范围内理解。
+
+\section{把程序输出变成物理结论}
+程序并不是自动消除近似的装置。
+一次计算至少有模型、离散和求解三层：模型规定泛函、核电子处理和边界条件；
+离散规定基组、网格和 $k$ 点；求解规定迭代算法及终止阈值。
+在固定模型下把迭代误差降得很小，既不能证明基组足够，也不能证明模型适合材料。
+后续章节将逐层解释这些选择，使“运行成功”逐步成为“结论有依据”。

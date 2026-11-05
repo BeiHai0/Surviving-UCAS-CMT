@@ -1,0 +1,128 @@
+\chapter{习题与解题要点}
+\label{chap:exercises}
+
+\section{习题}
+\subsection{基础与密度泛函}
+\begin{enumerate}
+  \item 归一化空间轨道 $\psi(\bm{r})$ 的量纲是什么？电子数密度 $n$ 与 $|\psi|^2$ 有什么联系和区别？
+  \item 对 $\hat{h}=-\hbar^2\nabla^2/(2m_e)-Ze^2/(4\pi\varepsilon_0r)$ 作无量纲化，说明原子单位中为何仍有 $1/2$。
+  \item 已知两正交归一态 $\Ket{0}$、$\Ket{1}$，求 $\Ket{\psi}=a\Ket{0}+b\Ket{1}$ 的归一化条件，说明整体相位是否可观测。
+  \item 用两个正交自旋轨道写出二电子 Slater 行列式，并直接验证交换反对称性。
+  \item 对单个电子，证明 HF 中 $J_{11}-K_{11}=0$；再说明精确 DFT 的交换关联能必须满足什么条件。
+  \item 从三维费米球积分推导 $T_{\mathrm{TF}}=C_F\int n^{5/3}$。自旋简并度改变时哪些系数会改变？
+  \item 从 Hartree 双重积分出发计算泛函导数，解释因子 $1/2$ 为什么消失。
+  \item 若 $E[n]=C\int n^p+\int vn+E_H[n]$，在固定粒子数下推导正密度区域的 Euler 方程。
+  \item HK 唯一性证明为何只确定外势到常数？简并时为何不能宣称密度唯一选定一个波函数？
+  \item 从含正交约束的能量变分推导 Kohn--Sham 方程，再推导总能量的本征值求和表达式。
+  \item 若自洽映射某误差模式的响应本征值为 $-5$，求线性混合参数的局部稳定区间；若本征值为 $2$ 呢？
+\end{enumerate}
+
+\subsection{基组、周期体系与动力学}
+\begin{enumerate}
+  \item 在本讲义的 Fourier 约定下，证明 $\int_\Omega|\psi_{n\bm{k}}|^2=\sum_{\bm{G}}|c_{n\bm{k}}(\bm{G})|^2$。
+  \item 固定晶胞将 $E_{\mathrm{cut}}$ 增加为两倍，估计平面波数变为原来的多少倍；为什么计算时间未必按同一比例变化？
+  \item 将总电荷写成离子电荷减电子数密度，说明周期 Poisson 方程对零波矢的要求，以及带电超胞为何需要额外模型约定。
+  \item 由 $\operatorname{erf}(\alpha r)/r$ 在 $r\to0$ 的极限推导 Ewald 自能扣除。
+  \item 证明非正交基中粒子数为 $\mathrm{Tr}(PS)$，并从广义本征方程推导本征值导数的重叠项。
+  \item 解释原始 APW 的能量依赖，以及 LAPW 使用 $u_l$ 和 $\dot{u}_l$ 的原因。
+  \item 对一维最近邻链求能带宽度、带底有效质量，并核对每自旋态密度积分为一。
+  \item 求 Lennard--Jones 势的平衡距离和势阱深度，说明把势平移到截断处为零为何仍可能有力跳变。
+  \item 推导速度 Verlet 对简谐振子的稳定条件，说明稳定为何不等于足够准确。
+  \item 若串行比例为 $0.05$，求无限资源的理想加速上限，以及 $p=20$ 时的理想效率。
+\end{enumerate}
+
+\subsection{综合分析}
+\begin{enumerate}
+  \item 两种磁性初态自洽后给出不同能量，且二者均满足电子收敛阈值。如何判断哪个是目标模型下的基态？
+  \item 一个缺陷计算增加截断后能量差稳定，但加大超胞后明显变化。此时应如何解释“已收敛”？
+  \item 经典势和 DFT 预测的键长相近，能否据此认为该势适合模拟断键？还需要哪些验证？
+  \item 设计一份比较两个同组成晶体稳定性的最小计算记录，要求能区分模型、离散与求解误差。
+\end{enumerate}
+
+\section{基础与密度泛函：解题要点}
+\begin{enumerate}
+  \item 由 $\int|\psi|^2\,\mathrm{d}^3r=1$，$\psi$ 的量纲为 $L^{-3/2}$。
+    单电子数密度可等于 $|\psi|^2$；多电子体系密度积分为电子数，且一般由多体约化得到。
+  \item 令 $\bm{r}=a_0\widetilde{\bm{r}}$，则 $\nabla=a_0^{-1}\widetilde{\nabla}$。
+    除以 $E_h=\hbar^2/(m_ea_0^2)$ 后，动能系数为 $1/2$，库仑系数为 $Z$，故
+    \begin{equation}
+      \hat{h}/E_h=-\frac{1}{2}\widetilde{\nabla}^2-\frac{Z}{\widetilde{r}}.
+    \end{equation}
+  \item 条件为 $|a|^2+|b|^2=1$。
+    同乘 $\mathrm{e}^{\mathrm{i}\theta}$ 不改变期望值；$a$ 与 $b$ 的相对相位可影响干涉。
+  \item 二电子波函数为
+    \begin{equation}
+      \Psi(x_1,x_2)=\frac{\phi_1(x_1)\phi_2(x_2)-\phi_2(x_1)\phi_1(x_2)}{\sqrt{2}}.
+    \end{equation}
+    交换 $x_1,x_2$ 后分子变号，归一化来自轨道正交性。
+  \item 令 $i=j=1$，直接项与交换项的被积函数逐点相同，所以相消。
+    对可由单轨道表示的单电子密度，$T_s=T$、真实电子间作用为零，因此精确 $E_{xc}[n]=-E_H[n]$。
+    常用半局域泛函一般不能对所有单电子密度精确满足此条件。
+  \item 先数态再积分动能，不能漏掉两个自旋。
+    若一般简并度为 $g$，则
+    \begin{equation}
+      n=\frac{gk_F^3}{6\pi^2},\qquad t=\frac{gk_F^5}{20\pi^2}=\frac{3}{10}\left(\frac{6\pi^2}{g}\right)^{2/3}n^{5/3}.
+    \end{equation}
+  \item 两个密度因子的变化分别贡献一项，交换积分变量后两项相等；
+    合并抵消 $1/2$，得到 $\delta E_H/\delta n=v_H$。
+  \item 对 $E-\mu(\int n-N)$ 变分，正密度区域满足
+    \begin{equation}
+      Cp\,n^{p-1}+v+v_H=\mu.
+    \end{equation}
+    若求得负密度，说明需要施加非负约束，不能直接接受代数解。
+  \item $v\to v+C$ 使固定 $N$ 的哈密顿量增加常数 $NC$，不改变波函数和密度。
+    简并时可有不同基态矢量及混合态，密度未必区分它们。
+  \item 关键步骤是动能分部积分、密度项的链式法则，以及正交乘子矩阵的对角化。
+    求和轨道方程后 $\int nv_H=2E_H$，因此须扣去一个 $E_H$ 并替换交换关联势能：
+    \begin{equation}
+      U=\sum_a f_a\epsilon_a-E_H+E_{xc}-\int nv_{xc}\,\mathrm{d}^3r+E_{nn}.
+    \end{equation}
+  \item 放大因子是 $1-6\alpha$，故 $|1-6\alpha|<1$ 给出 $0<\alpha<1/3$。
+    若本征值为 $2$，放大因子 $1+\alpha>1$，正的简单线性混合参数不能使该模式收敛。
+\end{enumerate}
+
+\section{数值方法：解题要点}
+\begin{enumerate}
+  \item 同一 $\bm{k}$ 下，相位差只剩倒格矢差；利用
+    \begin{equation}
+      \frac{1}{\Omega}\int_\Omega\mathrm{e}^{\mathrm{i}(\bm{G}-\bm{G}')\cdot\bm{r}}\,\mathrm{d}^3r=\delta_{\bm{G}\bm{G}'},
+    \end{equation}
+    展开模平方即可。
+  \item $N_{\mathrm{PW}}\propto E_{\mathrm{cut}}^{3/2}$，故增加为 $2^{3/2}\approx2.83$ 倍。
+    FFT、轨道正交化、迭代步数和通信对基组的依赖不同，时间不能只按一个线性系数推断。
+  \item 对周期 Poisson 方程在原胞积分，边界通量相消，因此 $\int_\Omega\rho=0$。
+    净电荷体系须明确补偿背景或改变边界条件，并检查有限尺寸修正。
+  \item $\operatorname{erf}(x)=2x/\sqrt{\pi}+O(x^3)$，故光滑自势为 $2\alpha q_I/\sqrt{\pi}$。
+    乘 $q_I/2$ 后从能量扣除，得到 $-\alpha\sum_Iq_I^2/\sqrt{\pi}$。
+  \item 将密度矩阵定义代入密度积分，得到 $\sum_{\mu\nu}P_{\mu\nu}S_{\nu\mu}$。
+    对本征方程求导后，用其左本征方程消去系数导数，结果为
+    \begin{equation}
+      \mathrm{d}\epsilon_i=c_i^\dag(\mathrm{d}H-\epsilon_i\,\mathrm{d}S)c_i.
+    \end{equation}
+  \item 原始 APW 的径向解随待求本征能量改变，导致非线性久期方程。
+    LAPW 在固定 $E_l$ 附近以函数和能量导数构造线性空间，同时匹配球面函数值和斜率。
+  \item 能带极值相差 $4|t|$；$t<0$ 时带底曲率为 $2|t|a^2$。
+    态密度积分用 $x=(E-\epsilon_0)/(2|t|)$ 化成
+    \begin{equation}
+      \int D(E)\,\mathrm{d}E=\frac{1}{\pi}\int_{-1}^1\frac{\mathrm{d}x}{\sqrt{1-x^2}}=1.
+    \end{equation}
+  \item $u'(r_0)=0$ 给出 $r_0^6=2s^6$，势阱值为 $-\varepsilon$。
+    常数平移不改变 $u'$，因此若截断内侧 $u'(r_c)\ne0$，与外侧零力仍不连续。
+  \item 特征方程为 $z^2-(2-\omega^2\Delta t^2)z+1=0$。
+    要使根位于单位圆且避免边界的退化不稳定，要求 $0<\omega\Delta t<2$。
+    在该区间相位频率仍有误差，精确轨迹需要更小步长。
+  \item 极限加速为 $20$；$S(20)=1/0.0975\approx10.26$，效率约 $0.513$。
+\end{enumerate}
+
+\section{综合题：组织判断的方式}
+\begin{enumerate}
+  \item 分别核对数值设置与约束，比较充分弛豫后的能量；
+    再尝试更多初始磁矩、磁序和对称性，检查是否陷入局部自洽极小值。
+    找到两个解中较低者还不能证明排除了所有其他态。
+  \item 截断方向已稳定，但缺陷周期阵列与孤立缺陷之间的有限尺寸误差仍明显。
+    应报告收敛的具体参数和目标量，继续改变超胞并分析镜像作用。
+  \item 平衡键长只检验势能面某个局部极小点的位置。
+    断键还需检查大拉伸能量、解离极限、电子态变化、反应势垒及相关力；固定拓扑势可能根本不允许反应。
+  \item 保存全部结构与模型设置、逐项收敛数据、力和自洽残差、候选态比较及软件和数据集信息。
+    最后用每化学式单位的能量差作判断，并明确零温静态结果与有限温自由能稳定性的区别。
+\end{enumerate}

@@ -1,0 +1,405 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+% inline 选项用于启用 enumerate* 行内列表环境。
+\usepackage[inline]{enumitem}
+\usepackage{fancyhdr}
+
+% ============================================================
+% 基本信息：只需修改下面几项
+% ============================================================
+\newcommand{\coursename}{超导物理}
+\newcommand{\assignmentnumber}{第 1 次作业}
+\newcommand{\teachername}{\underline{郑东宁、刘国东}}
+\newcommand{\studentname}{\underline{林照翔}}
+\newcommand{\studentid}{\underline{202628001207046}}
+
+% ============================================================
+% 数学公式书写规范
+% ============================================================
+% 1. 行内公式使用一对美元符号。
+% 2. 独立成行的公式统一使用 equation 环境，不使用反斜杠方括号形式。
+% 3. 虚数单位 i、自然常数 e 和微分符号 d 均使用直立体 \mathrm。
+%
+
+% 独立公式的推荐写法：
+% \begin{equation}
+%   ...
+% \end{equation}
+%
+
+% ============================================================
+% 页面样式
+% ============================================================
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setlength{\emergencystretch}{2em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{\assignmentnumber}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+% 列表参数
+% ============================================================
+% enumerate 是每个条目 另起一行 的普通编号列表。
+% label 决定编号格式：\alph* 依次产生 a、b、c，外加括号后显示为 (a)、(b)、(c)。
+\setlist[enumerate,1]{
+  label=(\alph*),
+  leftmargin=3.2em,
+  itemsep=0.55em,
+  topsep=0.45em
+}
+
+% inlineenum 是基于 enumerate* 定义的行内编号列表。
+% 所有格式均在此处统一设置，正文中不必为每一道题重复填写参数。
+% label 决定编号格式；labelsep 决定编号与本项正文之间的距离。
+% itemjoin 决定相邻条目之间插入的内容。
+% itemjoin* 决定最后两个条目之间插入的内容，通常与 itemjoin 保持一致。
+% 内容过长时，行内列表仍会自动换行。
+\newlist{inlineenum}{enumerate*}{1}
+\setlist[inlineenum,1]{
+  label=(\alph*),
+  labelsep=0.5em,
+  itemjoin={；\quad},
+  itemjoin*={；\quad}
+}
+
+% 其他常用 label 写法：
+%   label=\arabic*.     -> 1. 2. 3.
+%   label=(\arabic*)   -> (1) (2) (3)
+%   label=\alph*)      -> a) b) c)
+%   label=(\roman*)    -> (i) (ii) (iii)
+%   label=\Alph*.      -> A. B. C.
+
+% ============================================================
+% 题目与回答环境
+% ============================================================
+% problem 使用独立计数器，每次进入环境时自动加一。
+% \chinese{problem} 将题号显示为“一”“二”“三”等中文数字。
+% \refstepcounter 使题目可以配合 \label 和 \ref 进行交叉引用。
+% “题目一”等题目标识使用白底黑字描边框，与黑底白字的“回答”标签相区分。
+\newcounter{problem}
+\newenvironment{problem}
+  {\refstepcounter{problem}%
+   \par\medskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 题目\chinese{problem}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+% answer 环境用于书写答案。
+% “回答”使用黑底白字标签，保证黑白打印时仍有醒目的视觉区分；
+% 答案结束处会自动添加一条黑色细分隔线。
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{4pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 回答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\smallskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \coursename\quad \assignmentnumber}\par
+  \vspace{0.7em}
+  \small
+  教师：\teachername\qquad
+  姓名：\studentname\qquad
+  学号：\studentid
+\end{center}
+\vspace{0.4em}
+
+% 题目转录自《作业-1&2-20260923.pdf》；下附参考解答。
+% 数据核对：Al 的 B_c(0) 采用 9.9 mT；Nb 的 T_c 修正为 9.2 K。
+% 比热跳变统一定义为 C_s-C_n；其余取值及资料差异见第三题回答。
+
+\begin{problem}
+\begin{enumerate}[label=（\arabic*）]
+  \item 超导体有哪些基本特性？讨论超导体和理想导体的差别。
+  \item 如何确定超导体电阻是否确实为零？
+  \item 列出你所知道的几种转变温度高于 $40\,\mathrm{K}$ 的超导体。
+\end{enumerate}
+\end{problem}
+
+\begin{answer}
+\begin{enumerate}[label=（\arabic*）]
+\item 超导体的基本特性：
+  \begin{itemize}
+    \item 零直流电阻；
+    \item 迈斯纳效应（完全抗磁性）：在平衡迈斯纳态，远离表面的体内磁感应强度近似为零；
+    \item 全磁通量子化。
+  \end{itemize}
+  超导体和理想导体的区别：
+  \begin{itemize}
+    \item 超导体：直流电阻为零，在平衡迈斯纳态的体内磁感应强度近似为零。超导体在迈斯纳态允许的磁场范围内，即使先加磁场再降温进入迈斯纳态，也会将体内磁场排出；
+    \item 理想导体：电阻率为零，内部电场为零。由 $\nabla\times\bm{E}=-\frac{\partial\bm{B} }{\partial t }  $ 可知，理想导体内部磁感应强度取决于初始状态，可能不为零。
+  \end{itemize}
+
+\item 可以采用持续电流衰减法。在一个超导环中，改变外部磁场会产生感应电流。如果环路存在微小的电阻 $R $，电流 $I(t) $ 会因为产生焦耳热而指数衰减，$I(t)=I_0 \mathrm{e}^{-(R/L)t} $，其中 $L $ 是电感。若电流减小了，说明并非零电阻。
+
+\item 常压下的典型例子包括 $\mathrm{YBa}_2\mathrm{Cu}_3\mathrm{O}_{7-\delta}$（适当含氧量下 $T_c\approx92\,\mathrm K$）、$\mathrm{Bi}_2\mathrm{Sr}_2\mathrm{CaCu}_2\mathrm{O}_{8+\delta}$（约 $85$--$95\,\mathrm K$）及 $\mathrm{Bi}_2\mathrm{Sr}_2\mathrm{Ca}_2\mathrm{Cu}_3\mathrm{O}_{10+\delta}$（约 $110\,\mathrm K$）。
+\end{enumerate}
+\end{answer}
+
+\begin{problem}
+基于二流体模型，如何理解超导在交流情况下会有电阻？什么是超导体的动态电感？简要分析动态电感与正常态电阻之间有什么关联。
+\end{problem}
+
+\begin{answer}
+交变电流会产生交变电场，交变电场会同时驱动正常电子和超导电子。正常电子：在电场驱动下运动，并不断与晶格散射，从而产生耗散；超导电子虽然不受散射，但会表现出动态电感。
+
+动态电感是由于Cooper对自身惯性的等效电感。
+为定义动态电感，考虑长度为 $l$、横截面积为 $A$ 且电流分布近似均匀的细线，则动态电感为
+\begin{equation}
+L_k=\frac{ml}{n_s e^2 A}
+=\mu_0\lambda^2\frac{l}{A},
+\qquad
+\lambda^2=\frac{m}{\mu_0n_s e^2}.
+\end{equation}
+
+对于相同几何形状的均匀导线，动态电感和全正常态电阻分别为
+\begin{equation}
+  L_k=\frac{ml}{n_se^2A},\qquad
+  R_N=\frac{ml}{ne^2\tau A}.
+\end{equation}
+其中 $n$ 为全正常态载流子数密度，$n_s$ 为超流电子数密度，$\tau$ 为正常载流子的动量弛豫时间。若比较时采用相同的有效质量和弛豫时间，则
+\begin{equation}
+  L_k=\frac{n}{n_s}\tau R_N.
+\end{equation}
+在超流比例和弛豫时间给定时，动态电感与正常态电阻成正比。
+\end{answer}
+
+\begin{problem}
+\begin{enumerate}[label=（\arabic*）]
+  \item 利用自由能函数，推导超导体在 $T_c$ 处比热的跳变变化
+  \begin{equation*}
+    \Delta C/C_n=(C_s-C_n)/C_n.
+  \end{equation*}
+  根据表~1 所列的超导转变温度 $T_c$ 和零温下临界磁场 $B_c(0)$ 的值计算超导体铝、铌、铅的 $\Delta C/C_n$。
+
+  \begin{center}
+    \begin{minipage}{\linewidth}\centering
+    表 1\par\smallskip
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{|l|c|c|c|}
+      \hline
+       & Al & Nb & Pb \\
+      \hline
+      $T_c\ [\mathrm{K}]$ & 1.2 & 9.2 & 7.2 \\
+      $B_c(0)\ [\mathrm{mT}]$ & 9.9 & 198 & 80 \\
+      $\Delta C/C_n$ (Experimental) & 1.4 & 1.9 & 2.7 \\
+      \hline
+    \end{tabular}
+    \end{minipage}
+  \end{center}
+
+  \item 根据超导典型的微观理论——BCS 理论，正常态和超导态单位体积自由能的差是 $\frac{1}{4}N_F\Delta^2(0)$。这里 $N_F$ 为费米面附近的电子态密度，$\Delta(0)$ 是 $T=0$ 的超导能隙。利用 Sommerfeld 自由电子表达式以及表~2 中所列的 $\Delta(0)$、电子比热系数 $\gamma$、摩尔质量 $M$ 和密度 $\rho$ 值，计算 $\Delta C/C_n$。
+
+  \begin{center}
+    \begin{minipage}{\linewidth}\centering
+    表 2\par\smallskip
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{|l|c|c|c|}
+      \hline
+       & Al & Nb & Pb \\
+      \hline
+      $\Delta(0)\ [\mathrm{meV}]$ & 0.17 & 1.52 & 1.37 \\
+      $\gamma\ [\mathrm{mJ}\,\mathrm{mol}^{-1}\,\mathrm{K}^{-2}]$ & 1.35 & 7.79 & 2.98 \\
+      $M\ [\mathrm{g}\,\mathrm{mol}^{-1}]$ & 27.0 & 92.9 & 207.2 \\
+      $\rho\ [\mathrm{g}\,\mathrm{cm}^{-3}]$ & 2.7 & 8.4 & 11.4 \\
+      \hline
+    \end{tabular}
+    \end{minipage}
+  \end{center}
+
+  \item 超导相变时，晶格不发生变化，因此比热跳变是由于电子比热的变化引起的。对于像 $\mathrm{YBa}_2\mathrm{Cu}_3\mathrm{O}_7$ 这样的高温超导体，超导转变温度在 $90\,\mathrm{K}$ 左右。该温度下，晶格比热对总比热的贡献远大于电子比热。这种情况下，如何扣除晶格比热的贡献？（参考文献：J. W. Loram, K. A. Mirza, J. R. Cooper, and W. Y. Liang, Electronic Specific Heat of $\mathrm{YBa}_2\mathrm{Cu}_3\mathrm{O}_{6+x}$ from 1.8 to 300 K, Phys. Rev. Lett. \textbf{71}, 1740 (1993).）
+\end{enumerate}
+\end{problem}
+
+\begin{answer}
+
+\begin{enumerate}[label=（\arabic*）]
+\item 均匀磁化物体的热力学基本关系：
+  \begin{equation}
+    \mathrm{d}G
+    =-S\mathrm{d}T + V\mathrm{d}p - \mu_0 V M\mathrm{d}H,
+  \end{equation}
+  考虑等温等压过程，磁场从 0 开始增大，则
+  \begin{equation}
+    G(H)-G(0)
+    =-\mu_0 V \int_{0}^{H} M \mathrm{d}H,\qquad
+    g(H)-g(0)
+    =-\mu_0 \int_{0}^{H} M \mathrm{d}H
+  \end{equation}
+  对于超导态，$B=\mu_0(H+M)=0 $，于是 $M=-H $，则
+  \begin{equation}
+    g_s(T,H) - g_s(T,0)
+    =\mu_0 \int_{0}^{H} H\mathrm{d}H
+    =\frac{1 }{2 } \mu_0 H^2.
+  \end{equation}
+  假设 $T $ 温度下磁场增加到 $H_c(T) $ 后由超导态转变为正常态。由于正常态是非磁化的，增加磁场不改变正常态的吉布斯自由能（密度），于是 $g_s(T,H_c(T))=g_n(T,0) $，则
+  \begin{equation}
+    g_n(T,0) - g_s(T,0)
+    =\frac{1 }{2 } \mu_0 H_c^2(T).
+  \end{equation}
+  由热力学基本关系有单位体积熵：
+  \begin{equation}
+    s = -\left(\frac{\partial g }{\partial T}  \right)_{p,H},\quad
+    s_n(T,0) - s_s(T,0) = -\mu_0 H_c(T) \frac{\mathrm{d}H_c(T) }{\mathrm{d}T } 
+  \end{equation}
+  单位体积比热为：
+  \begin{equation}
+    c=T\frac{\partial s }{\partial T },\quad
+    \Delta c
+    =c_s-c_n
+    =T\frac{\partial (s_s-s_n) }{\partial T }
+    =\mu_0T\left[\left(\frac{\mathrm{d}H_c(T) }{\mathrm{d}T }  \right)^2 + H_c(T)\frac{\mathrm{d}^2H_c(T) }{\mathrm{d}T^2 }  \right].  
+  \end{equation}
+  取 $T=T_c$，有 $H_c(T_c)=0 $，则
+  \begin{equation}
+    \Delta c(T_c)
+    =\mu_0T_c \left(\frac{\mathrm{d}H_c(T) }{\mathrm{d}T }  \right)_{T_c}^2.
+  \end{equation}
+  采用实验公式
+  \begin{equation}
+    H_c(T)
+    =H_c(0) \left[1-\left(\frac{T }{T_c } \right)^2  \right],
+  \end{equation}
+  \begin{equation}
+    \Delta c(T_c)
+    =\frac{4\mu_0 H_c^2(0) }{T_c }.
+  \end{equation}
+  正常态 $c_n(T_c)=\gamma_v T_c $，则
+  \begin{equation}
+    \Delta c(T_c)/c_n(T_c)
+    =\frac{4\mu_0 H_c^2(0) }{\gamma_v T_c^2 }
+    =\frac{4 B_c^2(0) }{\mu_0\gamma_v T_c^2 } .
+  \end{equation}
+  采用国际单位制，取
+  \begin{equation}
+    \mu_0\simeq4\pi\times10^{-7}\,\mathrm{T\,m\,A^{-1}},
+    \qquad 1\,\mathrm{mT}=10^{-3}\,\mathrm T.
+  \end{equation}
+  因而三种材料的零温临界场为
+  \begin{equation}
+    B_{c,\mathrm{Al}}(0)=9.9\times10^{-3}\,\mathrm T,\quad
+    B_{c,\mathrm{Nb}}(0)=198\times10^{-3}\,\mathrm T,\quad
+    B_{c,\mathrm{Pb}}(0)=80\times10^{-3}\,\mathrm T.
+  \end{equation}
+
+  由单位体积的摩尔数为 $\rho/M$，得到
+  \begin{equation}
+    \gamma_v=\gamma\frac{\rho}{M}.
+  \end{equation}
+  \begin{align}
+    \gamma_{v,\mathrm{Al}}&=10^3\times1.35\times\frac{2.7}{27.0}
+      =135.000\,\mathrm{J\,m^{-3}\,K^{-2}},\\
+    \gamma_{v,\mathrm{Nb}}&=10^3\times7.79\times\frac{8.4}{92.9}
+      =704.370\,\mathrm{J\,m^{-3}\,K^{-2}},\\
+    \gamma_{v,\mathrm{Pb}}&=10^3\times2.98\times\frac{11.4}{207.2}
+      =163.958\,\mathrm{J\,m^{-3}\,K^{-2}}.
+  \end{align}
+  将磁场、温度及体积热容系数代入归一化跳变公式，得到
+  \begin{align}
+    \left(\frac{\Delta C}{C_n}\right)_{\!\mathrm{Al}}
+      &\simeq\frac{4(9.9\times10^{-3})^2}
+      {(4\pi\times10^{-7})(135.000)(1.2)^2}
+      \simeq\boxed{1.60},\\
+    \left(\frac{\Delta C}{C_n}\right)_{\!\mathrm{Nb}}
+      &\simeq\frac{4(198\times10^{-3})^2}
+      {(4\pi\times10^{-7})(704.370)(9.2)^2}
+      \simeq\boxed{2.09},\\
+    \left(\frac{\Delta C}{C_n}\right)_{\!\mathrm{Pb}}
+      &\simeq\frac{4(80\times10^{-3})^2}
+      {(4\pi\times10^{-7})(163.958)(7.2)^2}
+      \simeq\boxed{2.40}.
+  \end{align}
+  这里 $\Delta C/C_n=\Delta c/c_n$：
+  \begin{center}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{lrrr}
+      \hline
+       & Al & Nb & Pb\\
+      \hline
+      $c_n(T_c)\ [\mathrm{J\,m^{-3}\,K^{-1}}]$ & 162.0 & 6480.2 & 1180.5\\
+      $\Delta c(T_c)\ [\mathrm{J\,m^{-3}\,K^{-1}}]$ & 260.0 & 13564.2 & 2829.4\\
+      $\Delta C/C_n$（计算） & 1.60 & 2.09 & 2.40\\
+      $\Delta C/C_n$（实验） & 1.4 & 1.9 & 2.7\\
+      \hline
+    \end{tabular}
+  \end{center}
+
+\item 零温凝聚自由能密度为
+  \begin{equation}
+    \Delta g(0)\equiv g_n(0,0)-g_s(0,0)
+    =\frac14N_F\Delta^2(0)
+    =\frac{B_c^2(0)}{2\mu_0}.
+  \end{equation}
+  第一小问中采用的经验关系 $B_c(T)\simeq B_c(0)[1-(T/T_c)^2]$ 对应
+  \begin{equation}
+    \Delta g(T)\simeq \Delta g(0)\left[1-\left(\frac{T}{T_c}\right)^2\right]^2.
+  \end{equation}
+  利用 $c_s-c_n=T\Delta g^{\prime\prime}(T)$，在 $T_c$ 处有 $\Delta g^{\prime\prime}(T_c^-)=8\Delta g(0)/T_c^2$，故
+  \begin{equation}
+    \frac{\Delta c}{c_n(T_c)}
+    \simeq\frac{8\Delta g(0)}{\gamma_vT_c^2}
+    =\frac{8}{\gamma_vT_c^2}\frac14N_F\Delta^2(0).
+  \end{equation}
+
+  Sommerfeld 理论给出正常态电子热容密度
+  \begin{equation}
+    c_n(T)=\gamma_vT,\qquad
+    \gamma_v=\frac{\pi^2}{3}k_B^2N_F.
+  \end{equation}
+  将 Sommerfeld 关系代入上式，约去态密度，得到
+  \begin{equation}
+    \frac{\Delta C}{C_n}=\frac{\Delta c}{c_n}
+    \simeq\frac{8(N_F\Delta^2(0)/4)}
+    {(\pi^2k_B^2N_F/3)T_c^2}
+    =\frac6{\pi^2}\left[\frac{\Delta(0)}{k_BT_c}\right]^2.
+  \end{equation}
+
+  取 $k_B=0.0861733\,\mathrm{meV\,K^{-1}}$，逐项计算：
+  \begin{align}
+    \left(\frac{\Delta C}{C_n}\right)_{\!\mathrm{Al}}
+      &\simeq\frac6{\pi^2}
+      \left(\frac{0.17}{0.0861733\times1.2}\right)^2
+      \simeq\boxed{1.64},\\
+    \left(\frac{\Delta C}{C_n}\right)_{\!\mathrm{Nb}}
+      &\simeq\frac6{\pi^2}
+      \left(\frac{1.52}{0.0861733\times9.2}\right)^2
+      \simeq\boxed{2.23},\\
+    \left(\frac{\Delta C}{C_n}\right)_{\!\mathrm{Pb}}
+      &\simeq\frac6{\pi^2}
+      \left(\frac{1.37}{0.0861733\times7.2}\right)^2
+      \simeq\boxed{2.96}.
+  \end{align}
+
+\item 可采用差分量热法：选取晶格结构与目标样品尽量接近的非超导参比样品，按相同摩尔基准测量两者的热容差，使占主导的晶格贡献近似相消。忽略其他贡献时，若两者晶格热容近似相同，则
+\begin{equation}
+C_{\mathrm{el},s}(T)\simeq C_{\mathrm{tot},s}(T)-C_{\mathrm{tot},r}(T)+C_{\mathrm{el},r}(T),
+\end{equation}
+其中 $s$、$r$ 分别表示目标样品和参比。
+\end{enumerate}
+
+\end{answer}
+
+\end{document}
+
+
+
+
+
+

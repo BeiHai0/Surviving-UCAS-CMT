@@ -1,0 +1,315 @@
+\chapter{超导相变的热力学}
+\label{chap:thermodynamics}
+
+\section{首先确定：研究什么系统，外界控制什么量}
+本章要回答的问题是：同一材料在给定温度和外加磁场下，为什么选择正常态或超导态？
+回答它不能只比较电子的能量，因为样品与热浴交换热量，磁场线圈及其电源也会参与能量交换。
+应当选择什么热力学势，取决于实验中哪些量由外界保持不变。
+
+先采用最简单的体材料几何：样品沿外场方向很长，退磁因子近似为零，忽略表面屏蔽层占总体积的比例。
+磁场与磁化沿同一方向，以下用带符号的标量 $H,B,M$ 表示其分量，满足 $B=\mu_0(H+M)$。
+在这种几何中，样品内的 $H$ 等于线圈电流产生的外加场 $H_{\mathrm{a}}$；有限形状样品则需要另外处理退磁场。
+样品的体积和粒子数先固定，故不写机械功与粒子交换项。
+过程取为准静态且可逆，不讨论钉扎、磁滞、涡旋流动或其他耗散。
+
+实验上常用恒流电源驱动磁体，控制的是 $H_{\mathrm{a}}$，而不是样品内部的 $B$。
+同一个外场下，正常态可有 $B\simeq\mu_0H_{\mathrm{a}}$，迈斯纳态却有 $B\simeq0$。
+因此两相应在相同的 $T,H_{\mathrm{a}}$ 下比较，不能强行要求它们有相同的内部 $B$。
+下面先从磁功出发建立以 $B$ 为变量的能量，再变换到实验控制的 $H$。
+
+\section{磁功项为什么是 \texorpdfstring{$H\,\mathrm{d}B$}{H dB}}
+\label{sec:magnetic-work}
+考虑一个理想长螺线管，匝数为 $N_{\mathrm{t}}$，长度为 $l_{\mathrm{coil}}$，横截面积为 $S_{\mathrm{coil}}$，电流为 $I$。
+假设样品充满线圈内部的有效体积 $V_{\mathrm{mag}}=S_{\mathrm{coil}}l_{\mathrm{coil}}$，并忽略端部漏场和线圈电阻。
+由 Amp\`ere 定律，内部磁场强度为
+\begin{equation}
+    H=\frac{N_{\mathrm{t}}I}{l_{\mathrm{coil}}}.
+\end{equation}
+每匝磁通约为 $S_{\mathrm{coil}}B$，总磁通链为 $\Lambda_{\mathrm{coil}}=N_{\mathrm{t}}S_{\mathrm{coil}}B$。
+磁通改变会产生反电动势；为了维持所要求的电流，电源需要提供大小为 $\mathrm{d}\Lambda_{\mathrm{coil}}/\mathrm{d}t$ 的补偿电压。
+于是电源对物质和磁场所做的微小功为
+\begin{align}
+    \delta W_{\mathrm{src}}&=I\,\mathrm{d}\Lambda_{\mathrm{coil}}=IN_{\mathrm{t}}S_{\mathrm{coil}}\,\mathrm{d}B,\\
+    \delta W_{\mathrm{src}}&=V_{\mathrm{mag}}H\,\mathrm{d}B.
+\end{align}
+这里规定外界对系统做功为正；$\delta$ 提醒我们热量与功是过程量，而不是状态函数的全微分。
+所以每单位体积接收的可逆磁功为 $H\,\mathrm{d}B$。
+量纲也相符：$(\mathrm{A}/\mathrm{m})\,\mathrm{T}=\mathrm{J}/\mathrm{m}^3$。
+
+现在用 $u_B$ 表示\emph{包含样品区域磁场能}的能量密度，$s$ 表示熵密度。
+对于可逆热交换，$\delta q=T\,\mathrm{d}s$，第一定律给出
+\begin{equation}
+    \label{eq:magnetic-first-law}
+    \mathrm{d}u_B=T\,\mathrm{d}s+H\,\mathrm{d}B.
+\end{equation}
+下标 $B$ 用于提醒这种能量记账以 $s,B$ 为自然变量；场能已经计入，后续不能再额外加一次 $B^2/(2\mu_0)$。
+以真空为检查：$H=B/\mu_0$，于是等温磁化所需的能量增量积分为
+\begin{equation}
+    u_{\mathrm{vac}}(B)-u_{\mathrm{vac}}(0)=\int_0^B\frac{B'}{\mu_0}\,\mathrm{d}B'=\frac{B^2}{2\mu_0}.
+\end{equation}
+这正是熟悉的磁场能密度。
+这里的体材料推导依赖所说明的几何；一般非均匀有限样品还需把样品外部磁场及电源的贡献一起处理。
+
+\section{为什么固定外场时使用磁 Gibbs 势}
+\label{sec:magnetic-gibbs}
+若系统绝热且固定 $B$，式~\eqref{eq:magnetic-first-law} 中的 $u_B(s,B)$ 是合适的起点。
+实际样品通常接触温度为 $T_0$ 的热浴，温度比熵更容易控制。
+为把自然变量从 $s$ 换成 $T$，先作一次 Legendre 变换，定义 Helmholtz 自由能密度
+\begin{align}
+    f_B&\coloneqq u_B-Ts,\\
+    \mathrm{d}f_B&=\mathrm{d}u_B-T\,\mathrm{d}s-s\,\mathrm{d}T,\\
+    \mathrm{d}f_B&=-s\,\mathrm{d}T+H\,\mathrm{d}B.
+\end{align}
+因此 $f_B$ 的自然变量为 $T,B$。
+它适合比较相同温度、相同磁感应强度约束下的状态；在固定 $H$ 的实验中，样品改变 $B$ 时还会与电源交换功，单独的 $f_B$ 未计入这部分环境贡献。
+
+这一点可以直接由第二定律看出。
+设外界固定 $T_0,H_0$，样品发生一个微小变化，电源输入的功密度为 $H_0\,\mathrm{d}B$。
+由能量守恒，热浴向样品提供的热量密度为 $\delta q=\mathrm{d}u_B-H_0\,\mathrm{d}B$，热浴的熵变为 $\mathrm{d}s_{\mathrm{bath}}=-\delta q/T_0$。
+故样品与热浴的总熵变满足
+\begin{align}
+    \mathrm{d}s_{\mathrm{tot}}&=\mathrm{d}s-\frac{\mathrm{d}u_B-H_0\,\mathrm{d}B}{T_0}\geq0,\\
+    \mathrm{d}(u_B-T_0s-H_0B)&\leq0.
+\end{align}
+所以固定 $T_0,H_0$ 时，自发过程降低的是 $u_B-T_0s-H_0B$。
+平衡时系统温度等于 $T_0$；对允许的内部状态取极小值后，定义磁 Gibbs 自由能密度
+\begin{equation}
+    \widetilde{g}(T,H)\coloneqq\min_{\text{允许状态}}[f_B(T,B)-HB].
+\end{equation}
+这里 $B$、序参量和必要时的相组成均由最小化决定。
+因此选择 $\widetilde{g}$ 的理由是固定温度和外场的边界条件，而不是因为超导问题习惯使用某个名称。
+若实验真正固定磁通，需保留相应约束，不能直接照搬恒外场的极小化问题。
+
+沿平衡态分支对 Legendre 变换求全微分，有
+\begin{align}
+    \mathrm{d}\widetilde{g}&=\mathrm{d}f_B-H\,\mathrm{d}B-B\,\mathrm{d}H,\\
+    \mathrm{d}\widetilde{g}&=(-s\,\mathrm{d}T+H\,\mathrm{d}B)-H\,\mathrm{d}B-B\,\mathrm{d}H,\\
+    \label{eq:magnetic-gibbs-full}
+    \mathrm{d}\widetilde{g}&=-s\,\mathrm{d}T-B\,\mathrm{d}H.
+\end{align}
+原来乘在 $\mathrm{d}B$ 前面的 $H$ 被转为自然变量，代价是出现 $-B\,\mathrm{d}H$。
+这里的 $\mathrm{d}$ 比较相邻平衡态，允许外界参数随之改变；它与前面在\emph{同一组}固定 $T,H$ 下寻找最低能状态的试探变分是两个步骤。
+这与普通热力学中从 $F(T,V)$ 变为 $G=F+pV$ 的思路相同：因机械功项为 $-p\,\mathrm{d}V$，相应变换取加号；磁功项为 $+H\,\mathrm{d}B$，相应变换取减号。
+本节体积固定，所谓磁 Gibbs 势只指磁变量的变换，尚未加入机械的 $pV$ 项。
+
+\begin{table}[htbp]
+    \centering
+    \caption{固定体积和粒子数时，磁热力学势与自然变量。}
+    \begin{tabular}{lll}
+        \toprule
+        势 & 可逆微分 & 适用的比较条件\\
+        \midrule
+        $u_B$ & $T\,\mathrm{d}s+H\,\mathrm{d}B$ & 相同 $s,B$\\
+        $f_B=u_B-Ts$ & $-s\,\mathrm{d}T+H\,\mathrm{d}B$ & 相同 $T,B$\\
+        $\widetilde{g}=f_B-HB$ & $-s\,\mathrm{d}T-B\,\mathrm{d}H$ & 相同 $T,H$\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+其他热力学势并没有失效；若坚持用它们处理恒外场问题，就必须显式补回环境做功或相应约束。
+Legendre 变换的作用，是把这些边界条件直接纳入所比较的势中。
+
+\section{为什么有时又写成 \texorpdfstring{$\mathrm{d}g=-s\,\mathrm{d}T-\mu_0M\,\mathrm{d}H$}{dg = -s dT - mu0 M dH}}
+\label{sec:magnetic-reference}
+式~\eqref{eq:magnetic-gibbs-full} 已经足以比较两相，但它连没有材料磁化时的真空磁响应也保留了。
+在固定 $H$ 下，真空的平衡 $B$ 为 $\mu_0H$，因此它的磁 Gibbs 势为
+\begin{equation}
+    \widetilde{g}_{\mathrm{vac}}(H)=\frac{(\mu_0H)^2}{2\mu_0}-H(\mu_0H)=-\frac{\mu_0H^2}{2}.
+\end{equation}
+这个负值不是磁场储能为负，而是包含电源功的 Legendre 变换结果。
+为了把注意力放在材料相对真空的磁响应上，减去这一共同参考项，定义
+\begin{equation}
+    \label{eq:magnetic-g-reference}
+    g(T,H)\coloneqq\widetilde{g}(T,H)-\widetilde{g}_{\mathrm{vac}}(H)=\widetilde{g}(T,H)+\frac{\mu_0H^2}{2}.
+\end{equation}
+注意这里加的是 $\mu_0H^2/2$，因为被减去的真空\emph{磁 Gibbs 势}本身为负。
+使用 $B=\mu_0(H+M)$，逐项微分得
+\begin{align}
+    \mathrm{d}g&=-s\,\mathrm{d}T-B\,\mathrm{d}H+\mu_0H\,\mathrm{d}H,\\
+    \mathrm{d}g&=-s\,\mathrm{d}T-(B-\mu_0H)\,\mathrm{d}H,\\
+    \label{eq:magnetic-gibbs-material}
+    \mathrm{d}g&=-s\,\mathrm{d}T-\mu_0M\,\mathrm{d}H.
+\end{align}
+这就是后文采用的磁自由能微分式。
+它给出的热力学导数为
+\begin{equation}
+    s=-\left(\frac{\partial g}{\partial T}\right)_H,\qquad M=-\frac{1}{\mu_0}\left(\frac{\partial g}{\partial H}\right)_T.
+\end{equation}
+在相同 $T,H$ 下，两相减去的是同一个参考项，所以
+\begin{equation}
+    g_{\mathrm{s}}-g_{\mathrm{n}}=\widetilde{g}_{\mathrm{s}}-\widetilde{g}_{\mathrm{n}}.
+\end{equation}
+因此两种约定给出完全相同的稳定相和相变条件。
+但是它们对 $H$ 的导数分别是 $-\mu_0M$ 和 $-B$，不能把一种约定的势与另一种约定的导数混合使用。
+
+\begin{remark}[为什么教材中的磁功项看起来不同]
+    磁功项的形式与如何分配场能有关。
+    例如从本章的 $u_B$ 中减去真空形式的场能，定义 $u_{\mathrm{mat}}=u_B-B^2/(2\mu_0)$，则
+    \begin{align}
+        \mathrm{d}u_{\mathrm{mat}}&=T\,\mathrm{d}s+\left(H-\frac{B}{\mu_0}\right)\mathrm{d}B,\\
+        \mathrm{d}u_{\mathrm{mat}}&=T\,\mathrm{d}s-M\,\mathrm{d}B.
+    \end{align}
+    因而 $H\,\mathrm{d}B$ 和 $-M\,\mathrm{d}B$ 可以出现在不同的能量定义中，并不矛盾。
+    使用一个微分式之前，应先说明能量包含哪些部分；不能只凭符号名称断定哪一个是唯一正确的“磁功”。
+\end{remark}
+
+\section{从磁化曲线到凝聚能和临界场}
+\label{sec:condensation-thermodynamics}
+现在才加入正常态和超导态的具体信息。
+用 $f_{\mathrm{n}}(T)$、$f_{\mathrm{s}}(T)$ 表示\emph{零场} Helmholtz 自由能密度；它们不要与一般的含场函数 $f_B(T,B)$ 混淆。
+零场时两种磁 Gibbs 约定都回到相应的 $f(T)$。
+在同一温度下对式~\eqref{eq:magnetic-gibbs-material} 积分，有
+\begin{equation}
+    g_i(T,H)=f_i(T)-\mu_0\int_0^H M_i(T,H')\,\mathrm{d}H',\qquad i=\mathrm{n},\mathrm{s}.
+\end{equation}
+这说明磁化曲线下面的面积决定磁自由能的变化。
+以下把正常态的弱磁化近似为零，故 $M_{\mathrm{n}}\simeq0$。
+迈斯纳态内部 $B=0$，由 $B=\mu_0(H+M)$ 得 $M_{\mathrm{s}}=-H$，因此
+\begin{align}
+    g_{\mathrm{n}}(T,H)&=f_{\mathrm{n}}(T),\\
+    g_{\mathrm{s}}(T,H)&=f_{\mathrm{s}}(T)-\mu_0\int_0^H(-H')\,\mathrm{d}H',\\
+    g_{\mathrm{s}}(T,H)&=f_{\mathrm{s}}(T)+\frac{\mu_0H^2}{2}.
+\end{align}
+在这个去除了真空参考项的约定中，正常态曲线近似为水平线，迈斯纳态曲线随 $H^2$ 上升。
+从含场约定看，同一结果则写为
+\begin{equation}
+    \widetilde{g}_{\mathrm{n}}=f_{\mathrm{n}}-\frac{\mu_0H^2}{2},\qquad \widetilde{g}_{\mathrm{s}}=f_{\mathrm{s}}.
+\end{equation}
+前一种图像把相对代价记在超导态上，后一种图像把电源与磁通耦合带来的降低记在正常态上；相间能量差始终相同。
+
+零场下若超导态稳定，则 $f_{\mathrm{s}}<f_{\mathrm{n}}$。
+增大外场后，两相自由能差为
+\begin{equation}
+    g_{\mathrm{s}}-g_{\mathrm{n}}=-(f_{\mathrm{n}}-f_{\mathrm{s}})+\frac{\mu_0H^2}{2}.
+\end{equation}
+当此差为负时超导态有利，为正时正常态有利；在共存场处差为零。
+这给出热力学临界场的定义与凝聚能公式
+\begin{equation}
+    \label{eq:condensation-energy}
+    f_{\mathrm{n}}-f_{\mathrm{s}}=\frac{\mu_0H_{\mathrm{c}}^2}{2}=\frac{B_{\mathrm{c}}^2}{2\mu_0},\qquad B_{\mathrm{c}}\coloneqq\mu_0H_{\mathrm{c}}.
+\end{equation}
+左边是凝聚能密度，即零场中形成超导态所降低的自由能。
+外场越大，维持迈斯纳态相对正常态的代价越大；临界场正好使这项代价补偿零场凝聚收益。
+这里的 $B_{\mathrm{c}}$ 只是用特斯拉表示 $H_{\mathrm{c}}$ 的记号，不是迈斯纳体内的磁感应强度。
+对第一类超导体，上述两条均匀分支的比较给出无退磁几何下的平衡相边界。
+对第二类超导体，混合态可能先取得更低自由能；式~\eqref{eq:condensation-energy} 仍定义凝聚能对应的 $H_{\mathrm{c}}$，但不能据此跳过混合态去判断实际进磁场。
+
+\section{熵差与潜热：温度导数应当怎样取}
+零场固定体积与粒子数时，$\mathrm{d}f_i=-s_i\,\mathrm{d}T$，因此对凝聚能公式求导，左边为
+\begin{equation}
+    \frac{\mathrm{d}}{\mathrm{d}T}(f_{\mathrm{n}}-f_{\mathrm{s}})=-s_{\mathrm{n}}+s_{\mathrm{s}}.
+\end{equation}
+右边使用链式法则，得到
+\begin{equation}
+    \frac{\mathrm{d}}{\mathrm{d}T}\left(\frac{\mu_0H_{\mathrm{c}}^2(T)}{2}\right)=\mu_0H_{\mathrm{c}}\frac{\mathrm{d}H_{\mathrm{c}}}{\mathrm{d}T}.
+\end{equation}
+两边相等，便有
+\begin{equation}
+    \label{eq:entropy-difference}
+    s_{\mathrm{s}}-s_{\mathrm{n}}=\mu_0H_{\mathrm{c}}\frac{\mathrm{d}H_{\mathrm{c}}}{\mathrm{d}T}.
+\end{equation}
+这里 $s_i$ 首先指零场分支的熵密度，正常态分支在其不稳定温区可理解为热力学外推。
+在 $M_{\mathrm{n}}=0$、$M_{\mathrm{s}}=-H$ 且 $\mu_0$ 与温度无关的近似中，$g_i$ 的显式场项没有温度导数，故它们也等于相应分支在共存场处的熵密度。
+通常 $\mathrm{d}H_{\mathrm{c}}/\mathrm{d}T<0$，因此超导态的熵更小。
+物理上，形成有序态限制了低能热激发，但熵的这一结论在这里来自自由能导数，而不是来自“有序所以熵小”的口头判断。
+
+还可以直接沿相边界作一次独立检验。
+令 $\Delta s=s_{\mathrm{s}}-s_{\mathrm{n}}$、$\Delta M=M_{\mathrm{s}}-M_{\mathrm{n}}$，从共存条件 $g_{\mathrm{s}}(T,H_{\mathrm{c}}(T))=g_{\mathrm{n}}(T,H_{\mathrm{c}}(T))$ 求全微分，得到
+\begin{align}
+    0&=-\Delta s\,\mathrm{d}T-\mu_0\Delta M\,\mathrm{d}H_{\mathrm{c}},\\
+    \frac{\mathrm{d}H_{\mathrm{c}}}{\mathrm{d}T}&=-\frac{\Delta s}{\mu_0\Delta M}.
+\end{align}
+这是磁场下的 Clausius--Clapeyron 关系。
+代入 $\Delta M=-H_{\mathrm{c}}$，恢复式~\eqref{eq:entropy-difference}。
+这个推导也区分了两种导数：定义熵时取固定 $H$ 的偏导，而沿相边界变化时必须同时考虑 $T$ 和 $H_{\mathrm{c}}(T)$。
+
+可逆等温相变吸收的热量密度等于 $T$ 乘以熵增。
+从超导态变为正常态的潜热密度为
+\begin{equation}
+    \ell=T(s_{\mathrm{n}}-s_{\mathrm{s}})=-\mu_0T H_{\mathrm{c}}\frac{\mathrm{d}H_{\mathrm{c}}}{\mathrm{d}T}.
+\end{equation}
+在 $0<T<T_{\mathrm{c}}$ 的非零场第一类相边界上，通常有正潜热，同时磁化也发生跳变，因此是一级转变。
+零场 $T=T_{\mathrm{c}}$ 处 $H_{\mathrm{c}}=0$；若临界场斜率有限，则熵差与潜热均趋于零，允许连续转变。
+第一阶温度导数连续并不要求第二阶导数连续，故零场仍可出现比热跳变。
+
+\section{比热跳变为什么由临界场斜率决定}
+本节讨论零场、相同体积约束下的比热密度，定义为
+\begin{equation}
+    c_i=T\frac{\mathrm{d}s_i}{\mathrm{d}T}=-T\frac{\mathrm{d}^2f_i}{\mathrm{d}T^2},\qquad i=\mathrm{n},\mathrm{s}.
+\end{equation}
+这一定义中的温度导数沿零场分支求取，不是沿有限场相边界求取。
+对式~\eqref{eq:entropy-difference} 再求导，乘上 $T$，并对右边使用乘积法则，有
+\begin{align}
+    c_{\mathrm{s}}-c_{\mathrm{n}}&=T\frac{\mathrm{d}}{\mathrm{d}T}(s_{\mathrm{s}}-s_{\mathrm{n}}),\\
+    c_{\mathrm{s}}-c_{\mathrm{n}}&=\mu_0T\left[\left(\frac{\mathrm{d}H_{\mathrm{c}}}{\mathrm{d}T}\right)^2+H_{\mathrm{c}}\frac{\mathrm{d}^2H_{\mathrm{c}}}{\mathrm{d}T^2}\right].
+\end{align}
+若 $H_{\mathrm{c}}(T_{\mathrm{c}})=0$，且 $H_{\mathrm{c}}\,\mathrm{d}^2H_{\mathrm{c}}/\mathrm{d}T^2$ 在转变点趋于零，则在超导侧取极限得到 Rutgers 关系
+\begin{equation}
+    \Delta c\coloneqq c_{\mathrm{s}}(T_{\mathrm{c}}^-)-c_{\mathrm{n}}(T_{\mathrm{c}}^+)=\mu_0T_{\mathrm{c}}\left(\left.\frac{\mathrm{d}H_{\mathrm{c}}}{\mathrm{d}T}\right|_{T_{\mathrm{c}}^-}\right)^2.
+\end{equation}
+所以有限斜率导致有限的正比热跳变，磁测量和热测量由此受到同一个凝聚自由能的约束。
+这里使用正常态分支在转变处的连续外推值；若比较不同机械约束下的比热，还要处理定压与定容的差别。
+
+\begin{example}[经验临界场曲线]
+    在一定温区内常用 $H_{\mathrm{c}}(T)=H_{\mathrm{c}}(0)(1-t^2)$ 拟合，其中 $t=T/T_{\mathrm{c}}$。
+    代入式~\eqref{eq:entropy-difference} 得
+    \begin{equation}
+        s_{\mathrm{s}}-s_{\mathrm{n}}=-\frac{2\mu_0H_{\mathrm{c}}^2(0)}{T_{\mathrm{c}}}t(1-t^2).
+    \end{equation}
+    在 $T=0$ 和 $T=T_{\mathrm{c}}$，熵差均为零。
+    在转变点，比热跳变为 $4\mu_0H_{\mathrm{c}}^2(0)/T_{\mathrm{c}}$。
+    这是一条经验曲线的后果，不应当把这条抛物线作为所有超导体的精确规律。
+\end{example}
+
+\section{压力与力学效应}
+超导凝聚能依赖晶格体积，因此相变也会影响热膨胀和弹性响应。
+本节暂取零磁场，并允许体积变化。
+实验通过外部压力装置控制静水压力 $p$，而不是把样品的每个晶格间距固定，因此需要再次按控制量选择热力学势。
+为避免体积变化时密度微分中出现额外项，改用每摩尔量：$\mathcal{U},\mathcal{S},\mathcal{V}$ 分别表示摩尔内能、摩尔熵和摩尔体积。
+粒子组成固定时，可逆机械功为 $-p\,\mathrm{d}\mathcal{V}$，所以
+\begin{equation}
+    \mathrm{d}\mathcal{U}=T\,\mathrm{d}\mathcal{S}-p\,\mathrm{d}\mathcal{V}.
+\end{equation}
+依次把熵、体积替换为温度、压力，定义 $\mathcal{G}=\mathcal{U}-T\mathcal{S}+p\mathcal{V}$，则
+\begin{align}
+    \mathrm{d}\mathcal{G}&=\mathrm{d}\mathcal{U}-T\,\mathrm{d}\mathcal{S}-\mathcal{S}\,\mathrm{d}T+p\,\mathrm{d}\mathcal{V}+\mathcal{V}\,\mathrm{d}p,\\
+    \mathrm{d}\mathcal{G}&=-\mathcal{S}\,\mathrm{d}T+\mathcal{V}\,\mathrm{d}p.
+\end{align}
+因此在给定 $T,p$ 下比较 $\mathcal{G}$；这与前文在给定 $T,H$ 下选择磁 Gibbs 势是同一种方法。
+从其一阶导数可读出
+\begin{equation}
+    \mathcal{S}=-\left(\frac{\partial\mathcal{G}}{\partial T}\right)_p,\qquad \mathcal{V}=\left(\frac{\partial\mathcal{G}}{\partial p}\right)_T.
+\end{equation}
+假设各相内部 $\mathcal{G}$ 的相应混合二阶导数连续，交换偏导次序便得到 Maxwell 关系
+\begin{equation}
+    \left(\frac{\partial\mathcal{S}}{\partial p}\right)_T=-\left(\frac{\partial\mathcal{V}}{\partial T}\right)_p=-\mathcal{V}\alpha_{\mathrm{V}},
+\end{equation}
+其中 $\alpha_{\mathrm{V}}=\mathcal{V}^{-1}(\partial\mathcal{V}/\partial T)_p$ 为体热膨胀系数。
+对于零场连续转变，转变线上两相的 $\mathcal{S}$ 和 $\mathcal{V}$ 连续，因此不能像一级相变那样用有限的熵差和体积差直接相除。
+可改为对熵连续条件 $\Delta\mathcal{S}(T_{\mathrm{c}}(p),p)=0$ 沿转变线求全微分：
+\begin{equation}
+    0=\Delta\left(\frac{\partial\mathcal{S}}{\partial T}\right)_p\mathrm{d}T_{\mathrm{c}}+\Delta\left(\frac{\partial\mathcal{S}}{\partial p}\right)_T\mathrm{d}p.
+\end{equation}
+使用 $C_p=T(\partial\mathcal{S}/\partial T)_p$ 和上面的 Maxwell 关系，得到
+\begin{align}
+    0&=\frac{\Delta C_p}{T_{\mathrm{c}}}\,\mathrm{d}T_{\mathrm{c}}-\mathcal{V}\Delta\alpha_{\mathrm{V}}\,\mathrm{d}p,\\
+    \frac{\mathrm{d}T_{\mathrm{c}}}{\mathrm{d}p}&=\frac{\mathcal{V}T_{\mathrm{c}}\Delta\alpha_{\mathrm{V}}}{\Delta C_p}.
+\end{align}
+$C_p$ 为摩尔定压比热，$\Delta$ 表示超导侧减正常侧。
+这是 Ehrenfest 关系的一种形式，要求平衡连续转变及有限的相应跳变。
+它说明测量热膨胀异常可以判断压力如何改变临界温度。
+磁致形变也可由含应变的自由能求得，但需要材料的弹性系数与凝聚能对应变的依赖，不能只从零电阻推断。
+
+\section{二流体模型的用途和边界}
+二流体模型把电子响应分成超流部分和正常部分。
+本讲义在电动力学中用 $n_{\mathrm{s}}$ 表示参与超流响应的电子数密度，$n_{\mathrm{n}}$ 表示正常电子数密度，并作模型假设
+\begin{equation}
+    n=n_{\mathrm{s}}+n_{\mathrm{n}},\qquad \bm{j}=\bm{j}_{\mathrm{s}}+\bm{j}_{\mathrm{n}}.
+\end{equation}
+这里的划分描述响应，并不意味着可以给每个电子永久贴上标签。
+一种经典的经验参数化为
+\begin{equation}
+    \frac{n_{\mathrm{s}}(T)}{n}=1-\left(\frac{T}{T_{\mathrm{c}}}\right)^4.
+\end{equation}
+该式能组织一些实验趋势，但不是 BCS 理论的普适精确结果。
+模型本身也没有说明电子为什么形成超流分量。
+它的价值是把无耗散的感性响应与正常分量的耗散响应分开，下一章将用它计算交流电导。

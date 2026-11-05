@@ -1,0 +1,136 @@
+\chapter{约瑟夫森效应与量子干涉}
+\label{chap:josephson}
+
+\section{相位差成为可测量变量}
+两个超导体通过薄绝缘层、短正常金属区或狭窄连接弱耦合时，可以形成约瑟夫森结。
+如果两块超导体完全隔离，各自整体相位的改变没有可测影响；弱连接允许两侧相干振幅相互比较，能量就可依赖两侧的相对相位。
+这个耦合不能依赖任意选择的矢势规范，因此首先要构造规范不变的相位差，再讨论它的能量与动力学。
+先考虑普通的、时间反演对称的弱隧穿结，最低阶相位依赖为第一谐波。
+令两侧相位为 $\theta_1,\theta_2$，沿结从端点 1 到端点 2 定义
+\begin{equation}
+    \delta=\theta_1-\theta_2-\frac{2e}{\hbar}\int_1^2\bm{A}\cdot\mathrm{d}\bm{l}.
+\end{equation}
+在前述 $q=-2e$ 的规范变换下，各项的规范变化恰好抵消，所以 $\delta$ 是规范不变相位差。
+选取常规电流 $I$ 的正方向为从 1 到 2，电压 $V$ 采用同向被动符号约定，故进入结的功率为 $IV$。
+电压严格指两端的电化学电压；在没有额外化学势差时，它可由沿结的电场积分表示。
+
+先看时间演化。
+一个能量为 $\varepsilon$ 的量子振幅按 $\mathrm{e}^{-\mathrm{i}\varepsilon t/\hbar}$ 演化，所以相位变化率是 $-\varepsilon/\hbar$。
+超导库的集体相位相应由每对电子的电化学能控制；两端电压改变这项能量差，配对电荷大小 $2e$ 因而进入相对相位的变化率。
+采用上面的电压取向，得到第二约瑟夫森方程
+\begin{equation}
+    \label{eq:josephson-voltage}
+    \frac{\mathrm{d}\delta}{\mathrm{d}t}=\frac{2e}{\hbar}V.
+\end{equation}
+例如忽略化学势差时，由 $\hbar\dot{\theta}_a=-q\varphi_a+\text{共同项}$ 及 $\bm{E}=-\bm{\nabla}\varphi-\partial_t\bm{A}$，有
+\begin{equation}
+    \dot{\delta}=\frac{2e}{\hbar}\left(\varphi_1-\varphi_2-\int_1^2\frac{\partial\bm{A}}{\partial t}\cdot\mathrm{d}\bm{l}\right)=\frac{2e}{\hbar}\int_1^2\bm{E}\cdot\mathrm{d}\bm{l}.
+\end{equation}
+规范不变性保证该关系不依赖标势和矢势的具体选取。
+
+再看静态耦合能。
+相位差增加 $2\pi$ 后物理状态相同，所以能量是 $\delta$ 的周期函数，可以作 Fourier 展开。
+对于没有磁性偏置的时间反演对称结，能量还满足 $U(\delta)=U(-\delta)$，从而只有余弦项；弱隧穿时先保留最低谐波。
+普通零相位结偏好 $\delta=0$，故取 $U_{\mathrm{J}}=-E_{\mathrm{J}}\cos\delta$，$E_{\mathrm{J}}>0$。
+这是有效耦合模型的输入；其系数可由微观隧穿理论求得。
+无耗散时 $\dot{U}_{\mathrm{J}}=IV$，结合式~\eqref{eq:josephson-voltage} 得第一约瑟夫森方程
+\begin{equation}
+    \label{eq:josephson-current}
+    I=\frac{2e}{\hbar}\frac{\partial U_{\mathrm{J}}}{\partial\delta}=I_{\mathrm{c}}\sin\delta,\qquad E_{\mathrm{J}}=\frac{\hbar I_{\mathrm{c}}}{2e}.
+\end{equation}
+这里的 $I_{\mathrm{c}}$ 是结的临界电流。
+高透明度弱连接、磁性结或其他特殊结可以有高次谐波或不同的能量极小位置，不能无条件套用正弦形式。
+
+\section{直流、交流效应和微波台阶}
+若 $V=0$，相位差可以不随时间变化，结允许 $|I|\leq I_{\mathrm{c}}$ 的无电压电流。
+若施加恒定电压 $V_0$，则
+\begin{align}
+    \delta(t)&=\delta(0)+\frac{2eV_0}{\hbar}t,\\
+    I(t)&=I_{\mathrm{c}}\sin\left(\delta(0)+\frac{2eV_0}{\hbar}t\right).
+\end{align}
+交流电流的频率为 $f_{\mathrm{J}}=2e|V_0|/h$。
+其电压与频率关系只涉及基本常数，是约瑟夫森电压计量的基础。
+
+施加频率 $f$ 的微波时，结的相位运动可以与外驱动锁定。
+若一个驱动周期中相位平均增加 $2\pi n$，则由电压方程对时间平均，得到 Shapiro 台阶电压
+\begin{equation}
+    \overline{V}_n=n\frac{hf}{2e}=n\Phi_0 f,\qquad n\in\mathbb{Z}.
+\end{equation}
+台阶的位置来自相位锁定与第二约瑟夫森方程；台阶宽度则依赖驱动强度、阻尼和结的电流相位关系。
+
+\section{RCSJ 模型与伏安曲线}
+真实结除超流外，还有准粒子电导与几何电容。
+RCSJ 模型将理想约瑟夫森元件、电阻 $R$、电容 $C$ 并联，电流守恒给出
+\begin{equation}
+    I_{\mathrm{b}}=I_{\mathrm{c}}\sin\delta+\frac{V}{R}+C\frac{\mathrm{d}V}{\mathrm{d}t}.
+\end{equation}
+其中 $I_{\mathrm{b}}$ 为偏置电流。
+三条支路并联是因为它们共享同一个结电压：相位相干产生对电流，准粒子输运近似给出 $V/R$，电极积累电荷则给出 $\mathrm{d}Q/\mathrm{d}t=C\,\mathrm{d}V/\mathrm{d}t$。
+这说明 RCSJ 是一个描述这些低频过程的等效模型；把 $R,C$ 近似为常数属于模型假设。
+消去 $V$，得到相位的运动方程
+\begin{equation}
+    \frac{\hbar C}{2e}\ddot{\delta}+\frac{\hbar}{2eR}\dot{\delta}+I_{\mathrm{c}}\sin\delta=I_{\mathrm{b}}.
+\end{equation}
+乘以 $\hbar/(2e)$ 后，可以把它解释为带阻尼的粒子在倾斜周期势中运动：
+\begin{equation}
+    U(\delta)=-E_{\mathrm{J}}\cos\delta-\frac{\hbar I_{\mathrm{b}}}{2e}\delta.
+\end{equation}
+势阱内静止对应零电压；持续越过势垒对应平均非零电压。
+具体地，相位坐标的有效惯性为 $C(\hbar/(2e))^2$，阻尼系数为 $(\hbar/(2e))^2/R$。
+零偏置、$|\delta|\ll1$ 时，把 $\sin\delta$ 展开为 $\delta$，得到线性阻尼谐振子方程；无阻尼本征频率与常用阻尼参数为
+\begin{equation}
+    \omega_{\mathrm{p}}=\sqrt{\frac{2eI_{\mathrm{c}}}{\hbar C}},\qquad \beta_{\mathrm{c}}=\frac{2eI_{\mathrm{c}}R^2C}{\hbar}.
+\end{equation}
+大 $\beta_{\mathrm{c}}$ 时惯性显著，常出现开关电流与回滞电流不同的滞后；小 $\beta_{\mathrm{c}}$ 时通常为过阻尼。
+热噪声和量子逃逸会使实际开关成为概率过程。
+
+在 $C=0$、无噪声、恒定 $I_{\mathrm{b}}>I_{\mathrm{c}}$ 时，$\dot{\delta}=(2eR/\hbar)(I_{\mathrm{b}}-I_{\mathrm{c}}\sin\delta)$。
+相位每增加 $2\pi$ 所需的时间为
+\begin{equation}
+    \tau_{2\pi}=\frac{\hbar}{2eR}\int_0^{2\pi}\frac{\mathrm{d}\delta}{I_{\mathrm{b}}-I_{\mathrm{c}}\sin\delta}=\frac{\hbar}{2eR}\frac{2\pi}{\sqrt{I_{\mathrm{b}}^2-I_{\mathrm{c}}^2}}.
+\end{equation}
+积分可由正切半角代换化为有理积分求得。
+用 $\overline{\dot{\delta}}=2\pi/\tau_{2\pi}$，便有
+\begin{equation}
+    \overline{V}=R\sqrt{I_{\mathrm{b}}^2-I_{\mathrm{c}}^2},\qquad I_{\mathrm{b}}>I_{\mathrm{c}}.
+\end{equation}
+负偏置分支由奇对称性得到；$|I_{\mathrm{b}}|\leq I_{\mathrm{c}}$ 时存在稳定零电压解。
+这条曲线来自简化电路，不描述高电压处真实隧穿结的全部能隙结构。
+
+\section{单结磁衍射}
+考虑宽度为 $W$、另一横向长度为 $L$ 的矩形短结，临界电流密度 $j_{\mathrm{c}}$ 均匀。
+假定结自场可忽略，外磁场沿结平面且与宽度方向垂直，有效磁厚度为 $d_{\mathrm{eff}}$。
+对跨越结和两侧屏蔽层的小矩形使用 Stokes 定理，选定取向后有
+\begin{equation}
+    \delta(y)=\delta_0+\frac{2\pi Bd_{\mathrm{eff}}}{\Phi_0}y.
+\end{equation}
+总电流是各处局域电流的叠加：
+\begin{align}
+    I&=j_{\mathrm{c}}L\int_{-W/2}^{W/2}\sin\delta(y)\,\mathrm{d}y,\\
+    I&=I_{\mathrm{c}}(0)\frac{\sin(\pi\Phi_{\mathrm{J}}/\Phi_0)}{\pi\Phi_{\mathrm{J}}/\Phi_0}\sin\delta_0,\qquad \Phi_{\mathrm{J}}=Bd_{\mathrm{eff}}W.
+\end{align}
+对可调常相位 $\delta_0$ 取最大值得到 Fraunhofer 图样
+\begin{equation}
+    I_{\mathrm{c}}(\Phi_{\mathrm{J}})=I_{\mathrm{c}}(0)\left|\frac{\sin(\pi\Phi_{\mathrm{J}}/\Phi_0)}{\pi\Phi_{\mathrm{J}}/\Phi_0}\right|.
+\end{equation}
+零磁通处按连续极限取值为 $I_{\mathrm{c}}(0)$。
+电流密度不均匀、磁通聚焦或长结自场都会使这个理想图样发生变化。
+
+\section{双结 SQUID 的干涉}
+直流 SQUID 是由两个约瑟夫森结构成的超导环。
+先假设两结相同，单结临界电流为 $I_0$，环电感足够小，环内磁通近似等于外加磁通。
+按环路取向选择相位差，使全磁通约束写为
+\begin{equation}
+    \delta_1-\delta_2=\frac{2\pi\Phi}{\Phi_0}\pmod{2\pi}.
+\end{equation}
+定义平均相位 $\overline{\delta}=(\delta_1+\delta_2)/2$，用和差化积公式得
+\begin{equation}
+    I=I_0(\sin\delta_1+\sin\delta_2)=2I_0\sin\overline{\delta}\cos\left(\frac{\pi\Phi}{\Phi_0}\right).
+\end{equation}
+最大零电压电流因此为
+\begin{equation}
+    I_{\mathrm{c,SQUID}}(\Phi)=2I_0\left|\cos\left(\frac{\pi\Phi}{\Phi_0}\right)\right|.
+\end{equation}
+这与单结 Fraunhofer 包络不同：SQUID 的主要干涉来自两条分离路径。
+在电流偏置和适当阻尼下，磁通变化会转为电压变化，可用于高灵敏磁测量。
+若环电感 $L_{\mathrm{loop}}$ 不可忽略，需同时求循环电流 $I_{\mathrm{circ}}$ 与 $\Phi=\Phi_{\mathrm{ext}}+L_{\mathrm{loop}}I_{\mathrm{circ}}$，干涉曲线便不再由上述一行公式完整给出。

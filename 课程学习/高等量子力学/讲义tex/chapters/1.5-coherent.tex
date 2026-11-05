@@ -4,7 +4,7 @@
 谐振子湮灭算符的归一化本征态称为相干态：
 \begin{equation}
 \hat a\Ket{\alpha}=\alpha\Ket{\alpha},\qquad
-\Braket{\alpha|\alpha}=1,\qquad\alpha\in\C.
+\Braket{\alpha|\alpha}=1,\qquad\alpha\in\mathbb{C}.
 \end{equation}
 $\hat a$ 非厄米，其本征值不要求为实数；实际由下述构造可知任意有限复数 $\alpha$ 都给出相干态。
 \end{definition}
@@ -179,7 +179,7 @@ $\Braket{\left[\hat F,\hat G\right]}/\left(2\mathrm{i}\right)$。复数模平方
 \left(\Delta F\right)^2\left(\Delta G\right)^2\geq
 \frac14\left|\Braket{\left[\hat F,\hat G\right]}\right|^2.
 \end{equation}
-特别地，若 $\left[\hat F,\hat G\right]=\mathrm{i}\kappa\hat I$，$\kappa\in\R$，右侧为 $\kappa^2/4$；位置和动量满足
+特别地，若 $\left[\hat F,\hat G\right]=\mathrm{i}\kappa\hat I$，$\kappa\in\mathbb{R}$，右侧为 $\kappa^2/4$；位置和动量满足
 \begin{equation}
 \Delta x\,\Delta p\geq\frac{\hbar}{2}.
 \end{equation}
@@ -248,14 +248,14 @@ $\hat a^\dagger\Ket{\psi}=0$ 同样逐项得到所有 $c_n=0$。因此不存在�
 
 尽管不正交，相干态仍满足单位分解
 \begin{equation}
-\boxed{\int_{\C}\frac{\mathrm{d}^2\alpha}{\pi}\Ket{\alpha}\Bra{\alpha}=\hat I,}
+\boxed{\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Ket{\alpha}\Bra{\alpha}=\hat I,}
 \qquad \mathrm{d}^2\alpha=\mathrm{d}\left(\operatorname{Re}\alpha\right)\,
 \mathrm{d}\left(\operatorname{Im}\alpha\right).
 \label{eq:coherent-resolution}
 \end{equation}
 为验证它，令 $\alpha=r\mathrm{e}^{\mathrm{i}\phi}$ 并在数态基中取矩阵元：
 \begin{align}
-\Braket{m|\int_{\C}\frac{\mathrm{d}^2\alpha}{\pi}\Ket{\alpha}\Bra{\alpha}|n}
+\Braket{m|\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Ket{\alpha}\Bra{\alpha}|n}
 &=\frac{1}{\pi\sqrt{m!n!}}
 \int_0^{2\pi}\mathrm{e}^{\mathrm{i}\left(n-m\right)\phi}\,\mathrm{d}\phi
 \int_0^\infty r^{m+n+1}\mathrm{e}^{-r^2}\,\mathrm{d}r\notag\\
@@ -267,7 +267,7 @@ $\hat a^\dagger\Ket{\psi}=0$ 同样逐项得到所有 $c_n=0$。因此不存在�
 \subsubsection{态的解析表示}
 由式\eqref{eq:coherent-resolution}，任意态均可写成
 \begin{equation}
-\Ket{\psi}=\int_{\C}\frac{\mathrm{d}^2\alpha}{\pi}
+\Ket{\psi}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}
 \Ket{\alpha}\Braket{\alpha|\psi}.
 \end{equation}
 定义关于 $z=\alpha^*$ 的整函数
@@ -280,12 +280,12 @@ $\hat a^\dagger\Ket{\psi}=0$ 同样逐项得到所有 $c_n=0$。因此不存在�
 \Braket{\alpha|\psi}=\mathrm{e}^{-\left|\alpha\right|^2/2}
 \psi_{\mathrm{B}}\left(\alpha^*\right),
 \qquad
-\Ket{\psi}=\int_{\C}\frac{\mathrm{d}^2\alpha}{\pi}
+\Ket{\psi}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}
 \mathrm{e}^{-\left|\alpha\right|^2/2}\psi_{\mathrm{B}}\left(\alpha^*\right)\Ket{\alpha}.
 \end{equation}
 数态 $\Ket{n}$ 的解析代表为 $z^n/\sqrt{n!}$，真空态的解析代表为 $1$。内积写成
 \begin{equation}
-\Braket{\phi|\psi}=\int_{\C}\frac{\mathrm{d}^2\alpha}{\pi}
+\Braket{\phi|\psi}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}
 \mathrm{e}^{-\left|\alpha\right|^2}
 \left[\phi_{\mathrm{B}}\left(\alpha^*\right)\right]^*
 \psi_{\mathrm{B}}\left(\alpha^*\right).
@@ -318,14 +318,14 @@ A_{\mathrm{B}}\left(\alpha^*,\alpha'\right)
 \end{equation}
 两次使用单位分解得到
 \begin{equation}
-\hat A=\int_{\C}\frac{\mathrm{d}^2\alpha}{\pi}
-\int_{\C}\frac{\mathrm{d}^2\alpha'}{\pi}
+\hat A=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}
+\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha'}{\pi}
 \mathrm{e}^{-\left(\left|\alpha\right|^2+\left|\alpha'\right|^2\right)/2}
 \Ket{\alpha}A_{\mathrm{B}}\left(\alpha^*,\alpha'\right)\Bra{\alpha'}.
 \end{equation}
 迹则可用对角相干态矩阵元计算：
 \begin{equation}
-\mathrm{Tr}\,\hat A=\int_{\C}\frac{\mathrm{d}^2\alpha}{\pi}\Braket{\alpha|\hat A|\alpha},
+\mathrm{Tr}\,\hat A=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Braket{\alpha|\hat A|\alpha},
 \end{equation}
 其中要求 $\hat A$ 至少为迹类算符，使迹与积分有定义。
 
@@ -349,7 +349,7 @@ E_n=\hbar\omega\left(n+\frac12\right),
 过完备性意味着同一态的相干态展开系数一般不唯一。式\eqref{eq:coherent-resolution}给出的是自然的标准系数 $\Braket{\alpha|\psi}$，但不能把任意连续展开中的系数都与它等同。解析函数满足再生公式
 \begin{equation}
 \left(\alpha^*\right)^n
-=\int_{\C}\frac{\mathrm{d}^2\alpha'}{\pi}
+=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha'}{\pi}
 \mathrm{e}^{-\left|\alpha'\right|^2+\alpha^*\alpha'}
 \left(\alpha'^*\right)^n,
 \end{equation}

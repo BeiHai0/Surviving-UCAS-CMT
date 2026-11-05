@@ -52,9 +52,11 @@
 
 ## 3. 算符、常数与微分
 
+- 数学符号直接使用标准命令，如 `\mathbb{R}`、`\mathbb{C}`、`\mathrm{Tr}`、`\mathrm{d}`、`\mathrm{i}`、`\mathrm{e}`，不定义或使用数学符号简写；项目规定的 `\Bra`、`\Ket`、`\Braket` 继续由宏包提供。
+
 - nabla 直接写 `\nabla`，不使用任何加粗命令修饰它。
 - 虚数单位写 `\mathrm{i}`，自然指数底数写 `\mathrm{e}`。
-- 微分写 `\mathrm{d}`，积分中在微分前使用适当间距，如 `\,\mathrm{d}x`；模板中等价定义的 `\dd` 可按已有约定使用。
+- 微分写 `\mathrm{d}`，积分中在微分前使用适当间距，如 `\,\mathrm{d}x`。
 - 厄米共轭写 `\dag`；群名、迹及实虚部等使用正体，例如 `\mathrm{SU}\left(2\right)`、`\mathrm{Tr}\,A`、`\operatorname{Re}`。
 - 明确区分抽象算符、矩阵、本征值、态与展开系数，保持已定义的符号意义不变。
 

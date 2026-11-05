@@ -1,0 +1,171 @@
+\chapter{自检题、计算示例与常用记号}
+\label{chap:exercises}
+
+\section{概念自检与解答线索}
+以下问题用于检查是否能把现象、模型和实验条件联系起来。
+每题先独立作答，再阅读题后的线索。
+
+\begin{enumerate}
+    \item 一个金属的电阻率突然降到零，能否仅凭这一点断言它会把冷却前的磁场排出去？
+
+    不能。$\bm{E}=0$ 与 Faraday 定律只给出 $\partial_t\bm{B}=0$。
+    排磁还需要选择迈斯纳平衡态的自由能或等价的相位刚度约束。
+
+    \item 为什么恒流磁体中的相稳定性应由磁 Gibbs 势判断，而不能只比较含场能的 Helmholtz 势？
+
+    恒流磁体近似控制 $H$，两相的内部 $B$ 可以不同。
+    样品改变磁通时电源做功，因此固定 $T,H$ 下应比较 $\widetilde{g}=f_B-HB$。
+    若仅比较 $f_B$，对应的是另一种固定 $B$ 的约束，除非另行加入电源与环境的能量贡献。
+
+    \item $\mathrm{d}\widetilde{g}=-s\,\mathrm{d}T-B\,\mathrm{d}H$ 与 $\mathrm{d}g=-s\,\mathrm{d}T-\mu_0M\,\mathrm{d}H$ 是否矛盾？
+
+    不矛盾。两者相差同一个真空参考项，$g=\widetilde{g}+\mu_0H^2/2$。
+    在相同 $T,H$ 下，这个项在相间差中抵消；对 $H$ 求导时则必须保留它，才能分别得到 $-B$ 和 $-\mu_0M$。
+
+    \item 热力学临界场 $H_{\mathrm{c}}$ 与上临界场 $H_{\mathrm{c2}}$ 分别测量什么？
+
+    前者由零场凝聚能定义，后者标志混合态中的体超导序被破坏。
+    在简单 GL 理论中二者满足 $B_{\mathrm{c2}}=\sqrt{2}\kappa B_{\mathrm{c}}$，仅在特殊比值下数值相等。
+
+    \item 为什么零场转变可以没有潜热却有比热跳变？
+
+    自由能的一阶温度导数决定熵，二阶导数决定比热。
+    例如 $\delta f=-A(T_{\mathrm{c}}-T)^2$ 在转变处使熵差趋于零，却给出 $\Delta c=2AT_{\mathrm{c}}$。
+
+    \item 在细超导环中，孔内磁通是否必须严格等于整数倍 $\Phi_0$？
+
+    不一定。量子化条件还含超流环量。
+    若环中电流为 $I$、几何电感为 $L_{\mathrm{g}}$、动能电感为 $L_{\mathrm{k}}$，可写为 $\Phi_{\mathrm{ext}}+(L_{\mathrm{g}}+L_{\mathrm{k}})I=n\Phi_0$，而几何磁通为 $\Phi_{\mathrm{ext}}+L_{\mathrm{g}}I$。
+
+    \item 第二类超导体的混合态为什么可能有非零直流电压？
+
+    当电流使涡旋运动时，$\bm{E}=\bm{B}\times\bm{v}_{\mathrm{v}}$。
+    宏观耗散可来自涡旋运动，即使涡旋之间仍保持超导配对幅度。
+
+    \item 给一个理想约瑟夫森结施加非零恒定电压后，电流是否也为恒定值？
+
+    理想对电流按 $I_{\mathrm{c}}\sin(\delta_0+2eVt/\hbar)$ 振荡。
+    真实结还可有准粒子直流分量，必须与对电流分开。
+
+    \item Cooper 问题的束缚能能否直接代入 BCS 的单粒子态密度公式？
+
+    不能。Cooper 问题冻结费米海，指数为 $\mathrm{e}^{-2/\lambda_{\mathrm{BCS}}}$；BCS 多体重组的能隙指数为 $\mathrm{e}^{-1/\lambda_{\mathrm{BCS}}}$。
+    单粒子谱使用自洽多体能隙 $\Delta$。
+
+    \item 为什么单电子隧穿可在 $\Delta$ 处出现阈值，而破对吸收常需要 $2\Delta$？
+
+    两者改变费米子宇称的方式不同。
+    从正常电极隧入一个电子可产生一个准粒子；从偶数基态进行守宇称破对通常需要两个准粒子。
+
+    \item 若低温比热呈幂律，能否只由这一条数据唯一确定 $d$ 波配对？
+
+    不能。节点是一种可能，杂质诱导态、其他低能激发和非超导背景也可能影响比热。
+    应结合穿透深度、动量分辨谱和散射效应等信息判断。
+
+    \item 为什么约瑟夫森结适合构成量子比特，而理想线性 LC 电路难以隔离最低两级？
+
+    线性电路的相邻能级等间距；余弦势提供非谐性，使最低两个跃迁的频率不同。
+    有限非谐性与噪声敏感性的平衡决定器件参数，而非只要求电阻尽可能小。
+\end{enumerate}
+
+\section{带单位的计算示例}
+以下取 $\Phi_0\simeq2.068\times10^{-15}\,\mathrm{Wb}$、$k_{\mathrm{B}}\simeq0.08617\,\mathrm{meV}\,\mathrm{K}^{-1}$。
+数值仅用于量纲与数量级练习，不代表某种具体材料的测量数据。
+
+\begin{example}[从长度估计临界场]
+    某温度下，设 $\lambda=200\,\mathrm{nm}$、$\xi=10\,\mathrm{nm}$，且局域各向同性 GL 模型适用。
+    首先 $\kappa=20\gg1/\sqrt{2}$，属于第二类。
+    将长度换成米再代入，有
+    \begin{align}
+        B_{\mathrm{c2}}&=\frac{2.068\times10^{-15}}{2\pi(10^{-8})^2}\,\mathrm{T}\simeq3.29\,\mathrm{T},\\
+        B_{\mathrm{c}}&=\frac{B_{\mathrm{c2}}}{\sqrt{2}\kappa}\simeq0.116\,\mathrm{T},\\
+        \mu_0H_{\mathrm{c1}}&\simeq\frac{\Phi_0}{4\pi\lambda^2}(\ln\kappa+0.5)\simeq0.0144\,\mathrm{T}.
+    \end{align}
+    最后一行额外采用大 $\kappa$ 的常见近似 $c_{\mathrm{v}}\simeq0.5$，精度低于前两个 GL 关系。
+    应检查顺序 $H_{\mathrm{c1}}<H_{\mathrm{c}}<H_{\mathrm{c2}}$，并留意左边始终是 $\mu_0H$ 或以特斯拉表示的临界场。
+\end{example}
+
+\begin{example}[涡旋密度与间距]
+    在平均磁感应强度 $\overline{B}=1.00\,\mathrm{T}$ 下，单量子涡旋的面密度为
+    \begin{equation}
+        n_{\mathrm{v}}=\frac{\overline{B}}{\Phi_0}\simeq4.84\times10^{14}\,\mathrm{m}^{-2}.
+    \end{equation}
+    三角点阵间距为 $a_{\mathrm{v}}\simeq48.9\,\mathrm{nm}$。
+    若使用上一例的 $\xi=10\,\mathrm{nm}$，芯区仍可区分，但已不能把磁场分布看成互不重叠的孤立磁通管。
+\end{example}
+
+\begin{example}[能隙、电压与频率]
+    若 $T_{\mathrm{c}}=10.0\,\mathrm{K}$ 且弱耦合 BCS 模型适用，则
+    \begin{equation}
+        \Delta_0\simeq1.764k_{\mathrm{B}}T_{\mathrm{c}}\simeq1.52\,\mathrm{meV}.
+    \end{equation}
+    正常金属--超导隧穿结的零温准粒子阈值约为 $1.52\,\mathrm{mV}$，相同超导材料组成的双超导电极结则约为 $3.04\,\mathrm{mV}$。
+    另一方面，频率为 $10.0\,\mathrm{GHz}$ 的驱动产生的一阶 Shapiro 台阶为
+    \begin{equation}
+        \overline{V}_1=\Phi_0f\simeq20.7\,\mu\mathrm{V}.
+    \end{equation}
+    两种电压分别来自单粒子能隙与相位锁定，不应混为一个临界电压。
+\end{example}
+
+\begin{example}[薄膜动能电感]
+    设薄膜导线 $l=1.00\,\mathrm{mm}$、宽 $w=1.00\,\mu\mathrm{m}$、厚 $d=20.0\,\mathrm{nm}$，取 $\lambda=200\,\mathrm{nm}$。
+    此时 $d\ll\lambda$，且 $w<\Lambda=4.00\,\mu\mathrm{m}$，用近似均匀电流作估算有
+    \begin{equation}
+        L_{\mathrm{k}}=\mu_0\lambda^2\frac{l}{wd}\simeq2.51\,\mathrm{nH}.
+    \end{equation}
+    几何电感仍需按周围电路和回流路径另行计算。
+\end{example}
+
+\section{补充推导：临界温度前因子中的数学常数}
+这部分只用于追踪式~\eqref{eq:bcs-tc} 的前因子，可在首次阅读时略过。
+令 $I(A)=\int_0^A\tanh(x/2)\,\mathrm{d}x/x$。
+分部积分时，$x\to0$ 的边界项 $\tanh(x/2)\ln x$ 趋于零，故
+\begin{equation}
+    I(A)=\tanh(A/2)\ln A-\frac{1}{2}\int_0^A\operatorname{sech}^2(x/2)\ln x\,\mathrm{d}x.
+\end{equation}
+因此常数项是下列 Mellin 积分在 $s=0$ 的负导数：
+\begin{equation}
+    J(s)\coloneqq\frac{1}{2}\int_0^{\infty}x^s\operatorname{sech}^2(x/2)\,\mathrm{d}x=2\Gamma(s+1)\eta(s).
+\end{equation}
+这里 $\Gamma$ 为 Gamma 函数，$\eta(s)=(1-2^{1-s})\zeta(s)$ 为 Dirichlet eta 函数的解析延拓。
+等式可先在绝对收敛的区域，将 $\operatorname{sech}^2(x/2)/2=2\sum_{m\geq1}(-1)^{m-1}m\mathrm{e}^{-mx}$ 逐项积分，再延拓到 $s=0$ 附近；不能直接在不绝对收敛的点交换求和与积分。
+使用数学恒等值 $\Gamma'(1)=-\gamma_{\mathrm{E}}$、$\zeta(0)=-1/2$、$\zeta'(0)=-\ln(2\pi)/2$，可得
+\begin{align}
+    \eta(0)&=\frac{1}{2},\qquad \eta'(0)=\frac{1}{2}\ln\left(\frac{\pi}{2}\right),\\
+    J'(0)&=-\gamma_{\mathrm{E}}+\ln\left(\frac{\pi}{2}\right),\\
+    \lim_{A\to\infty}[I(A)-\ln A]&=-J'(0)=\ln\left(\frac{2\mathrm{e}^{\gamma_{\mathrm{E}}}}{\pi}\right).
+\end{align}
+这说明 $1.134$ 的系数来自明确的数学积分，而不是额外的材料参数。
+
+\section{常用符号与适用条件速查}
+\begin{table}[htbp]
+    \centering
+    \caption{主要符号。态密度和序参量归一化尤其需要保持一致。}
+    \label{tab:symbols}
+    \begin{tabular}{ll}
+        \toprule
+        符号 & 含义\\
+        \midrule
+        $e>0,\ q=-2e$ & 元电荷大小、电子对电荷\\
+        $\mu_0,\ h,\ \hbar$ & 真空磁导率、Planck 常数及 $h/(2\pi)$\\
+        $H,\ B,\ M$ & 磁场强度、磁感应强度、磁化强度\\
+        $H_{\mathrm{c}},\ H_{\mathrm{c1}},\ H_{\mathrm{c2}}$ & 热力学、下、上临界场\\
+        $\psi,\ \theta$ & GL 序参量及其相位\\
+        $\alpha,\ \beta,\ m_*$ & GL 自由能与梯度项参数\\
+        $n_{\mathrm{s}},\ n_{\mathrm{p}}$ & 响应模型的超流电子、电子对密度\\
+        $\lambda,\ \xi,\ \kappa$ & 穿透深度、GL 相干长度、两者之比\\
+        $\xi_0,\ \ell_{\mathrm{m}}$ & 洁净微观相干尺度、平均自由程\\
+        $\Phi_0=h/(2e)$ & 正的磁通量子\\
+        $\delta,\ E_{\mathrm{J}},\ E_{\mathrm{C}}$ & 结相位差、Josephson 能、充电能\\
+        $\xi_{\bm{k}},\ \mu$ & 相对化学势的电子能量、化学势\\
+        $g,\ \Omega$ & 净吸引参数、配对能窗截止能\\
+        $N_0$ & 单自旋、单位体积、单位能量的正常态密度\\
+        $\lambda_{\mathrm{BCS}}=gN_0$ & 简单 BCS 模型的无量纲净吸引\\
+        $\Delta(T),\ \Delta_0,\ E_{\bm{k}}$ & 自洽能隙、零温能隙、准粒子能量\\
+        $\lambda_{\mathrm{ep}},\ \mu^*$ & 强耦合理论的声子耦合、库仑赝势\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+使用公式前，可依次检查是否处于平衡态、几何与退磁假设是否满足、局域近似是否成立、温度是否接近 $T_{\mathrm{c}}$，以及能隙结构和态密度约定是否与推导一致。
+这些检查决定公式能回答哪个物理问题，也能帮助定位看似矛盾的实验结果。

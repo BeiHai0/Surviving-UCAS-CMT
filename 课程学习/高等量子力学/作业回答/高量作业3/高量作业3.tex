@@ -600,7 +600,70 @@ $\left|\psi(x,t)\right|^2$ 在 $t$ 值很大时的渐进行为。
 \end{problem}
 
 \begin{answer}
-\answerspace{12cm}
+  拉格朗日方程为
+  \begin{equation}
+    \frac{\partial L }{\partial x } - \frac{\mathrm{d} }{\mathrm{d}t } \frac{\partial L }{\partial \dot{x} }
+    =0,\qquad
+    m\ddot{x} + \lambda = 0.
+  \end{equation}
+  由初始条件 $x_c(t_1)=x_1,x_c(t_2)=x_2 $ 可解得：
+  \begin{equation}
+    x_c(t)
+    =-\frac{\lambda }{2m } t^2 + b t + c,\quad
+    b = \frac{x_1-x_2 }{t_1-t_2 } + \frac{\lambda(t_1+t_2) }{2m },\quad
+    c = -\frac{\lambda t_1 t_2 }{2m } + \frac{t_2 x_1-t_1 x_2 }{t_2-t_1 }.   
+  \end{equation}
+  整理得到
+  \begin{equation}
+    x_c(t)
+    =-\frac{\lambda }{2m }(t-t_1)(t-t_2) + \frac{x_2-x_1 }{t_2-t_1 }(t-t_1) + x_1.  
+  \end{equation}
+  经典作用量为
+  \begin{equation}
+    \begin{aligned}
+      S_c
+      &=\int_{t_1}^{t_2} L\mathrm{d}t
+      =\int_{t_1}^{t_2} \left[\frac{m\dot{x}_c^2(t)}{2}-\lambda x_c(t) \right]\mathrm{d}t \\
+      &=-\frac{\lambda^2 (t_2-t_1)^3}{24m } - \frac{\lambda(x_1+x_2)(t_2-t_1) }{2 } + \frac{m(x_2-x_1)^2 }{2(t_2-t_1) }.
+    \end{aligned}
+  \end{equation}
+  传播子可以用路径积分表达为
+  \begin{equation}
+    K(x,t;x_0,t_0)
+    =\int_{q(t_1)=x_1}^{q(t_2)=x_2} \mathcal{D}q \mathrm{e}^{\mathrm{i}S[q]/\hbar},
+  \end{equation}
+  任意路径可分解为经典路径以及相对经典路径的变化：
+  \begin{equation}
+    q(t) = x_c(t) + \xi(t),\qquad
+    \xi(t_1) = \xi(t_2) = 0,
+  \end{equation}
+  于是有
+  \begin{equation}
+    \begin{aligned}
+      S[q]
+      &=\int_{t_1}^{t_2} \mathrm{d}t\left[m\dot{q}^2(t)/2-\lambda q(t) \right] \\
+      &=S_c + \int_{t_1}^{t_2}\mathrm{d}t \left[m\dot{x}_c(t) \dot{\xi}(t) - \lambda \xi(t) \right] + \int_{t_1}^{t_2} \frac{m }{2 } \dot{\xi}^2(t) \mathrm{d}t \\
+      &=S_c + \frac{m }{2 } \int_{t_1}^{t_2} \dot{\xi}^2(t) \mathrm{d}t,
+    \end{aligned}
+  \end{equation}
+  其中运用了分部积分和端点条件：
+  \begin{equation}
+    \begin{aligned}
+      \int_{t_1}^{t_2} \mathrm{d}t \left[m\dot{x}_c(t)\dot{\xi}(t) \right]
+      &=\left. m\dot{x}_c(t)\xi(t)\right|_{t_1}^{t_2} - \int_{t_1}^{t_2} \mathrm{d}t \left[m \ddot{x}_c(t) \xi(t) \right]
+      =\lambda \int_{t_1}^{t_2} \xi(t) \mathrm{d}t.
+    \end{aligned}
+  \end{equation}
+  于是
+  \begin{equation}
+    \begin{aligned}
+      K(x,t;x_0,t_0)
+      &=\int_{q(t_1)=x_1}^{q(t_2)=x_2} \mathcal{D}q \mathrm{e}^{\mathrm{i}S[q]/\hbar} \\
+      &=\mathrm{e}^{\mathrm{i}S_c/\hbar} \int_{\xi(t_1)=0}^{\xi(t_2)=0} \mathcal{D}\xi \exp\left[\frac{\mathrm{i} }{\hbar } \int_{t_1}^{t_2} \frac{m }{2 } \dot{\xi}^2(t)\mathrm{d}t \right] \\
+      &=\sqrt{\frac{m }{2\pi\mathrm{i}\hbar(t_2-t_1) } } \exp\left\{\frac{\mathrm{i} }{\hbar }\left[-\frac{\lambda^2 (t_2-t_1)^3}{24m } - \frac{\lambda(x_1+x_2)(t_2-t_1) }{2 } + \frac{m(x_2-x_1)^2 }{2(t_2-t_1) } \right]  \right\},
+    \end{aligned}
+  \end{equation}
+  其中最后一步代入了自由粒子的传播子。
 \end{answer}
 
 \begin{problem}
@@ -619,7 +682,37 @@ $\left|\psi(x,t)\right|^2$ 在 $t$ 值很大时的渐进行为。
 \end{problem}
 
 \begin{answer}
-\answerspace{11cm}
+  动量表象波函数的定义：
+  \begin{equation}
+    \begin{aligned}
+      \varphi(p,t)
+    &=\Braket{p|\psi(t) }
+    =\Braket{p|\hat{U}(t,t_0)|\psi(t_0) }
+    =\int\mathrm{d}p_0 \Braket{p|\hat{U}(t,t_0)|p_0 }\Braket{p_0|\psi(t_0) } \\
+    &=\int\mathrm{d}p_0 \Braket{p|\hat{U}(t,t_0)|p_0 } \varphi(p_0,t_0),
+    \end{aligned}
+  \end{equation}
+  与动量表象传播子定义式比较可得：
+  \begin{equation}
+    k(p,t;p_0,t_0)
+    =\Braket{p|\hat{U}(t,t_0)|p_0 }.
+  \end{equation}
+  自由粒子哈密顿量以及时间演化算符分别为
+  \begin{equation}
+    \hat{H}=\frac{\hat{p}^2 }{2m },\qquad
+    \hat{U}(t,t_0)
+    =\mathrm{e}^{-\mathrm{i}\hat{H}(t-t_0)/\hbar}
+    =\mathrm{e}^{-\mathrm{i}\hat{p}^2(t-t_0)/(2m\hbar)},
+  \end{equation}
+  于是有
+  \begin{equation}
+    \begin{aligned}
+      k(p,t;p_0,t_0)
+      =\Braket{p|\hat{U}(t,t_0)|p_0 }
+      =\delta(p-p_0) \exp\left[-\mathrm{i} p^2(t-t_0)/(2m\hbar) \right].
+    \end{aligned}
+  \end{equation}
+
 \end{answer}
 
 \end{document}

@@ -1,0 +1,116 @@
+\chapter{微观理论的起点：费米面与 Cooper 不稳定性}
+\label{chap:cooper}
+
+\section{从现象约束走向电子模型}
+早期微观解释需要同时回答：为什么电流不衰减，为什么出现迈斯纳效应，以及转变温度为何远低于电子的费米能尺度。
+只设想电子完全没有散射，不能解释平衡排磁；只计算一个电子的轨道，也无法自然产生整个体系共享的相位刚度。
+量子力学提供费米统计与电子能带以后，多体问题仍然是关键困难。
+同位素效应表明晶格运动参与某些材料的配对，为电子--声子机制提供了重要线索。
+Cooper 问题揭示费米海附近的弱吸引不稳定性，BCS 理论则把这个线索提升为自洽多体态。
+
+本讲义随后采用常规弱耦合模型：近似正常态为准自由电子，存在狭窄能窗内的有效吸引，配对在动量相反、自旋相反的电子之间发生。
+这是一组明确的模型假设，不是对所有超导材料的先验定义。
+
+\section{费米面、态密度与二次量子化预备}
+设样品体积为 $\mathcal{V}$，采用周期边界条件。
+单电子能量 $\epsilon_{\bm{k}}$、化学势 $\mu$ 与相对能量定义为
+\begin{equation}
+    \xi_{\bm{k}}=\epsilon_{\bm{k}}-\mu,\qquad \epsilon_{\bm{k}}=\frac{\hbar^2k^2}{2m}\quad\text{（简单抛物线模型）}.
+\end{equation}
+$T=0$ 时，正常费米海占满 $\xi_{\bm{k}}<0$ 的态，$\xi_{\bm{k}}=0$ 构成费米面。
+非相互作用费米子的有限温占据为
+\begin{equation}
+    f(\xi)=\frac{1}{\mathrm{e}^{\xi/(k_{\mathrm{B}}T)}+1}.
+\end{equation}
+只有费米面附近的低能态容易改变占据，因此微弱吸引是否能改变这些态尤为重要。
+
+全文用 $N_0$ 表示费米能处\emph{每单位体积、每单位能量、单自旋}的正常态态密度。
+在能窗内取它为常数，则对不显含自旋的动量求和有
+\begin{equation}
+    \frac{1}{\mathcal{V}}\sum_{\bm{k}}F(\xi_{\bm{k}})\simeq N_0\int F(\xi)\,\mathrm{d}\xi.
+\end{equation}
+如果已经显式求和两个自旋，就另乘因子 2。
+这一替换来自盒归一化的态计数：周期边界条件下，每个动量态在 $\bm{k}$ 空间占据体积 $(2\pi)^3/\mathcal{V}$。
+对单自旋、各向同性色散，先把求和变为径向积分，
+\begin{equation}
+    \frac{1}{\mathcal{V}}\sum_{\bm{k}}F(\epsilon_{\bm{k}})=\int\frac{\mathrm{d}^3k}{(2\pi)^3}F(\epsilon_{\bm{k}})=\frac{1}{2\pi^2}\int_0^{\infty}k^2F(\epsilon_k)\,\mathrm{d}k.
+\end{equation}
+再由 $\mathrm{d}\epsilon/\mathrm{d}k=\hbar^2k/m$ 换元，单自旋态密度为 $N(\epsilon)=mk/(2\pi^2\hbar^2)$；在费米面处取 $k=k_{\mathrm{F}}$ 就得到 $N_0$。
+窄能窗中把它近似为常数，是因为 $\Omega\ll\epsilon_{\mathrm{F}}$ 时态密度在配对能窗内通常变化较小；若接近带边或态密度奇点，必须保留其能量依赖。
+本讲义的 BCS 系数均按这一单自旋约定书写。
+
+用 $c_{\bm{k}\sigma}^{\dag}$ 表示在动量 $\bm{k}$、自旋 $\sigma$ 的单电子态中产生一个电子，$c_{\bm{k}\sigma}$ 表示湮灭电子。
+它们满足费米反对易关系
+\begin{equation}
+    \{c_{\bm{k}\sigma},c_{\bm{k}'\sigma'}^{\dag}\}=\delta_{\bm{k}\bm{k}'}\delta_{\sigma\sigma'},\qquad \{c_{\bm{k}\sigma},c_{\bm{k}'\sigma'}\}=0.
+\end{equation}
+花括号表示 $\{A,B\}=AB+BA$。
+数算符为 $\hat{n}_{\bm{k}\sigma}=c_{\bm{k}\sigma}^{\dag}c_{\bm{k}\sigma}$，其本征值只能为 0 或 1。
+因此这套记号是在多粒子占据数空间中工作，并不把算符当作普通复数。
+
+\section{声子交换怎样产生有效吸引}
+声子是晶格振动的量子。
+一个电子扰动离子位置，另一个电子再与该扰动相互作用，便能产生电子间的有效作用。
+在最简单的二阶虚过程图像中，设某个声子能量为 $\Omega_{\bm{q}}=\hbar\omega_{\bm{q}}$、电子能量转移为 $\delta\epsilon$、耦合矩阵元为 $M_{\bm{q}}$。
+二阶微扰的一般结构是 $\sum_m\Braket{f|\hat{H}_{\mathrm{ep}}|m}\Braket{m|\hat{H}_{\mathrm{ep}}|i}/(E_i-E_m)$，其中 $\Ket{i},\Ket{f}$ 是无真实声子的初、末态，$\Ket{m}$ 是带虚声子的中间态，$\hat{H}_{\mathrm{ep}}$ 为电子--声子耦合。
+对下面的低能散射，中间态比初态高出的能量分别约为 $\Omega_{\bm{q}}-\delta\epsilon$ 和 $\Omega_{\bm{q}}+\delta\epsilon$，因此 $E_i-E_m$ 给出相应负分母。
+将两个时间次序的中间态能量分母相加，得到示意性的散射矩阵元
+\begin{align}
+    V_{\mathrm{ph}}&\simeq-|M_{\bm{q}}|^2\left(\frac{1}{\Omega_{\bm{q}}-\delta\epsilon}+\frac{1}{\Omega_{\bm{q}}+\delta\epsilon}\right),\\
+    V_{\mathrm{ph}}&\simeq-\frac{2|M_{\bm{q}}|^2\Omega_{\bm{q}}}{\Omega_{\bm{q}}^2-(\delta\epsilon)^2}.
+\end{align}
+这里 $M_{\bm{q}}$ 采用盒归一化的能量矩阵元约定，$V_{\mathrm{ph}}$ 也是能量矩阵元。
+在 $|\delta\epsilon|<\Omega_{\bm{q}}$ 的范围内，这项为负，表示配对通道中的吸引贡献。
+实际有效作用还包含屏蔽库仑排斥，声子作用也具有频率依赖与迟滞；上述代数说明吸引的来源，并没有证明任意金属的净相互作用一定为负。
+接下来的模型把这些细节概括为窄能窗中的净吸引参数。
+
+\section{Cooper 问题：在费米海上加两个电子}
+考虑不可被激发的正常费米海 $\Ket{\mathrm{FS}}$，在它上面加入总动量为零的两个电子。
+Pauli 原理限制它们只能占据原先空着的 $\xi_{\bm{k}}>0$ 态。
+在 $0<\xi_{\bm{k}}<\Omega$ 内，取成对散射矩阵元为 $-g/\mathcal{V}$，其中 $g>0$ 的单位是能量乘体积，$\Omega$ 为能量截止。
+写试探态
+\begin{equation}
+    \Ket{\Psi_{\mathrm{C}}}=\sum_{\bm{k}}a_{\bm{k}}c_{\bm{k}\uparrow}^{\dag}c_{-\bm{k}\downarrow}^{\dag}\Ket{\mathrm{FS}}.
+\end{equation}
+这里求和仅限于上述空态能窗。
+设总能量相对两个费米面电子低 $E_{\mathrm{b}}>0$，薛定谔方程为
+\begin{equation}
+    (2\xi_{\bm{k}}+E_{\mathrm{b}})a_{\bm{k}}=\frac{g}{\mathcal{V}}\sum_{\bm{k}'}a_{\bm{k}'}.
+\end{equation}
+右边与 $\bm{k}$ 无关，故非零解必满足 $a_{\bm{k}}=A/(2\xi_{\bm{k}}+E_{\mathrm{b}})$，其中 $A$ 为常数。
+将此式求和代回并消去 $A$，得到
+\begin{align}
+    1&=\frac{g}{\mathcal{V}}\sum_{\bm{k}}\frac{1}{2\xi_{\bm{k}}+E_{\mathrm{b}}},\\
+    1&=gN_0\int_0^{\Omega}\frac{\mathrm{d}\xi}{2\xi+E_{\mathrm{b}}}=\frac{gN_0}{2}\ln\left(\frac{2\Omega+E_{\mathrm{b}}}{E_{\mathrm{b}}}\right).
+\end{align}
+定义无量纲耦合 $\lambda_{\mathrm{BCS}}\coloneqq gN_0$，解得
+\begin{equation}
+    E_{\mathrm{b}}=\frac{2\Omega}{\mathrm{e}^{2/\lambda_{\mathrm{BCS}}}-1}\simeq2\Omega\mathrm{e}^{-2/\lambda_{\mathrm{BCS}}},\qquad \lambda_{\mathrm{BCS}}\ll1.
+\end{equation}
+只要吸引不为零，连续能谱的热力学极限中就存在低于两粒子连续谱底部的解。
+关键是费米面附近有限态密度产生的对数，而不是真空中任意维数、任意势都能形成束缚态。
+有限体系的离散能级间距会截断这个低能对数，需要另行检查。
+
+这就是 Cooper 不稳定性：正常费米海对配对通道的微弱吸引不稳定。
+但它仍不是完整的超导基态，因为它冻结了费米海，只允许两个新增电子参与。
+BCS 理论必须允许费米面上下许多电子共同重新组织。
+特别地，Cooper 问题的 $E_{\mathrm{b}}\propto\mathrm{e}^{-2/\lambda_{\mathrm{BCS}}}$ 不能直接当作 BCS 能隙。
+
+\section{自旋、空间对称性与配对尺度}
+两个电子的总波函数在交换后必须变号。
+自旋单态为
+\begin{equation}
+    \Ket{\chi_{\mathrm{s}}}=\frac{\Ket{\uparrow\downarrow}-\Ket{\downarrow\uparrow}}{\sqrt{2}}.
+\end{equation}
+它在交换下反对称，所以相应轨道部分必须对称。
+各向同性的 $s$ 波配对是最简单的偶宇称例子；自旋三重态则要求在简单单轨道情形下采用奇宇称轨道部分。
+强自旋轨道耦合、多轨道和缺乏反演对称性的体系需要用更完整的配对矩阵讨论，不能直接套用这一简化分类。
+
+配对在动量空间集中于费米面附近的窄壳，意味着实空间的相对运动可以跨越很长距离。
+在弱耦合各向同性 BCS 模型中，常用的洁净相干尺度为
+\begin{equation}
+    \xi_0=\frac{\hbar v_{\mathrm{F}}}{\pi\Delta_0}.
+\end{equation}
+其中 $v_{\mathrm{F}}$ 是费米速度，$\Delta_0$ 为下一章求得的零温能隙。
+尺度估计来自能壳宽度 $\Delta_0\sim\hbar v_{\mathrm{F}}\delta k$ 与 $\xi\sim1/\delta k$；因子 $\pi$ 属于该相干长度的标准约定。
+弱耦合下 $\Delta_0\ll\epsilon_{\mathrm{F}}$，所以电子对高度重叠，不能理解为互不重叠的刚性小分子。

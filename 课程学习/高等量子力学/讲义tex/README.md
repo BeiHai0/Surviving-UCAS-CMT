@@ -1,6 +1,6 @@
 # 高等量子力学讲义
 
-本文件夹沿用上一级“讲义模板”的 `ctexbook` 文档类和 `lecturemath.sty`，按课堂照片整理第一章。各级标题已按群论模板统一，颜色、字号及前后间距集中在 `lecturemath.sty` 的标题设置段中；目录字号、配色和局部间距统一在 `lecturemath.sty` 的“目录调参”段中调节，主文件通过 `\lecturetableofcontents` 生成目录。阅读 `main.pdf`，编辑和编译入口为 `main.tex`，五节正文在 `chapters/` 中。
+本文件夹沿用上一级“讲义模板”的 `ctexbook` 文档类和 `style.sty`，按课堂照片整理第一章。各级标题已按群论模板统一，颜色、字号及前后间距集中在 `style.sty` 的标题设置段中；目录字号、配色和局部间距统一在 `style.sty` 的“目录调参”段中调节，主文件通过 `\lecturetableofcontents` 生成目录。阅读 `main.pdf`，编辑和编译入口为 `main.tex`，五节正文在 `chapters/` 中。
 
 本讲义的排版约定汇总在 [AGENTS.md](AGENTS.md)，包括自动伸缩数学括号、首字母大写的 Dirac 命令及不加粗的 nabla；后续修改应同时遵守该规范和仓库根目录的规范。
 
@@ -37,7 +37,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-本章没有额外引入参考文献条目，因此无需运行 BibTeX。`lecturemath.sty` 已提供项目要求的 `\Bra`、`\Ket`、`\Braket` 支持。
+本章没有额外引入参考文献条目，因此无需运行 BibTeX。`style.sty` 已提供项目要求的 `\Bra`、`\Ket`、`\Braket` 支持。
 
 ## 第 9、10、11 节课补充
 

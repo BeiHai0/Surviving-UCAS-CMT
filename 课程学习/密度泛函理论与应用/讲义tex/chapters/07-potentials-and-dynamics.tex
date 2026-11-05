@@ -1,0 +1,158 @@
+\chapter{原子势、分子力学与分子动力学}
+\label{chap:dynamics}
+
+\section{用势能面替代每一步电子求解}
+若只关注核运动，可以用近似势能函数 $U(\bm{R})$ 直接计算力，
+不必在每个时间步求电子结构。
+经验势、基于物理模型的势和数据拟合势都在近似某个能量--构型关系。
+拟合 DFT 能量和力可把电子结构信息传入较大尺度模拟，但也会继承参考数据的近似。
+势函数在训练或拟合范围外的预测，仍需新的物理和数值检验。
+
+分子力学通常指以分子力场描述能量及其静态构型，分子动力学指用力推进运动方程的过程。
+同一个力场既可用于结构最小化，也可用于动力学；两者不是互相排斥的势函数类别。
+经典核近似在高温、重核及较低量子离域条件下较合理，
+低温轻核、零点振动和隧穿显著时可能需要量子核处理。
+
+\section{成对势和多体势}
+\subsection{Lennard--Jones 势的能量与力}
+对一个最简单的成对模型，记 $r_{IJ}=|\bm{R}_I-\bm{R}_J|$，取
+\begin{equation}
+  U=\sum_{I<J}u(r_{IJ}),\qquad u(r)=4\varepsilon\left[\left(\frac{s}{r}\right)^{12}-\left(\frac{s}{r}\right)^6\right].
+\end{equation}
+$\varepsilon>0$ 控制势阱深度，$s>0$ 是势能为零的长度尺度。
+这里使用 $s$ 避免与应力符号 $\sigma$ 混淆。
+$r^{-6}$ 项模拟长程吸引，$r^{-12}$ 项是方便的短程排斥模型，不是普遍的第一性原理排斥定律。
+求导得
+\begin{align}
+  \bm{F}_{IJ}&=-u'(r_{IJ})\frac{\bm{R}_I-\bm{R}_J}{r_{IJ}},\\
+  &=\frac{24\varepsilon}{r_{IJ}}\left[2\left(\frac{s}{r_{IJ}}\right)^{12}-\left(\frac{s}{r_{IJ}}\right)^6\right]\frac{\bm{R}_I-\bm{R}_J}{r_{IJ}}.
+\end{align}
+其零力距离为 $r_0=2^{1/6}s$，代回得 $u(r_0)=-\varepsilon$。
+每对力满足 $\bm{F}_{IJ}=-\bm{F}_{JI}$，这是平移不变性和动量守恒的直接表现。
+
+\subsection{截断为什么会破坏动力学}
+直接在 $r_c$ 把势设为零，若 $u(r_c)\ne0$，粒子跨越截断面会遇到能量不连续。
+简单平移 $u(r)-u(r_c)$ 可让能量连续，但力通常仍跳变。
+在 $r<r_c$ 采用力平移形式
+\begin{equation}
+  u_{\mathrm{FS}}(r)=u(r)-u(r_c)-(r-r_c)u'(r_c),
+\end{equation}
+并在 $r\geq r_c$ 定义为零，可同时使势与一阶导数连续。
+这也改变了有限距离处的力，因此必须检查截断半径对目标物理量的影响。
+长程库仑力不能靠任意短截断取代，应使用与边界一致的 Ewald 或网格求和。
+
+\subsection{嵌入原子与键级思想}
+纯成对势难以描述许多依赖局部配位的材料性质。
+嵌入原子模型的一种形式为
+\begin{equation}
+  U=\frac{1}{2}\sum_{I\ne J}\varphi(r_{IJ})+\sum_I\mathcal{F}_I(\bar{\rho}_I),\qquad\bar{\rho}_I=\sum_{J\ne I}g_J(r_{IJ}).
+\end{equation}
+$\varphi$ 为成对部分，$g_J$ 为邻居贡献，$\mathcal{F}_I$ 为嵌入能函数。
+$\bar{\rho}_I$ 是该模型的局部环境变量，不应直接当作严格 DFT 电子密度。
+对核坐标求导时必须同时求嵌入函数的链式导数。
+键级势则使成键强度依赖邻居配位和键角，常用于描述方向性成键。
+哪类势合适取决于成键机制及研究的构型范围。
+
+\section{牛顿方程与时间积分}
+在给定势能面和经典核近似下，运动方程为
+\begin{equation}
+  M_I\ddot{\bm{R}}_I=\bm{F}_I=-\nabla_I U.
+\end{equation}
+Hamilton 形式的总能量为 $\mathcal{H}=\sum_I M_I|\bm{v}_I|^2/2+U$。
+连续方程无外部驱动时有 $\mathrm{d}\mathcal{H}/\mathrm{d}t=0$，数值算法只能近似保持。
+
+\subsection{速度 Verlet 算法}
+时间步长记为 $\Delta t$。从已知位置、速度和力出发，执行
+\begin{align}
+  \bm{v}_I\left(t+\frac{\Delta t}{2}\right)&=\bm{v}_I(t)+\frac{\Delta t}{2M_I}\bm{F}_I(t),\\
+  \bm{R}_I(t+\Delta t)&=\bm{R}_I(t)+\Delta t\,\bm{v}_I\left(t+\frac{\Delta t}{2}\right),\\
+  \bm{v}_I(t+\Delta t)&=\bm{v}_I\left(t+\frac{\Delta t}{2}\right)+\frac{\Delta t}{2M_I}\bm{F}_I(t+\Delta t).
+\end{align}
+第二行后需在新构型重新计算力。
+两次半速度步夹住位置步，使算法具有时间可逆和辛结构的性质，轨迹全局误差为二阶。
+它不保证精确能量在每步完全不变；稳定条件下常表现为围绕近似守恒量的有界能量波动。
+
+以简谐振子 $\ddot{x}=-\omega^2x$ 为例，位置递推为
+\begin{equation}
+  x_{m+1}-2x_m+x_{m-1}=-\omega^2\Delta t^2x_m.
+\end{equation}
+代入 $x_m=z^m$，要求根不指数增长，得到 $\omega\Delta t<2$ 的稳定区间；
+实际为了精度通常远比该上界更严格。
+最高振动频率、力噪声和截断不连续都会限制时间步，不能只根据原子平均速度选择。
+
+\section{温度、系综与采样}
+\subsection{瞬时动能与温度估计}
+经典平衡下每个独立二次自由度平均贡献 $k_BT/2$。
+若独立动量自由度数为 $N_f$，动能温度估计为
+\begin{equation}
+  T_{\mathrm{kin}}=\frac{2K}{N_fk_B},\qquad K=\frac{1}{2}\sum_IM_I|\bm{v}_I|^2.
+\end{equation}
+去除整体平移、施加刚性键等约束时，$N_f$ 应相应减少。
+瞬时温度会波动，且非平衡状态不一定能由单个温度概括。
+核温度与电子占据展宽不是同一个量。
+
+\subsection{内能、自由能与稳定性}
+势能 $U(\bm{R})$ 指定单个核构型的能量，而热力学内能 $E_{\mathrm{int}}$ 是平衡系综中包括动能等贡献的平均。
+即使平均势能较低，一个结构也可能因可访问构型较少而具有较低熵。
+在给定温度和体积下应比较 Helmholtz 自由能，在给定温度和压力下比较 Gibbs 自由能：
+\begin{align}
+  \mathcal{F}&=E_{\mathrm{int}}-TS,\\
+  \mathcal{G}&=\mathcal{F}+pV.
+\end{align}
+这里 $S$ 是热力学熵，$p$ 是压力，$V$ 是体积。
+对离散微观态，正则分布和配分函数为
+\begin{equation}
+  p_a=\frac{\mathrm{e}^{-\beta E_a}}{Z},\qquad Z=\sum_a\mathrm{e}^{-\beta E_a},\qquad\beta=\frac{1}{k_BT}.
+\end{equation}
+因此 $\mathcal{F}=-k_BT\ln Z$；经典连续相空间需采用相应积分和态数归一化。
+只比较零温静态 DFT 能量时，尚未包含一般的核零点、振动熵与构型熵贡献。
+本节只建立区分，实际自由能计算还需要振动理论、统计采样或热力学积分等额外步骤。
+
+\subsection{微正则、正则与恒压系综}
+理想的 $NVE$ 动力学保持粒子数、体积和总能量；
+$NVT$ 引入热浴采样正则分布；$NpT$ 还允许体积或晶胞形状变化以施加压力。
+简单地每步把速度缩放到某个温度，通常不能保证正确的正则涨落。
+温控和压控算法有各自的平衡分布及动力学影响，应根据研究目标选择。
+
+例如 Langevin 方程引入摩擦与随机力：
+\begin{equation}
+  M_I\dot{\bm{v}}_I=\bm{F}_I-\gamma M_I\bm{v}_I+\bm{\xi}_I(t).
+\end{equation}
+在经典 Markov 热浴假设下，取随机力为 Gaussian 白噪声，令 $\langle\xi_{I\alpha}(t)\rangle=0$ 并满足
+\begin{equation}
+  \langle\xi_{I\alpha}(t)\xi_{J\beta}(t')\rangle=2\gamma M_Ik_BT\,\delta_{IJ}\delta_{\alpha\beta}\delta(t-t').
+\end{equation}
+$\gamma$ 是摩擦率，随机驱动强度与耗散通过涨落--耗散关系配套。
+即使平衡分布正确，摩擦仍会改变时间相关函数，不能随意把热浴轨迹等同于真实动力学。
+
+\subsection{时间平均不是帧数越多越独立}
+可观测量 $A$ 的平衡平均用轨迹估计为
+\begin{equation}
+  \overline{A}=\frac{1}{M}\sum_{m=1}^M A_m.
+\end{equation}
+丢弃未平衡部分后，仍须考虑相邻帧相关性。
+若归一化自相关为 $\rho_A(l)$，在充分长的平稳采样下有效独立样本数近似为
+\begin{equation}
+  M_{\mathrm{eff}}\simeq\frac{M}{1+2\sum_{l=1}^{\infty}\rho_A(l)}.
+\end{equation}
+求和在实际数据中需合理截断，可结合分块平均估计误差。
+相变、稀有跃迁和慢构象变化可能远慢于局部振动，因此一条看似平稳的短轨迹不保证充分采样。
+
+\section{周期邻居、团簇与分子体系}
+对短程势用邻居表，只记录截断半径加缓冲层内的原子对，
+在原子位移足以耗尽缓冲层前更新。
+最小镜像约定要求作用范围与晶胞几何相容；否则同一粒子的多个周期像可能同时进入作用范围。
+复杂晶胞的最近镜像也不一定由逐坐标简单取整得到。
+
+孤立团簇无平移周期，但常可放入足够大的周期盒近似。
+需要检查镜像静电、色散和边界对团簇结构的影响。
+水分子团簇涉及氢键、极化与可能的核量子效应；
+生物分子常包含键伸缩、键角、二面角、静电和非键相互作用。
+固定拓扑力场一般不能自动描述断键和成键，反应问题需要与之相容的电子或反应势模型。
+
+\section{连接第一性原理分子动力学}
+Born--Oppenheimer 分子动力学在每个核构型充分求解电子基态，再用一致的力推进原子。
+相对于经典势，主要改变的是力的来源；核动力学和采样问题仍然存在。
+如果电子自洽不充分，力不再精确来自目标势能面的梯度，可能造成能量漂移。
+因此应分别检验电子阈值、时间步和采样长度。
+Car--Parrinello 方法的虚拟电子自由度则需要额外控制其与核运动的能量交换，见第三章。

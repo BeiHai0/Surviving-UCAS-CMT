@@ -1,1 +1,575 @@
-\chapter{对称性}
+\chapter{场的正则量子化}
+\label{chap:quantization}
+% 依据用户提供的《量子场论第三章.pdf》，PDF 第 1--56 页。
+
+正则量子化把场及其共轭动量提升为算符，并用等时对易或反对易关系规定其代数。
+本章依次讨论标量场、Dirac 场和电磁场，再介绍离散对称性。
+除专门说明外，以下省略算符帽号；场和产生、湮灭算符均为算符，动量、极化矢量及平面波旋量是普通数值或矩阵。
+
+\section{Klein--Gordon 场}
+\label{sec:scalar-quantization}
+
+\subsection{实场的模式展开与对易关系}
+
+实标量场的经典结构为
+\begin{equation}
+  \mathcal L=\frac12\partial_\mu\phi\partial^\mu\phi-\frac12m^2\phi^2,
+  \qquad (\Box+m^2)\phi=0,\qquad \pi=\dot\phi.
+\end{equation}
+量子化后实场对应厄米场算符 $\phi^{\dag}=\phi$，满足
+\begin{align}
+  [\phi(t,\bm{x}),\pi(t,\bm{y})]&=\mathrm{i}\delta^{(3)}(\bm{x}-\bm{y}),\\
+  [\phi(t,\bm{x}),\phi(t,\bm{y})]&=[\pi(t,\bm{x}),\pi(t,\bm{y})]=0.
+\end{align}
+取 $E_{\bm p}=\sqrt{\bm p^2+m^2}$、$p^0=E_{\bm p}$，模式展开为
+\begin{equation}
+  \phi(x)=\int\frac{\mathrm{d}^{3}p}{\sqrt{(2\pi)^3\,2E_{\bm p}}}
+  \left[a_{\bm p}\mathrm{e}^{-\mathrm{i}p\cdot x}
+  +a_{\bm p}^{\dag}\mathrm{e}^{\mathrm{i}p\cdot x}\right].
+  \label{eq:real-mode-expansion}
+\end{equation}
+对时间求导即得 $\pi$。记 $N_{\bm p}=[(2\pi)^3\,2E_{\bm p}]^{-1/2}$，反解为
+\begin{equation}
+  a_{\bm p}=N_{\bm p}\int\mathrm{d}^{3}x\,
+  \mathrm{e}^{\mathrm{i}p\cdot x}[E_{\bm p}\phi(x)+\mathrm{i}\pi(x)].
+\end{equation}
+将此式和其共轭代入对易子，用等时关系和 Fourier 积分，可得
+\begin{equation}
+  [a_{\bm p},a_{\bm q}^{\dag}]=\delta^{(3)}(\bm p-\bm q),\qquad
+  [a_{\bm p},a_{\bm q}]=[a_{\bm p}^{\dag},a_{\bm q}^{\dag}]=0.
+\end{equation}
+因此每个动量模式都是一个频率为 $E_{\bm p}$ 的量子谐振子。
+连续标记的算符应在积分或波包意义下理解，不宜把单个动量点的算符当作普通有限维矩阵。
+
+\subsection{能量、真空与 Fock 空间}
+
+哈密顿量为
+\begin{equation}
+  H=\frac12\int\mathrm{d}^{3}x\,[\pi^2+(\nabla\phi)^2+m^2\phi^2].
+\end{equation}
+代入模式展开，空间积分产生动量 $\delta$ 函数；使用
+$E_{\bm p}^{2}=\bm p^2+m^2$，两个产生或两个湮灭算符相乘的项相消，得到
+\begin{equation}
+  H=\frac12\int\mathrm{d}^{3}p\,E_{\bm p}
+  (a_{\bm p}^{\dag}a_{\bm p}+a_{\bm p}a_{\bm p}^{\dag}).
+\end{equation}
+真空定义为 $a_{\bm p}\Ket{0}=0$。在有限周期盒中，零点能为
+$E_{\mathrm{vac}}=\tfrac12\sum_{\bm p}E_{\bm p}$，取连续极限还需要紫外正则化。
+
+正规序把产生算符放在湮灭算符左边，记为 $:\cdots:$。自由场中
+\begin{equation}
+  :H:=\int\mathrm{d}^{3}p\,E_{\bm p}a_{\bm p}^{\dag}a_{\bm p},\qquad
+  :\bm P:=\int\mathrm{d}^{3}p\,\bm p\,a_{\bm p}^{\dag}a_{\bm p}.
+\end{equation}
+这相当于减去所选自由真空的能量常数，并不处理相互作用理论的所有发散。
+粒子激发的能量为正；模式中的负频部分也不表示存在负能粒子。
+
+在盒归一化下，令离散模式满足 $[a_{\bm n},a_{\bm m}^{\dag}]=\delta_{\bm n\bm m}$，则
+\begin{equation}
+  \Ket{\{n_{\bm n}\}}=
+  \prod_{\bm n}\frac{(a_{\bm n}^{\dag})^{n_{\bm n}}}{\sqrt{n_{\bm n}!}}\Ket{0},
+  \qquad n_{\bm n}=0,1,2,\ldots.
+\end{equation}
+这些占据数态构成玻色 Fock 空间。相同模式可被任意多个粒子占据；不同产生算符对易，故交换全同粒子不改变状态。
+
+\subsection{非等时对易子与微观因果性}
+
+利用模式算符的对易关系，定义 Pauli--Jordan 函数
+\begin{equation}
+  [\phi(x),\phi(y)]=\mathrm{i}\Delta(x-y),\qquad
+  \mathrm{i}\Delta(z)=\int\frac{\mathrm{d}^{3}p}{(2\pi)^3\,2E_{\bm p}}
+  [\mathrm{e}^{-\mathrm{i}p\cdot z}-\mathrm{e}^{\mathrm{i}p\cdot z}].
+\end{equation}
+质量壳测度不变，所以 $\Delta$ 在正时正规 Lorentz 变换下不变。
+当 $z^0=0$，积分中的两项可通过 $\bm p\mapsto-\bm p$ 相互抵消。
+任意非零类空矢量都可经 Lorentz 变换变成等时矢量，因此
+\begin{equation}
+  \boxed{[\phi(x),\phi(y)]=0,\qquad (x-y)^2<0.}
+\end{equation}
+这体现了局域可观测量之间的微观因果性。类空点的真空关联仍可能非零，关联与可传递的因果影响并非同一概念。
+
+\subsection{复场与粒子、反粒子}
+
+复场包含两个实自由度，取
+\begin{equation}
+  \mathcal L=\partial_\mu\phi^{\dag}\partial^\mu\phi-m^2\phi^{\dag}\phi,
+  \qquad \pi=\dot\phi^{\dag},\quad \pi^{\dag}=\dot\phi.
+\end{equation}
+等时关系为 $[\phi,\pi]=[\phi^{\dag},\pi^{\dag}]=\mathrm{i}\delta^{(3)}$，其余独立对易子为零。
+模式展开为
+\begin{equation}
+  \phi(x)=\int\frac{\mathrm{d}^{3}p}{\sqrt{(2\pi)^3\,2E_{\bm p}}}
+  \left[a_{\bm p}\mathrm{e}^{-\mathrm{i}p\cdot x}
+  +b_{\bm p}^{\dag}\mathrm{e}^{\mathrm{i}p\cdot x}\right].
+\end{equation}
+这里 $a$ 与 $b$ 相互独立，满足
+\begin{equation}
+  [a_{\bm p},a_{\bm q}^{\dag}]
+  =[b_{\bm p},b_{\bm q}^{\dag}]=\delta^{(3)}(\bm p-\bm q),
+\end{equation}
+两类算符之间的对易子为零。采用正规序后，
+\begin{align}
+  :P^\mu:&=\int\mathrm{d}^{3}p\,p^\mu
+  (a_{\bm p}^{\dag}a_{\bm p}+b_{\bm p}^{\dag}b_{\bm p}),\\
+  :Q:&=q\int\mathrm{d}^{3}p\,
+  (a_{\bm p}^{\dag}a_{\bm p}-b_{\bm p}^{\dag}b_{\bm p}).
+\end{align}
+荷的符号对应 $\phi\mapsto\mathrm{e}^{-\mathrm{i}q\alpha}\phi$。
+$a^{\dag}$ 和 $b^{\dag}$ 分别产生电荷 $q$ 与 $-q$、质量相同的粒子和反粒子。
+复场有全局相位守恒荷；该荷是否对应电磁电荷，还取决于它怎样与电磁场耦合。
+
+\subsection{标量场的 Feynman 传播子}
+
+沿用因子约定
+\begin{equation}
+  \mathrm{i}\Delta_{\mathrm F}(x-y)
+  \coloneqq\Braket{0|\mathrm T\{\phi(x)\phi^{\dag}(y)\}|0}.
+\end{equation}
+$\mathrm T$ 把较晚的算符放在左边。对玻色场，模式展开给出
+\begin{equation}
+  \mathrm{i}\Delta_{\mathrm F}(z)
+  =\int\frac{\mathrm{d}^{3}p}{(2\pi)^3\,2E_{\bm p}}
+  \left[\theta(z^0)\mathrm{e}^{-\mathrm{i}p\cdot z}
+  +\theta(-z^0)\mathrm{e}^{\mathrm{i}p\cdot z}\right].
+\end{equation}
+对 $p^0$ 作围道积分：$z^0>0$ 时闭合下半平面，取正能极点；$z^0<0$ 时闭合上半平面，取负能极点。两者统一写为
+\begin{equation}
+  \boxed{\mathrm{i}\Delta_{\mathrm F}(z)
+  =\int\frac{\mathrm{d}^{4}p}{(2\pi)^4}
+  \frac{\mathrm{i}\,\mathrm{e}^{-\mathrm{i}p\cdot z}}
+  {p^2-m^2+\mathrm{i}\varepsilon},\qquad\varepsilon\to0^+.}
+  \label{eq:scalar-propagator}
+\end{equation}
+$+\mathrm{i}\varepsilon$ 将正能极点移到实轴下方、负能极点移到上方，规定时间序边界条件。
+按上述定义，$(\Box+m^2)\Delta_{\mathrm F}(z)=-\delta^{(4)}(z)$。
+传播子是两点函数与相应微分算符的 Green 函数，不是粒子位置的概率密度。
+
+\section{Dirac 场}
+\label{sec:dirac-field}
+
+\subsection{Dirac 方程、旋量与自旋}
+
+要求自由粒子的 Hamilton 算符对动量为一次式：
+\begin{equation}
+  h_{\mathrm D}=\bm\alpha\cdot\bm p+\beta m,\qquad
+  \mathrm{i}\partial_t\psi=(-\mathrm{i}\bm\alpha\cdot\nabla+\beta m)\psi.
+\end{equation}
+这里 $h_{\mathrm D}$ 是作用于单粒子旋量的矩阵微分算符，不是量子场的总哈密顿量。
+要求 $h_{\mathrm D}^{2}=\bm p^2+m^2$，可得
+\begin{equation}
+  \{\alpha^i,\alpha^j\}=2\delta^{ij},\qquad
+  \{\alpha^i,\beta\}=0,\qquad \beta^2=1.
+\end{equation}
+定义 $\gamma^0=\beta$、$\gamma^i=\beta\alpha^i$，则
+\begin{equation}
+  \{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu},\qquad
+  \boxed{(\mathrm{i}\gamma^\mu\partial_\mu-m)\psi=0.}
+\end{equation}
+在四维时空中，最小复矩阵表示为四维，$\psi$ 因而是四分量旋量。
+定义 $\slashed{p}=\gamma^\mu p_\mu$，也可写成 $(\mathrm{i}\slashed{\partial}-m)\psi=0$。
+
+取 Dirac 表示
+\begin{equation}
+  \gamma^0=\begin{pmatrix}I_2&0\\0&-I_2\end{pmatrix},\qquad
+  \gamma^i=\begin{pmatrix}0&\sigma^i\\-\sigma^i&0\end{pmatrix},
+\end{equation}
+其中 $I_2$ 是二阶单位矩阵，$\sigma^i$ 是 Pauli 矩阵。
+它们满足 $(\gamma^0)^{\dag}=\gamma^0$、$(\gamma^i)^{\dag}=-\gamma^i$。
+定义 Dirac 共轭 $\bar\psi=\psi^{\dag}\gamma^0$，则
+\begin{equation}
+  \mathcal L_{\mathrm D}=\bar\psi(\mathrm{i}\slashed{\partial}-m)\psi,
+  \qquad
+  \mathrm{i}(\partial_\mu\bar\psi)\gamma^\mu+m\bar\psi=0.
+\end{equation}
+后一式是共轭运动方程；$\mathcal L_{\mathrm D}$ 中的导数只作用于右侧的 $\psi$。
+变分时先把场作为一般构型，不能预先用运动方程把拉格朗日密度置零。
+
+定义
+\begin{equation}
+  \bm\Sigma=\begin{pmatrix}\bm\sigma&0\\0&\bm\sigma\end{pmatrix},\qquad
+  \bm S=\frac12\bm\Sigma,\qquad
+  \bm L=\bm x\times(-\mathrm{i}\nabla).
+\end{equation}
+利用矩阵代数可得
+\begin{equation}
+  [h_{\mathrm D},L^i]=-\mathrm{i}(\bm\alpha\times\bm p)^i,
+  \qquad [h_{\mathrm D},S^i]=\mathrm{i}(\bm\alpha\times\bm p)^i.
+\end{equation}
+因此 $\bm J=\bm L+\bm S$ 守恒，而轨道部分一般不单独守恒。
+$\bm S^2=3/4$，表明相应粒子的自旋为 $1/2$。
+
+\subsection{Lorentz 变换与双线性型}
+
+旋量的变换为
+\begin{equation}
+  \psi'(x')=S(\Lambda)\psi(x),\qquad
+  S^{-1}\gamma^\mu S=\Lambda^\mu{}_{\nu}\gamma^\nu.
+\end{equation}
+该关系保证变换后的 Dirac 方程具有相同形式。
+定义 $\sigma^{\mu\nu}=\mathrm{i}[\gamma^\mu,\gamma^\nu]/2$，则无穷小变换
+$\Lambda^\mu{}_{\nu}=\delta^\mu{}_{\nu}+\omega^\mu{}_{\nu}$ 可取
+\begin{equation}
+  S=1-\frac{\mathrm{i}}4\omega_{\mu\nu}\sigma^{\mu\nu}+O(\omega^2),
+  \qquad S^{\dag}\gamma^0S=\gamma^0.
+\end{equation}
+所以 $\bar\psi'=\bar\psi S^{-1}$，$\bar\psi\psi$ 是标量；
+$\psi^{\dag}\psi$ 则是四矢量流的时间分量，并非 Lorentz 标量。
+
+定义 $\gamma^5=\mathrm{i}\gamma^0\gamma^1\gamma^2\gamma^3$，有
+$(\gamma^5)^2=1$、$\{\gamma^5,\gamma^\mu\}=0$。
+十六个独立矩阵可分为
+\begin{equation}
+  I_4,\quad \gamma^\mu,\quad \sigma^{\mu\nu},\quad
+  \gamma^\mu\gamma^5,\quad \gamma^5,
+\end{equation}
+相应双线性型分别为标量、矢量、反对称张量、轴矢量和赝标量。
+常用恒等式为
+\begin{equation}
+  \gamma^\mu\gamma_\mu=4I_4,\qquad
+  \gamma^\rho\gamma^\mu\gamma_\rho=-2\gamma^\mu,\qquad
+  \mathrm{Tr}(\gamma^\mu\gamma^\nu)=4\eta^{\mu\nu}.
+\end{equation}
+不含 $\gamma^5$ 的奇数个 $\gamma$ 矩阵乘积的迹为零，四个矩阵的迹为
+\begin{equation}
+  \mathrm{Tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)
+  =4(\eta^{\mu\nu}\eta^{\rho\sigma}-\eta^{\mu\rho}\eta^{\nu\sigma}
+  +\eta^{\mu\sigma}\eta^{\nu\rho}).
+\end{equation}
+在第~\ref{sec:conventions} 节的 $\epsilon^{0123}=1$ 约定下，
+\begin{equation}
+  \mathrm{Tr}(\gamma^5\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)
+  =-4\mathrm{i}\epsilon^{\mu\nu\rho\sigma}.
+\end{equation}
+迹公式的符号必须连同度规和 $\gamma^5$ 的定义一起使用。
+
+\subsection{平面波、自旋求和与投影}
+
+自由方程有两类模式
+\begin{equation}
+  \psi(x)=u_s(p)\mathrm{e}^{-\mathrm{i}p\cdot x}
+  \quad\text{或}\quad v_s(p)\mathrm{e}^{\mathrm{i}p\cdot x},\qquad
+  p^0=E_{\bm p}>0,
+\end{equation}
+满足 $(\slashed p-m)u_s=0$、$(\slashed p+m)v_s=0$。
+取正交归一的二分量基 $\chi_s,\eta_s$，$s=1,2$，可选
+\begin{equation}
+  u_s(p)=\sqrt{\frac{E_{\bm p}+m}{2m}}
+  \begin{pmatrix}\chi_s\\\dfrac{\bm\sigma\cdot\bm p}{E_{\bm p}+m}\chi_s\end{pmatrix},
+  \quad
+  v_s(p)=\sqrt{\frac{E_{\bm p}+m}{2m}}
+  \begin{pmatrix}\dfrac{\bm\sigma\cdot\bm p}{E_{\bm p}+m}\eta_s\\\eta_s\end{pmatrix}.
+  \label{eq:spinors}
+\end{equation}
+这里沿用单位 Dirac 范数约定，且暂取 $m>0$：
+\begin{equation}
+  \bar u_r u_s=\delta_{rs},\qquad \bar v_r v_s=-\delta_{rs},\qquad
+  \bar u_r v_s=\bar v_r u_s=0,
+  \qquad u_r^{\dag}u_s=v_r^{\dag}v_s=\frac{E_{\bm p}}m\delta_{rs}.
+\end{equation}
+自旋求和可由式~\eqref{eq:spinors} 和二分量基的完备性直接计算：
+\begin{equation}
+  \boxed{\sum_s u_s(p)\bar u_s(p)=\frac{\slashed p+m}{2m},\qquad
+  \sum_s v_s(p)\bar v_s(p)=\frac{\slashed p-m}{2m}.}
+  \label{eq:spin-sums}
+\end{equation}
+其他教材常取 $\bar u u=2m$，对应旋量整体乘以 $\sqrt{2m}$，场展开的系数也必须同步调整。
+
+在质量壳上，$\Lambda_\pm=(m\pm\slashed p)/(2m)$ 满足
+$\Lambda_\pm^2=\Lambda_\pm$、$\Lambda_+\Lambda_-=0$、$\Lambda_++\Lambda_-=1$。
+它们投影到 $\slashed p$ 的两个特征子空间；固定三动量的 Hamilton 正负能投影则为
+$(1\pm h_{\mathrm D}/E_{\bm p})/2$，两者应予区分。
+
+对给定粒子极化，取四维自旋矢量 $s^\mu$ 满足 $s^2=-1$、$p\cdot s=0$，静止系中为 $(0,\bm n)$、$\bm n^2=1$。
+有 $(\gamma^5\slashed s)^2=1$，故
+\begin{equation}
+  P_s=\frac{1+\gamma^5\slashed s}{2}
+\end{equation}
+是自旋投影算符。若 $u(p,s)$ 的自旋沿 $s^\mu$，则
+$u(p,s)\bar u(p,s)=\Lambda_+P_s$。
+反粒子旋量的标签还需与所选 $\eta_s$ 的约定配合。
+
+负频解曾用填满负能态的 Dirac 海解释。现代场论保留两类模式，把其中的系数解释为粒子湮灭与反粒子产生算符，不需要把真实真空视为一个字面上的无限粒子海。
+
+\subsection{反对易量子化与守恒荷}
+
+Dirac 场的共轭动量为 $\pi_\psi=\mathrm{i}\psi^{\dag}$。
+采用等时反对易关系
+\begin{equation}
+  \{\psi_\alpha(t,\bm x),\psi_\beta^{\dag}(t,\bm y)\}
+  =\delta_{\alpha\beta}\delta^{(3)}(\bm x-\bm y),\qquad
+  \{\psi_\alpha,\psi_\beta\}=0.
+\end{equation}
+$\alpha,\beta$ 是旋量分量指标。与式~\eqref{eq:spinors} 配套的展开为
+\begin{equation}
+  \psi(x)=\int\mathrm{d}^{3}p\sqrt{\frac{m}{(2\pi)^3E_{\bm p}}}
+  \sum_s\left[c_s(\bm p)u_s(p)\mathrm{e}^{-\mathrm{i}p\cdot x}
+  +d_s^{\dag}(\bm p)v_s(p)\mathrm{e}^{\mathrm{i}p\cdot x}\right].
+\end{equation}
+相应模式代数为
+\begin{equation}
+  \{c_r(\bm p),c_s^{\dag}(\bm q)\}
+  =\{d_r(\bm p),d_s^{\dag}(\bm q)\}
+  =\delta_{rs}\delta^{(3)}(\bm p-\bm q),
+\end{equation}
+其余反对易子为零。
+场的 Hamilton 算符为 $H=\int\mathrm{d}^{3}x\,\psi^{\dag}h_{\mathrm D}\psi$。
+模式展开给出粒子项 $c^{\dag}c$ 和反粒子项 $-dd^{\dag}$；
+利用 $dd^{\dag}=\delta^{(3)}(0)-d^{\dag}d$ 并正规排序，得到
+\begin{equation}
+  :P^\mu:=\sum_s\int\mathrm{d}^{3}p\,p^\mu
+  [c_s^{\dag}(\bm p)c_s(\bm p)+d_s^{\dag}(\bm p)d_s(\bm p)].
+\end{equation}
+激发能量因而非负。反对易代数还使每个离散模式的产生算符平方为零，给出 Pauli 不相容原理。
+这些结果是本模型中费米统计的直接表现；一般的自旋--统计定理需要更完整的相对论量子场论假设。
+
+对 $\psi\mapsto\mathrm{e}^{-\mathrm{i}q\alpha}\psi$，守恒流及正规序荷为
+\begin{equation}
+  j^\mu=q\bar\psi\gamma^\mu\psi,\qquad
+  :Q:=q\sum_s\int\mathrm{d}^{3}p\,
+  [c_s^{\dag}(\bm p)c_s(\bm p)-d_s^{\dag}(\bm p)d_s(\bm p)].
+\end{equation}
+$c^{\dag}$ 与 $d^{\dag}$ 分别产生带荷 $q$ 与 $-q$ 的粒子。
+
+\subsection{费米传播子与外尔旋量}
+
+定义
+\begin{equation}
+  \mathrm{i}S_{\mathrm F,\alpha\beta}(x-y)
+  =\Braket{0|\mathrm T\{\psi_\alpha(x)\bar\psi_\beta(y)\}|0}.
+\end{equation}
+费米算符交换一次带来负号，故
+\begin{equation}
+  \mathrm T\{\psi_\alpha(x)\bar\psi_\beta(y)\}
+  =\theta(x^0-y^0)\psi_\alpha(x)\bar\psi_\beta(y)
+  -\theta(y^0-x^0)\bar\psi_\beta(y)\psi_\alpha(x).
+\end{equation}
+代入模式展开和自旋求和，可将它写为
+\begin{equation}
+  \mathrm{i}S_{\mathrm F}(z)
+  =(\mathrm{i}\slashed\partial+m)\,\mathrm{i}\Delta_{\mathrm F}(z)
+  =\int\frac{\mathrm{d}^{4}p}{(2\pi)^4}
+  \frac{\mathrm{i}(\slashed p+m)}{p^2-m^2+\mathrm{i}\varepsilon}
+  \mathrm{e}^{-\mathrm{i}p\cdot z}.
+\end{equation}
+因此 $(\mathrm{i}\slashed\partial-m)S_{\mathrm F}(z)=\delta^{(4)}(z)$。
+
+引入手征投影
+\begin{equation}
+  P_{\mathrm L}=\frac{1-\gamma^5}{2},\qquad
+  P_{\mathrm R}=\frac{1+\gamma^5}{2},\qquad
+  \psi_{\mathrm L,\mathrm R}=P_{\mathrm L,\mathrm R}\psi.
+\end{equation}
+它们满足 $P_{\mathrm L}P_{\mathrm R}=0$、$P_{\mathrm L}+P_{\mathrm R}=1$。
+由 $\{\gamma^5,\gamma^\mu\}=0$，Dirac 方程可分为
+\begin{equation}
+  \mathrm{i}\slashed\partial\psi_{\mathrm L}=m\psi_{\mathrm R},\qquad
+  \mathrm{i}\slashed\partial\psi_{\mathrm R}=m\psi_{\mathrm L}.
+\end{equation}
+$m=0$ 时两种手征独立。在 $\gamma^5=\mathrm{diag}(-I_2,I_2)$ 的手征表示中写
+$\psi=(\chi_{\mathrm L},\chi_{\mathrm R})^{\mathsf T}$，有
+\begin{equation}
+  (\partial_t-\bm\sigma\cdot\nabla)\chi_{\mathrm L}=0,\qquad
+  (\partial_t+\bm\sigma\cdot\nabla)\chi_{\mathrm R}=0.
+\end{equation}
+对于 $\mathrm{e}^{-\mathrm{i}p\cdot x}$ 的正频粒子模式，分别对应螺旋度 $-1/2$ 和 $+1/2$。
+有质量时手征分量相互耦合，不能一般地把手征与螺旋度等同。
+
+\section{电磁场及其量子化}
+\label{sec:photon-field}
+
+\subsection{Maxwell 方程与规范自由度}
+
+定义 $A^\mu=(A^0,\bm A)$、$J^\mu=(\rho,\bm J)$，并取
+\begin{equation}
+  \bm E=-\nabla A^0-\partial_t\bm A,\qquad
+  \bm B=\nabla\times\bm A,\qquad
+  F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu.
+\end{equation}
+在本讲义的度规下，$F^{0i}=-E^i$、$F^{ij}=-\epsilon^{ijk}B^k$，
+这里三维分量用欧氏指标表示，$\epsilon^{123}=1$。
+拉格朗日密度
+\begin{equation}
+  \mathcal L=-\frac14F_{\mu\nu}F^{\mu\nu}-J^\mu A_\mu
+\end{equation}
+对 $A_\nu$ 的变分为
+\begin{equation}
+  \delta\mathcal L=(\partial_\mu F^{\mu\nu}-J^\nu)\delta A_\nu
+  -\partial_\mu(F^{\mu\nu}\delta A_\nu).
+\end{equation}
+故场方程为 $\partial_\mu F^{\mu\nu}=J^\nu$。
+另一对 Maxwell 方程来自定义恒等式
+\begin{equation}
+  \partial_\lambda F_{\mu\nu}+\partial_\mu F_{\nu\lambda}
+  +\partial_\nu F_{\lambda\mu}=0.
+\end{equation}
+也可定义对偶张量 $\widetilde F^{\mu\nu}=\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}/2$，将它写为 $\partial_\mu\widetilde F^{\mu\nu}=0$。
+对场方程取散度则要求 $\partial_\mu J^\mu=0$。
+
+规范变换
+\begin{equation}
+  A_\mu\mapsto A_\mu+\partial_\mu\alpha(x)
+\end{equation}
+保持 $F_{\mu\nu}$ 不变。Lorenz 规范为 $\partial_\mu A^\mu=0$，此时
+$\Box A^\mu=J^\mu$，剩余规范函数满足 $\Box\alpha=0$。
+Coulomb 规范为 $\nabla\cdot\bm A=0$；无源、适当边界条件下还可取 $A^0=0$，只保留两个横向模式。
+
+\subsection{协变量子化与物理态条件}
+
+原 Maxwell 密度没有 $\dot A_0$，所以
+$\pi_A^\nu=\partial\mathcal L/\partial\dot A_\nu=-F^{0\nu}$ 给出
+$\pi_A^0=0$。这是约束，不能把四势四个分量都当作独立的无约束正则变量。
+
+为进行协变量子化，在无源理论中加入规范固定项
+\begin{equation}
+  \mathcal L_\xi=-\frac14F_{\mu\nu}F^{\mu\nu}
+  -\frac{1}{2\xi}(\partial_\mu A^\mu)^2.
+\end{equation}
+取 Feynman 规范 $\xi=1$，分部积分后可等价使用
+$\mathcal L=-\tfrac12\partial_\mu A_\nu\partial^\mu A^\nu$，两者相差全散度。
+相应 $\pi_A^\nu=-\dot A^\nu$，以 $A_\mu$ 为配置变量取
+\begin{equation}
+  [A_\mu(t,\bm x),\pi_A^\nu(t,\bm y)]
+  =\mathrm{i}\delta_\mu{}^\nu\delta^{(3)}(\bm x-\bm y).
+\end{equation}
+
+令 $k^0=\omega_{\bm k}=|\bm k|$，取四个实极化矢量
+\begin{equation}
+  \epsilon_{(0)}^\mu=(1,\bm0),\quad
+  \epsilon_{(1,2)}^\mu=(0,\bm e_{1,2}),\quad
+  \epsilon_{(3)}^\mu=(0,\widehat{\bm k}),
+\end{equation}
+其中 $\bm e_1,\bm e_2,\widehat{\bm k}$ 构成正交单位基。
+记极化空间符号矩阵 $s_{\lambda\rho}=\mathrm{diag}(1,-1,-1,-1)$，则
+\begin{equation}
+  \epsilon_{(\lambda)}\cdot\epsilon_{(\rho)}=s_{\lambda\rho},\qquad
+  \sum_{\lambda=0}^{3}s_{\lambda\lambda}
+  \epsilon_{(\lambda)}^\mu\epsilon_{(\lambda)}^\nu=\eta^{\mu\nu}.
+\end{equation}
+极化标签不是时空指标，此处显式求和。场展开为
+\begin{equation}
+  A^\mu(x)=\int\frac{\mathrm{d}^{3}k}{\sqrt{(2\pi)^3\,2\omega_{\bm k}}}
+  \sum_{\lambda=0}^{3}\epsilon_{(\lambda)}^\mu
+  [a_\lambda(\bm k)\mathrm{e}^{-\mathrm{i}k\cdot x}
+  +a_\lambda^{\dag}(\bm k)\mathrm{e}^{\mathrm{i}k\cdot x}].
+\end{equation}
+正则关系要求
+\begin{equation}
+  [a_\lambda(\bm k),a_\rho^{\dag}(\bm q)]
+  =-s_{\lambda\rho}\delta^{(3)}(\bm k-\bm q).
+\end{equation}
+类时模式的负号使辅助态空间的内积不正定，因此不能把四种极化全部解释为物理光子。
+
+Lorenz 条件不能作为整个辅助空间上的强算符恒等式施加。
+Gupta--Bleuler 方法要求物理态满足
+\begin{equation}
+  (\partial_\mu A^\mu)^{(+)}\Ket{\mathrm{phys}}=0,
+  \qquad
+  [a_0(\bm k)-a_3(\bm k)]\Ket{\mathrm{phys}}=0,
+\end{equation}
+其中 $(+)$ 表示正频部分。
+这比只要求某一个态中的 $\Braket{\mathrm{phys}|\partial_\mu A^\mu|\mathrm{phys}}=0$ 更强。
+进一步除去零范数的规范态后，物理态空间只剩两种横向极化。其能量为
+\begin{equation}
+  H_{\mathrm{phys}}=\sum_{\lambda=1}^{2}\int\mathrm{d}^{3}k\,
+  \omega_{\bm k}a_\lambda^{\dag}(\bm k)a_\lambda(\bm k).
+\end{equation}
+无质量光子的物理螺旋度为 $\pm1$，不含独立的纵向极化。
+
+\subsection{光子传播子与 Proca 场}
+
+在 Feynman 规范中，极化求和将标量传播子的分子替换为 $-\eta_{\mu\nu}$，得到
+\begin{equation}
+  \mathrm{i}D_{\mathrm F,\mu\nu}(z)
+  =\Braket{0|\mathrm T\{A_\mu(x)A_\nu(y)\}|0}
+  =\int\frac{\mathrm{d}^{4}k}{(2\pi)^4}
+  \frac{-\mathrm{i}\eta_{\mu\nu}}{k^2+\mathrm{i}\varepsilon}
+  \mathrm{e}^{-\mathrm{i}k\cdot z},\quad z=x-y.
+\end{equation}
+传播子依赖规范选择；物理可观测结果应与规范无关。
+
+作为有质量矢量场的对照，实 Proca 场取
+\begin{equation}
+  \mathcal L_{\mathrm P}=-\frac14F_{\mu\nu}F^{\mu\nu}
+  +\frac12m^2A_\mu A^\mu,\qquad m>0.
+\end{equation}
+场方程及其散度给出
+\begin{equation}
+  \partial_\mu F^{\mu\nu}+m^2A^\nu=0,
+  \qquad m^2\partial_\nu A^\nu=0,
+  \qquad (\Box+m^2)A^\nu=0.
+\end{equation}
+这里 $\partial_\mu A^\mu=0$ 是运动方程的推论，不是任意选择的规范。
+有质量自旋一粒子有三个物理极化；无质量光子只有两个，两者的自由度计数不同。
+复 Proca 场可写成
+$\mathcal L=-F_{\mu\nu}^{*}F^{\mu\nu}/2+m^2A_\mu^*A^\mu$，描述带守恒荷的矢量场。
+
+\section{C、P、T 与 CPT}
+
+离散对称性没有连续无穷小参数，不直接产生前章形式的 Noether 流，但可限制相互作用并给出选择定则。
+下面区分作用于态空间的算符 $\mathsf C,\mathsf P,\mathsf T$，与作用于旋量分量的有限维矩阵。
+
+\subsection{宇称与电荷共轭}
+
+宇称反转空间方向，$x_P=(t,-\bm x)$。
+在通常的相位约定下，实标量场和 Dirac 场分别可取
+\begin{equation}
+  \mathsf P\phi(t,\bm x)\mathsf P^{-1}
+  =\eta_P\phi(t,-\bm x),\qquad
+  \mathsf P\psi(t,\bm x)\mathsf P^{-1}
+  =\eta_\psi\gamma^0\psi(t,-\bm x).
+\end{equation}
+对实标量场，$\eta_P=+1$ 或 $-1$ 分别定义标量和赝标量。
+$\gamma^0\gamma^i\gamma^0=-\gamma^i$，保证自由 Dirac 方程的空间导数项在宇称下正确变换。
+
+电荷共轭交换粒子与反粒子。复标量场可取
+\begin{equation}
+  \mathsf C\phi(x)\mathsf C^{-1}=\phi^{\dag}(x),\qquad
+  \mathsf C A_\mu(x)\mathsf C^{-1}=-A_\mu(x).
+\end{equation}
+对 Dirac 场，定义
+\begin{equation}
+  \psi^c=C\bar\psi^{\mathsf T},\qquad
+  C^{-1}\gamma^\mu C=-(\gamma^\mu)^{\mathsf T},\qquad
+  C=\mathrm{i}\gamma^2\gamma^0
+\end{equation}
+作为 Dirac 表示下的一种选择。相位可另行选取。
+若 $(\mathrm{i}\slashed\partial-q\slashed A-m)\psi=0$，则
+$(\mathrm{i}\slashed\partial+q\slashed A-m)\psi^c=0$，说明荷反号。
+量子场流 $j^\mu=q\bar\psi\gamma^\mu\psi$ 在电荷共轭下为奇，
+而 $j^\mu A_\mu$ 因两者同时反号而保持不变。
+
+\subsection{时间反演的反幺正性}
+
+时间反演反转运动方向，动量和角动量变号。
+它必须是反幺正的：若 $q\mapsto q$、$p\mapsto-p$，则
+$[q,-p]=-\mathrm{i}$，与原关系相容要求同时有
+\begin{equation}
+  \mathsf T\,\mathrm{i}\,\mathsf T^{-1}=-\mathrm{i}.
+\end{equation}
+在 Dirac 表示中，对普通旋量波函数可取
+\begin{equation}
+  \psi_T(t,\bm x)=B_T\psi^*(-t,\bm x),\qquad
+  B_T=\mathrm{i}\gamma^1\gamma^3.
+\end{equation}
+矩阵 $B_T$ 与复共轭共同组成反幺正变换，不能只保留时间坐标的反号。
+在场算符语言中，则由反幺正的 $\mathsf T$ 实现相应变换；二者的写法不应混用。
+
+电磁量在三种变换下的符号为下表，坐标自变量也需分别变到对应点：
+\begin{center}
+\begin{tabular}{c|ccc}
+  & $\mathsf C$ & $\mathsf P$ & $\mathsf T$\\\hline
+  $\rho$ & $-$ & $+$ & $+$\\
+  $\bm J$ & $-$ & $-$ & $-$\\
+  $\bm E$ & $-$ & $-$ & $+$\\
+  $\bm B$ & $-$ & $+$ & $-$
+\end{tabular}
+\end{center}
+例如 $\bm B$ 是轴矢量，所以宇称下不变；电流在时间反演下反向，磁场也随之反向。
+
+\subsection{CPT 定理的内容}
+
+在通常的局域、Lorentz 协变、幺正的相对论量子场论框架中，配合正能谱、合适的真空和自旋--统计结构，理论具有 CPT 联合对称性。
+它不是分别假设 C、P、T 都守恒，也不能仅从自由场方程推出一般结论。
+
+CPT 将粒子与反粒子联系起来，给出它们质量相同、总寿命相同，以及电荷等相应加性量子数反号的约束。
+完整证明超出本章范围；此处只陈述结论，不把它当作已有推导。

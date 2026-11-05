@@ -2,7 +2,7 @@
 \documentclass[11pt,a4paper]{ctexart}
 
 \usepackage[left=2.4cm,right=2.4cm,top=2.1cm,bottom=2.1cm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,braket}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
 \usepackage{xcolor}
 \usepackage[inline]{enumitem}
 \usepackage{fancyhdr}
@@ -103,7 +103,31 @@ $\hat\rho_{\mathrm{R}}(2)$ 皆为混合态密度算符。
 \end{problem}
 
 \begin{answer}
-\answerspace{13cm}
+  由施密特基的正交归一性，有
+  \begin{equation}
+    \hat{\rho}_{\mathrm{R}}^2(1)
+    =\sum_{i=1}^{N} \rho_i^2 \Ket{\tilde{u}_i(1) } \Bra{\tilde{u}_i(1) },\quad
+    \hat{\rho}_{\mathrm{R}}^2(2)
+    =\sum_{i=1}^{N} \rho_i^2 \Ket{\tilde{v}_i(2) } \Bra{\tilde{v}_i(2) },
+  \end{equation}
+  求迹：
+  \begin{equation}
+    \mathrm{Tr} \hat{\rho}_{\mathrm{R}}^2(1)
+    =\sum_{i=1}^{N} \rho_i^2
+    =\mathrm{Tr} \hat{\rho}_{\mathrm{R}}^2(2).
+  \end{equation}
+  由于
+  \begin{equation}
+    0<\rho_i \leqslant 1,\quad\sum_i \rho_i = 1,\quad N\geqslant 2,
+  \end{equation}
+  于是
+  \begin{equation}
+    \mathrm{Tr} \hat{\rho}_{\mathrm{R}}^2(1)
+    =\mathrm{Tr} \hat{\rho}_{\mathrm{R}}^2(2)
+    =\sum_{i=1}^{N} \rho_i^2
+    <1,
+  \end{equation}
+  因此二者都是混合态密度算符。
 \end{answer}
 \clearpage
 
@@ -124,7 +148,59 @@ $\hat\rho_{\mathrm{R}}(2)$ 皆为混合态密度算符。
 \end{problem}
 
 \begin{answer}
-\answerspace{15cm}
+  \begin{enumerate}[label=(\arabic*)]
+    \item \begin{itemize}
+      \item $\mathrm{Tr}(\rho_1^2)=1/2\ne  1 $，所以 $\rho_1 $ 描述混合态；
+      \item $\mathrm{Tr}(\rho_2^2)=1 $，所以 $\rho_2 $ 描述纯态；
+      \item $\mathrm{Tr}(\rho_3^2)=1 $，所以 $\rho_3 $ 描述纯态；
+      \item $\mathrm{Tr}(\rho_4^2)=7/9<1 $，所以 $\rho_4 $ 描述混合态；
+    \end{itemize}
+    \item 
+    \begin{equation}
+      \Braket{A }_1
+      =\mathrm{Tr}(\rho_1 A )
+      =0,
+    \end{equation}
+    \begin{equation}
+      \begin{aligned}
+        \Braket{A }_2
+        =\mathrm{Tr}(\rho_2 A)
+        =1,
+      \end{aligned}
+    \end{equation}
+    \begin{equation}
+      \Braket{A }_3
+      =\mathrm{Tr}(\rho_3 A)
+      =1,
+    \end{equation}
+    \begin{equation}
+      \Braket{A }_4
+      =\mathrm{Tr}(\rho_4 A)
+      =1 .
+    \end{equation}
+    \item 
+    $\rho_1 $ 已经对角化
+      \begin{equation}
+        S(\rho_1)
+        =-\left(\frac{1 }{2 } \log_{2}\left(\frac{1 }{2 }  \right) + \frac{1 }{2 } \log_{2}\left(\frac{1 }{2 }  \right) \right)
+        =1,
+      \end{equation}
+    $\rho_2,\rho_3 $ 描述纯态，因此 $S(\rho_2)=S(\rho_3)=0 $;
+    对 $\rho_4$，考虑本征方程 
+    \begin{equation}
+      \mathrm{det}(\rho_4-\lambda I)=0,\quad
+      \left(\frac{2 }{3 } -\lambda \right)\left(\frac{1 }{3 } -\lambda \right)-\frac{1 }{9 }
+      =0, 
+    \end{equation}
+    可得两个本征值为
+    \begin{equation}
+      \lambda_\pm = \frac{3\pm \sqrt{5} }{6 }, 
+    \end{equation}
+    \begin{equation}
+      S(\rho_4)
+      =-\frac{3+ \sqrt{5} }{6 }\log_2 \frac{3+ \sqrt{5} }{6 } - \frac{3- \sqrt{5} }{6 }\log_2 \frac{3- \sqrt{5} }{6 }.
+    \end{equation}
+  \end{enumerate}
 \end{answer}
 \clearpage
 
@@ -146,7 +222,181 @@ $\hat\rho_{\mathrm{R}}(2)$ 皆为混合态密度算符。
 \end{problem}
 
 \begin{answer}
-\answerspace{15cm}
+  在两个子空间中都约定 $\Ket{\uparrow }\mapsto \left(1,0 \right)^\top,\Ket{\downarrow }\mapsto\left(0,1 \right)^\top $，则有
+  \begin{equation}
+    \Ket{\psi(1,2) }\mapsto
+    \frac{1 }{2\sqrt{2} }
+    \begin{pmatrix}
+      1 \\
+      \sqrt{3} \\
+      \sqrt{3} \\
+      1
+    \end{pmatrix},\qquad
+    C
+    =\frac{1 }{2\sqrt{2} }
+    \begin{pmatrix}
+      1 &\sqrt{3} \\
+      \sqrt{3} &1
+    \end{pmatrix},
+  \end{equation}
+  \begin{equation}
+    \hat{\rho}(1,2)
+    =\Ket{\psi(1,2) }\Bra{\psi(1,2) } \mapsto \rho(1,2)
+    =\begin{pmatrix}
+      R_{11} &R_{12} \\
+      R_{21} &R_{22}
+    \end{pmatrix}
+    =\frac{1 }{8 }
+    \begin{pmatrix}
+      1 &\sqrt{3} &\sqrt{3} &1 \\
+      \sqrt{3} &3 &3 &\sqrt{3} \\
+      \sqrt{3} &3 &3 &\sqrt{3} \\
+      1 &\sqrt{3} &\sqrt{3} &1
+    \end{pmatrix}.
+  \end{equation}
+  两个子系统的约化密度矩阵分别为
+  \begin{equation}
+    \rho(1)
+    =\begin{pmatrix}
+      \mathrm{Tr}(R_{11}) &\mathrm{Tr}(R_{12}) \\
+      \mathrm{Tr}(R_{21}) &\mathrm{Tr}(R_{22})
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+      1/2 &\sqrt{3}/4 \\
+      \sqrt{3}/4 &1/2 
+    \end{pmatrix},
+  \end{equation}
+  \begin{equation}
+    \rho(2)
+    =\sum_{i=1}^{2} R_{ii}
+    =\begin{pmatrix}
+      1/2 &\sqrt{3}/4 \\
+      \sqrt{3}/4 &1/2
+    \end{pmatrix}.
+  \end{equation}
+  为了进行施密特分解，解 $\rho(1) $ 的本征方程
+  \begin{equation}
+    \mathrm{det}(\rho(1)-\lambda I) = 0,
+  \end{equation}
+  可得两个本征值以及相应归一化本征向量的一种取法为
+  \begin{equation}
+    \lambda_{1,2} = \frac{2\pm \sqrt{3} }{4 }, \quad
+    U_{,1}
+    =\begin{pmatrix}
+      1/\sqrt{2} \\
+      1/\sqrt{2}
+    \end{pmatrix},\quad
+    U_{,2}
+    =\begin{pmatrix}
+      1/\sqrt{2} \\
+      -1/\sqrt{2}
+    \end{pmatrix},\quad
+    U
+    =\begin{pmatrix}
+      1/\sqrt{2} &1/\sqrt{2} \\
+      1/\sqrt{2} &-1/\sqrt{2}
+    \end{pmatrix}.
+  \end{equation}
+  其中 $U $ 是 $\rho(1) $ 本征向量组成的矩阵，$U_{,1} $ 代表 $U $ 的第一列。由于
+  \begin{equation}
+    \begin{aligned}
+      \Ket{\tilde{v}_j(2) }
+      &=\frac{1 }{\sqrt{\lambda_j} } \sum_{ik} U_{ij}^* C_{ik} \Ket{v_k(2) }
+      =\frac{1 }{\sqrt{\lambda_j} } \sum_{ik} U^\dag_{ji} C_{ik} \Ket{v_k(2) }
+      =\sum_{\alpha ik} \delta_{j\alpha} \frac{1 }{\sqrt{\lambda_\alpha} } U^\dag_{\alpha i} C_{ik} \Ket{v_k(2) } \\
+      &=\sum_{\alpha ik} \mathrm{diag}\left(\frac{1 }{\sqrt{\lambda} }  \right)_{j\alpha} U^\dag_{\alpha i} C_{ik} \Ket{v_k(2) }
+      =\sum_k \left[\mathrm{diag}\left(\frac{1 }{\sqrt{\lambda} }  \right) U^\dag C \right]_{jk} \Ket{v_k(2) }  \\
+      &\equiv \sum_{k} V_{jk} \Ket{v_k(2) }
+    \end{aligned}
+  \end{equation}
+  于是
+  \begin{equation}
+    V
+    =\mathrm{diag}\left(\frac{1 }{\sqrt{\lambda} }  \right) U^\dag C
+    =\begin{pmatrix}
+      \sqrt{2}/2 &\sqrt{2}/2 \\
+      -\sqrt{2}/2 &\sqrt{2}/2
+    \end{pmatrix}.
+  \end{equation}
+  定义
+  \begin{equation}
+    \left[\Ket{u(1) } \right]
+    =\begin{pmatrix}
+      \Ket{u_1(1) } \\
+      \Ket{u_2(1) }
+    \end{pmatrix}
+    =\begin{pmatrix}
+      \Ket{\uparrow }_1 \\
+      \Ket{\downarrow }_1
+    \end{pmatrix},\quad
+    \left[\Ket{v(2) } \right]
+    =\begin{pmatrix}
+      \Ket{v_1(2) } \\
+      \Ket{v_2(2) }
+    \end{pmatrix}
+    =\begin{pmatrix}
+      \Ket{\uparrow }_2 \\
+      \Ket{\downarrow }_2
+    \end{pmatrix},    
+  \end{equation}
+  \begin{equation}
+    \left[\Ket{\tilde{u}(1) } \right]
+    =\begin{pmatrix}
+      \Ket{\tilde{u}_1(1) } \\
+      \Ket{\tilde{u}_2(1) }
+    \end{pmatrix},\quad
+    \left[\Ket{\tilde{v}(2) } \right]
+    =\begin{pmatrix}
+      \Ket{\tilde{v}_1(2) } \\
+      \Ket{\tilde{v}_2(2) }
+    \end{pmatrix},    
+  \end{equation}
+  则有
+  \begin{equation}
+    \begin{aligned}
+      \left[\Ket{\tilde{u}(1) } \right]
+      =U^\top \left[\Ket{u(1) } \right],\quad
+    \begin{pmatrix}
+      \Ket{\tilde{u}_1(1) } \\
+      \Ket{\tilde{u}_2(1) }
+    \end{pmatrix}
+    =\begin{pmatrix}
+      1/\sqrt{2} &1/\sqrt{2} \\
+      1/\sqrt{2} &-1/\sqrt{2}
+    \end{pmatrix}
+    \begin{pmatrix}
+      \Ket{\uparrow }_1 \\
+      \Ket{\downarrow }_1
+    \end{pmatrix},
+    \end{aligned}
+  \end{equation}
+
+  \begin{equation}
+    \left[\Ket{\tilde{v}(2) } \right]
+    =V\left[\Ket{v(2) } \right],\quad
+    \begin{pmatrix}
+      \Ket{\tilde{v}_1(2) } \\
+      \Ket{\tilde{v}_2(2) }
+    \end{pmatrix}
+    =\begin{pmatrix}
+      1/\sqrt{2} &1/\sqrt{2} \\
+      -1/\sqrt{2} &1/\sqrt{2}
+    \end{pmatrix}
+    \begin{pmatrix}
+      \Ket{\uparrow }_2 \\
+      \Ket{\downarrow }_2
+    \end{pmatrix}
+  \end{equation}
+  于是施密特分解为：
+  \begin{equation}
+    \begin{aligned}
+      \Ket{\psi(1,2) }
+    &=\sum_{j=1}^{2} \sqrt{\lambda_j} \Ket{\tilde{u}_j(1) } \otimes \Ket{\tilde{v}_j(2) } \\
+    &=\frac{\sqrt{3}+1 }{2\sqrt{2} }\left(\frac{1 }{\sqrt{2} }\Ket{\uparrow }_1 + \frac{1 }{\sqrt{2} }\Ket{\downarrow }_1  \right) \otimes \left(\frac{1 }{\sqrt{2} } \Ket{\uparrow }_2 + \frac{1 }{\sqrt{2} } \Ket{\downarrow }_2   \right) \\
+    &+\frac{\sqrt{3}-1 }{2\sqrt{2} }\left(\frac{1 }{\sqrt{2} }\Ket{\uparrow }_1 - \frac{1 }{\sqrt{2} }\Ket{\downarrow }_1   \right) \otimes \left(-\frac{1 }{\sqrt{2} } \Ket{\uparrow }_2 + \frac{1 }{\sqrt{2} } \Ket{\downarrow }_2   \right).
+    \end{aligned}
+  \end{equation}
 \end{answer}
 \clearpage
 
@@ -174,7 +424,34 @@ $\hat\rho_{\mathrm{R}}(2)$ 皆为混合态密度算符。
 \end{problem}
 
 \begin{answer}
-\answerspace{13cm}
+  把密度矩阵分块：
+  \begin{equation}
+    \rho(1,2)
+    =\begin{pmatrix}
+      R_{11} &R_{12} \\
+      R_{21} &R_{22}
+    \end{pmatrix},
+  \end{equation}
+  则约化密度矩阵分别为
+  \begin{equation}
+    \rho_1
+    =\begin{pmatrix}
+      \mathrm{Tr}(R_{11}) &\mathrm{Tr}(R_{12}) \\
+      \mathrm{Tr}(R_{21}) &\mathrm{Tr}(R_{22})
+    \end{pmatrix}
+    =\begin{pmatrix}
+      3/4 &1/4 \\
+      1/4 &1/4
+    \end{pmatrix},
+  \end{equation}
+  \begin{equation}
+    \rho_2
+    =\sum_{i} R_{ii}
+    =\begin{pmatrix}
+      1/2 &\sqrt{2}/4 \\
+      \sqrt{2}/4 &1/2
+    \end{pmatrix}.
+  \end{equation}
 \end{answer}
 \clearpage
 
@@ -195,7 +472,121 @@ $\hat\rho_{\mathrm{R}}(2)$ 皆为混合态密度算符。
 \end{problem}
 
 \begin{answer}
-\answerspace{15cm}
+  \begin{enumerate}
+    \item 哈密顿量为
+    \begin{equation}
+      \hat{H}(\bm{B}(t))
+      =\frac{e }{m } \bm{B}(t)\cdot\hat{\bm{S}}
+      =\frac{e \hbar}{2 m} \bm{B}(t)\cdot\hat{\bm{\sigma}}, 
+    \end{equation}
+    \begin{equation}
+      \nabla_{\bm{B}} \hat{H}(\bm{B}(t))
+      =\frac{e \hbar }{2m } \hat{\bm{\sigma}}.
+    \end{equation}
+    \item 磁场为
+    \begin{equation}
+      \bm{B}(t)
+      =B_0(\sin\alpha\cos\omega t \bm{e}_x + \sin\alpha\sin\omega t \bm{e}_y + \cos\alpha\bm{e}_z),
+    \end{equation}
+    $\hat{\sigma}_z $ 表象中，哈密顿量矩阵为
+    \begin{equation}
+      \begin{aligned}
+        H(\bm{B}(t))
+      &=\frac{e \hbar }{2m } \bm{B}(t)\cdot\bm{\sigma}
+      =\frac{e \hbar B_0}{2m }
+      \begin{pmatrix}
+        \cos\alpha &\sin\alpha\cos\omega t - \mathrm{i}\sin\alpha\sin\omega t \\
+        \sin\alpha\cos\omega t + \mathrm{i}\sin\alpha\sin\omega t &-\cos\alpha
+      \end{pmatrix} \\
+      &=\frac{\hbar\omega_0 }{2 }
+      \begin{pmatrix}
+        \cos\alpha &\mathrm{e}^{-\mathrm{i}\omega t}\sin\alpha \\
+        \mathrm{e}^{\mathrm{i}\omega t}\sin\alpha &-\cos\alpha
+      \end{pmatrix},\quad
+      \omega_0\equiv \frac{e B_0 }{m }.
+      \end{aligned}
+    \end{equation}
+    哈密顿矩阵的瞬时本征方程：
+    \begin{equation}
+      H(\bm{B}(t)) \chi(t)
+      =E(t) \chi(t),
+    \end{equation}
+    其本征解为
+    \begin{equation}
+      E_\pm(t)
+      =\pm\frac{\hbar\omega_0 }{2 },\quad
+      \chi_+(t)
+      =\begin{pmatrix}
+        \cos(\alpha/2) \\
+        \mathrm{e}^{\mathrm{i}\omega t}\sin(\alpha/2)
+      \end{pmatrix},\quad
+      \chi_-(t)
+      =\begin{pmatrix}
+        \mathrm{e}^{-\mathrm{i}\omega t}\sin(\alpha/2) \\
+        -\cos(\alpha/2)
+      \end{pmatrix}.
+    \end{equation}
+    考虑
+    \begin{equation}
+      \nabla_{\bm{B}}
+      =\bm{e}_{\bm{B}} \frac{\partial }{\partial B } + \bm{e}_\theta \frac{1 }{B } \frac{\partial }{\partial \theta } + \bm{e}_\phi \frac{1 }{B\sin\theta } \frac{\partial }{\partial \phi },\quad
+      B=B_0,\theta=\alpha,\phi=\omega t,
+    \end{equation}
+    \begin{equation}
+      \chi_+(\bm{B})
+      =\begin{pmatrix}
+        \cos(\theta/2) \\
+        \mathrm{e}^{\mathrm{i}\phi}\sin(\theta/2)
+      \end{pmatrix},\quad
+      \nabla_{\bm{B}}\chi_+(\bm{B})
+      =\begin{pmatrix}
+        -\bm{e}_\theta \frac{\sin(\theta/2) }{2B } \\
+        \bm{e}_\theta \frac{\mathrm{e}^{\mathrm{i}\phi}\cos(\theta/2) }{2B } + \bm{e}_\phi \frac{\mathrm{i}\mathrm{e}^{\mathrm{i}\phi}\sin(\theta/2) }{B\sin\theta }   
+      \end{pmatrix}
+    \end{equation}
+    则有 Berry 联络：
+    \begin{equation}
+      \begin{aligned}
+        \bm{A}_+(\bm{B}(t))
+        =\mathrm{i} \chi_+^\dag(\bm{B}) \nabla_B \chi_+(\bm{B})
+        =-\bm{e}_\phi \frac{\sin^2(\theta/2) }{B\sin\theta }
+        =-\frac{1-\cos\theta }{2B\sin\theta }\bm{e}_\phi
+        =-\frac{1-\cos\alpha }{2B_0 \sin\alpha } \bm{e}_\phi(t)  
+      \end{aligned}
+    \end{equation}
+    \item 由
+    \begin{align}
+      &\left(\mathcal{B}_+ \right)_B
+      =\frac{1 }{B\sin\theta }\frac{\partial }{\partial \theta }\left(\sin\theta A_\phi \right)  
+      =-\frac{1 }{2B^2 },\\
+      &\left(\mathcal{B}_+ \right)_\theta
+      =-\frac{1 }{B } \frac{\partial }{\partial B } \left(B A_\phi \right)
+      =0,
+    \end{align}
+    可以得到 Berry 曲率：
+    \begin{equation}
+      \begin{aligned}
+        \bm{\mathcal{B}}_+(\bm{B}(t))
+        &=\nabla_{\bm{B}}\times \bm{A}_+(\bm{B}(t))
+        =-\frac{1 }{2B^2 } \bm{e}_B
+        =-\frac{\bm{B}(t) }{2B_0^3 }.
+      \end{aligned}
+    \end{equation}
+    \item 取有向曲面积分区域为 $B=B_0,0\leqslant\theta\leqslant\alpha,0\leqslant\phi\leqslant 2\pi $，则有向面元为
+    \begin{equation}
+      \mathrm{d}\bm{S}
+      =\bm{e}_B B_0^2\sin\theta\mathrm{d}\theta\mathrm{d}\phi,
+    \end{equation}
+    于是 Berry 相位为
+    \begin{equation}
+      \begin{aligned}
+        \gamma_+(T)
+        =\iint_S \bm{\mathcal{B}}_+(\bm{B})\cdot\mathrm{d}\bm{S}
+        =-\frac{1 }{2 } \int_0^{2\pi}\mathrm{d}\phi\int_0^\alpha\sin\theta\mathrm{d}\theta
+        =\pi(\cos\alpha-1).
+        \end{aligned}
+    \end{equation}
+  \end{enumerate}
 \end{answer}
 
 \end{document}

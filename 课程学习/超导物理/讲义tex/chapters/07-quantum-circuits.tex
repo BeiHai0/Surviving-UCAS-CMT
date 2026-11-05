@@ -1,0 +1,105 @@
+\chapter{宏观量子相干与超导量子电路}
+\label{chap:quantum}
+
+\section{宏观量子现象指的是什么}
+超导态由大量电子共同形成，却能用一个相干相位描述其低能响应。
+磁通量子化和约瑟夫森干涉说明，这个相位能在器件尺度上保持可比较的关系。
+这就是宏观量子现象的一个直接含义：量子相位约束影响可测量的电流、磁通和电压。
+它不意味着每个宏观变量都没有涨落，也不意味着普通电流表本身处于可见的量子叠加。
+
+相位刚度描述改变相位纹理所需的能量。
+在固定幅度下，GL 梯度能写为
+\begin{equation}
+    F_{\theta}=\frac{1}{2}\int\rho_{\theta}\left(\bm{\nabla}\theta-\frac{q}{\hbar}\bm{A}\right)^2\mathrm{d}^3r,\qquad \rho_{\theta}=\frac{\hbar^2|\psi|^2}{m_*}.
+\end{equation}
+因此空间上杂乱的相位通常需要付出能量。
+但低维、低密度或强涨落体系中，幅度形成与长程相位相干可以发生在不同尺度上。
+所以不能只用“电子已经成对”作为宏观超导相干已经建立的充分条件。
+
+\section{为什么线性 LC 电路还不够}
+用节点磁通 $\phi$ 表示时间积分的电压，电容电荷为 $Q$。
+这里的节点磁通是电路广义坐标，不要求它总等于某个几何孔洞中的实际磁通。
+选定参考节点后有 $V=\dot{\phi}$，电容储能为 $C\dot{\phi}^2/2$，电感储能为 $\phi^2/(2L)$。
+把前者视作动能项、后者视作势能项，电路 Lagrange 函数和共轭动量为
+\begin{equation}
+    \mathcal{L}=\frac{C}{2}\dot{\phi}^2-\frac{\phi^2}{2L},\qquad Q=\frac{\partial\mathcal{L}}{\partial\dot{\phi}}=C\dot{\phi}.
+\end{equation}
+再作 Legendre 变换 $H=Q\dot{\phi}-\mathcal{L}$，并对这对共轭变量施加正则量子化，得到
+\begin{equation}
+    H=\frac{Q^2}{2C}+\frac{\phi^2}{2L},\qquad [\hat{\phi},\hat{Q}]=\mathrm{i}\hbar.
+\end{equation}
+其角频率为 $\omega_0=1/\sqrt{LC}$，能级为
+\begin{equation}
+    E_n=\hbar\omega_0\left(n+\frac{1}{2}\right),\qquad n=0,1,2,\ldots.
+\end{equation}
+等间距能级使相同频率的驱动同时耦合多个相邻跃迁，难以只控制最低两个能级。
+构造可选择寻址的两能级子空间，需要非谐性。
+约瑟夫森元件在理想条件下提供几乎无耗散的非线性能量 $-E_{\mathrm{J}}\cos\delta$，因而成为量子电路的关键元件。
+由约瑟夫森电压关系，$V=(\hbar/(2e))\dot{\delta}$，可把结的广义磁通坐标取为 $\phi=\hbar\delta/(2e)$，相差的积分常数由参考相位确定。
+所以从线性电路到 Josephson 电路的量子化并未更换基本方法，而是用周期的余弦势替代二次电感势。
+
+\section{从电荷能到 Cooper 对盒}
+设一个超导岛通过约瑟夫森结与大超导库相连，总电容为 $C_{\Sigma}$。
+用整数 $n$ 标记岛上的过剩 Cooper 对数，定义 $n_{\mathrm{g}}$ 为以 $2e$ 为单位的偏置电荷参数，并定义
+\begin{equation}
+    E_{\mathrm{C}}\coloneqq\frac{e^2}{2C_{\Sigma}}.
+\end{equation}
+于是电容能为 $(2e)^2(n-n_{\mathrm{g}})^2/(2C_{\Sigma})=4E_{\mathrm{C}}(n-n_{\mathrm{g}})^2$。
+在相位表示中取 $\hat{n}=-\mathrm{i}\partial/\partial\delta$，波函数对 $\delta$ 为 $2\pi$ 周期。
+Cooper 对盒的哈密顿量为
+\begin{equation}
+    \label{eq:cpb}
+    \hat{H}=4E_{\mathrm{C}}(\hat{n}-n_{\mathrm{g}})^2-E_{\mathrm{J}}\cos\hat{\delta}.
+\end{equation}
+严格地说，相位是紧致变量，基本关系可写为 $[\hat{n},\mathrm{e}^{\pm\mathrm{i}\hat{\delta}}]=\pm\mathrm{e}^{\pm\mathrm{i}\hat{\delta}}$；局部近似中可用 $[\hat{\delta},\hat{n}]=\mathrm{i}$。
+在电荷基 $\Ket{n}$ 中，$\mathrm{e}^{\pm\mathrm{i}\hat{\delta}}\Ket{n}=\Ket{n\pm1}$，所以 Josephson 项在相邻对数态间产生隧穿。
+
+当 $E_{\mathrm{J}}\ll E_{\mathrm{C}}$ 且 $n_{\mathrm{g}}\simeq1/2$ 时，$\Ket{0}$ 与 $\Ket{1}$ 的电荷能接近，可以投影到这两个态。
+在明确的有序基 $(\Ket{0},\Ket{1})$ 中，除去共同能量后，矩阵元为
+\begin{align}
+    H_{00}&=-2E_{\mathrm{C}}(1-2n_{\mathrm{g}}),\qquad H_{11}=2E_{\mathrm{C}}(1-2n_{\mathrm{g}}),\\
+    H_{01}&=H_{10}=-\frac{E_{\mathrm{J}}}{2}.
+\end{align}
+因此在电荷简并点，耦合使两个态形成相干叠加，并产生大小为 $E_{\mathrm{J}}$ 的能级劈裂。
+远离该点，能级差对偏置电荷敏感，电荷噪声会引起退相干。
+
+\section{Transmon 的非谐性能级}
+Transmon 采用 $E_{\mathrm{J}}/E_{\mathrm{C}}\gg1$ 的工作区间。
+低能态主要局限在余弦势的一个极小值附近，可先取 $n_{\mathrm{g}}=0$ 并展开
+\begin{equation}
+    \hat{H}\simeq-E_{\mathrm{J}}+4E_{\mathrm{C}}\hat{n}^2+\frac{E_{\mathrm{J}}}{2}\hat{\delta}^2-\frac{E_{\mathrm{J}}}{24}\hat{\delta}^4.
+\end{equation}
+前两个二次项构成谐振子，令
+\begin{equation}
+    \hat{\delta}=\delta_{\mathrm{zpf}}(\hat{a}+\hat{a}^{\dag}),\qquad \delta_{\mathrm{zpf}}=\left(\frac{2E_{\mathrm{C}}}{E_{\mathrm{J}}}\right)^{1/4},\qquad \hbar\omega_{\mathrm{p}}=\sqrt{8E_{\mathrm{J}}E_{\mathrm{C}}}.
+\end{equation}
+$\hat{a}$、$\hat{a}^{\dag}$ 分别为该谐振子的降、升算符，$\delta_{\mathrm{zpf}}$ 为相位零点涨落幅度。
+四次项的期望值也可以明确计算。
+令 $\hat{X}=\hat{a}+\hat{a}^{\dag}$，在谐振子数态基中有
+\begin{align}
+    \hat{X}^2\Ket{m}&=\sqrt{m(m-1)}\Ket{m-2}+(2m+1)\Ket{m}\\
+    &\quad+\sqrt{(m+1)(m+2)}\Ket{m+2}.
+\end{align}
+当 $m=0,1$ 时第一项省略，不引入负数标签的数态。
+由于不同数态正交，$\Braket{m|\hat{X}^4|m}=\|\hat{X}^2\Ket{m}\|^2$ 等于各项系数平方之和，即 $m(m-1)+(2m+1)^2+(m+1)(m+2)=6m^2+6m+3$。
+一阶微扰的能级为
+\begin{equation}
+    E_m\simeq-E_{\mathrm{J}}+\sqrt{8E_{\mathrm{J}}E_{\mathrm{C}}}\left(m+\frac{1}{2}\right)-\frac{E_{\mathrm{C}}}{12}(6m^2+6m+3).
+\end{equation}
+相邻跃迁频率之差因此为
+\begin{equation}
+    \hbar\omega_{01}\simeq\sqrt{8E_{\mathrm{J}}E_{\mathrm{C}}}-E_{\mathrm{C}},\qquad \omega_{12}-\omega_{01}\simeq-\frac{E_{\mathrm{C}}}{\hbar}.
+\end{equation}
+有限非谐性允许把最低两能级作为量子比特。
+完整的周期相位问题还表明，增大 $E_{\mathrm{J}}/E_{\mathrm{C}}$ 会使电荷色散迅速减小；这项结论需要研究不同势阱之间的隧穿，不能只从单势阱四次展开推出。
+相位涨落减小与电荷涨落增大是同一共轭关系的两个方面。
+
+\section{从能级到可控制的量子比特}
+选取器件最低两个能量本征态 $\Ket{0}$、$\Ket{1}$ 后，一般纯态为
+\begin{equation}
+    \Ket{\Psi}=c_0\Ket{0}+c_1\Ket{1},\qquad |c_0|^2+|c_1|^2=1.
+\end{equation}
+这里的基态标签表示电路整体的能量本征态，不再表示前节 Cooper 对盒中的固定电荷数态。
+近共振微波通过电荷或磁通耦合驱动跃迁，读出谐振器可把量子态对电路响应的影响转为可测微波信号。
+实际相干时间受到介质损耗、准粒子、辐射、磁通噪声和控制环境限制。
+超导消除了重要的直流耗散渠道，却不自动消除所有量子退相干机制。

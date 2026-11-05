@@ -1,0 +1,27 @@
+% PRB / REVTeX 4.2 辅助宏包；版式由官方文档类控制。
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style}[2026/11/03 PRB REVTeX helpers with Chinese support]
+
+% 中文课程论文支持；plain 方案保留 REVTeX 的标题、摘要等样式。
+% 全英文稿可注释此行，改用 pdfLaTeX 编译。
+\RequirePackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+% amsmath、amssymb 由主文件的文档类选项加载。
+\RequirePackage{mathtools}
+\RequirePackage{braket}
+\RequirePackage{bm}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,array}
+\RequirePackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% 虚数单位、自然指数和微分：\mathrm{i}、\mathrm{e}、\mathrm{d}。
+% Dirac 记号：\Bra、\Ket、\Braket；厄米共轭：^\dag。
+% 不加载 geometry、titling、caption、fancyhdr，以保留期刊版式。
+\RequirePackage[unicode,hidelinks]{hyperref}
+\endinput

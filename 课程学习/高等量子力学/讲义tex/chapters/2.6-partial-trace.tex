@@ -132,11 +132,11 @@ R_{d_A1}&\cdots&R_{d_Ad_A}
 即保留 $A$ 时对每个块取迹，保留 $B$ 时把对角块相加。这里的分块大小与求和规则适用于任意 $d_A,d_B$，并不限于二能级系统。
 
 \subsection{用矩阵乘法实现偏迹}
-令 $e_\mu\in\C^{d_B}$ 为 $B$ 的第 $\mu$ 个标准基列向量，其分量为 $\left(e_\mu\right)_\nu=\delta_{\mu\nu}$。
+令 $e_\mu\in\mathbb{C}^{d_B}$ 为 $B$ 的第 $\mu$ 个标准基列向量，其分量为 $\left(e_\mu\right)_\nu=\delta_{\mu\nu}$。
 记 $I_{d_A}$ 为 $d_A$ 阶单位矩阵，定义
 \begin{equation}
 P_\mu=I_{d_A}\otimes e_\mu^\dagger,
-\qquad P_\mu\in\C^{d_A\times d_Ad_B}.
+\qquad P_\mu\in\mathbb{C}^{d_A\times d_Ad_B}.
 \end{equation}
 这是算符映射 $\hat I_A\otimes\Bra{\mu}_B$ 在所选基底中的矩阵表示；其共轭转置是 $\hat I_A\otimes\Ket{\mu}_B$ 的矩阵表示。
 所以偏迹定义直接变成普通矩阵乘法与求和：
@@ -146,10 +146,10 @@ P_\mu=I_{d_A}\otimes e_\mu^\dagger,
 \left(I_{d_A}\otimes e_\mu^\dagger\right)
 M\left(I_{d_A}\otimes e_\mu\right).}
 \end{equation}
-若 $f_i\in\C^{d_A}$ 为 $A$ 的第 $i$ 个标准基列向量，则保留 $B$ 的对应形式为
+若 $f_i\in\mathbb{C}^{d_A}$ 为 $A$ 的第 $i$ 个标准基列向量，则保留 $B$ 的对应形式为
 \begin{equation}
 Q_i=f_i^\dagger\otimes I_{d_B},\qquad
-Q_i\in\C^{d_B\times d_Ad_B},\qquad
+Q_i\in\mathbb{C}^{d_B\times d_Ad_B},\qquad
 \boxed{\rho_B=\sum_{i=1}^{d_A}Q_i M Q_i^\dagger.}
 \end{equation}
 矩阵元求和、分块计算和上述矩阵乘法是同一个偏迹操作的三种写法。
@@ -157,7 +157,7 @@ Q_i\in\C^{d_B\times d_Ad_B},\qquad
 仅知道矩阵大小而不知道它所对应的基底及子系统划分，不能确定应如何取偏迹。
 
 \subsection{约化态的性质与物理意义}
-从矩阵乘法形式可直接检查约化态的半正定性。对任意 $v\in\C^{d_A}$，
+从矩阵乘法形式可直接检查约化态的半正定性。对任意 $v\in\mathbb{C}^{d_A}$，
 \begin{equation}
 v^\dagger\rho_Av
 =\sum_{\mu=1}^{d_B}

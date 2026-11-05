@@ -1,0 +1,48 @@
+% !TeX program = xelatex
+% UTF-8；主文档入口。章节文件通过 \input 导入。
+\documentclass[UTF8,12pt,a4paper,openany,fontset=fandol]{ctexbook}
+\usepackage{style}
+
+\title{密度泛函理论与应用\\[0.5em]\large 从多电子问题到材料计算}
+\author{}
+\date{}
+\hypersetup{
+  pdftitle={密度泛函理论与应用：从多电子问题到材料计算},
+  pdfauthor={}
+}
+
+\begin{document}
+  \frontmatter
+  \maketitle
+  \chapter*{阅读说明}
+  \addcontentsline{toc}{chapter}{阅读说明}
+  本讲义面向学过基础量子力学、微积分和线性代数，但尚未接触电子结构计算的读者。
+  目标是从多电子薛定谔方程出发，理解密度泛函理论的逻辑，
+  再理解基组、赝势、采样和数值算法如何把理论变成可检查的材料计算。
+  阅读时应始终区分严格结果、物理近似和数值近似。
+
+  第一、二章建立理论基础，第三至五章讨论电子结构的数值表示，
+  第六、七章连接简化电子模型与原子动力学，第八章讨论计算组织和结果验证。
+  标为“补充”的内容可在首次阅读时略过；附录提供贯穿各章的习题及解题要点。
+  初读不要求记住程序名称，应先能解释每一个输入参数改变了哪一层近似。
+
+  除特别说明外，采用 Hartree 原子单位、非相对论近似和固定粒子数的零温基态框架。
+  有限温占据、相对论效应和激发态方法在需要时另行说明。
+  原子核位置用 $\bm{R}_I$，电子位置用 $\bm{r}$，电子数密度用 $n(\bm{r})$；
+  电子电荷为 $-e$，其中 $e>0$ 是元电荷，不能与自然常数 $\mathrm{e}$ 混淆。
+  每个章节内引入的新符号均在附近定义。
+
+  \tableofcontents
+  \mainmatter
+  \input{chapters/01-introduction}
+  \input{chapters/02-density-functional-theory}
+  \input{chapters/03-plane-waves}
+  \input{chapters/04-local-orbitals}
+  \input{chapters/05-all-electron}
+  \input{chapters/06-tight-binding}
+  \input{chapters/07-potentials-and-dynamics}
+  \input{chapters/08-parallel-and-practice}
+
+  \appendix
+  \input{chapters/09-exercises}
+\end{document}

@@ -1,0 +1,168 @@
+\chapter{第二类超导体与涡旋动力学}
+\label{chap:vortices}
+
+\section{混合态不是均匀的部分抗磁态}
+对理想体第二类超导体，在退磁效应可忽略、没有表面势垒的平衡情形下，$H_{\mathrm{a}}<H_{\mathrm{c1}}$ 时为迈斯纳态。
+在 $H_{\mathrm{c1}}<H_{\mathrm{a}}<H_{\mathrm{c2}}$ 时，磁通以涡旋线形式进入，形成混合态。
+一根单量子涡旋包括尺度约为 $\xi$ 的序参量芯区、尺度约为 $\lambda$ 的屏蔽电流与磁场区，以及绕芯变化 $2\pi$ 的相位。
+在两根涡旋之间，超导幅度仍可明显非零，所以混合态不等于简单的正常金属。
+
+\section{上临界场的推导}
+怎样知道磁场已强到不能维持任何微小的超导序？
+可以从正常态出发，检查对一个无穷小 $\psi$ 的扰动，自由能是升高还是降低。
+GL 自由能的二次部分由局域项 $\alpha|\psi|^2$ 与协变梯度能竞争：前者在 $T<T_{\mathrm{c}}$ 时推动有序，后者因磁场而增加。
+当最低二次型本征值刚好变为零时，正常态对体超导扰动达到线性失稳边界，这正是轨道上临界场的求法。
+先处理 $T_{\mathrm{c}}$ 附近的轨道破对，忽略电子自旋的 Zeeman 效应。
+接近上临界场时，$\psi$ 很小，可在第一 GL 方程中略去三次项，并取磁感应强度近似均匀：
+\begin{equation}
+    \frac{1}{2m_*}(-\mathrm{i}\hbar\bm{\nabla}-q\bm{A})^2\psi=|\alpha|\psi.
+\end{equation}
+令 $\bm{B}=B\widehat{\bm{z}}$，选 Landau 规范 $\bm{A}=Bx\widehat{\bm{y}}$，写 $\psi=\mathrm{e}^{\mathrm{i}k_yy+\mathrm{i}k_zz}f(x)$，得到
+\begin{equation}
+    \left[-\frac{\hbar^2}{2m_*}\frac{\mathrm{d}^2}{\mathrm{d}x^2}+\frac{(\hbar k_y-qBx)^2}{2m_*}+\frac{\hbar^2k_z^2}{2m_*}\right]f=|\alpha|f.
+\end{equation}
+这是中心位于 $x_0=\hbar k_y/(qB)$ 的一维谐振子，加上沿磁场的自由运动。
+其本征值为
+\begin{equation}
+    \epsilon_{n,k_z}=\hbar\frac{|q|B}{m_*}\left(n+\frac{1}{2}\right)+\frac{\hbar^2k_z^2}{2m_*},\qquad n=0,1,2,\ldots.
+\end{equation}
+降低磁场时，最低本征态首先允许非零解，故令 $n=0$、$k_z=0$ 并令本征值等于 $|\alpha|$：
+\begin{equation}
+    \label{eq:bc2}
+    B_{\mathrm{c2}}=\frac{2m_*|\alpha|}{\hbar|q|}=\frac{\Phi_0}{2\pi\xi^2}=\sqrt{2}\kappa B_{\mathrm{c}}.
+\end{equation}
+在上临界场附近磁化较小，通常写 $\mu_0H_{\mathrm{c2}}\simeq B_{\mathrm{c2}}$。
+因此 $H_{\mathrm{c2}}$ 可用于估计 GL 相干长度。
+若自旋破对或强涨落主导，这个轨道结果不一定给出实际的上临界场。
+
+\section{London 涡旋的磁场、能量与相互作用}
+当 $\kappa\gg1$，在芯外可取幅度近似常数。
+先把涡旋芯近似为位于原点的线奇点。
+设涡旋沿 $z$ 方向，磁通为 $+\Phi_0$；按 $q=-2e$ 的约定，正向绕行时相位变化为 $-2\pi$。
+虽然芯外每一点都有 $\bm{\nabla}\times\bm{\nabla}\theta=0$，但绕芯的环量并不为零，分布意义下须写成
+\begin{equation}
+    (\bm{\nabla}\times\bm{\nabla}\theta)_z=-2\pi\delta^{(2)}(\bm{r}_{\perp}).
+\end{equation}
+将此式代入相位电流式的旋度，得
+\begin{equation}
+    (\bm{\nabla}\times\bm{j}_{\mathrm{s}})_z=\frac{\Phi_0\delta^{(2)}(\bm{r}_{\perp})-B_z}{\mu_0\lambda^2}.
+\end{equation}
+另一方面，Amp\`ere 定律给出 $(\bm{\nabla}\times\bm{j}_{\mathrm{s}})_z=-\nabla_{\perp}^2B_z/\mu_0$，两式相等就得到二维方程
+\begin{equation}
+    B_z-\lambda^2\nabla_{\perp}^2B_z=\Phi_0\delta^{(2)}(\bm{r}_{\perp}).
+\end{equation}
+对整个平面积分，拉普拉斯项的远处边界贡献为零，因而总磁通为 $\Phi_0$。
+在 $r>0$ 且圆柱对称时，方程化为
+\begin{equation}
+    \frac{\mathrm{d}^2B_z}{\mathrm{d}r^2}+\frac{1}{r}\frac{\mathrm{d}B_z}{\mathrm{d}r}-\frac{B_z}{\lambda^2}=0.
+\end{equation}
+它的两个独立解为 $I_0(r/\lambda)$ 与 $K_0(r/\lambda)$；前者在远处增长，故只能保留后者。
+用总磁通 $2\pi\int_0^{\infty}rB_z\,\mathrm{d}r=\Phi_0$ 和积分 $\int_0^{\infty}xK_0(x)\,\mathrm{d}x=1$ 确定系数，再用 $\mathrm{d}K_0(x)/\mathrm{d}x=-K_1(x)$ 求电流，得
+\begin{align}
+    B_z(r)&=\frac{\Phi_0}{2\pi\lambda^2}K_0(r/\lambda),\\
+    j_{\phi}(r)&=-\frac{1}{\mu_0}\frac{\mathrm{d}B_z}{\mathrm{d}r}=\frac{\Phi_0}{2\pi\mu_0\lambda^3}K_1(r/\lambda).
+\end{align}
+$K_0$、$K_1$ 是第二类修正 Bessel 函数，分别在远处按指数衰减。
+在 $\xi\ll r\ll\lambda$，有 $K_1(r/\lambda)\simeq\lambda/r$，所以 $j_{\phi}\simeq\Phi_0/(2\pi\mu_0\lambda^2r)$。
+London 解在 $r\to0$ 发散，是忽略芯内幅度变化造成的，必须在 $r\sim\xi$ 截断或用 GL 理论替换。
+
+单位长度磁场能与超流动能之和为
+\begin{equation}
+    \varepsilon_{\mathrm{v}}=\int\left(\frac{B^2}{2\mu_0}+\frac{\mu_0\lambda^2j^2}{2}\right)\mathrm{d}^2r+\varepsilon_{\mathrm{core}}.
+\end{equation}
+在 $\xi<r<\lambda$ 区域代入 $j\propto1/r$，动能的主要对数贡献为
+\begin{align}
+    \varepsilon_{\mathrm{kin}}&\simeq\frac{\Phi_0^2}{4\pi\mu_0\lambda^2}\int_{\xi}^{\lambda}\frac{\mathrm{d}r}{r},\\
+    \varepsilon_{\mathrm{v}}&\simeq\frac{\Phi_0^2}{4\pi\mu_0\lambda^2}(\ln\kappa+c_{\mathrm{v}}).
+\end{align}
+$c_{\mathrm{v}}$ 收集芯能、磁场能和截断细节的非对数贡献，为数量级为一的常数；精确值要由更完整模型确定。
+涡旋的自能是正的，为什么加上足够大的外场后它反而能够进入？
+第~\ref{sec:magnetic-gibbs}~节的恒外场势含有 $-\bm{H}_{\mathrm{a}}\cdot\bm{B}$，所以引入一根平行涡旋时，每单位长度的这一项变化为
+\begin{equation}
+    -H_{\mathrm{a}}\int B_z\,\mathrm{d}^2r=-H_{\mathrm{a}}\Phi_0.
+\end{equation}
+故涡旋的 Gibbs 能代价为 $\Delta G/\text{长度}=\varepsilon_{\mathrm{v}}-H_{\mathrm{a}}\Phi_0$。
+在它第一次由正变负的边界上，得到
+\begin{equation}
+    H_{\mathrm{c1}}=\frac{\varepsilon_{\mathrm{v}}}{\Phi_0}\simeq\frac{\Phi_0}{4\pi\mu_0\lambda^2}(\ln\kappa+c_{\mathrm{v}}).
+\end{equation}
+这个推导解释了下临界场的能量意义；实际首次进磁场还可能受到表面势垒和形状影响。
+
+两根相距 $r\gg\xi$ 的平行同号涡旋，在线性 London 极限中的相互作用能每单位长度为
+\begin{equation}
+    U_{12}(r)=\frac{\Phi_0^2}{2\pi\mu_0\lambda^2}K_0(r/\lambda).
+\end{equation}
+这个系数也可以从能量交叉项追踪。
+令两根涡旋的磁场为 $B_1,B_2$，将 $B=B_1+B_2$、$\bm{j}=\bm{j}_1+\bm{j}_2$ 代入二次能量，扣除各自自能后有
+\begin{align}
+    U_{12}&=\frac{1}{\mu_0}\int[B_1B_2+\lambda^2\bm{\nabla}B_1\cdot\bm{\nabla}B_2]\,\mathrm{d}^2r,\\
+    U_{12}&=\frac{1}{\mu_0}\int B_1(B_2-\lambda^2\nabla_{\perp}^2B_2)\,\mathrm{d}^2r,\\
+    U_{12}&=\frac{\Phi_0}{\mu_0}B_1(\bm{r}_2).
+\end{align}
+第二步分部积分并舍去远处边界项，第三步用第二根涡旋的 delta 函数源；再代入第一根涡旋在间距 $r$ 处的场，便得到上述 $K_0$ 公式。
+在线奇点模型中这些操作按分布理解，物理上只用于芯不重叠的 $r\gg\xi$。
+$K_0$ 随 $r$ 减小而增大，所以同号涡旋排斥。
+在无限、各向同性、无缺陷体系的简单 GL 模型中，周期排列的三角点阵具有最低自由能。
+每个原胞的磁通为 $\Phi_0$，若平均磁感应强度为 $\overline{B}$、最近邻间距为 $a_{\mathrm{v}}$，则
+\begin{equation}
+    \frac{\sqrt{3}}{2}a_{\mathrm{v}}^2=\frac{\Phi_0}{\overline{B}},\qquad a_{\mathrm{v}}=\left(\frac{2\Phi_0}{\sqrt{3}\overline{B}}\right)^{1/2}.
+\end{equation}
+更完整的点阵能最小化涉及空间周期解，此处不展开。
+各向异性、非局域性或缺陷可以改变点阵结构。
+
+\section{涡旋运动为什么产生电阻}
+一根沿单位切向 $\widehat{\bm{t}}$ 的涡旋，在输运电流密度 $\bm{j}$ 下受到每单位长度的 Lorentz 力
+\begin{equation}
+    \bm{f}_{\mathrm{L}}=\bm{j}\times(\Phi_0\widehat{\bm{t}}).
+\end{equation}
+若涡旋平均速度为 $\bm{v}_{\mathrm{v}}$，移动磁通根据 Faraday 定律产生平均电场
+\begin{equation}
+    \bm{E}=\bm{B}\times\bm{v}_{\mathrm{v}}.
+\end{equation}
+因此，局部有超导序并不足以保证宏观零电压，还需要磁通不发生持续穿越。
+忽略 Hall 力和钉扎，设黏滞阻力为每单位长度 $-\eta\bm{v}_{\mathrm{v}}$，对于 $\bm{j}\perp\bm{B}$，稳态力平衡给出
+\begin{equation}
+    \eta v_{\mathrm{v}}=j\Phi_0,\qquad E=Bv_{\mathrm{v}},\qquad \rho_{\mathrm{ff}}=\frac{B\Phi_0}{\eta}.
+\end{equation}
+下标 $\mathrm{ff}$ 表示磁通流动。
+将耗散粗略归因于涡旋芯中的正常电子，可得 Bardeen--Stephen 估计 $\rho_{\mathrm{ff}}\simeq\rho_{\mathrm{n}}B/B_{\mathrm{c2}}$。
+它是适用条件有限的芯耗散模型，不是所有洁净、强各向异性或非常规材料中的精确关系。
+
+\section{钉扎与 Bean 临界态}
+缺陷可改变涡旋所在位置的凝聚能或超流能，形成钉扎势。
+例如涡旋芯位于本来就被抑制超导的缺陷上，可以少损失一部分凝聚能。
+单位体积最大钉扎力 $F_{\mathrm{p}}$ 与输运临界电流的简单平衡为
+\begin{equation}
+    j_{\mathrm{c}}B\simeq F_{\mathrm{p}}.
+\end{equation}
+该式说明缺陷在强场导体中可以提高载流能力，但过多缺陷也可能损伤超导连通性。
+
+Bean 模型把已进磁区域的电流密度大小近似为常数 $j_{\mathrm{c}}$。
+考虑无限平板 $-d<x<d$，外场沿 $z$，从零场冷却态单调增场，忽略可逆磁化和表面势垒。
+在一维近似中，Amp\`ere 定律给出
+\begin{equation}
+    j_y=-\frac{1}{\mu_0}\frac{\mathrm{d}B_z}{\mathrm{d}x},\qquad \left|\frac{\mathrm{d}B_z}{\mathrm{d}x}\right|=\mu_0j_{\mathrm{c}}.
+\end{equation}
+从边界 $B_z(\pm d)\simeq\mu_0H_{\mathrm{a}}$ 向内积分，首次增场支为
+\begin{equation}
+    B_z(x)=\mu_0\max\{0,H_{\mathrm{a}}-j_{\mathrm{c}}(d-|x|)\}.
+\end{equation}
+尚未完全进磁时，穿透厚度为 $H_{\mathrm{a}}/j_{\mathrm{c}}$；完全穿透场为 $H_{\mathrm{p}}=j_{\mathrm{c}}d$。
+减场时电流先在外层反向，内部保留历史磁通，从而产生磁滞。
+这是一种受钉扎约束的非平衡临界态，不是自由能的全局极小值。
+
+\section{蠕动、磁通跳跃和实际导体}
+有限温度下，涡旋可以热激活越过钉扎势垒。
+若有效势垒为 $U(j)$，在正向跃迁占优的近似下，电场常写为
+\begin{equation}
+    E(j,T)\sim E_0\mathrm{e}^{-U(j)/(k_{\mathrm{B}}T)}.
+\end{equation}
+在极小驱动力下，应同时计入正、反向跃迁，以保证 $j=0$ 时净电场为零。
+缓慢跃迁称为磁通蠕动，它使持久电流和磁化随时间松弛。
+若涡旋运动发热使 $j_{\mathrm{c}}$ 降低，进而引发更多涡旋运动，就可能出现热磁正反馈和磁通跳跃。
+判断稳定性需要比热、热导率、冷却条件和磁扩散时间，不能只比较静态临界场。
+
+实际强场导体常采用细丝化超导体、正常金属稳定层和机械增强结构。
+细丝化有助于控制磁滞损耗和热磁不稳定性；稳定层可在局部失超时分流并导热；增强结构承受电磁应力。
+铜氧化物等强各向异性材料还可能具有较小相干长度、较强热涨落和晶界弱连接，需要同时考虑点缺陷、相关缺陷及晶粒取向。
+这些因素说明工程临界电流是材料、结构与热环境共同决定的量。

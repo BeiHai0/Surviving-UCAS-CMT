@@ -57,19 +57,19 @@ H_{n+1}\left(\xi\right)=2\xi H_n\left(\xi\right)-2nH_{n-1}\left(\xi\right).}
 \subsection{正交性与归一化}
 定义带权内积
 \begin{equation}
-I_{mn}=\int_{\R}\mathrm{e}^{-\xi^2}H_m\left(\xi\right)H_n\left(\xi\right)\,\mathrm{d}\xi.
+I_{mn}=\int_{\mathbb{R}}\mathrm{e}^{-\xi^2}H_m\left(\xi\right)H_n\left(\xi\right)\,\mathrm{d}\xi.
 \end{equation}
 用 Rodrigues 公式替换带权的 $H_n$，再分部积分 $n$ 次：
 \begin{equation}
 I_{mn}
-=\int_{\R}\frac{\mathrm{d}^nH_m\left(\xi\right)}{\mathrm{d}\xi^n}
+=\int_{\mathbb{R}}\frac{\mathrm{d}^nH_m\left(\xi\right)}{\mathrm{d}\xi^n}
 \mathrm{e}^{-\xi^2}\,\mathrm{d}\xi.
 \end{equation}
 边界项均为多项式乘 Gaussian，在无穷远处为零。
 若 $m<n$，多项式的 $n$ 阶导数为零；若 $m>n$，交换指标使用同一论证。
 若 $m=n$，最高次项给出 $H_n^{\left(n\right)}=2^n n!$，所以
 \begin{equation}
-\boxed{\int_{\R}\mathrm{e}^{-\xi^2}H_m\left(\xi\right)H_n\left(\xi\right)\,\mathrm{d}\xi
+\boxed{\int_{\mathbb{R}}\mathrm{e}^{-\xi^2}H_m\left(\xi\right)H_n\left(\xi\right)\,\mathrm{d}\xi
 =\sqrt\pi\,2^n n!\delta_{mn}.}
 \label{eq:app-hermite-orthogonality}
 \end{equation}
@@ -83,13 +83,13 @@ I_{mn}
 \frac{H_n\left(\xi\right)\mathrm{e}^{-\xi^2/2}}{\pi^{1/4}\sqrt{2^n n!}}.
 \end{equation}
 由式\eqref{eq:app-hermite-orthogonality}，
-$\int_{\R}\varphi_m^*\varphi_n\,\mathrm{d}\xi=\delta_{mn}$。
+$\int_{\mathbb{R}}\varphi_m^*\varphi_n\,\mathrm{d}\xi=\delta_{mn}$。
 实际坐标波函数还需补上长度因子：
 \begin{equation}
 \psi_n\left(x\right)=\frac{1}{\sqrt{x_0}}\varphi_n\left(\frac{x}{x_0}\right).
 \end{equation}
 因为 $\mathrm{d}x=x_0\,\mathrm{d}\xi$，它才满足
-$\int_{\R}\psi_m^*\psi_n\,\mathrm{d}x=\delta_{mn}$。
+$\int_{\mathbb{R}}\psi_m^*\psi_n\,\mathrm{d}x=\delta_{mn}$。
 
 对 $\varphi_n$ 求导，并使用式\eqref{eq:app-hermite-recurrence}，得到
 \begin{align}
@@ -142,14 +142,14 @@ H_n\left(\xi\right)H_n\left(\eta\right)
 由式\eqref{eq:app-shifted-gaussian}与生成函数比较系数，可得积分表示
 \begin{equation}
 H_n\left(\xi\right)
-=\frac{2^n}{\sqrt\pi}\int_{\R}
+=\frac{2^n}{\sqrt\pi}\int_{\mathbb{R}}
 \left(\xi+\mathrm{i}u\right)^n\mathrm{e}^{-u^2}\,\mathrm{d}u.
 \end{equation}
 将两个积分表示代入级数并求和，对于实数 $\left|r\right|<1$，得到
 \begin{align}
 \sum_{n=0}^{\infty}\frac{r^nH_n\left(\xi\right)H_n\left(\eta\right)}{2^n n!}
 &=\frac{\mathrm{e}^{2r\xi\eta}}{\pi}
-\int_{\R^2}\exp\left[-u^2-v^2-2ruv
+\int_{\mathbb{R}^2}\exp\left[-u^2-v^2-2ruv
 +2\mathrm{i}r\eta u+2\mathrm{i}r\xi v\right]\,\mathrm{d}u\,\mathrm{d}v.
 \end{align}
 二次型的矩阵与逆矩阵为

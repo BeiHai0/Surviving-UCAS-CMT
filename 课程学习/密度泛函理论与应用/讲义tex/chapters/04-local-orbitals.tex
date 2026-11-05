@@ -1,0 +1,124 @@
+\chapter{局域原子轨道与矩阵形式的总能量方法}
+\label{chap:local-orbitals}
+
+\section{另一种基组选择}
+平面波以动能为统一尺度系统扩展，但在核附近或大片真空中可能耗费很多基函数。
+局域轨道把分辨能力放在原子和成键区域，常能以较小基组表示价电子。
+本章仍求解同一套 Kohn--Sham 方程，改变的是表示方法，不是密度泛函理论的基本原理。
+
+孤立原子势中的轨道可写为
+\begin{equation}
+  \chi_\mu(\bm{r})=R_{nl}(|\bm{r}-\bm{R}_I|)Y_{lm}(\widehat{\bm{r}-\bm{R}_I}),\qquad\mu=(I,n,l,m,\zeta).
+\end{equation}
+$Y_{lm}$ 为球谐函数，$\zeta$ 区分同一角动量下的多个径向函数。
+数值原子轨道、Gaussian 轨道及 Slater 型轨道采用不同径向表示。
+单重径向基函数只能提供有限的形状自由度，多重径向函数可描述径向伸缩；
+极化函数加入更高角动量分量，描述成键方向引起的变形。
+轨道的截断半径控制稀疏性，也引入基组近似。
+
+\section{从变分法得到广义本征方程}
+在有限、一般不正交的基 $\{\Ket{\chi_\mu}\}_{\mu=1}^M$ 中，展开
+\begin{equation}
+  \Ket{\psi_i}=\sum_\mu c_{\mu i}\Ket{\chi_\mu}.
+\end{equation}
+定义有效哈密顿矩阵和重叠矩阵
+\begin{equation}
+  H_{\mu\nu}=\Braket{\chi_\mu|\hat{h}_s|\chi_\nu},\qquad S_{\mu\nu}=\Braket{\chi_\mu|\chi_\nu}.
+\end{equation}
+归一化要求 $c_i^\dag S c_i=1$。
+对固定势下的 Rayleigh 商，或对自洽总能量的相应轨道变分，驻值条件为
+\begin{align}
+  \delta\left(c_i^\dag Hc_i-\epsilon_i(c_i^\dag Sc_i-1)\right)&=0,\\
+  Hc_i&=\epsilon_iSc_i.
+\end{align}
+第二式来自对 $c_i^*$ 的独立变分。
+多轨道正交约束给出 $C^\dag SC=I$。
+若基函数线性无关，$S$ 为正定 Hermitian 矩阵；定义 $y_i=S^{1/2}c_i$ 可化为
+\begin{equation}
+  S^{-1/2}HS^{-1/2}y_i=\epsilon_i y_i.
+\end{equation}
+这里的矩阵平方根由 $S$ 的谱分解定义。
+非常小的重叠本征值意味着近线性依赖，会放大舍入误差；增加相似基函数不一定改善数值稳定性。
+
+周期体系先把局域函数构造成具有确定 Bloch 相位的晶格和，随后在每个 $\bm{k}$ 上形成
+$H(\bm{k})c_{n\bm{k}}=\epsilon_{n\bm{k}}S(\bm{k})c_{n\bm{k}}$。
+相位和归一化约定须在矩阵、密度及积分权重中保持一致。
+
+\section{矩阵元、密度矩阵与总能量}
+\subsection{哪些积分需要计算}
+对局域有效势，矩阵元由
+\begin{align}
+  T_{\mu\nu}&=\frac{1}{2}\int\nabla\chi_\mu^*(\bm{r})\cdot\nabla\chi_\nu(\bm{r})\,\mathrm{d}^3r,\\
+  V_{\mu\nu}^{\mathrm{loc}}&=\int\chi_\mu^*(\bm{r})v_s^{\mathrm{loc}}(\bm{r})\chi_\nu(\bm{r})\,\mathrm{d}^3r,\\
+  V_{\mu\nu}^{\mathrm{NL}}&=\sum_{ab}\Braket{\chi_\mu|\beta_a}D_{ab}\Braket{\beta_b|\chi_\nu}
+\end{align}
+组成。动能式由分部积分得到，假定边界项为零。
+局域函数使许多远距离重叠严格为零或很小；两中心积分可以预先处理，
+密度相关势的矩阵元通常仍需实空间网格和自洽更新。
+局域基组不意味着总能量中的长程 Hartree 相互作用也变成短程。
+
+\subsection{密度矩阵不是一串轨道占据数}
+以下先考虑有限体系，$f_i$ 包含采用的自旋占据约定。定义系数密度矩阵
+\begin{equation}
+  P_{\mu\nu}=\sum_i f_i c_{\mu i}c_{\nu i}^*.
+\end{equation}
+则实空间密度和粒子数为
+\begin{align}
+  n(\bm{r})&=\sum_{\mu\nu}P_{\mu\nu}\chi_\mu(\bm{r})\chi_\nu^*(\bm{r}),\\
+  N&=\mathrm{Tr}(PS).
+\end{align}
+第二式利用 $S_{\nu\mu}=\int\chi_\nu^*\chi_\mu$。
+非正交基下 $\mathrm{Tr}\,P$ 一般不是粒子数，单个 $P_{\mu\mu}$ 也不能无条件解释为某原子电子数。
+不同布居分析对基函数间重叠电荷的分配不同，故原子电荷并非唯一可观测量。
+
+设 $H^0$ 只含动能与外部离子势，则无增广的自洽总能量为
+\begin{equation}
+  U=\mathrm{Tr}(PH^0)+E_H[n]+E_{xc}[n]+E_{\mathrm{ion}}.
+\end{equation}
+若使用完整 $H=H^0+V_H+V_{xc}$，则要像第二章那样扣除重复计数，
+不能直接把 $\mathrm{Tr}(PH)$ 当作总能量。
+周期情形应对每个 $\bm{k}$ 的相应矩阵迹按权重求和。
+
+\section{为什么局域基组的力需要额外小心}
+\subsection{本征值导数中的重叠项}
+对 $Hc_i=\epsilon_iSc_i$ 求某核坐标分量 $R$ 的导数，并左乘 $c_i^\dag$。
+使用 $c_i^\dag H=\epsilon_i c_i^\dag S$，含 $\partial_Rc_i$ 的两项相消，得到
+\begin{equation}
+  \frac{\mathrm{d}\epsilon_i}{\mathrm{d}R}=c_i^\dag\left(\frac{\mathrm{d}H}{\mathrm{d}R}-\epsilon_i\frac{\mathrm{d}S}{\mathrm{d}R}\right)c_i.
+\end{equation}
+这对沿参数可微变化的归一化本征分支成立；简并时应先在简并子空间内处理相应扰动，再讨论各分支导数。
+$\mathrm{d}H/\mathrm{d}R$ 既包含势的变化，也包含基函数变化；$\mathrm{d}S/\mathrm{d}R$ 通常不为零。
+即使本征系数已经变分优化，也不能删去这两个矩阵的基函数导数。
+此外，总能量导数还含重复计数项导数，本征值导数之和并不是完整的力。
+
+\subsection{Pulay 力的残差形式}
+取规范正交轨道，定义只由基函数移动导致的变化
+\begin{equation}
+  \Ket{\partial_R^{\mathrm{basis}}\psi_i}=\sum_\mu c_{\mu i}\Ket{\partial_R\chi_\mu}.
+\end{equation}
+在固定占据、轨道已在有限基组内变分收敛的条件下，总能量的轨道变化部分给出
+\begin{equation}
+  F_R^{\mathrm{Pulay}}=-2\operatorname{Re}\sum_i f_i\Braket{\partial_R^{\mathrm{basis}}\psi_i|(\hat{h}_s-\epsilon_i)|\psi_i}.
+\end{equation}
+其来源是能量变分的 $2\operatorname{Re}\sum_i f_i\Braket{\delta\psi_i|\hat{h}_s|\psi_i}$，
+结合正交归一约束扣去 $\epsilon_i$ 项。
+系数变化方向已在基组空间内驻值，但基函数的导数可能指向该空间之外，因而仍有贡献。
+完整空间精确本征态满足 $(\hat{h}_s-\epsilon_i)\Ket{\psi_i}=0$，此项相应消失。
+实际总力还要加显式离子势和离子间能量导数；有限温占据应对相应自由能求导。
+
+\section{基组收敛、叠加误差与应用判断}
+局域基组的改进不由一个统一截断数控制，应分别增加径向函数、极化角动量和空间范围，
+并同时检查积分网格精度。
+一个片段靠近另一个片段后可以借用后者的基函数，即使物理相互作用很弱也可能降低变分能量，
+这就是基组叠加误差。
+
+例如二聚体 $AB$ 的反校正相互作用能定义为
+\begin{equation}
+  \Delta E_{\mathrm{int}}^{\mathrm{CP}}=E_{AB}^{AB}-E_A^{AB}-E_B^{AB}.
+\end{equation}
+上标表示共同使用二聚体基组；单片段计算保留另一片段的“空基函数”，但去掉其核和电子。
+各能量须在一致几何与电子态约定下计算。
+这有助于估计借用基组造成的误差，却不能代替系统的基组收敛。
+
+SIESTA、ABACUS 等程序可采用局域轨道路线；不同程序还可能提供多种基组和核电子方案。
+理解 $H$、$S$、$P$、积分网格和力的导数，比记住某个程序归类更有助于检查实际计算。

@@ -1,0 +1,164 @@
+\chapter{超导电动力学：从 London 到非局域响应}
+\label{chap:london}
+
+\section{两条 London 方程分别增加了什么}
+热力学能够比较平衡态的自由能，却还没有告诉我们屏蔽电流分布在哪里。
+Maxwell 方程把电流与电磁场联系起来，但本身没有给出材料中 $\bm{j}$ 与 $\bm{E},\bm{B}$ 的关系；普通金属用欧姆定律补上这一材料关系，超导体则需要新的响应方程。
+London 理论的目标是用最少的附加假设，同时组织无耗散加速和迈斯纳屏蔽。
+先考虑均匀各向同性材料、弱电流、超流密度近似不变的局域响应。
+用 $m$ 表示电子的有效惯性质量，在最简单的连续模型中取电子质量。
+作为对照，普通 Drude 模型写作 $m\partial_t\bm{v}=-e\bm{E}-m\bm{v}/\tau$，其中阻力项表示有序运动在弛豫时间 $\tau$ 内衰减。
+对超流分量作无弛豫的线性响应假设，去掉这一阻力项。
+电子受力方程与超流电流定义为
+\begin{equation}
+    m\frac{\partial\bm{v}_{\mathrm{s}}}{\partial t}=-e\bm{E},\qquad \bm{j}_{\mathrm{s}}=-n_{\mathrm{s}}e\bm{v}_{\mathrm{s}}.
+\end{equation}
+忽略非线性对流项并取 $n_{\mathrm{s}}$ 不随时间改变，得到第一 London 方程
+\begin{equation}
+    \label{eq:london-first}
+    \frac{\partial\bm{j}_{\mathrm{s}}}{\partial t}=\frac{n_{\mathrm{s}}e^2}{m}\bm{E}=\frac{\bm{E}}{\mu_0\lambda_{\mathrm{L}}^2},\qquad \lambda_{\mathrm{L}}^2\coloneqq\frac{m}{\mu_0n_{\mathrm{s}}e^2}.
+\end{equation}
+它表示电场会加速超流；在有限电流的时间不变状态中，电场为零。
+对该式取旋度并使用 Faraday 定律，只能推出
+\begin{equation}
+    \frac{\partial}{\partial t}\left(\bm{\nabla}\times\bm{j}_{\mathrm{s}}+\frac{\bm{B}}{\mu_0\lambda_{\mathrm{L}}^2}\right)=0.
+\end{equation}
+括号内仍可有依赖空间的初始常量。
+为描述平衡迈斯纳态，需要额外选取满足第二 London 方程的分支：
+\begin{equation}
+    \label{eq:london-second}
+    \bm{\nabla}\times\bm{j}_{\mathrm{s}}=-\frac{\bm{B}}{\mu_0\lambda_{\mathrm{L}}^2}.
+\end{equation}
+因此第二条方程包含第一条方程所没有的平衡信息。
+后文将从具有相位刚度的序参量导出它在无涡旋区域的形式。
+
+\section{穿透深度与屏蔽电流}
+在静态、非磁性背景中，Amp\`ere 定律给出 $\bm{\nabla}\times\bm{B}=\mu_0\bm{j}_{\mathrm{s}}$。
+对两边取旋度，使用 $\bm{\nabla}\cdot\bm{B}=0$ 及矢量恒等式，得到
+\begin{align}
+    \bm{\nabla}\times(\bm{\nabla}\times\bm{B})&=-\nabla^2\bm{B},\\
+    \nabla^2\bm{B}&=\frac{\bm{B}}{\lambda_{\mathrm{L}}^2}.
+\end{align}
+考虑超导体占据 $x>0$，表面场沿 $z$ 方向，$B_z(0)=B_0$。
+由对称性，场只依赖 $x$，所以矢量方程化为 $\mathrm{d}^2B_z/\mathrm{d}x^2=B_z/\lambda_{\mathrm{L}}^2$。
+其通解为 $B_z=C_+\mathrm{e}^{x/\lambda_{\mathrm{L}}}+C_-\mathrm{e}^{-x/\lambda_{\mathrm{L}}}$。
+深处场必须有界，故 $C_+=0$；表面条件再给出 $C_-=B_0$。
+将所得场代入 Amp\`ere 定律的 $y$ 分量，得到
+\begin{align}
+    B_z(x)&=B_0\mathrm{e}^{-x/\lambda_{\mathrm{L}}},\\
+    j_y(x)&=-\frac{1}{\mu_0}\frac{\mathrm{d}B_z}{\mathrm{d}x}=\frac{B_0}{\mu_0\lambda_{\mathrm{L}}}\mathrm{e}^{-x/\lambda_{\mathrm{L}}}.
+\end{align}
+$\lambda_{\mathrm{L}}$ 就是磁场衰减到表面值的 $1/\mathrm{e}$ 所需的距离。
+屏蔽电流并非数学上零厚度的表面电流，而分布在厚度约为 $\lambda_{\mathrm{L}}$ 的区域内。
+积分可检查边界条件：$\int_0^{\infty}j_y\,\mathrm{d}x=B_0/\mu_0$。
+
+若平板占据 $-d/2<x<d/2$，两侧外场相同，则 $B_z(x)=B_z(-x)$。
+把通解改写为 $C\cosh(x/\lambda_{\mathrm{L}})+D\sinh(x/\lambda_{\mathrm{L}})$，偶对称性要求 $D=0$，边界条件确定 $C$，因而
+\begin{align}
+    B_z(x)&=B_0\frac{\cosh(x/\lambda_{\mathrm{L}})}{\cosh(d/2\lambda_{\mathrm{L}})},\\
+    j_y(x)&=-\frac{B_0}{\mu_0\lambda_{\mathrm{L}}}\frac{\sinh(x/\lambda_{\mathrm{L}})}{\cosh(d/2\lambda_{\mathrm{L}})}.
+\end{align}
+当 $d\gg\lambda_{\mathrm{L}}$ 时，两侧屏蔽层彼此独立；当 $d\ll\lambda_{\mathrm{L}}$ 时，平行磁场几乎贯穿薄膜。
+这不是超导消失，而是几何尺寸不足以在内部形成充分的屏蔽区域。
+
+\section{规范不变的电流表达式}
+取电子对电荷 $q=-2e$、质量参数 $m_*$，将序参量归一化为 $|\psi|^2=n_{\mathrm{p}}$。
+在简单模型中，$n_{\mathrm{s}}=2n_{\mathrm{p}}$、$m_*=2m$；一般晶体中不能把这一关系当作裸粒子计数定律。
+为什么相位梯度与速度有关？
+对于幅度近似常数的复场，动量算符作用为
+\begin{equation}
+    (-\mathrm{i}\hbar\bm{\nabla}-q\bm{A})\psi=(\hbar\bm{\nabla}\theta-q\bm{A})\psi.
+\end{equation}
+因此 $\hbar\bm{\nabla}\theta$ 扮演正则动量，而减去 $q\bm{A}$ 后才是与运动速度对应的机械动量。
+在各向同性有效质量模型中写成
+\begin{equation}
+    m_*\bm{v}_{\mathrm{s}}=\hbar\bm{\nabla}\theta-q\bm{A}.
+\end{equation}
+电流因此为
+\begin{equation}
+    \label{eq:phase-current}
+    \bm{j}_{\mathrm{s}}=\frac{qn_{\mathrm{p}}}{m_*}(\hbar\bm{\nabla}\theta-q\bm{A}).
+\end{equation}
+在规范变换下
+\begin{equation}
+    \bm{A}'=\bm{A}+\bm{\nabla}\chi,\qquad \theta'=\theta+\frac{q\chi}{\hbar},
+\end{equation}
+括号内保持不变。
+若 $n_{\mathrm{p}}$ 均匀且相位在所研究区域内光滑单值，$\bm{\nabla}\times\bm{\nabla}\theta=0$，取旋度就得到式~\eqref{eq:london-second}。
+只有在适当规范和无相位绕转的区域，才能把电流简写为 $\bm{j}_{\mathrm{s}}=-\bm{A}/(\mu_0\lambda_{\mathrm{L}}^2)$。
+绕过涡旋时，相位并不满足这一无奇点条件。
+
+\section{Pippard 非局域性为什么出现}
+局域理论假设某一点的电流只由同一点的场决定。
+若电子的相干运动跨越长度 $\xi_{\mathrm{P}}$，而矢势在这段距离内已有显著变化，这个假设就不足够。
+用 $\bm{R}=\bm{r}-\bm{r}'$、$R=|\bm{R}|$，在均匀体材料的横向规范中，可用 Pippard 型核表示
+\begin{equation}
+    \bm{j}_{\mathrm{s}}(\bm{r})=-\frac{3}{4\pi\mu_0\lambda_{\mathrm{L}}^2\xi_0}\int\frac{\bm{R}[\bm{R}\cdot\bm{A}(\bm{r}')]}{R^4}\mathrm{e}^{-R/\xi_{\mathrm{P}}}\,\mathrm{d}^3r'.
+\end{equation}
+这里 $\xi_0$ 是洁净极限下的相干尺度，$\ell_{\mathrm{m}}$ 为电子平均自由程，一种唯象插值取 $\xi_{\mathrm{P}}^{-1}=\xi_0^{-1}+\ell_{\mathrm{m}}^{-1}$。
+该式是针对规定规范下的横向响应核；处理一般规范或边界时，需要相位和边界修正。
+本节用它理解空间平均，不把它当作任意几何的完整边值解。
+
+若 $\bm{A}$ 在核作用范围内近似不变，将它移到积分号外。
+角积分用各向同性恒等式 $\int \widehat{R}_a\widehat{R}_b\,\mathrm{d}\Omega=(4\pi/3)\delta_{ab}$，径向积分为 $\xi_{\mathrm{P}}$，于是
+\begin{equation}
+    \bm{j}_{\mathrm{s}}\simeq-\frac{\xi_{\mathrm{P}}}{\xi_0}\frac{\bm{A}}{\mu_0\lambda_{\mathrm{L}}^2}.
+\end{equation}
+洁净且缓变时 $\xi_{\mathrm{P}}\simeq\xi_0$，恢复 London 结果。
+强散射缩短响应的空间范围，同时可能改变有效穿透深度。
+在洁净、强非局域的极限，屏蔽尺度的数量级可达 $(\lambda_{\mathrm{L}}^2\xi_0)^{1/3}$，而磁场轮廓不再必须是单指数。
+不要把这里的非局域尺度与临界点附近的 GL 相干长度混为一谈。
+
+\section{交流响应、表面阻抗和动态电感}
+统一采用时间因子 $\mathrm{e}^{-\mathrm{i}\omega t}$，写 $\sigma=\sigma_1+\mathrm{i}\sigma_2$。
+交流计算的动机是：实际微波场不断改变电流，即使没有直流电阻，载流子的惯性仍可产生电压与电流的相位差。
+设所有线性响应量都与 $\mathrm{e}^{-\mathrm{i}\omega t}$ 成正比，时间微分就对应乘以 $-\mathrm{i}\omega$。
+第一 London 方程于是变为
+\begin{equation}
+    -\mathrm{i}\omega\bm{j}_{\mathrm{s}}=\frac{\bm{E}}{\mu_0\lambda_{\mathrm{L}}^2}.
+\end{equation}
+按 $\bm{j}_{\mathrm{s}}=\sigma_{\mathrm{s}}\bm{E}$ 定义电导，解得非零频率的超流电导
+\begin{equation}
+    \sigma_{\mathrm{s}}(\omega)=\frac{\mathrm{i}}{\mu_0\omega\lambda_{\mathrm{L}}^2}.
+\end{equation}
+它主要是感性响应；严格的因果直流极限还包含实部在 $\omega=0$ 的 delta 峰。
+对正常分量保留阻力项，消去速度后有
+\begin{equation}
+    \left(\frac{1}{\tau}-\mathrm{i}\omega\right)\bm{j}_{\mathrm{n}}=\frac{n_{\mathrm{n}}e^2}{m}\bm{E}.
+\end{equation}
+两种电流受到相同电场驱动，并在总电流中相加，因此总电导为
+\begin{equation}
+    \sigma(\omega)=\frac{n_{\mathrm{n}}e^2\tau}{m(1-\mathrm{i}\omega\tau)}+\frac{\mathrm{i}n_{\mathrm{s}}e^2}{m\omega}.
+\end{equation}
+所以即使直流电阻为零，正常准粒子仍可造成有限频率吸收。
+为了把体电导与实验测得的表面阻抗联系起来，还需要求解交流场怎样进入样品。
+在局域、厚样品、位移电流可忽略的条件下，Amp\`ere 定律为 $\bm{\nabla}\times\bm{B}=\mu_0\sigma\bm{E}$，Faraday 定律为 $\bm{\nabla}\times\bm{E}=\mathrm{i}\omega\bm{B}$。
+对前者取旋度，使用 $\bm{\nabla}\cdot\bm{B}=0$，得到
+\begin{equation}
+    -\nabla^2\bm{B}=\mathrm{i}\mu_0\omega\sigma\bm{B}.
+\end{equation}
+令场沿深度按 $\mathrm{e}^{-kx}$ 衰减，便有
+\begin{equation}
+    k^2=-\mathrm{i}\mu_0\omega\sigma,\qquad \operatorname{Re}k>0.
+\end{equation}
+在 $x>0$ 的半空间中取 $\bm{E}\parallel\widehat{\bm{y}}$、$\bm{B}\parallel\widehat{\bm{z}}$。
+Faraday 定律的 $z$ 分量为 $-kE_y=\mathrm{i}\omega B_z$，故表面阻抗为 $Z_{\mathrm{s}}=E_y/H_z=-\mathrm{i}\mu_0\omega/k$。
+当 $\sigma_2\gg\sigma_1$ 且 $\sigma_2=1/(\mu_0\omega\lambda_{\mathrm{L}}^2)$，先展开衰减常数，再取其倒数：
+\begin{align}
+    k&\simeq\frac{1}{\lambda_{\mathrm{L}}}\left(1-\mathrm{i}\frac{\sigma_1}{2\sigma_2}\right),\\
+    \frac{1}{k}&\simeq\lambda_{\mathrm{L}}\left(1+\mathrm{i}\frac{\sigma_1}{2\sigma_2}\right).
+\end{align}
+代入 $Z_{\mathrm{s}}$ 后得到
+\begin{equation}
+    Z_{\mathrm{s}}\simeq\frac{\mu_0^2\omega^2\lambda_{\mathrm{L}}^3\sigma_1}{2}-\mathrm{i}\mu_0\omega\lambda_{\mathrm{L}}.
+\end{equation}
+实部为表面电阻；虚部的负号来自本讲义的时间约定。
+
+长为 $l$、截面积为 $S$、电流近似均匀的细导线，超流动能为
+\begin{equation}
+    U_{\mathrm{k}}=\frac{1}{2}n_{\mathrm{s}}mlS v_{\mathrm{s}}^2=\frac{1}{2}L_{\mathrm{k}}I^2,\qquad L_{\mathrm{k}}=\mu_0\lambda_{\mathrm{L}}^2\frac{l}{S}.
+\end{equation}
+这个 $L_{\mathrm{k}}$ 称为动能电感，来源于载流子惯性，与储存在磁场中的几何电感不同。
+薄膜中 $d\ll\lambda_{\mathrm{L}}$ 时，每方块动能电感约为 $\mu_0\lambda_{\mathrm{L}}^2/d$。
+垂直薄膜的涡旋还会引入 Pearl 长度 $\Lambda=2\lambda_{\mathrm{L}}^2/d$，因为其磁场有很大部分位于膜外。
+以上线性响应不适用于强电流去配对，也不包含高于破对阈值后的完整微观吸收谱。

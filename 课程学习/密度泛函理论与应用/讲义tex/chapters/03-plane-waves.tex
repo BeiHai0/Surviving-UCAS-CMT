@@ -1,0 +1,267 @@
+\chapter{平面波、赝势与周期体系的总能量}
+\label{chap:plane-waves}
+
+\section{周期边界、倒格子与 Bloch 定理}
+晶格平移矢量为 $\bm{L}=\sum_{j=1}^3m_j\bm{a}_j$，其中 $m_j$ 为整数，$\bm{a}_j$ 为原胞基矢。
+原胞体积为 $\Omega=|\bm{a}_1\cdot(\bm{a}_2\times\bm{a}_3)|$。
+倒格子基矢满足 $\bm{a}_i\cdot\bm{b}_j=2\pi\delta_{ij}$，倒格矢为 $\bm{G}=\sum_jl_j\bm{b}_j$。
+这保证 $\mathrm{e}^{\mathrm{i}\bm{G}\cdot\bm{L}}=1$，即倒格矢标记与实空间晶格相容的周期波。
+实空间晶胞越大，倒空间格点越密，体现空间长度与波矢分辨率的倒数关系。
+一维长度 $L=N_ca$ 的周期链要求 $\psi(x+L)=\psi(x)$，因而允许 $k=2\pi m/L$。
+这里的周期大盒决定离散采样间距，原胞平移 $a$ 则决定倒格矢 $2\pi/a$，两种周期不能混淆。
+若单粒子势满足 $v_s(\bm{r}+\bm{L})=v_s(\bm{r})$，哈密顿算符与晶格平移对易。
+于是可选平移算符的共同本征态，写成
+\begin{equation}
+  \psi_{n\bm{k}}(\bm{r})=\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{r}}u_{n\bm{k}}(\bm{r}),\qquad u_{n\bm{k}}(\bm{r}+\bm{L})=u_{n\bm{k}}(\bm{r}).
+\end{equation}
+这里 $n$ 是能带指标，$\bm{k}$ 可限制在第一 Brillouin 区，即倒格子原点的 Wigner--Seitz 胞。
+$\bm{k}$ 和 $\bm{k}+\bm{G}$ 对所有晶格平移给出相同本征相位，所以只需选一个代表区域。
+Bloch 定理利用的是单粒子有效势的平移对称性，不意味着晶体中电子彼此没有相互作用。
+
+Fourier 展开把函数分解为不同空间频率的波；在足够完备的基中，叠加可重建原函数。
+复杂的实空间结构在倒空间不一定稀疏，核区尖锐变化正会激发很多高波矢分量。
+对原胞周期函数作 Fourier 展开，选取原胞归一化的平面波基
+\begin{align}
+  \chi_{\bm{k}+\bm{G}}(\bm{r})&=\frac{1}{\sqrt{\Omega}}\mathrm{e}^{\mathrm{i}(\bm{k}+\bm{G})\cdot\bm{r}},\\
+  \psi_{n\bm{k}}(\bm{r})&=\sum_{\bm{G}}c_{n\bm{k}}(\bm{G})\chi_{\bm{k}+\bm{G}}(\bm{r}),\\
+  \int_\Omega|\psi_{n\bm{k}}(\bm{r})|^2\,\mathrm{d}^3r&=\sum_{\bm{G}}|c_{n\bm{k}}(\bm{G})|^2=1.
+\end{align}
+不同 $\bm{k}$ 的正交性应在整个 Born--von Karman 周期大晶体中理解，不能由单胞积分随意推断。
+
+\section{为什么需要赝势}
+\subsection{核区振荡与价电子问题}
+真实核库仑势在核附近很强，芯态高度局域，价电子全电子轨道也因与芯态正交而快速振荡。
+平面波表示短长度变化需要很大的 $|\bm{G}|$，代价高昂。
+赝势方法冻结通常不参与成键的芯电子，用光滑赝轨道和有效离子算符描述价电子。
+有效离子电荷 $Z_I^{\mathrm{val}}$ 是核电荷减去冻结芯电子数，并非裸核电荷。
+
+设球对称原子轨道的径向部分为 $R_l(r)$。
+模守恒构造通常要求参考态本征值匹配，截断半径 $r_c$ 外的全电子与赝径向函数一致，且
+\begin{equation}
+  \int_0^{r_c}|R_l^{\mathrm{PS}}(r)|^2r^2\,\mathrm{d}r=\int_0^{r_c}|R_l^{\mathrm{AE}}(r)|^2r^2\,\mathrm{d}r.
+\end{equation}
+上标 PS 与 AE 分别表示赝和全电子。
+核外函数及其边界对数导数控制散射行为，核内模守恒帮助保留参考能附近的散射响应。
+但在一个原子参考组态满足这些条件，不等于在任意压力、氧化态和化学环境都精确。
+这种跨环境的可靠性称为可迁移性。
+
+\subsection{非局域算符、超软赝势与 PAW}
+不同角动量通道的散射不同，单一局域势通常不够。
+常见可分离表示是
+\begin{equation}
+  \hat{V}_{\mathrm{ion}}=V_{\mathrm{loc}}(\bm{r})+\hat{V}_{\mathrm{NL}},\qquad \hat{V}_{\mathrm{NL}}=\sum_{ab}\Ket{\beta_a}D_{ab}\Bra{\beta_b}.
+\end{equation}
+$\beta_a$ 是局域投影子，$D_{ab}$ 为其耦合系数，指标还可包含离子与角动量通道。
+作用于试探态时，先算 $\Braket{\beta_b|\psi}$，再线性组合投影子。
+“赝势”因而不总是一个随位置相乘的标量函数。
+
+超软赝势放松模守恒，用增广电荷补回差额；其轨道满足广义本征方程
+\begin{equation}
+  \hat{H}\Ket{\widetilde{\psi}_a}=\epsilon_a\hat{S}\Ket{\widetilde{\psi}_a},\qquad \Braket{\widetilde{\psi}_a|\hat{S}|\widetilde{\psi}_b}=\delta_{ab}.
+\end{equation}
+$\hat{S}$ 为重叠算符，不是一般的恒等算符。
+PAW 通过线性变换重建核区波函数：
+\begin{equation}
+  \Ket{\psi}=\hat{\mathcal{T}}\Ket{\widetilde{\psi}},\qquad \hat{\mathcal{T}}=1+\sum_a\left(\Ket{\phi_a}-\Ket{\widetilde{\phi}_a}\right)\Bra{\widetilde{p}_a}.
+\end{equation}
+其中 $\phi_a$、$\widetilde{\phi}_a$ 是对应的全电子和光滑部分波，$\widetilde{p}_a$ 是投影子。
+PAW 的基本思想是增广与重建，实际实现常同时采用冻结芯近似。
+它与普通模守恒赝势不能完全等同；总能量、密度和力均须包含相应增广项。
+本章后面的简单平面波公式主要按模守恒、无增广情形书写。
+
+\section{动量空间的 Kohn--Sham 方程}
+对任意原胞周期局域势，约定
+\begin{equation}
+  V(\bm{G})=\frac{1}{\Omega}\int_\Omega V(\bm{r})\mathrm{e}^{-\mathrm{i}\bm{G}\cdot\bm{r}}\,\mathrm{d}^3r.
+\end{equation}
+把轨道展开代入方程，并投影到 $\chi_{\bm{k}+\bm{G}}$ 上，得到
+\begin{align}
+  \sum_{\bm{G}'}H_{\bm{G}\bm{G}'}(\bm{k})c_{n\bm{k}}(\bm{G}')&=\epsilon_{n\bm{k}}c_{n\bm{k}}(\bm{G}),\\
+  H_{\bm{G}\bm{G}'}(\bm{k})&=\frac{|\bm{k}+\bm{G}|^2}{2}\delta_{\bm{G}\bm{G}'}+V_s^{\mathrm{loc}}(\bm{G}-\bm{G}')+V_{\bm{G}\bm{G}'}^{\mathrm{NL}}(\bm{k}).
+\end{align}
+这里 $V_s^{\mathrm{loc}}$ 包括离子局域部分、Hartree 势和所选局域交换关联势，
+$V^{\mathrm{NL}}$ 为非局域离子算符的矩阵元。
+动能在倒空间对角，局域势在实空间只需相乘，这使快速 Fourier 变换（FFT）格外有效。
+用 FFT 往返两种表示，可以计算 $\hat{H}\psi$ 而不显式存储稠密的全部矩阵元。
+
+以下假定无磁自旋简并，简并度 $g_s=2$，$f_{n\bm{k}}\in[0,1]$ 为每自旋态占据，
+离散权重满足 $\sum_{\bm{k}}w_{\bm{k}}=1$。每胞密度和动能为
+\begin{align}
+  n(\bm{r})&=g_s\sum_{n\bm{k}}w_{\bm{k}}f_{n\bm{k}}|\psi_{n\bm{k}}(\bm{r})|^2,\\
+  T_s&=g_s\sum_{n\bm{k}}w_{\bm{k}}f_{n\bm{k}}\sum_{\bm{G}}\frac{|\bm{k}+\bm{G}|^2}{2}|c_{n\bm{k}}(\bm{G})|^2.
+\end{align}
+于是 $\int_\Omega n=N_{\mathrm{cell}}$。
+无增广模守恒情形的总能量按组成写为
+\begin{align}
+  U&=T_s+E_{\mathrm{loc}}+E_{\mathrm{NL}}+E_H+E_{xc}+E_{\mathrm{ion}},\\
+  E_{\mathrm{loc}}&=\int_\Omega V_{\mathrm{loc}}(\bm{r})n(\bm{r})\,\mathrm{d}^3r,\\
+  E_{\mathrm{NL}}&=g_s\sum_{n\bm{k}}w_{\bm{k}}f_{n\bm{k}}\Braket{\psi_{n\bm{k}}|\hat{V}_{\mathrm{NL}}|\psi_{n\bm{k}}}.
+\end{align}
+$E_{\mathrm{ion}}$ 是有效离子间能量。这些周期库仑项不能各自按发散的裸和计算，
+它们的有限定义与零波矢约定必须相互配套。
+
+\section{周期静电、Ewald 求和与发散项抵消}
+\subsection{零波矢为什么特殊}
+密度 Fourier 系数为 $n_{\bm{G}}=\Omega^{-1}\int_\Omega n\mathrm{e}^{-\mathrm{i}\bm{G}\cdot\bm{r}}\,\mathrm{d}^3r$。
+在 $\bm{G}\ne0$ 处，Poisson 方程给出
+\begin{equation}
+  v_{H,\bm{G}}=\frac{4\pi n_{\bm{G}}}{G^2},\qquad E_H^{\bm{G}\ne0}=2\pi\Omega\sum_{\bm{G}\ne0}\frac{|n_{\bm{G}}|^2}{G^2}.
+\end{equation}
+零波矢项代表空间平均电荷，不能把 $1/G^2$ 直接在 $G=0$ 取值。
+周期 Poisson 方程的左右两边对原胞积分，左边为零，因此右边要求总电荷为零。
+电子和正离子必须组合讨论。
+若总电荷密度为 $\rho=\rho_{\mathrm{ion}}-n$，总静电能的非零波矢部分为
+\begin{equation}
+  E_C^{\bm{G}\ne0}=2\pi\Omega\sum_{\bm{G}\ne0}\frac{|\rho_{\bm{G}}|^2}{G^2}.
+\end{equation}
+点离子还需去除自身的无限自能，下一节用 Ewald 分解完成。
+
+形式上把小波矢处的离子--离子、电子--离子、电子--电子项相加，
+其奇异系数正比于
+\begin{equation}
+  Q_{\mathrm{ion}}^2-2Q_{\mathrm{ion}}N_{\mathrm{cell}}+N_{\mathrm{cell}}^2=(Q_{\mathrm{ion}}-N_{\mathrm{cell}})^2.
+\end{equation}
+这里 $Q_{\mathrm{ion}}=\sum_I Z_I^{\mathrm{val}}$。
+电中性消除了总和的净电荷奇异项，但不意味着可以独立删去各部分而忽略有限的补偿常数。
+势的平均值可选为零，这是能量零点约定；保持所有项一致后，中性体系能量才不依赖该任意选择。
+
+\subsection{中性点电荷的 Ewald 公式}
+为单独理解求和方法，考虑原胞内点电荷 $q_I$，满足 $\sum_Iq_I=0$，采用三维周期与宏观导体边界。
+定义 $\bm{r}_{IJ\bm{L}}=\bm{R}_I-\bm{R}_J+\bm{L}$、$r_{IJ\bm{L}}=|\bm{r}_{IJ\bm{L}}|$。
+将库仑核分为短程和长程：
+\begin{equation}
+  \frac{1}{r}=\frac{\operatorname{erfc}(\alpha r)}{r}+\frac{\operatorname{erf}(\alpha r)}{r},\qquad\alpha>0.
+\end{equation}
+其中 $\operatorname{erf}$ 是误差函数，$\operatorname{erfc}=1-\operatorname{erf}$；
+$\alpha$ 的量纲是长度的负一次方。
+短程部分在实空间求和；长程部分等价于高斯展宽电荷的势，在倒空间求和。
+定义结构因子 $S(\bm{G})=\sum_Iq_I\mathrm{e}^{-\mathrm{i}\bm{G}\cdot\bm{R}_I}$，结果为
+\begin{align}
+  E_{\mathrm{Ewald}}&=E_{\mathrm{real}}+E_{\mathrm{rec}}+E_{\mathrm{self}},\\
+  E_{\mathrm{real}}&=\frac{1}{2}\sum_{IJ\bm{L}}'q_Iq_J\frac{\operatorname{erfc}(\alpha r_{IJ\bm{L}})}{r_{IJ\bm{L}}},\\
+  E_{\mathrm{rec}}&=\frac{2\pi}{\Omega}\sum_{\bm{G}\ne0}\frac{\mathrm{e}^{-G^2/(4\alpha^2)}}{G^2}|S(\bm{G})|^2,\\
+  E_{\mathrm{self}}&=-\frac{\alpha}{\sqrt{\pi}}\sum_Iq_I^2.
+\end{align}
+撇号只删去 $I=J$ 且 $\bm{L}=0$ 的自相互作用项。
+倒空间项可由高斯 Fourier 因子 $\mathrm{e}^{-G^2/(4\alpha^2)}$ 与库仑核 $4\pi/G^2$ 相乘得到。
+实空间项去掉了点电荷自项，倒空间长程表达却包含其光滑自势，必须减去。
+由于
+\begin{equation}
+  \lim_{r\to0}\frac{\operatorname{erf}(\alpha r)}{r}=\frac{2\alpha}{\sqrt{\pi}},
+\end{equation}
+再乘能量中的 $q_I^2/2$，便得到上述自能扣除。
+完整求和结果与任意的 $\alpha$ 无关；有限截断下改变 $\alpha$ 可用于检查两部分是否同时收敛。
+导体边界下没有额外的宏观表面偶极项，换用其他外部边界时需重新说明该项。
+
+离子子体系通常带正净电荷，实际 DFT 程序会将其与电子、局域赝势及补偿电荷统一分组。
+若为一个净电荷 $Q$ 的点电荷晶胞明确加入均匀反向背景，
+在同一零平均势约定下还出现背景修正
+\begin{equation}
+  E_{\mathrm{bg}}=-\frac{\pi Q^2}{2\alpha^2\Omega}.
+\end{equation}
+这定义的是“带电体系加补偿背景”的模型，不是孤立带电缺陷的直接能量。
+带电缺陷、极性薄膜和低维体系仍需处理周期镜像及边界修正，不能仅依靠 $G=0$ 的约定。
+
+\section{截断能、FFT 网格与 $k$ 空间采样}
+\subsection{平面波截断控制什么}
+保留满足
+\begin{equation}
+  \frac{1}{2}|\bm{k}+\bm{G}|^2\leq E_{\mathrm{cut}}
+\end{equation}
+的基函数。按倒空间球体体积估计，每个 $\bm{k}$ 点的平面波数约为
+\begin{equation}
+  N_{\mathrm{PW}}\simeq\frac{\Omega}{6\pi^2}(2E_{\mathrm{cut}})^{3/2}.
+\end{equation}
+该估计忽略球面上的离散格点效应。
+截断越高，可表示的空间变化越快；固定截断时增大真空体积也会增大基组。
+对同一模型的严格嵌套变分空间，最低能量随基组增大不会升高；
+实际 FFT、增广和数值误差可破坏简单单调表现，因此更应直接检查目标量。
+
+密度是轨道乘积，若轨道含最大波矢约 $G_{\max}$，密度可含约 $2G_{\max}$ 的分量。
+因此简单模守恒框架的密度网格常对应约四倍波函数截断的能量尺度。
+超软与 PAW 的增广电荷可能要求更密的网格；不能把“四倍”当作适用于所有实现的定律。
+截断收敛应分别观察能量差、力、应力或所需谱量。
+
+\subsection{Brillouin 区积分}
+每原胞物理量中的周期平均通常包含
+\begin{equation}
+  \frac{\Omega}{(2\pi)^3}\int_{\mathrm{BZ}}A(\bm{k})\,\mathrm{d}^3k\approx\sum_{\bm{k}}w_{\bm{k}}A(\bm{k}).
+\end{equation}
+离散网格和权重近似积分，能带图上的高对称路径则主要用于展示色散，二者用途不同。
+金属在费米面处占据变化陡，需要更仔细的网格或积分处理。
+保持相近的倒空间采样间距，比不同晶胞机械使用相同点数更合理。
+对称性可约化不可约区域，但磁性、自旋轨道耦合和外场可能减少可用对称性。
+
+\section{超级原胞与模型误差}
+超级原胞把若干原胞组合为一个更大的重复单元，能容纳缺陷、表面、长周期磁序或无序构型。
+它描述的仍是周期重复阵列；单个缺陷会与镜像缺陷通过弹性场、电荷及波函数尾部相互作用。
+增大胞尺寸是在检验这种模型误差。
+真空层也不能自动消除薄膜之间的电场和色散作用，极性薄膜尤其需要检查偶极边界。
+
+大超胞的 Brillouin 区缩小，原胞能带发生折叠。
+对于完美重复结构，某些原胞 $k$ 网格可与超胞较稀网格对应；
+加入缺陷后平移对称性已变，不能据此宣布任意超胞只取 $\Gamma$ 点就足够。
+波函数重叠、缺陷浓度和 $k$ 积分应作为不同收敛问题分别检查。
+
+\section{力、基组依赖与应力}
+\subsection{Hellmann--Feynman 力}
+设归一化精确本征态 $\Ket{\Psi(\lambda)}$ 满足 $\hat{H}(\lambda)\Ket{\Psi}=E\Ket{\Psi}$。
+对参数 $\lambda$ 求导，有
+\begin{align}
+  \frac{\mathrm{d}E}{\mathrm{d}\lambda}&=\Braket{\partial_\lambda\Psi|\hat{H}|\Psi}+\Braket{\Psi|\partial_\lambda\hat{H}|\Psi}+\Braket{\Psi|\hat{H}|\partial_\lambda\Psi},\\
+  &=E\,\partial_\lambda\Braket{\Psi|\Psi}+\Braket{\Psi|\partial_\lambda\hat{H}|\Psi},\\
+  &=\Braket{\Psi|\partial_\lambda\hat{H}|\Psi}.
+\end{align}
+第二步使用本征方程及其共轭，第三步使用归一化。
+在自洽能量泛函对轨道驻值的条件下，也有相应的能量导数简化。
+模守恒赝势且基组对核坐标不变时，离子力可写为
+\begin{equation}
+  \bm{F}_I=-g_s\sum_{n\bm{k}}w_{\bm{k}}f_{n\bm{k}}\Braket{\psi_{n\bm{k}}|\nabla_I\hat{V}_{\mathrm{ion}}|\psi_{n\bm{k}}}-\nabla_I E_{\mathrm{ion}}.
+\end{equation}
+非局域赝势的投影子导数也包含在 $\nabla_I\hat{V}_{\mathrm{ion}}$ 内。
+上式需要足够自洽；超软、PAW、有限温及附加能量修正要使用各自一致的导数。
+
+\subsection{Pulay 效应与有限差分检验}
+固定晶胞的平面波基不随原子移动，因此没有原子中心基函数移动引起的通常 Pulay 力。
+但有限截断仍造成力误差；晶胞形变会改变可保留的平面波集合，可能产生 Pulay 应力。
+局域原子轨道本身随核移动，第四章将明确推导相应项。
+
+对某个坐标分量 $R_{I\alpha}$，可用中心差分检验力：
+\begin{equation}
+  F_{I\alpha}\approx-\frac{U(R_{I\alpha}+h)-U(R_{I\alpha}-h)}{2h}.
+\end{equation}
+$h$ 过大有截断误差，过小会放大自洽与能量噪声。
+检查几个不同 $h$ 的稳定区间，比只核对一次位移更有意义。
+定义应变 $\epsilon_{\alpha\beta}$，若采用拉应力为正的约定，则
+\begin{equation}
+  \sigma_{\alpha\beta}=\frac{1}{\Omega}\frac{\partial U}{\partial\epsilon_{\alpha\beta}}.
+\end{equation}
+压力取 $p=-\mathrm{Tr}\,\sigma/3$；不同程序可能采用不同报告符号，使用前要核对。
+
+\section{数值求解与 Car--Parrinello 思想}
+固定密度下直接对角化一个维数 $M$ 的稠密 Hermitian 矩阵通常需要约 $M^3$ 的运算量和 $M^2$ 存储。
+平面波体系只需要低能若干态时，反复计算 $\hat{H}\psi$ 的迭代子空间法往往更经济。
+例如固定 $\hat{H}$ 下，对归一化态的能量梯度可取投影残差
+\begin{equation}
+  \Ket{r_i}=(\hat{H}-\epsilon_i)\Ket{\psi_i},\qquad \Ket{\psi_i^{\mathrm{new}}}=\Ket{\psi_i}-\eta\Ket{r_i}.
+\end{equation}
+步长 $\eta>0$，更新后还需重新正交化；多态时须投影掉已占据子空间，并通常使用预条件。
+固定势下本征态残差收敛与外层密度自洽是不同的循环。
+
+Car--Parrinello 方法给轨道引入虚拟惯性，并与核运动一起推进。
+以整数占据的自旋轨道为例，取实 Lagrange 函数
+\begin{align}
+  L_{\mathrm{CP}}&=\frac{1}{2}\sum_IM_I|\dot{\bm{R}}_I|^2+\mu_{\mathrm{CP}}\sum_i\Braket{\dot{\psi}_i|\dot{\psi}_i}\notag\\
+  &\quad-U[\{\psi_i\},\bm{R}]+\sum_{ij}\Lambda_{ij}(\Braket{\psi_i|\psi_j}-\delta_{ij}).
+\end{align}
+其中 $\mu_{\mathrm{CP}}$ 是与所写复轨道动能约定对应的虚拟惯性参数，不是电子质量。
+分别对核坐标和轨道共轭作 Euler--Lagrange 变分，得到
+\begin{align}
+  M_I\ddot{\bm{R}}_I&=-\nabla_I U,\\
+  \mu_{\mathrm{CP}}\Ket{\ddot{\psi}_i}&=-\frac{\delta U}{\delta\Bra{\psi_i}}+\sum_j\Lambda_{ij}\Ket{\psi_j}.
+\end{align}
+应选择参数和初态，使虚拟电子运动与较慢核运动近似绝热分离。
+这不是每一步都把电子严格最小化的 Born--Oppenheimer 分子动力学，
+也不是真实电子的含时薛定谔动力学；能量交换过强时会偏离目标势能面。
+本章的平面波与赝势框架可在多种程序中实现，Quantum ESPRESSO 和 VASP 是常见例子；
+程序间比较应先统一物理与数值设置，而不能只比较输入文件中的名称。

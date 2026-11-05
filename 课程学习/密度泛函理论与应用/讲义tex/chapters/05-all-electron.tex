@@ -1,0 +1,96 @@
+\chapter{全电子与增广方法}
+\label{chap:all-electron}
+
+\section{全电子方法改变了哪一层近似}
+全电子方法显式处理核附近的电子结构，避免用普通赝势完全替代核区行为。
+它仍可能使用交换关联近似、有限基组和特定相对论处理；“全电子”不等于“无近似”。
+重元素的芯态常需相对论描述，价态也可能需要标量相对论和自旋轨道耦合。
+这与是否选择全电子基组是相互关联但不同的建模问题。
+
+核附近波函数近似原子型，原子之间较平滑。
+增广方法据此把空间分成不重叠的原子球 $S_I$ 和球间区域 $\mathcal{I}$，
+球内用径向函数乘球谐函数，球间使用平面波等平滑基函数。
+空间划分只是基函数构造手段，并不要求真实电荷只能位于原子球内。
+
+\section{APW：在核附近接上径向解}
+暂取球内参考势 $V_I^{\mathrm{sph}}(r)$，定义径向函数 $u_l(r,E)$ 满足
+\begin{equation}
+  \left[-\frac{1}{2r^2}\frac{\mathrm{d}}{\mathrm{d}r}\left(r^2\frac{\mathrm{d}}{\mathrm{d}r}\right)+\frac{l(l+1)}{2r^2}+V_I^{\mathrm{sph}}(r)\right]u_l(r,E)=Eu_l(r,E).
+\end{equation}
+这里 $u_l$ 是直接乘球谐函数的径向部分，没有额外除以 $r$。
+为避免把分段定义挤在同一行，分别写出 APW 基函数在两个区域的形式：
+\begin{align}
+  \varphi_{\bm{k}+\bm{G}}(\bm{r},E)\big|_{\mathcal{I}}&=\Omega^{-1/2}\mathrm{e}^{\mathrm{i}(\bm{k}+\bm{G})\cdot\bm{r}},\\
+  \varphi_{\bm{k}+\bm{G}}(\bm{r},E)\big|_{S_I}&=\sum_{lm}A_{lm}^{I}(\bm{k}+\bm{G},E)u_l(r_I,E)Y_{lm}(\widehat{\bm{r}_I}).
+\end{align}
+其中 $\bm{r}_I=\bm{r}-\bm{R}_I$。
+球面上的平面波可以展开到球谐基，选择 $A_{lm}^{I}$ 使函数值连续。
+原始 APW 一般不同时强制径向一阶导数连续，需在相应变分形式中正确处理边界。
+基函数依赖待求能量 $E$，因此原始 APW 形成能量相关的非线性本征问题，逐能搜索不便。
+
+\section{LAPW：把能量依赖线性化}
+选每个角动量通道的参考能量 $E_l$，在其附近展开
+\begin{equation}
+  u_l(r,E)=u_l(r,E_l)+(E-E_l)\dot{u}_l(r,E_l)+O\bigl((E-E_l)^2\bigr),\qquad\dot{u}_l=\frac{\partial u_l}{\partial E}.
+\end{equation}
+LAPW 在球内以两个能量无关函数组合：
+\begin{equation}
+  \varphi_{\bm{k}+\bm{G}}(\bm{r})\big|_{S_I}=\sum_{lm}\left[A_{lm}^{I}u_l(r_I,E_l)+B_{lm}^{I}\dot{u}_l(r_I,E_l)\right]Y_{lm}(\widehat{\bm{r}_I}).
+\end{equation}
+两个系数可同时匹配球面上的函数值与径向导数。
+待求能量不再进入基函数，恢复通常的广义线性本征问题。
+线性化思想把能量相关的基函数构造转化为固定基组中的本征值问题。
+
+如果目标态的能量离 $E_l$ 太远，Taylor 余项不能忽略。
+半芯态和高能未占据态因此常需额外局域轨道或不同参考能量，不能只提高球间平面波截断。
+收敛参数还包括球半径、球内角动量展开、径向表示和球间截断。
+球半径不应相互重叠，结构优化时尤其要避免不恰当的空间划分。
+
+历史上的 muffin-tin 近似把势在球内取球对称、球间取常数。
+全势 LAPW 则保留势与密度的非球对称分量。
+“球内用球谐展开”不等于“势必然采用 muffin-tin 近似”，两者应明确区分。
+WIEN2k 是这一类全势增广方法的常见实现之一。
+
+\section{KKR：把晶体看成多重散射问题}
+Korringa--Kohn--Rostoker 方法以散射和 Green 算符为语言。
+给定复能量 $z$，定义
+\begin{equation}
+  \hat{G}(z)=(z-\hat{h}_s)^{-1}.
+\end{equation}
+一个原子附近的入射部分波经单站点散射矩阵 $t_I(z)$ 变成出射波；
+出射波传播到其他站点，再次散射。
+在选定站点--角动量基中，结构传播矩阵记为 $g(z,\bm{k})$，散射路径算符满足
+\begin{equation}
+  \tau(z,\bm{k})=\left[t(z)^{-1}-g(z,\bm{k})\right]^{-1}.
+\end{equation}
+实能量处相应的久期条件可写为 $\det[t(E)^{-1}-g(E,\bm{k})]=0$，
+具体归一化与边界约定可能改变矩阵的写法，但物理是多重散射的自洽叠加。
+单粒子占据子空间可由 Green 算符沿能量积分获得，故该语言也便于处理杂质和无序散射。
+为理解它与占据轨道的联系，在完整单粒子本征基中展开
+\begin{equation}
+  G(\bm{r},\bm{r}';z)=\sum_a\frac{\psi_a(\bm{r})\psi_a^*(\bm{r}')}{z-\epsilon_a}.
+\end{equation}
+若有连续谱，求和还应包含相应积分；周期固体则包含 $\bm{k}$ 积分。
+对延迟极限 $z=E+\mathrm{i}0^+$，利用分布恒等式
+\begin{equation}
+  \operatorname{Im}\frac{1}{E-\epsilon_a+\mathrm{i}0^+}=-\pi\delta(E-\epsilon_a).
+\end{equation}
+因此负虚部按能量积分能挑选本征态：积分到费米能恰好保留占据态。
+自旋简并情况下，数密度可形式地写为
+\begin{equation}
+  n(\bm{r})=-\frac{2}{\pi}\int_{-\infty}^{E_F}\operatorname{Im}G(\bm{r},\bm{r};E+\mathrm{i}0^+)\,\mathrm{d}E.
+\end{equation}
+$G(\bm{r},\bm{r}')$ 是 Green 算符的位置核，$E_F$ 为零温费米能。
+在 $\bm{r}'=\bm{r}$ 时，谱展开分子变为轨道模平方，故该式正好重建占据轨道的密度和。
+
+\section{LMTO 与方法之间的联系}
+线性 muffin-tin 轨道（LMTO）用原子球内的径向部分波和球外尾部组成局域轨道，
+再对能量依赖作线性化，以较少轨道构成低能电子结构表示。
+它与 LAPW 都利用核附近原子型解，但球外表示和基组组织不同。
+传统实现可能使用原子球近似，现代构造也有更一般形式；不能仅由 LMTO 名称判断势的近似。
+
+APW/LAPW 从增广基函数入手，KKR 从多重散射入手，LMTO 从紧凑局域表示入手。
+它们解决的仍是自洽单粒子问题。
+不同数值表示在同一泛函和充分收敛条件下应趋向一致；
+如果全电子与赝势结果不同，应分别检查芯态处理、价电子选择、相对论效应和基组收敛。
+LMTART 等历史程序可帮助理解 LMTO 路线，具体使用时仍需查看对应实现的理论约定。

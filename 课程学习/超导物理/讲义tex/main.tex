@@ -1,0 +1,47 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 主文档：在本文件所在目录使用 XeLaTeX；章节文件不单独编译。
+% 独立公式每个实际排版行对应一个源码行；align 的换行符置于该行末。
+\documentclass[UTF8,12pt,a4paper,openany,fontset=fandol]{ctexbook}
+\usepackage{style}
+
+\title{超导物理}
+\author{小昭}
+\date{\today}
+\hypersetup{pdftitle={超导物理},pdfauthor={}}
+
+\begin{document}
+    \frontmatter
+    \maketitle
+    \chapter*{阅读说明}
+    \addcontentsline{toc}{chapter}{阅读说明}
+    本讲义面向第一次系统学习超导物理的读者，默认读者接触过大学电磁学、量子力学和热力学。
+    对费米分布、复数序参量和二次量子化中需要使用的部分，正文会在首次出现时补充说明。
+    学习主线是：超导有哪些可观测特征，怎样建立宏观理论，这些理论如何用于器件，以及电子怎样形成这样的集体态。
+
+    全文采用国际单位制（SI）。磁场强度 $H$ 的单位为 $\mathrm{A}\,\mathrm{m}^{-1}$，磁感应强度 $B$ 的单位为 $\mathrm{T}$，两者不能省略 $\mu_0$ 后混用。
+    $e>0$ 始终表示元电荷的大小，电子电荷为 $-e$，电子对电荷为 $q=-2e$。
+    自然指数的底数写作 $\mathrm{e}$，以免与电荷混淆。
+    每个模型的适用条件都是模型的一部分：London 理论主要描述幅度近似不变的超导态，Ginzburg--Landau 理论主要用于临界温度附近，后半部分的简单 BCS 模型限于弱耦合、各向同性、自旋单态配对。
+
+    首次阅读可先把握各章的物理问题和最终结论，再回到推导。
+    第~\ref{chap:gl}~章和第~\ref{chap:bcs}~章是两条主线的核心；附录提供自检题与解答线索。
+    历史介绍仅用于理解问题的提出，不承担证明作用。
+    本讲义依据课程主题组织，未按授课进度划分。
+
+    \tableofcontents
+    \mainmatter
+    \input{chapters/01-phenomena}
+    \input{chapters/02-thermodynamics}
+    \input{chapters/03-electrodynamics}
+    \input{chapters/04-ginzburg-landau}
+    \input{chapters/05-vortices}
+    \input{chapters/06-josephson}
+    \input{chapters/07-quantum-circuits}
+    \input{chapters/08-cooper-pairing}
+    \input{chapters/09-bcs-ground-state}
+    \input{chapters/10-temperature-experiments}
+
+    \appendix
+    \input{chapters/11-exercises}
+\end{document}

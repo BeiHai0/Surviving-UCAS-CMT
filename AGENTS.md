@@ -263,10 +263,10 @@ The project environment must provide definitions or package support for `\Bra`, 
 
 ## 8. Quantum-mechanical notation
 
-Use `\dagger` for Hermitian conjugation:
+Use `\dag` for Hermitian conjugation:
 
 $$
-A^\dagger.
+A^\dag.
 $$
 
 Clearly distinguish:

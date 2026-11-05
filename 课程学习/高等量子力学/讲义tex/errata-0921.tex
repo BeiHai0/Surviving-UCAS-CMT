@@ -1,6 +1,6 @@
 % !TeX program = xelatex
 \documentclass[UTF8,12pt,a4paper,fontset=fandol]{ctexart}
-\usepackage{lecturemath}
+\usepackage{style}
 \title{高等量子力学讲义勘误：0921-5}
 \author{小昭}
 \date{2026 年 9 月 21 日}
@@ -38,7 +38,7 @@ C_{xp}&=\frac12\Braket{\delta\hat x\,\delta\hat p+\delta\hat p\,\delta\hat x}
 
 \textbf{修正：}相干态标签 $\alpha$ 是复数，积分覆盖整个复平面，故必须使用二维测度
 \begin{equation}
-\Braket{\phi|\psi}=\int_{\C}\frac{\mathrm{d}^2\alpha}{\pi}
+\Braket{\phi|\psi}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}
 \mathrm{e}^{-\left|\alpha\right|^2}
 \left[\phi_{\mathrm{B}}\left(\alpha^*\right)\right]^*
 \psi_{\mathrm{B}}\left(\alpha^*\right).

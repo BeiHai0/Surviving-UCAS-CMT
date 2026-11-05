@@ -1,0 +1,80 @@
+% !TeX program = xelatex
+% 编译：xelatex main.tex 两次。
+% 官方说明：https://journals.aps.org/revtex
+% reprint 为 PRB 双栏预览；改为 preprint 可切换为单栏稿件。
+\documentclass[aps,prb,reprint,superscriptaddress,amsmath,amssymb,floatfix]{revtex4-2}
+\usepackage{style}
+
+\begin{document}
+\title{四方晶格自旋单态超导配对的点群分类与节点结构}
+% 英文题目示例：
+% \title{Point-group classification and nodal structure of spin-singlet superconducting pairing on a tetragonal lattice}
+\author{作者姓名}
+\email{author@example.com}
+\affiliation{单位名称，所在城市，邮政编码，中国}
+% 多位作者按 \author、\email（可选）、\affiliation 的顺序继续添加。
+\hypersetup{pdftitle={四方晶格自旋单态超导配对的点群分类与节点结构}}
+
+% REVTeX 要求摘要放在 \maketitle 之前。
+\begin{abstract}
+  % 完成正文后填写：研究问题、模型假设、方法和主要结果。
+  摘要待填写。
+\end{abstract}
+% 默认不显示关键词；需要时在文档类选项中加入 showkeys。
+\keywords{superconducting pairing, point groups, irreducible representations, gap nodes}
+\maketitle
+
+\section{引言}
+\label{sec:introduction}
+% 介绍研究问题；引用示例：\cite{SigristUeda1991}。
+
+\section{模型假设与配对函数}
+\label{sec:model}
+% 明确单带、平移对称、偶频、自旋单态和反演对称等假设。
+% 定义配对函数、正常态色散和准粒子能谱。
+% 独立公式使用 equation，多行推导使用 align，全文连续编号。
+
+\section{四方点群与配对函数的不可约表示}
+\label{sec:classification}
+\subsection{点群操作与特征标}
+% 明确群操作、共轭类和表示作用的约定。
+\subsection{配对基函数的构造与分类}
+% 利用生成元或投影算符，区分表示类别与具体基函数。
+
+\section{对称性约束与能隙节点}
+\label{sec:nodes}
+\subsection{对称性强制零点的判据}
+% 完整推导保持动量不变的操作对配对函数的约束。
+\subsection{费米面上的节点与偶然节点}
+% 讨论费米面与配对零线的交点。
+
+\section{方格晶格模型的示例}
+\label{sec:example}
+% 定义模型参数并展示节点结构。
+% 单栏图使用 figure，跨双栏图使用 figure*；宽公式使用 widetext。
+% \begin{figure}[tb]
+%   \centering
+%   \includegraphics[width=\columnwidth]{figures/nodes.pdf}
+%   \caption{说明参数、线型及节点的含义。}
+%   \label{fig:nodes}
+% \end{figure}
+
+\section{结论与讨论}
+\label{sec:conclusion}
+% 总结结果、适用条件和局限。
+
+% 如需致谢，取消以下注释。
+% \begin{acknowledgments}
+% 致谢内容。
+% \end{acknowledgments}
+
+% 当前手写参考文献，无需 BibTeX。改用 .bib 时删除下方环境，使用：
+% \bibliographystyle{apsrev4-2}
+% \bibliography{references}
+\begin{thebibliography}{99}
+\bibitem[Sigrist and Ueda(1991)]{SigristUeda1991}
+M. Sigrist and K. Ueda,
+\href{https://doi.org/10.1103/RevModPhys.63.239}{Phenomenological theory of unconventional superconductivity},
+Rev. Mod. Phys. \textbf{63}, 239 (1991).
+\end{thebibliography}
+\end{document}

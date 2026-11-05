@@ -1,1 +1,240 @@
-\chapter{场的正则量子化}
+\chapter{经典场及对称性}
+\label{chap:classical-fields}
+% 依据用户提供的《量子场论第二章.pdf》，PDF 第 1--13 页。
+
+经典场论以场构型为动力学变量。本章从作用量得到场方程，再由连续对称性构造守恒流，最后转入适于正则量子化的哈密顿形式。
+
+\section{定域场与运动方程}
+
+场 $\phi_a(t,\bm{x})$ 可视为以位置 $\bm{x}$ 连续标记的广义坐标，$a$ 表示独立场分量。
+假定拉格朗日密度只依赖同一点的场及其一阶导数：
+\begin{equation}
+  L(t)=\int\mathrm{d}^{3}x\,\mathcal L(\phi_a,\partial_\mu\phi_a,x),\qquad
+  S[\phi]=\int_\Omega\mathrm{d}^{4}x\,\mathcal L.
+\end{equation}
+$\mathcal L$ 是各自变量的普通函数，而 $L$ 和 $S$ 是整个场构型的泛函。
+这一定域性假设不排除相邻位置通过梯度项耦合。
+
+在固定坐标处作变分，$\delta(\partial_\mu\phi_a)=\partial_\mu\delta\phi_a$。
+定义
+\begin{equation}
+  \Pi_a^\mu=\frac{\partial\mathcal L}{\partial(\partial_\mu\phi_a)},\qquad
+  \mathcal E_a=\frac{\partial\mathcal L}{\partial\phi_a}-\partial_\mu\Pi_a^\mu.
+\end{equation}
+链式法则和分部积分给出
+\begin{align}
+  \delta\mathcal L
+  &=\sum_a\left[\frac{\partial\mathcal L}{\partial\phi_a}\delta\phi_a
+  +\Pi_a^\mu\partial_\mu\delta\phi_a\right]\notag\\
+  &=\sum_a\mathcal E_a\delta\phi_a
+  +\partial_\mu\left(\sum_a\Pi_a^\mu\delta\phi_a\right),
+  \label{eq:variation-identity}\\
+  \delta S
+  &=\int_\Omega\mathrm{d}^{4}x\sum_a\mathcal E_a\delta\phi_a
+  +\int_{\partial\Omega}\mathrm{d}\Sigma_\mu
+  \sum_a\Pi_a^\mu\delta\phi_a.
+\end{align}
+$\mathrm{d}\Sigma_\mu$ 是有向边界面元。
+取内部紧支撑变分，或固定边界场值，使边界项消失。由内部变分的任意性，
+\begin{equation}
+  \boxed{\partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu\phi_a)}
+  -\frac{\partial\mathcal L}{\partial\phi_a}=0.}
+  \label{eq:field-el}
+\end{equation}
+这是场的 Euler--Lagrange 方程。它由作用量驻值原理导出；式~\eqref{eq:variation-identity} 本身则不需要场满足运动方程。
+
+例如，实标量场
+\begin{equation}
+  \mathcal L=\frac12\partial_\mu\phi\,\partial^\mu\phi-V(\phi)
+\end{equation}
+具有 $\Pi^\mu=\partial^\mu\phi$，故场方程为
+\begin{equation}
+  \Box\phi+V'(\phi)=0.
+\end{equation}
+取 $V=m^{2}\phi^{2}/2$ 得到 Klein--Gordon 方程；取
+$V=m^{2}\phi^{2}/2+\lambda\phi^{4}/4!$ 则增加非线性项 $\lambda\phi^{3}/3!$。
+
+\section{Noether 定理与守恒律}
+\label{sec:noether}
+
+\subsection{变换、同点变分与作用量对称性}
+
+固定一个理论及其外部背景，指定无穷小变换
+\begin{equation}
+  x'^\mu=x^\mu+\delta x^\mu,\qquad
+  \phi'_a(x')=\phi_a(x)+\Delta\phi_a(x).
+\end{equation}
+变换后的构型仍用原来的拉格朗日函数规则评价，记其密度为 $\mathcal L'(x')$。
+此处是在检验同一理论的对称性，不是用密度换元公式预先定义 $\mathcal L'$ 来保证积分相等。
+
+定义同一点的变化
+\begin{equation}
+  \delta_0\phi_a(x)=\phi'_a(x)-\phi_a(x),\qquad
+  \delta_0\mathcal L(x)=\mathcal L'(x)-\mathcal L(x).
+\end{equation}
+若所有无穷小量均为 $O(\epsilon)$，Taylor 展开有
+\begin{equation}
+  \phi'_a(x')=\phi'_a(x)+\delta x^\nu\partial_\nu\phi'_a(x)+O(\epsilon^2)
+  =\phi'_a(x)+\delta x^\nu\partial_\nu\phi_a(x)+O(\epsilon^2).
+\end{equation}
+最后一步省略了 $\delta x^\nu\partial_\nu\delta_0\phi_a$ 这一二阶项。因此
+\begin{equation}
+  \delta_0\phi_a=\Delta\phi_a-\delta x^\nu\partial_\nu\phi_a.
+  \label{eq:fixed-point-variation}
+\end{equation}
+对应点的场变化与同一点的场变化不能混用。
+
+设 $\Omega'=f(\Omega)$。将新作用量换回积分变量 $x$，使用
+$\mathrm{d}^{4}x'=(1+\partial_\mu\delta x^\mu)\mathrm{d}^{4}x$，得到
+\begin{equation}
+  \delta S\coloneqq S_{\Omega'}[\phi']-S_\Omega[\phi]
+  =\int_\Omega\mathrm{d}^{4}x
+  \left[\delta_0\mathcal L+\partial_\mu(\mathcal L\delta x^\mu)\right]
+  +O(\epsilon^2).
+  \label{eq:action-transformation}
+\end{equation}
+至此尚未要求变换是对称性。
+
+\subsection{守恒流的推导}
+
+对由常数参数描述的连续变换，若对任意场构型都有
+\begin{equation}
+  \delta_0\mathcal L+\partial_\mu(\mathcal L\delta x^\mu)
+  =\partial_\mu B^\mu,
+  \label{eq:noether-assumption}
+\end{equation}
+则作用量至多改变边界项，称为准对称性。严格不变时可取 $B^\mu=0$。
+$B^\mu$ 由具体变换确定，不要求它在边界上为零。
+
+在式~\eqref{eq:variation-identity} 中取变分为 $\delta_0\phi_a$，并与
+式~\eqref{eq:noether-assumption} 比较，得到
+\begin{equation}
+  \partial_\mu\left[
+  \sum_a\Pi_a^\mu\delta_0\phi_a+\mathcal L\delta x^\mu-B^\mu\right]
+  =-\sum_a\mathcal E_a\delta_0\phi_a.
+\end{equation}
+令 $\delta x^\mu=\epsilon\xi^\mu$、$\Delta\phi_a=\epsilon\Delta_a$、
+$B^\mu=\epsilon b^\mu$，除去常数参数，定义
+\begin{equation}
+  \boxed{j^\mu=\sum_a\Pi_a^\mu
+  (\Delta_a-\xi^\nu\partial_\nu\phi_a)+\mathcal L\xi^\mu-b^\mu.}
+  \label{eq:noether-current}
+\end{equation}
+在满足运动方程 $\mathcal E_a=0$ 的构型上，
+\begin{equation}
+  \boxed{\partial_\mu j^\mu=0.}
+\end{equation}
+这就是 Noether 第一定理。对称性条件应先离壳检验，流的守恒再使用运动方程。
+
+四维散度定理为
+\begin{equation}
+  \int_\Omega\mathrm{d}^{4}x\,\partial_\mu W^\mu
+  =\int_{\partial\Omega}W^\mu\,\mathrm{d}\Sigma_\mu.
+\end{equation}
+对固定空间区域 $V$，连续性方程因而给出
+\begin{equation}
+  Q_V=\int_V\mathrm{d}^{3}x\,j^0,\qquad
+  \frac{\mathrm{d}Q_V}{\mathrm{d}t}
+  =-\int_{\partial V}\bm{j}\cdot\bm{n}\,\mathrm{d}S.
+\end{equation}
+$\bm{n}$ 是外法向单位矢量。总荷存在且边界净通量为零时，才有总荷守恒。
+有限系统的对称性还应保留其定义域及边界条件。
+
+\subsection{平移、内部相位与 Lorentz 变换}
+
+若 $\mathcal L$ 不显含坐标，常数平移满足
+$\delta x^\mu=\epsilon c^\mu$、$\Delta\phi_a=0$。
+由式~\eqref{eq:noether-current}，$j^\mu=-c^\nu T^\mu{}_{\nu}$，其中
+\begin{equation}
+  T^\mu{}_{\nu}=\sum_a\Pi_a^\mu\partial_\nu\phi_a
+  -\delta^\mu{}_{\nu}\mathcal L,\qquad
+  \partial_\mu T^\mu{}_{\nu}=0.
+\end{equation}
+定义 $T^{\mu\nu}=\eta^{\nu\rho}T^\mu{}_{\rho}$，相应守恒荷为
+\begin{equation}
+  P^\nu=\int\mathrm{d}^{3}x\,T^{0\nu},\qquad
+  P^0=H,\qquad
+  P^i=-\int\mathrm{d}^{3}x\sum_a\pi_a\partial_i\phi_a,
+\end{equation}
+其中 $\pi_a=\Pi_a^0$。最后一个负号来自 $\partial^i=-\partial_i$。
+时间平移对应能量守恒，空间平移对应动量守恒。
+
+作为内部对称性的例子，取复标量场
+\begin{equation}
+  \mathcal L=\partial_\mu\phi^*\partial^\mu\phi-U(\phi^*\phi).
+\end{equation}
+常数相位变换 $\phi\mapsto\mathrm{e}^{-\mathrm{i}q\alpha}\phi$ 保持它不变。
+分别对 $\phi,\phi^*$ 计算 Noether 流，得到
+\begin{equation}
+  j^\mu=\mathrm{i}q(\phi^*\partial^\mu\phi-\phi\partial^\mu\phi^*),\qquad
+  Q=\int\mathrm{d}^{3}x\,j^0.
+\end{equation}
+$q$ 为所选单位荷。这里坐标不变，守恒量来自场的内部相位。
+
+对无穷小 Lorentz 变换，写
+\begin{equation}
+  \delta x^\mu=\omega^\mu{}_{\nu}x^\nu,\qquad
+  \omega_{\mu\nu}=-\omega_{\nu\mu},\qquad
+  \Delta\phi_a=\frac12\omega_{\mu\nu}\sum_b(I^{\mu\nu})_{ab}\phi_b.
+\end{equation}
+$I^{\mu\nu}$ 是场分量表示的生成元，具体形式由场的类型决定。
+取作用量严格不变，将 Noether 流按六个独立参数展开，可得
+\begin{equation}
+  M^{\lambda\mu\nu}
+  =x^\mu T^{\lambda\nu}-x^\nu T^{\lambda\mu}
+  +\sum_{a,b}\Pi_a^\lambda(I^{\mu\nu})_{ab}\phi_b,
+  \qquad \partial_\lambda M^{\lambda\mu\nu}=0.
+\end{equation}
+守恒荷 $J^{\mu\nu}=\int\mathrm{d}^{3}x\,M^{0\mu\nu}$ 的空间分量给出角动量，
+时间--空间分量对应 boost。前两项是轨道部分，最后一项是自旋部分。
+标量场的 $I^{\mu\nu}=0$，矢量场和旋量场则一般有非零自旋流。
+
+\section{场的哈密顿形式}
+
+定义场的共轭动量密度与哈密顿密度
+\begin{equation}
+  \pi_a=\frac{\partial\mathcal L}{\partial\dot\phi_a},\qquad
+  \mathcal H=\sum_a\pi_a\dot\phi_a-\mathcal L,\qquad
+  H=\int\mathrm{d}^{3}x\,\mathcal H.
+\end{equation}
+这里的 $\pi_a$ 是正则变量，不是总空间动量 $P^i$。
+若速度 Hessian 可逆，应先用 $\pi_a$ 消去所有 $\dot\phi_a$；退化情形需要约束分析。
+
+泛函导数由固定时刻的一阶变化定义：
+\begin{equation}
+  \delta H=\int\mathrm{d}^{3}x\sum_a\left[
+  \frac{\delta H}{\delta\phi_a}\delta\phi_a
+  +\frac{\delta H}{\delta\pi_a}\delta\pi_a\right].
+\end{equation}
+勒让德变换的变分中，$\pi_a\delta\dot\phi_a$ 与 $\delta\mathcal L$ 中相应项相消。
+再作空间分部积分，并使用场方程，得到
+\begin{equation}
+  \delta H=\int\mathrm{d}^{3}x\sum_a
+  (\dot\phi_a\delta\pi_a-\dot\pi_a\delta\phi_a).
+\end{equation}
+故场的 Hamilton 方程为
+\begin{equation}
+  \boxed{\dot\phi_a=\frac{\delta H}{\delta\pi_a},\qquad
+  \dot\pi_a=-\frac{\delta H}{\delta\phi_a}.}
+\end{equation}
+若 $\mathcal H$ 依赖 $\phi_a,\pi_a$ 及其空间一阶导数，则
+\begin{equation}
+  \frac{\delta H}{\delta\phi_a}
+  =\frac{\partial\mathcal H}{\partial\phi_a}
+  -\sum_i\partial_i\frac{\partial\mathcal H}{\partial(\partial_i\phi_a)},
+\end{equation}
+对 $\pi_a$ 的泛函导数也有同样形式。边界项在所选边界条件下取零。
+
+例如实标量场满足
+\begin{equation}
+  \pi=\dot\phi,\qquad
+  H=\int\mathrm{d}^{3}x\left[
+  \frac12\pi^2+\frac12(\nabla\phi)^2+V(\phi)\right].
+\end{equation}
+梯度项的变分为
+\begin{equation}
+  \delta\int\frac12(\nabla\phi)^2\,\mathrm{d}^{3}x
+  =-\int(\nabla^2\phi)\delta\phi\,\mathrm{d}^{3}x,
+\end{equation}
+因此 $\dot\phi=\pi$、$\dot\pi=\nabla^2\phi-V'(\phi)$，合并后恢复场方程。
+泛函导数不能简单替换为对哈密顿密度的普通偏导，否则会漏掉梯度项。

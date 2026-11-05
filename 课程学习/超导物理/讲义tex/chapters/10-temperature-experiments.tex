@@ -1,0 +1,266 @@
+\chapter{有限温度、实验检验与理论的适用范围}
+\label{chap:finite-temperature}
+
+\section{有限温度能隙方程}
+零温时只需让所有正能准粒子模式为空；有限温度下则要在能量代价与增加热占据所获得的熵之间作平衡。
+在固定 $T,\mu$ 的表述中，合适的势是巨势，而不是仅比较基态能量。
+这仍遵循第~\ref{sec:magnetic-gibbs}~节的原则：先明确环境控制量，再决定最小化什么势。
+从上一章已对角化的 $\hat{K}_{\mathrm{MF}}$ 出发，每个费米准粒子模式只能为空或被占据一次，因而贡献配分函数因子 $1+\mathrm{e}^{-E_{\bm{k}}/(k_{\mathrm{B}}T)}$。
+两个自旋分支相乘，得到巨配分函数 $\mathcal{Z}$ 与巨势 $\mathcal{W}$：
+\begin{align}
+    \mathcal{Z}(\Delta)&=\mathrm{e}^{-K_0/(k_{\mathrm{B}}T)}\prod_{\bm{k}}\left(1+\mathrm{e}^{-E_{\bm{k}}/(k_{\mathrm{B}}T)}\right)^2,\\
+    \mathcal{W}(\Delta)&=-k_{\mathrm{B}}T\ln\mathcal{Z}=K_0-2k_{\mathrm{B}}T\sum_{\bm{k}}\ln\left(1+\mathrm{e}^{-E_{\bm{k}}/(k_{\mathrm{B}}T)}\right).
+\end{align}
+这里先把 $\Delta$ 当作待变分参数，求得驻点后还需选择稳定的极小值。
+固定粒子数时应进一步用 $F=\mathcal{W}+\mu\overline{N}$，并联立粒子数方程确定 $\mu$。
+平均场准粒子是费米子，其平衡占据为
+\begin{equation}
+    f(E_{\bm{k}})=\frac{1}{\mathrm{e}^{E_{\bm{k}}/(k_{\mathrm{B}}T)}+1}.
+\end{equation}
+令 $f_{\bm{k}}=f(E_{\bm{k}})$，两个自旋分支在无自旋偏置时具有相同占据。
+反变换中的 $\gamma\gamma^{\dag}$ 项给出 $1-f_{\bm{k}}$，$\gamma^{\dag}\gamma$ 项给出 $f_{\bm{k}}$，热平衡时两个准粒子产生或湮灭的平均为零。
+因此反常平均明确变为
+\begin{equation}
+    \langle c_{-\bm{k}\downarrow}c_{\bm{k}\uparrow}\rangle_T=u_{\bm{k}}v_{\bm{k}}\left[\langle\gamma_{-\bm{k}\downarrow}\gamma_{-\bm{k}\downarrow}^{\dag}\rangle_T-\langle\gamma_{\bm{k}\uparrow}^{\dag}\gamma_{\bm{k}\uparrow}\rangle_T\right].
+\end{equation}
+代入占据数，再利用 $1-2f(E)=\tanh(E/(2k_{\mathrm{B}}T))$，得到
+\begin{align}
+    \langle c_{-\bm{k}\downarrow}c_{\bm{k}\uparrow}\rangle_T&=u_{\bm{k}}v_{\bm{k}}[1-2f(E_{\bm{k}})],\\
+    \langle c_{-\bm{k}\downarrow}c_{\bm{k}\uparrow}\rangle_T&=\frac{\Delta(T)}{2E_{\bm{k}}}\tanh\left(\frac{E_{\bm{k}}}{2k_{\mathrm{B}}T}\right).
+\end{align}
+热激发占据减小成对关联，所以 $\Delta$ 不能继续固定在零温值。
+代入自洽定义并化为能量积分，得到
+\begin{equation}
+    \label{eq:finite-gap}
+    1=\lambda_{\mathrm{BCS}}\int_0^{\Omega}\frac{\tanh\left(\sqrt{\xi^2+\Delta^2(T)}/(2k_{\mathrm{B}}T)\right)}{\sqrt{\xi^2+\Delta^2(T)}}\,\mathrm{d}\xi.
+\end{equation}
+它在 $T=0$ 恢复零温方程；非零解在升温时逐渐减小。
+也可直接检验它正是巨势的驻点条件。
+令 $\omega=\mathcal{W}/\mathcal{V}$ 并选择实的正能隙，利用 $\partial E_{\bm{k}}/\partial\Delta=\Delta/E_{\bm{k}}$，有
+\begin{equation}
+    \frac{\partial\omega}{\partial\Delta}=2\Delta\left[\frac{1}{g}-\frac{1}{\mathcal{V}}\sum_{\bm{k}}\frac{1-2f(E_{\bm{k}})}{2E_{\bm{k}}}\right].
+\end{equation}
+非零 $\Delta$ 的驻点要求方括号为零，即有限温度自洽方程。
+因此“配对场等于电子产生的平均配对”和“平均场热力学势对配对场驻定”是同一条件的两种表述。
+固定粒子数时同时使用
+\begin{equation}
+    \overline{N}=\sum_{\bm{k}}\left[1-\frac{\xi_{\bm{k}}}{E_{\bm{k}}}\tanh\left(\frac{E_{\bm{k}}}{2k_{\mathrm{B}}T}\right)\right].
+\end{equation}
+若只对配对能窗求和，仍需补上窗外的正常电子背景。
+在简单金属的弱耦合近似中，化学势变化很小，可以先固定正常态的 $\mu$ 求能隙。
+
+\section{临界温度与能隙比}
+在 $T\to T_{\mathrm{c}}^-$ 时令 $\Delta\to0$，式~\eqref{eq:finite-gap} 化为
+\begin{equation}
+    \frac{1}{\lambda_{\mathrm{BCS}}}=\int_0^{\Omega}\frac{\tanh(\xi/(2k_{\mathrm{B}}T_{\mathrm{c}}))}{\xi}\,\mathrm{d}\xi.
+\end{equation}
+当 $k_{\mathrm{B}}T_{\mathrm{c}}\ll\Omega$，使用数学积分渐近式
+\begin{equation}
+    \int_0^A\frac{\tanh(x/2)}{x}\,\mathrm{d}x=\ln A+\ln\left(\frac{2\mathrm{e}^{\gamma_{\mathrm{E}}}}{\pi}\right)+o(1),\qquad A\to\infty,
+\end{equation}
+其中 $\gamma_{\mathrm{E}}\simeq0.5772$ 为 Euler 常数，$o(1)$ 表示趋于零的余项。
+该常数来自费米分布的积分，附录给出求值线索，不能把整个积分简单替换为 $\ln(\Omega/(k_{\mathrm{B}}T_{\mathrm{c}}))$ 后仍保留精确前因子。
+因此
+\begin{equation}
+    \label{eq:bcs-tc}
+    k_{\mathrm{B}}T_{\mathrm{c}}=\frac{2\mathrm{e}^{\gamma_{\mathrm{E}}}}{\pi}\Omega\mathrm{e}^{-1/\lambda_{\mathrm{BCS}}}\simeq1.134\Omega\mathrm{e}^{-1/\lambda_{\mathrm{BCS}}}.
+\end{equation}
+除以式~\eqref{eq:zero-gap} 的弱耦合结果，截止能与耦合常数消去，得到
+\begin{equation}
+    \frac{2\Delta_0}{k_{\mathrm{B}}T_{\mathrm{c}}}=2\pi\mathrm{e}^{-\gamma_{\mathrm{E}}}\simeq3.528.
+\end{equation}
+这是弱耦合、各向同性、单能隙模型的普适比值，不是超导的定义。
+若主要截止能来自声子且谐性近似成立，$\Omega\propto M_{\mathrm{ion}}^{-1/2}$。
+再假设 $\lambda_{\mathrm{BCS}}$ 不依赖离子质量，便得到同位素指数
+\begin{equation}
+    \alpha_{\mathrm{iso}}\coloneqq-\frac{\mathrm{d}\ln T_{\mathrm{c}}}{\mathrm{d}\ln M_{\mathrm{ion}}}=\frac{1}{2}.
+\end{equation}
+库仑作用、非谐性、多种原子和耦合变化都可能改变它；偏离 $1/2$ 本身不能单独证明声子完全没有参与。
+
+\section{临界点附近如何恢复 GL 形式}
+为了得到 $\Delta$ 接近转变点的系数，需要展开有限温能隙方程。
+可使用费米热能 $\varepsilon_n=(2n+1)\pi k_{\mathrm{B}}T$，以及部分分式恒等式
+\begin{equation}
+    \frac{\tanh(E/(2k_{\mathrm{B}}T))}{2E}=k_{\mathrm{B}}T\sum_{n=-\infty}^{\infty}\frac{1}{\varepsilon_n^2+E^2}.
+\end{equation}
+为说明对数怎样消去，记 $I_{\Delta}(T)$ 为式~\eqref{eq:finite-gap} 中的积分，$I_0(T)$ 为同温度下令 $\Delta=0$ 的积分。
+临界方程给出 $I_0(T_{\mathrm{c}})=1/\lambda_{\mathrm{BCS}}$，而上一节的渐近式给出 $I_0(T)-I_0(T_{\mathrm{c}})=\ln(T_{\mathrm{c}}/T)$。
+所以自洽条件等价于
+\begin{equation}
+    \ln\left(\frac{T_{\mathrm{c}}}{T}\right)=I_0(T)-I_{\Delta}(T).
+\end{equation}
+右边的差在高能处收敛，可以在弱耦合下把它的积分上限延拓至无穷。
+把部分分式恒等式代入此差，再用 $\int_0^{\infty}\mathrm{d}\xi/(\xi^2+a^2)=\pi/(2a)$，以及正负 $n$ 的对称性，得到
+\begin{equation}
+    \ln\left(\frac{T_{\mathrm{c}}}{T}\right)=2\pi k_{\mathrm{B}}T\sum_{n=0}^{\infty}\left(\frac{1}{\varepsilon_n}-\frac{1}{\sqrt{\varepsilon_n^2+\Delta^2}}\right).
+\end{equation}
+这只是求积分的一种数学手段；读者在此不需要预先掌握有限温 Green 函数。
+当 $\Delta\ll k_{\mathrm{B}}T_{\mathrm{c}}$，逐项使用 $(\varepsilon_n^2+\Delta^2)^{-1/2}=\varepsilon_n^{-1}-\Delta^2/(2\varepsilon_n^3)+\cdots$，有
+\begin{align}
+    \ln\left(\frac{T_{\mathrm{c}}}{T}\right)&\simeq\frac{\Delta^2}{\pi^2k_{\mathrm{B}}^2T^2}\sum_{n=0}^{\infty}\frac{1}{(2n+1)^3},\\
+    \sum_{n=0}^{\infty}\frac{1}{(2n+1)^3}&=\left(1-\frac{1}{2^3}\right)\zeta(3)=\frac{7}{8}\zeta(3).
+\end{align}
+其中 $\zeta(s)=\sum_{m=1}^{\infty}m^{-s}$ 为 Riemann zeta 函数，$\zeta(3)\simeq1.2021$。
+再以 $\ln(T_{\mathrm{c}}/T)\simeq1-T/T_{\mathrm{c}}$，得到
+\begin{equation}
+    \label{eq:gap-near-tc}
+    \Delta^2(T)\simeq\frac{8\pi^2}{7\zeta(3)}k_{\mathrm{B}}^2T_{\mathrm{c}}^2\left(1-\frac{T}{T_{\mathrm{c}}}\right).
+\end{equation}
+所以 $\Delta(T)\simeq3.06k_{\mathrm{B}}T_{\mathrm{c}}\sqrt{1-T/T_{\mathrm{c}}}$，与 GL 序参量的平均场临界幂一致。
+能隙与 GL 序参量在此区域成正比，但两者的归一化不同，不能直接把 $|\Delta|^2$ 当作电子对数密度。
+
+\section{熵、比热与凝聚能曲线}
+单个费米模式的空态概率为 $1-f$、占据概率为 $f$，两种互斥状态的统计熵为 $-k_{\mathrm{B}}[f\ln f+(1-f)\ln(1-f)]$。
+把各独立模式的熵相加，并计入两个自旋分支，得到
+\begin{equation}
+    S_{\mathrm{s}}=-2k_{\mathrm{B}}\sum_{\bm{k}}\left[f_{\bm{k}}\ln f_{\bm{k}}+(1-f_{\bm{k}})\ln(1-f_{\bm{k}})\right],\qquad f_{\bm{k}}=f(E_{\bm{k}}).
+\end{equation}
+前面的 2 计入两个自旋分支。
+从平衡巨势求熵时，$\Delta$ 随温度的隐含变化不会额外产生一个一阶熵项，因为链式法则中的 $(\partial\mathcal{W}/\partial\Delta)\,\mathrm{d}\Delta/\mathrm{d}T$ 在自洽驻点为零。
+比热须沿自洽解求全导数 $C_{\mathrm{s}}=T\,\mathrm{d}S_{\mathrm{s}}/\mathrm{d}T$，包括 $\Delta(T)$ 的变化。
+低温下 $f(E)\simeq\mathrm{e}^{-E/(k_{\mathrm{B}}T)}$，而 $E\geq\Delta_0$，所以全能隙态的电子比热主要按 $\mathrm{e}^{-\Delta_0/(k_{\mathrm{B}}T)}$ 激活，并带有温度幂前因子。
+正常态的线性比热也可以从同一个态密度约定核对。
+在常数 $N_0$ 和粒子--空穴对称近似下，升温后费米面上方电子与下方空穴的激发能相等，所以相对零温的能量密度增量为
+\begin{equation}
+    \delta u_{\mathrm{n}}=4N_0\int_0^{\infty}\xi f(\xi)\,\mathrm{d}\xi=\frac{\pi^2}{3}N_0(k_{\mathrm{B}}T)^2.
+\end{equation}
+因子 4 分别来自两个自旋与电子、空穴两侧；积分使用 $\int_0^{\infty}x/(\mathrm{e}^{x}+1)\,\mathrm{d}x=\pi^2/12$。
+对 $T$ 求导，便有 $c_{\mathrm{n}}=\gamma_{\mathrm{n}}T$，其中
+\begin{equation}
+    \gamma_{\mathrm{n}}=\frac{2\pi^2}{3}N_0k_{\mathrm{B}}^2.
+\end{equation}
+这里 $c$ 为单位体积的电子比热，未包含声子比热。
+
+为了求比热跳变，需要能隙的自由能，而不只是自洽解的位置。
+令 $u=\Delta^2$，从本章开头的巨势导数出发，利用刚得到的临界区展开，得到
+\begin{equation}
+    \frac{\partial\delta\omega}{\partial u}=N_0\left[\ln\left(\frac{T}{T_{\mathrm{c}}}\right)+\frac{7\zeta(3)}{8\pi^2k_{\mathrm{B}}^2T_{\mathrm{c}}^2}u+\cdots\right].
+\end{equation}
+这里 $\delta\omega=\omega(u)-\omega(0)$，所以积分常数由正常态参考 $\delta\omega(0)=0$ 确定。
+从 $u=0$ 积分至 $u=\Delta^2$，每个 $u$ 次数都增加一阶，得到二次项与四次项。
+在弱耦合、近似粒子--空穴对称条件下，固定粒子数的自由能差在当前精度与巨势差相同，因而
+\begin{equation}
+    \delta f=N_0\ln\left(\frac{T}{T_{\mathrm{c}}}\right)\Delta^2+\frac{7\zeta(3)N_0}{16\pi^2k_{\mathrm{B}}^2T_{\mathrm{c}}^2}\Delta^4+\cdots.
+\end{equation}
+对 $\Delta^2$ 求导为零，恰好恢复式~\eqref{eq:gap-near-tc} 的最低阶结果。
+代入极小值并在临界点附近展开，得到
+\begin{align}
+    \delta f_{\mathrm{min}}&\simeq-\frac{4\pi^2N_0k_{\mathrm{B}}^2}{7\zeta(3)}(T_{\mathrm{c}}-T)^2,\\
+    \Delta c&=-T_{\mathrm{c}}\left.\frac{\mathrm{d}^2\delta f_{\mathrm{min}}}{\mathrm{d}T^2}\right|_{T_{\mathrm{c}}^-}=\frac{8\pi^2N_0k_{\mathrm{B}}^2T_{\mathrm{c}}}{7\zeta(3)}.
+\end{align}
+于是
+\begin{equation}
+    \frac{\Delta c}{\gamma_{\mathrm{n}}T_{\mathrm{c}}}=\frac{12}{7\zeta(3)}\simeq1.426.
+\end{equation}
+这既检验热力学，也检验配对模型的能隙结构。
+任意温度的热力学临界场可由自由能差得到；若已知熵差，则
+\begin{equation}
+    \frac{B_{\mathrm{c}}^2(T)}{2\mu_0}=f_{\mathrm{n}}(T)-f_{\mathrm{s}}(T)=\int_T^{T_{\mathrm{c}}}[s_{\mathrm{n}}(T')-s_{\mathrm{s}}(T')]\,\mathrm{d}T'.
+\end{equation}
+这里使用 $f_{\mathrm{n}}(T_{\mathrm{c}})=f_{\mathrm{s}}(T_{\mathrm{c}})$，与第~\ref{chap:thermodynamics}~章形成闭合联系。
+
+\section{穿透深度和自旋破对的微观尺度}
+在简单、各向同性、洁净且可取局域极限的全能隙模型中，热准粒子减少超流响应，线性响应给出
+\begin{equation}
+    \frac{\lambda^{-2}(T)}{\lambda^{-2}(0)}=1+2\int_{\Delta(T)}^{\infty}\frac{\partial f(E)}{\partial E}\frac{E}{\sqrt{E^2-\Delta^2(T)}}\,\mathrm{d}E.
+\end{equation}
+该响应式涉及微观电流算符的线性响应，这里作为模型结果使用，不从热粒子数直接猜测超流密度。
+低温时主要贡献来自 $E=\Delta_0+\epsilon$，其中 $\epsilon\ll\Delta_0$。
+近似 $E/\sqrt{E^2-\Delta_0^2}\simeq\sqrt{\Delta_0/(2\epsilon)}$，再用 Gamma 积分，得到
+\begin{equation}
+    \frac{\lambda(T)-\lambda(0)}{\lambda(0)}\simeq\sqrt{\frac{\pi\Delta_0}{2k_{\mathrm{B}}T}}\mathrm{e}^{-\Delta_0/(k_{\mathrm{B}}T)}.
+\end{equation}
+所以低温穿透深度对能隙是否具有节点非常敏感。
+散射、非局域性与多带效应会改变具体温度关系。
+
+除了第~\ref{chap:vortices}~章的轨道破对，磁场还通过 Zeeman 能分裂自旋。
+作为补充，忽略轨道效应、自旋轨道耦合和非常规高场态，取 $T=0$ 的自旋单态超导。
+正常态 Pauli 磁化带来的能量降低为 $N_0\mu_{\mathrm{B}}^2B^2$，其中 $\mu_{\mathrm{B}}=e\hbar/(2m_{\mathrm{e}})$ 为 Bohr 磁子，$m_{\mathrm{e}}$ 为电子裸质量。
+与凝聚能 $N_0\Delta_0^2/2$ 比较，得到简单的 Pauli 极限
+\begin{equation}
+    B_{\mathrm{P}}=\frac{\Delta_0}{\sqrt{2}\mu_{\mathrm{B}}}.
+\end{equation}
+这里的临界磁场来自两种不同能量竞争；实际材料需比较轨道、自旋及其他不稳定性，不能只凭单一公式判断。
+
+\section{实验怎样探测能隙与相干性}
+\subsection{单电子隧穿谱}
+在弱隧穿、两侧各自平衡、隧穿矩阵元近似常数的条件下，用归一化电子谱态密度 $n_1,n_2$ 表示电极，准粒子电流为
+\begin{equation}
+    I(V)=\frac{1}{eR_{\mathrm{T}}}\int_{-\infty}^{\infty}n_1(E)n_2(E+eV)[f(E)-f(E+eV)]\,\mathrm{d}E.
+\end{equation}
+$R_{\mathrm{T}}$ 是正常态隧穿电阻。
+该式是单粒子隧穿电流，不包含约瑟夫森对电流。
+对正常金属--绝缘层--超导体结，正常电极的态密度近似常数，可把微分电导写成
+\begin{equation}
+    \frac{\mathrm{d}I}{\mathrm{d}V}=\frac{1}{R_{\mathrm{T}}}\int_{-\infty}^{\infty}\frac{N_{\mathrm{s}}(E)}{N_0}\left[-\frac{\partial f(E-eV)}{\partial E}\right]\mathrm{d}E.
+\end{equation}
+零温时，负的 Fermi 函数导数趋于 delta 函数，电导直接采样 $N_{\mathrm{s}}(eV)/N_0$，阈值为 $|eV|=\Delta$。
+对两个能隙分别为 $\Delta_1,\Delta_2$ 的超导电极，零温准粒子阈值为 $|eV|=\Delta_1+\Delta_2$。
+热激发、展宽和多能隙会使实际曲线更复杂。
+
+\subsection{光电子谱与相干因子}
+在平均场近似下，单自旋动量分辨谱函数为
+\begin{equation}
+    A(\bm{k},E)=u_{\bm{k}}^2\delta(E-E_{\bm{k}})+v_{\bm{k}}^2\delta(E+E_{\bm{k}}).
+\end{equation}
+光电子发射主要测到占据部分，其强度还乘以 $f(E)$ 和光电子矩阵元。
+谱支的能量、费米面附近的回弯和谱权重变化可检验 Bogoliubov 混合，角分辨测量则可检查能隙的动量依赖。
+
+两个准粒子态之间的跃迁矩阵元通常包含 $u_{\bm{k}}u_{\bm{k}'}\pm v_{\bm{k}}v_{\bm{k}'}$。
+正负号由探针算符决定，不能把所有实验都归结为同一个态密度峰。
+例如自旋翻转算符中，反变换后的准粒子散射项含有加号；非磁性密度散射的对应项则含有减号。
+在各向同性同号能隙的简化核磁弛豫模型中，可出现
+\begin{align}
+    \frac{1}{T_1T}&\propto\int_{\Delta}^{\infty}[N_{\mathrm{s}}^2(E)+M_{\mathrm{s}}^2(E)]\left[-\frac{\partial f(E)}{\partial E}\right]\mathrm{d}E,\\
+    M_{\mathrm{s}}(E)&=\frac{N_0\Delta}{\sqrt{E^2-\Delta^2}}.
+\end{align}
+$T_1$ 是核自旋纵向弛豫时间，$M_{\mathrm{s}}$ 表示配对相干贡献。
+它可使 $T_{\mathrm{c}}$ 以下出现 Hebel--Slichter 相干峰。
+理想零宽度谱在阈值处会造成奇异性，物理计算必须保留有限寿命或有限核磁频率等正则化机制。
+峰的缺失可能来自散射、强耦合、能隙变号或其他效应，本身不是唯一的配对判据。
+
+\subsection{多种证据怎样相互约束}
+磁通量子化检验凝聚相位的绕数与有效配对电荷 $2e$；约瑟夫森效应检验相位相干与弱连接耦合。
+它们广泛适用于成对凝聚，却不能单独确定吸引来自声子。
+隧穿谱、热容、穿透深度、同位素替换与动量分辨能谱分别提供谱、热激发、超流响应、晶格参与和动量结构的信息。
+判断一种材料的机制，需要让这些证据共同满足同一模型及其适用条件。
+
+\section{补充：强耦合与声子谱反演}
+简单 BCS 模型用常数 $g$ 和单一截止能概括相互作用。
+Eliashberg 理论进一步保留频率依赖的配对与电子自能，以电子--声子谱函数 $\alpha^2F(\omega)$ 描述不同声子频率的贡献。
+采用通常的角频率谱函数约定，定义无量纲电子--声子耦合
+\begin{equation}
+    \lambda_{\mathrm{ep}}=2\int_0^{\infty}\frac{\alpha^2F(\omega)}{\omega}\,\mathrm{d}\omega.
+\end{equation}
+它与前文的净吸引参数 $\lambda_{\mathrm{BCS}}$ 不同，因为还需另行处理库仑排斥和质量重整化。
+定义有效库仑赝势 $\mu^*$，以及对数平均声子频率
+\begin{equation}
+    \ln\left(\frac{\omega_{\log}}{\omega_{\mathrm{ref}}}\right)=\frac{2}{\lambda_{\mathrm{ep}}}\int_0^{\infty}\frac{\alpha^2F(\omega)}{\omega}\ln\left(\frac{\omega}{\omega_{\mathrm{ref}}}\right)\mathrm{d}\omega.
+\end{equation}
+$\omega_{\mathrm{ref}}$ 是任意正参考频率，引入它只是为了避免对有量纲的量直接取对数，最终 $\omega_{\log}$ 与其选择无关。
+在适当的中等耦合范围内，常用省略高阶修正因子的 McMillan--Allen--Dynes 型估计：
+\begin{equation}
+    k_{\mathrm{B}}T_{\mathrm{c}}\simeq\frac{\hbar\omega_{\log}}{1.2}\exp\left[-\frac{1.04(1+\lambda_{\mathrm{ep}})}{\lambda_{\mathrm{ep}}-\mu^*(1+0.62\lambda_{\mathrm{ep}})}\right].
+\end{equation}
+该经验近似需要分母为正且满足其拟合范围，不能外推到任意强耦合。
+本节只介绍变量和用途，不把此式作为已从简单 BCS 模型推导出的结论。
+隧穿谱中的精细结构受到声子谱影响，结合 Eliashberg 方程可反演 $\alpha^2F(\omega)$；这是一类需要展宽、背景处理与正则化的反问题，不能仅把谱峰位置逐个读作声子频率。
+
+\section{哪些结论普适，哪些依赖简单模型}
+相位刚度、规范不变耦合、磁通绕数与弱连接干涉，是许多超导体系共享的低能结构。
+相反，$s$ 波全能隙、$3.528$ 的能隙比、$1.426$ 的比热跳变和 $1/2$ 的同位素指数都依赖额外假设。
+强耦合超导仍可由声子配对，但超出最简单的弱耦合 BCS 数值关系；非常规配对还可能涉及电子关联、自旋涨落或动量空间中变号的相互作用通道。
+
+推广后的配对自洽方程可写为
+\begin{align}
+    \Delta_{\bm{k}}&=-\frac{1}{\mathcal{V}}\sum_{\bm{k}'}V_{\bm{k}\bm{k}'}\frac{\Delta_{\bm{k}'}}{2E_{\bm{k}'}}\tanh\left(\frac{E_{\bm{k}'}}{2k_{\mathrm{B}}T}\right),\\
+    E_{\bm{k}}&=\sqrt{\xi_{\bm{k}}^2+|\Delta_{\bm{k}}|^2}.
+\end{align}
+这里 $V_{\bm{k}\bm{k}'}$ 是能量乘体积量纲的配对相互作用核，已不同于前文盒归一化的二阶矩阵元。
+配对通道中的动量结构可使有些方向贡献吸引，即便实空间作用不能简单称为处处吸引。
+例如准二维圆形费米面上的 $d$ 波示意形式为 $\Delta(\phi_{\bm{k}})=\Delta_{\mathrm{d}}\cos(2\phi_{\bm{k}})$，其中 $\phi_{\bm{k}}$ 为面内方位角，$\Delta_{\mathrm{d}}$ 为幅度。
+节点附近可出现任意低能准粒子，从而使低温比热和穿透深度呈幂律而非全能隙的指数激活。
+
+此外，低维相位涨落、多带耦合、强无序和接近局域化的电子都可能超出简单平均场模型。
+“超出简单 BCS”需要具体说明是配对机制、对称性、耦合强度还是涨落处理发生变化。
+掌握基本理论的目的，是先建立能够计算和检验的参照系，再识别实验要求补充的物理。

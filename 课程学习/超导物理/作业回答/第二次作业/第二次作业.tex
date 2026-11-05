@@ -1,0 +1,254 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm,graphicx}
+\usepackage{xcolor}
+% inline 选项用于启用 enumerate* 行内列表环境。
+\usepackage[inline]{enumitem}
+\usepackage{fancyhdr}
+
+% ============================================================
+% 基本信息：只需修改下面几项
+% ============================================================
+\newcommand{\coursename}{超导物理}
+\newcommand{\assignmentnumber}{第2次作业}
+\newcommand{\teachername}{\underline{郑东宁、刘国东}}
+\newcommand{\studentname}{\underline{林照翔}}
+\newcommand{\studentid}{\underline{202628001207046}}
+
+% ============================================================
+% 数学公式书写规范
+% ============================================================
+% 1. 行内公式使用一对美元符号。
+% 2. 独立成行的公式统一使用 equation 环境，不使用反斜杠方括号形式。
+% 3. 虚数单位 i、自然常数 e 和微分符号 d 均使用直立体 \mathrm。
+%
+
+% 独立公式的推荐写法：
+% \begin{equation}
+%   ...
+% \end{equation}
+%
+
+% ============================================================
+% 页面样式
+% ============================================================
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setlength{\emergencystretch}{2em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{\assignmentnumber}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+% 列表参数
+% ============================================================
+% enumerate 是每个条目 另起一行 的普通编号列表。
+% label 决定编号格式：\alph* 依次产生 a、b、c，外加括号后显示为 (a)、(b)、(c)。
+\setlist[enumerate,1]{
+  label=(\alph*),
+  leftmargin=3.2em,
+  itemsep=0.55em,
+  topsep=0.45em
+}
+
+% inlineenum 是基于 enumerate* 定义的行内编号列表。
+% 所有格式均在此处统一设置，正文中不必为每一道题重复填写参数。
+% label 决定编号格式；labelsep 决定编号与本项正文之间的距离。
+% itemjoin 决定相邻条目之间插入的内容。
+% itemjoin* 决定最后两个条目之间插入的内容，通常与 itemjoin 保持一致。
+% 内容过长时，行内列表仍会自动换行。
+\newlist{inlineenum}{enumerate*}{1}
+\setlist[inlineenum,1]{
+  label=(\alph*),
+  labelsep=0.5em,
+  itemjoin={；\quad},
+  itemjoin*={；\quad}
+}
+
+% 其他常用 label 写法：
+%   label=\arabic*.     -> 1. 2. 3.
+%   label=(\arabic*)   -> (1) (2) (3)
+%   label=\alph*)      -> a) b) c)
+%   label=(\roman*)    -> (i) (ii) (iii)
+%   label=\Alph*.      -> A. B. C.
+
+% ============================================================
+% 题目与回答环境
+% ============================================================
+% problem 使用独立计数器，每次进入环境时自动加一。
+% \chinese{problem} 将题号显示为“一”“二”“三”等中文数字。
+% \refstepcounter 使题目可以配合 \label 和 \ref 进行交叉引用。
+% “题目一”等题目标识使用白底黑字描边框，与黑底白字的“回答”标签相区分。
+\newcounter{problem}
+\newenvironment{problem}
+  {\refstepcounter{problem}%
+   \par\medskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 题目\chinese{problem}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+% answer 环境用于书写答案。
+% “回答”使用黑底白字标签，保证黑白打印时仍有醒目的视觉区分；
+% 答案结束处会自动添加一条黑色细分隔线。
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{4pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 回答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\smallskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \coursename\quad \assignmentnumber}\par
+  \vspace{0.7em}
+  \small
+  教师：\teachername\qquad
+  姓名：\studentname\qquad
+  学号：\studentid
+\end{center}
+\vspace{0.4em}
+
+% 题目来源：《第 3-4 节课后作业 - 2026秋季.docx》。
+% 暂不作答；各 answer 环境中的空白可在填写答案时调整或删除。
+\begin{problem}
+写出伦敦第一方程和第二方程，说明它们分别反映的是超导电流和哪些物量之间的关系？试从伦敦方程推导超导电流满足如下关系（也称为电流的伦敦方程）：
+\begin{equation*}
+  \nabla^2\bm{j}=\frac{1}{\lambda_{\mathrm L}^2}\bm{j}.
+\end{equation*}
+\end{problem}
+
+\begin{answer}
+  伦敦第一方程：
+  \begin{equation}
+    \frac{\partial\bm{j}_s }{\partial t } 
+    =\frac{n_s e^2 }{m } \bm{E},
+  \end{equation}
+  伦敦第二方程：
+  \begin{equation}
+    \nabla\times\bm{j}_s
+    =-\frac{n_s e^2 }{m } \bm{B}. 
+  \end{equation}
+  伦敦第一方程反映超导电流和电场的关系，伦敦第二方程反映超导电流和磁场的关系。
+
+  由
+  \begin{equation}
+    \nabla\times\bm{B} = \mu_0 \bm{j}_s,\qquad
+    \nabla\times\bm{j}_s = -\frac{1 }{\mu_0 \lambda_L^2 } \bm{B},\qquad
+    \lambda_L = \sqrt{\frac{m }{\mu_0 n_s e^2 }}. 
+  \end{equation}
+  有
+  \begin{equation}
+    \mu_0 \bm{j}_s
+    =\nabla\times\bm{B}
+    =-\mu_0\lambda_L^2 \nabla\times \left(\nabla\times\bm{j}_s \right).
+  \end{equation}
+  利用公式
+  \begin{equation}
+    \nabla\times\left(\nabla\times\bm{j}_s \right)
+    =\nabla\left(\nabla\cdot\bm{j}_s \right) - \nabla^2 \left(\bm{j}_s \right),\qquad
+    \nabla\cdot\left(\nabla\times \bm{B} \right) = 0,
+  \end{equation}
+  有
+  \begin{equation}
+    \begin{aligned}
+      \mu_0 \bm{j}_s
+      &=-\mu_0\lambda_L^2 \nabla\times \left(\nabla\times\bm{j}_s \right)
+      =\mu_0 \lambda_L^2  \nabla^2 \bm{j}_s,
+    \end{aligned}
+  \end{equation}
+  即：
+  \begin{equation}
+    \nabla^2 \bm{j}_s = \frac{1 }{\lambda_L^2 } \bm{j}_s.
+  \end{equation}
+\end{answer}
+
+\clearpage
+\begin{problem}
+画示意图说明理想导体和第一类超导体在场冷的情况下磁响应行为的差异。
+\end{problem}
+
+\begin{answer}
+% 在此填写答案。
+  场冷即外加磁场存在时对样品进行降温。
+
+  理想导体内部电场 $\bm{E}=0 $，于是 $\frac{\partial\bm{B} }{\partial t } = -\nabla\times\bm{E}=0 $，因此理想导体内部磁场不变。
+
+  第一类超导体在温度降到临界温度以下后，由于存在迈斯纳效应，内部磁场为零，即磁场被排出。
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figs/field.jpg}
+    \caption{理想导体和第一类超导体在场冷的情况下磁响应行为的差异示意图。假设外磁场较弱。}
+    \label{fig:example}
+  \end{figure}
+\end{answer}
+
+\clearpage
+\begin{problem}
+中间态为什么会出现？超导体处于中间态时，内部处于正常态区域的中心的磁场强度是多大，为什么？
+\end{problem}
+
+\begin{answer}
+% 在此填写答案。
+  有限大小样品存在退磁效应，退磁效应使局部场增强，部分区域先达到临界条件。在 $(1-n)H_c\leqslant H_a\leqslant H_c $ 范围内，只有样品处于超导态和正常态共存的中间态才能保证样品有稳定平衡的结构。
+
+  内部处于正常态区域的中心的磁场强度是 $H=H_c(T) $。由于两相自由能之差为
+  \begin{equation}
+    g_s(T,H) - g_n(T,H)
+    =-\frac{1 }{2 } \mu_0 H_c^2(T) + \frac{1 }{2 } \mu_0 H^2,
+  \end{equation}
+  若 $H<H_c(T) $，则 $g_s<g_n$，超导态自由能更低，超导区倾向于扩大；
+  若 $H>H_c(T)$，则 $g_s>g_n $，正常态的自由能更低，正常区倾向于扩大。为了保持平衡，只能有 $H=H_c(T) $。
+\end{answer}
+
+\clearpage
+\begin{problem}
+在超导材料总截面积相同，其它条件也相同的情况下，单芯超导线和多芯超导线比较，哪一种承载超导电流的能力更强？为什么？
+\end{problem}
+
+\begin{answer}
+% 在此填写答案。
+  多芯超导线承载超导电流的能力更强。考虑无限长半径为 $R $ 的超导圆柱，设没有外加磁场，超导电流为 $I $，则由安培定律，在表面上有
+  \begin{equation}
+    2\pi R H_{\mathrm{surf}} = I,\quad
+    H_{\mathrm{surf}} = \frac{I }{2\pi R }. 
+  \end{equation}
+  按 Silsbee 判据，临界电流条件为
+  \begin{equation}
+    H_{\mathrm{surf}} = H_c(T),
+  \end{equation}
+  于是临界电流为
+  \begin{equation}
+    I_c(T)
+    =2\pi R H_c(T).
+  \end{equation}
+  再考虑保持面积不变，把这个导线分成 $N $ 条半径为 $r $ 的细导线，总面积不变：
+  \begin{equation}
+    \pi R^2 = N \pi r^2,\quad
+    r = \frac{R }{\sqrt{N} }. 
+  \end{equation}
+  于是一根细导线的临界电流为
+  \begin{equation}
+    I_c'(T)
+    =2\pi r H_c(T)
+    =\frac{I_c(T) }{\sqrt{N} }, 
+  \end{equation}
+  $N $ 根细导线承载的总电流为
+  \begin{equation}
+    I''_c(T) = N I'_c(T) = \sqrt{N} I_c(T) > I_c(T).
+  \end{equation}
+\end{answer}
+
+\end{document}

@@ -29,7 +29,7 @@
 记 $I=\int_{-\infty}^{\infty}\mathrm{e}^{-x^2}\,\mathrm{d}x$。
 将 $I^2$ 写成二维积分，再使用极坐标：
 \begin{equation}
-I^2=\int_{\R^2}\mathrm{e}^{-x^2-y^2}\,\mathrm{d}x\,\mathrm{d}y
+I^2=\int_{\mathbb{R}^2}\mathrm{e}^{-x^2-y^2}\,\mathrm{d}x\,\mathrm{d}y
 =\int_0^{2\pi}\mathrm{d}\theta\int_0^\infty r\mathrm{e}^{-r^2}\,\mathrm{d}r
 =\pi.
 \end{equation}
@@ -61,14 +61,14 @@ $\Gamma\left(5/2\right)=3\sqrt\pi/4$。
 \end{equation}
 特别地，
 \begin{equation}
-\int_{\R}\mathrm{e}^{-ax^2}\,\mathrm{d}x=\sqrt{\frac{\pi}{a}},
+\int_{\mathbb{R}}\mathrm{e}^{-ax^2}\,\mathrm{d}x=\sqrt{\frac{\pi}{a}},
 \qquad
-\int_{\R}x^2\mathrm{e}^{-ax^2}\,\mathrm{d}x
+\int_{\mathbb{R}}x^2\mathrm{e}^{-ax^2}\,\mathrm{d}x
 =\frac{\sqrt\pi}{2a^{3/2}}.
 \end{equation}
 对实数 $b$ 完成平方，还得到
 \begin{equation}
-\int_{\R}\mathrm{e}^{-ax^2+bx}\,\mathrm{d}x
+\int_{\mathbb{R}}\mathrm{e}^{-ax^2+bx}\,\mathrm{d}x
 =\sqrt{\frac{\pi}{a}}\mathrm{e}^{b^2/\left(4a\right)}.
 \label{eq:app-shifted-gaussian}
 \end{equation}
@@ -89,13 +89,13 @@ $\mathrm{d}^2\alpha=r\,\mathrm{d}r\,\mathrm{d}\theta$。
 \end{equation}
 二者合并为
 \begin{equation}
-\boxed{\int_{\C}\frac{\mathrm{d}^2\alpha}{\pi}
+\boxed{\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}
 \mathrm{e}^{-\left|\alpha\right|^2}
 \alpha^n\left(\alpha^*\right)^m=n!\delta_{mn}.}
 \label{eq:app-complex-gaussian}
 \end{equation}
 把相干态的数态展开代入
-$\int_{\C}\mathrm{d}^2\alpha\,\Ket{\alpha}\Bra{\alpha}/\pi$，
+$\int_{\mathbb{C}}\mathrm{d}^2\alpha\,\Ket{\alpha}\Bra{\alpha}/\pi$，
 其数态矩阵元正是式\eqref{eq:app-complex-gaussian}除以 $\sqrt{n!m!}$，
 因而等于 $\delta_{mn}$。这就是正文相干态单位分解中 Gamma 函数的具体用途。
 

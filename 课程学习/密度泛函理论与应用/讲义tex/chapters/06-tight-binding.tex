@@ -1,0 +1,131 @@
+\chapter{紧束缚与低成本电子结构模型}
+\label{chap:tight-binding}
+
+\section{从连续空间到少量轨道}
+前面的局域轨道 DFT 仍要根据密度更新完整有效势。
+紧束缚模型进一步挑选与目标能区有关的少量轨道，并用在位能和跃迁矩阵元描述电子。
+这些矩阵元可来自实验拟合、原子计算、DFT 投影或 Wannier 表示。
+因此紧束缚是一类模型和表示方法，不等于某一种交换关联近似。
+
+先选正交局域轨道 $\Ket{I\alpha}$，$I$ 标记原胞或格点，$\alpha$ 标记胞内轨道。
+单粒子有效哈密顿算符写成
+\begin{equation}
+  \hat{h}_{\mathrm{TB}}=\sum_{I\alpha,J\beta}t_{I\alpha,J\beta}\Ket{I\alpha}\Bra{J\beta},\qquad t_{I\alpha,J\beta}=t_{J\beta,I\alpha}^*.
+\end{equation}
+对角元是选定轨道中的在位能，非对角元描述轨道间量子振幅的耦合。
+“跃迁”不要求电子在经典时间轨迹中瞬间跳跃，而是薛定谔方程耦合不同局域振幅。
+轨道的相位选择会改变部分矩阵元的符号，能谱等可观测量保持不变。
+
+若局域轨道不正交，仍须使用第四章的重叠矩阵 $S$。
+若还需描述电子关联，可另外引入两体相互作用；这时得到 Hubbard 等多体格点模型，
+不能再把问题都归结为一个非相互作用能带矩阵。
+
+\section{例：一维单轨道原子链}
+设有 $N_c$ 个等间距格点，间距 $a$，采用周期边界。
+只保留实数在位能 $\epsilon_0$ 和实数最近邻矩阵元 $t$：
+\begin{equation}
+  \hat{h}=\epsilon_0\sum_j\Ket{j}\Bra{j}+t\sum_j\left(\Ket{j}\Bra{j+1}+\Ket{j+1}\Bra{j}\right).
+\end{equation}
+允许波矢为 $k=2\pi m/(N_ca)$。构造归一化 Bloch 态
+\begin{equation}
+  \Ket{k}=\frac{1}{\sqrt{N_c}}\sum_j\mathrm{e}^{\mathrm{i}kja}\Ket{j}.
+\end{equation}
+将哈密顿算符作用于该态，并在最近邻项把求和指标平移一格，有
+\begin{align}
+  \hat{h}\Ket{k}&=\left[\epsilon_0+t\mathrm{e}^{\mathrm{i}ka}+t\mathrm{e}^{-\mathrm{i}ka}\right]\Ket{k},\\
+  \epsilon(k)&=\epsilon_0+2t\cos(ka).
+\end{align}
+由此能带宽度为 $4|t|$。
+常用约定下 $t<0$，$k=0$ 的同相组合能量最低，体现成键振幅的相干叠加。
+若把模型写成 $-t$ 乘最近邻项，则参数的正负约定相应改变。
+
+\subsection{群速度和有效质量}
+这一小节恢复 $\hbar$ 以明确量纲。
+窄波包中心的群速度为 $v(k)=\hbar^{-1}\mathrm{d}\epsilon/\mathrm{d}k$，带极值附近定义有效质量
+\begin{equation}
+  \frac{1}{m^*}=\frac{1}{\hbar^2}\left.\frac{\mathrm{d}^2\epsilon}{\mathrm{d}k^2}\right|_{k_0}.
+\end{equation}
+对于 $t<0$ 的带底 $k_0=0$，展开余弦得到
+\begin{equation}
+  \epsilon(k)=\epsilon_0+2t-ta^2k^2+O(k^4),\qquad m^*=\frac{\hbar^2}{2|t|a^2}.
+\end{equation}
+跃迁越弱，色散越平，波包响应越像重粒子；有效质量是带曲率性质，不是裸电子质量改变。
+
+\subsection{态密度为什么在带边变大}
+每格点、每自旋的态密度定义为
+\begin{equation}
+  D(E)=\frac{1}{N_c}\sum_k\delta(E-\epsilon(k)).
+\end{equation}
+$\delta$ 为 Dirac 分布，满足 $\int\delta(E-E_0)f(E)\,\mathrm{d}E=f(E_0)$。
+热力学极限下将波矢和换成积分，并对简单根使用换元公式
+\begin{equation}
+  D(E)=\frac{a}{2\pi}\int_{-\pi/a}^{\pi/a}\delta(E-\epsilon(k))\,\mathrm{d}k=\frac{1}{\pi\sqrt{4t^2-(E-\epsilon_0)^2}}.
+\end{equation}
+右式假定 $t\ne0$，只适用于 $|E-\epsilon_0|<2|t|$，带外为零。
+若 $t=0$，各格点完全解耦，态密度退化为 $\delta(E-\epsilon_0)$。
+计算时每个能量通常对应两个波矢根，每根贡献 $1/|\mathrm{d}\epsilon/\mathrm{d}k|$。
+带边群速度趋零，许多相邻波矢被压到很小的能量区间，形成可积的态密度奇异性。
+积分 $\int D(E)\,\mathrm{d}E=1$，包含两个自旋时再乘二。
+
+\section{Slater--Koster：用对称性组织矩阵元}
+在两中心近似下，轨道间矩阵元依赖两原子距离和键的方向。
+Slater--Koster 方法把方向依赖归入几何系数，
+把径向信息归入少量 $\sigma$、$\pi$、$\delta$ 型键积分。
+$\sigma$、$\pi$ 等表示相对于键轴的角动量对称性，不是另外的电子种类。
+
+以两个实 $p$ 轨道为例，键方向单位矢量分量为 $(l_x,l_y,l_z)$。
+沿键轴的 $p$ 分量以 $V_{pp\sigma}(R)$ 耦合，垂直分量以 $V_{pp\pi}(R)$ 耦合。
+把任意 $p_\alpha$ 分解到这两个子空间，得到
+\begin{equation}
+  t_{p_\alpha p_\beta}=l_\alpha l_\beta V_{pp\sigma}(R)+(\delta_{\alpha\beta}-l_\alpha l_\beta)V_{pp\pi}(R).
+\end{equation}
+例如 $t_{p_xp_x}=l_x^2V_{pp\sigma}+(1-l_x^2)V_{pp\pi}$。
+这个表达式来自键轴和平面的投影算符分解，旋转晶体时无需重新拟合所有方向矩阵元。
+径向参数、截断和轨道相位仍须一致定义；多中心效应和环境依赖可能超出简单两中心模型。
+
+\section{能带模型与总能量模型的区别}
+给定一组矩阵元可得到能带，但要计算结构稳定性和力，还需一个完整的能量模型。
+经验紧束缚常采用
+\begin{equation}
+  U_{\mathrm{TB}}=\sum_a f_a\epsilon_a+E_{\mathrm{rep}}(\bm{R}),
+\end{equation}
+其中 $E_{\mathrm{rep}}$ 吸收未显式处理的离子排斥和能量修正，并与能带部分一起拟合。
+这个式子不是把 DFT 本征值简单求和的许可证。
+如果矩阵元随电荷自洽更新，还要加入与所选相互作用一致的能量项及重复计数修正。
+
+密度泛函紧束缚（DFTB）可从参考密度附近的 DFT 总能量展开获得，
+保留若干低阶项并作参数化。
+自洽电荷版本允许电荷重新分布，但其有效性依赖参考组态、基组及保留的展开阶数。
+对低能谱拟合良好的模型，未必同时能预测大形变下的总能量和断键过程。
+
+\section{补充：密度矩阵局域性与线性标度}
+标度 $O(N)$ 指在固定目标精度及相似物理条件下，随体系大小 $N$ 增大，主要工作量至多按常数乘 $N$ 增长。
+它描述渐近增长规律，并不说明小体系一定比 $O(N^3)$ 的成熟算法更快。
+在正交局域基中，单粒子密度算符为
+\begin{equation}
+  \hat{P}=f(\hat{h}),\qquad f(E)=\frac{1}{1+\mathrm{e}^{(E-\mu)/(k_BT)}}.
+\end{equation}
+这里以每自旋占据约定书写；零温极限为投影到占据态的阶跃函数。
+对于局域哈密顿量，绝缘体零温密度矩阵在适当条件下随距离指数衰减；
+普通金属零温通常为较慢的代数衰减，有限温则可恢复有限的热衰减长度。
+因此在固定目标精度和相似局域环境下，稀疏截断才可能让每个原子的工作量保持有界。
+
+费米算符展开先将 $H$ 的谱缩放到 $[-1,1]$，记为 $\widetilde{H}$，再近似
+\begin{equation}
+  P\approx\sum_{m=0}^{M_{\mathrm{poly}}}a_mT_m(\widetilde{H}),\qquad T_{m+1}(x)=2xT_m(x)-T_{m-1}(x).
+\end{equation}
+$T_m$ 为 Chebyshev 多项式，$T_0=1$、$T_1=x$，$a_m$ 为展开系数。
+递推通过稀疏矩阵乘法构造 $P$，避免求全部本征矢。
+所需阶数随谱宽、温度和精度变化，低温金属的不连续占据会增加难度。
+非正交基还需显式处理重叠度量，不能直接把系数密度矩阵写成普通 $f(H)$。
+
+分而治之方法把体系划为带缓冲区的子区，近似局部电子结构，再匹配粒子数、公共化学势和边界贡献。
+无轨道 DFT 则直接近似动能泛函以移除轨道代价，其核心困难是可迁移的动能近似。
+这些方法的线性标度均有条件，长程静电、稀疏截断误差和大尺度通信仍需单独处理。
+
+\section{补充：化学半经验方法}
+化学半经验方法常在有限价轨道空间中，保留部分积分并用实验或高精度数据参数化其余部分。
+零微分重叠（ZDO）类近似舍去某些不同原子轨道乘积对积分的贡献，
+并非宣称所有化学键或所有库仑作用都为零。
+不同方案保留的积分、参数和适用元素不同。
+理解这类模型时应先问哪些自由度被删去、参数拟合了什么数据，再判断能否用于新的反应和电荷状态。
