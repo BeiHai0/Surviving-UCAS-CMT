@@ -1,0 +1,56 @@
+  \section{能流、应力、角动量与源}
+  采用 Heaviside--Lorentz 单位，$\rho=j^0$；以下为经典式，量子式取 Hermitian 正规序。
+  \begin{gather*}
+    \nabla\cdot\bm E=\rho,\quad\nabla\times\bm B-\dot{\bm E}=\bm j,\quad
+    \nabla\cdot\bm B=0,\quad\nabla\times\bm E+\dot{\bm B}=0,\\
+    u=\Theta^{00}=\tfrac12(\bm E^2+\bm B^2),\quad
+    \bm S=\bm E\times\bm B,\quad\Theta^{0i}=\Theta^{i0}=S_i,\\
+    \Theta^{ij}=-E_iE_j-B_iB_j+\tfrac12\delta_{ij}(\bm E^2+\bm B^2),\quad
+    \Theta^\mu{}_{\mu}=0,\quad\partial_\mu\Theta^{\mu\nu}=-F^{\nu\lambda}j_\lambda,\\
+    \dot u+\nabla\cdot\bm S=-\bm j\cdot\bm E,\quad
+    \partial_t S_i+\partial_j\Theta^{ji}=-[\rho\bm E+\bm j\times\bm B]_i,\\
+    H=\int\mathrm{d}^3\bm x\,u,\quad\bm P=\int\mathrm{d}^3\bm x\,\bm S,\quad
+    \bm J=\int\mathrm{d}^3\bm x\,\bm x\times(\bm E\times\bm B),\quad
+    J^{0i}=tP^i-\int\mathrm{d}^3\bm x\,x^iu.
+  \end{gather*}
+  Maxwell 应力常另定义为 $\tau_{ij}=-\Theta^{ij}$；两种名称的符号勿混用。
+  量子能流用 $\bm S=:(\bm E\times\bm B-\bm B\times\bm E)/2:$。
+  光子无电荷；$Q_{\mathrm{el}}=\int\rho\,\mathrm{d}^3\bm x=\oint\bm E\cdot\mathrm{d}\bm S$ 是源的电荷，并非光子数。
+
+  无源 Coulomb 规范、边界项为零时（重复 $a=1,2,3$ 求和）：
+  \begin{gather*}
+    \bm J=\int\mathrm{d}^3\bm x\,[E_a(\bm x\times\nabla)A_a+\bm E\times\bm A],\quad
+    N_\gamma=\sum_{\lambda=1}^2\int\mathrm{d}^3\bm k\,a_\lambda^\dag a_\lambda,\\
+    H=\sum_{\lambda=1}^2\int\mathrm{d}^3\bm k\,\omega_{\bm k}a_\lambda^\dag a_\lambda,\quad
+    \mathscr H=\int\mathrm{d}^3\bm k\,(a_+^\dag a_+-a_-^\dag a_-).
+  \end{gather*}
+  最后两个式子为正规序；$\mathscr H$ 是自由光子总螺旋度。轨道、自旋拆分依赖规范；$N_\gamma$ 仅在自由理论守恒。
+
+  \section{Coulomb 能、场强模展开与协变 Hamiltonian}
+  分解 $\bm E=\bm E_\perp-\nabla A^0$；指定衰减边界条件：
+  \begin{gather*}
+    A^0(t,\bm x)=\int\frac{\mathrm{d}^3\bm y}{4\pi|\bm x-\bm y|}\rho(t,\bm y),\quad
+    H_{\mathrm C}=\frac12\int\mathrm{d}^3\bm x\mathrm{d}^3\bm y\,
+    \frac{\rho(t,\bm x)\rho(t,\bm y)}{4\pi|\bm x-\bm y|},\\
+    H_{\mathrm{EM}}=\frac12\int\mathrm{d}^3\bm x\,(\bm E_\perp^2+\bm B^2)+H_{\mathrm C},\quad
+    \delta^\perp_{ij}(\bm r)=\delta_{ij}\delta^{(3)}(\bm r)+\partial_i\partial_j\frac1{4\pi r}.
+  \end{gather*}
+  $H_{\mathrm C}$ 对点电荷含自能，须按题意减除或正则化；上式不含物质动能。
+  无源、实横向极化基，$\omega=|\bm k|$：
+  \begin{align*}
+    \bm E(x)&=\mathrm{i}\sum_{\lambda=1}^2\int\frac{\mathrm{d}^3\bm k}{(2\pi)^{3/2}}
+    \sqrt{\frac\omega2}\,\bm\varepsilon(\bm k,\lambda)
+    [a_\lambda\mathrm{e}^{-\mathrm{i}k\cdot x}-a_\lambda^\dag\mathrm{e}^{\mathrm{i}k\cdot x}],\\
+    \bm B(x)&=\mathrm{i}\sum_{\lambda=1}^2\int\frac{\mathrm{d}^3\bm k}{(2\pi)^{3/2}\sqrt{2\omega}}
+    [\bm k\times\bm\varepsilon(\bm k,\lambda)]
+    [a_\lambda\mathrm{e}^{-\mathrm{i}k\cdot x}-a_\lambda^\dag\mathrm{e}^{\mathrm{i}k\cdot x}].
+  \end{align*}
+  Feynman 规范选用去全散度后的 $\mathcal L'=-\partial_\mu A_\nu\partial^\mu A^\nu/2$，以 $A_\mu$ 为坐标：
+  \begin{gather*}
+    \pi^\mu=-\dot A^\mu,\quad[A_\mu(t,\bm x),\pi^\nu(t,\bm y)]=\mathrm{i}\delta_\mu{}^\nu\delta^{(3)}(\bm x-\bm y),\\
+    \mathcal H'=-\tfrac12[\dot A_\mu\dot A^\mu+(\partial_iA_\mu)(\partial_iA^\mu)],\quad
+    :P^\mu:=-\sum_{\lambda=0}^3g_{\lambda\lambda}\int\mathrm{d}^3\bm k\,k^\mu a_\lambda^\dag a_\lambda.
+  \end{gather*}
+  $A^0$ 项符号为负，同时 $[a_0,a_0^\dag]=-\delta^{(3)}$；不能套用正范数振子的数算符。
+  物理态满足 $(a_0-a_3)\Ket{\mathrm{phys}}=0$，类时与纵向项在物理矩阵元中抵消。
+  未去全散度的 $\mathcal L_{\mathrm{gf}}$ 则给 $\pi^\mu=-F^{0\mu}-g^{0\mu}(\partial\cdot A)/\xi$，勿混用两种动量。

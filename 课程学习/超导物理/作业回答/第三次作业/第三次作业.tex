@@ -151,10 +151,103 @@
 
 \begin{answer}
 % 在此填写答案。
-\par\vspace{6cm}
+  磁场下超导体吉布斯自由能为
+  \begin{equation}
+    G_{SH}
+    =\int\mathrm{d}^3\bm{r}\left[f_n(0) + \alpha\left|\psi \right|^2 + \frac{\beta }{2 }\left|\psi \right|^4 + \frac{1 }{2m^* }\left|\left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi \right|^2 + \frac{\bm{B}^2 }{2\mu_0 } - \bm{B}\cdot\bm{H}   \right].
+  \end{equation}
+  其中，与 $\psi^* $ 有关的项为：
+  \begin{equation}
+    G^{\psi^*}_{SH}
+    =\int\mathrm{d}^3\bm{r} \left[\alpha \psi \psi^* + \frac{\beta }{2 }\psi^2\psi^{*2} + \frac{1 }{2m^* } \left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi \cdot \left(\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi^*   \right],
+  \end{equation}
+  对 $\psi^* $ 的变分为：
+  \begin{equation}
+    \begin{aligned}
+      &\delta_{\psi^*} G^{\psi^*}_{SH} \\
+      =&\int\mathrm{d}^3\bm{r} \left[\alpha\psi \delta \psi^* + \beta \psi^2\psi^*\delta\psi^* + \frac{1 }{2m^* }\left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi\cdot\left(-q\bm{A} \right) \delta\psi^* + \frac{\mathrm{i}\hbar }{2m^* }  \left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi\cdot\nabla\delta\psi^* \right],
+    \end{aligned}
+  \end{equation}
+  利用公式 $\bm{f}\cdot\nabla\phi = \nabla\cdot\left(\phi\bm{f} \right)-\phi\nabla\cdot\bm{f} $，以及高斯散度定理，上式中最后一项可化为
+  \begin{equation}
+    \begin{aligned}
+      &\int\mathrm{d}^3\bm{r} \frac{\mathrm{i}\hbar }{2m^* }  \left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi\cdot\nabla\delta\psi^* \\
+      =&\frac{\mathrm{i}\hbar }{2m^* } \int\mathrm{d}^3\bm{r} \left[\nabla\cdot\left[\left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi \delta\psi^* \right] - \delta\psi^* \nabla\cdot\left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi \right] \\
+      =&\frac{\mathrm{i}\hbar }{2m^* } \int\mathrm{d}\bm{S}\cdot \left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi \delta\psi^* + \frac{1 }{2m^* } \int\mathrm{d}^3\bm{r}\delta\psi^* \left(-\mathrm{i}\hbar\nabla \right)\cdot\left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi,
+    \end{aligned}
+  \end{equation}
+  于是有
+  \begin{equation}
+    \begin{aligned}
+      &\delta_{\psi^*} G^{\psi^*}_{SH} \\
+      =&\int\mathrm{d}^3\bm{r} \delta\psi^* \left[\alpha\psi + \beta \left|\psi \right|^2\psi + \frac{1 }{2m^* }\left[\left(-q\bm{A} \right)\cdot\left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi  + \left(-\mathrm{i}\hbar\nabla \right)\cdot \left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi \right] \right] \\
+      +&\frac{\mathrm{i}\hbar }{2m^* } \int\mathrm{d}\bm{S}\cdot \left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi \delta\psi^* \\
+      =&\int\mathrm{d}^3\bm{r} \delta\psi^* \left[\alpha\psi + \beta \left|\psi \right|^2\psi + \frac{1 }{2m^* }\left[\left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)^2\psi \right] \right] + \frac{\mathrm{i}\hbar }{2m^* } \int\mathrm{d}\bm{S}\cdot \left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi \delta\psi^*.
+    \end{aligned}
+  \end{equation}
+  由 $\delta_{\psi^*} G^{\psi^*}_{SH}=0 $，以及 $\delta\psi^* $ 的任意性可得 GL1 和第一个边界条件：
+  \begin{equation}
+    \alpha\psi + \beta \left|\psi \right|^2\psi + \frac{1 }{2m^* }\left[\left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)^2\psi \right]
+    =0,
+  \end{equation}
+  \begin{equation}
+    \bm{n}\cdot\left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi
+    =0.
+  \end{equation}
+  吉布斯自由能中与 $\bm{A} $ 有关的项为
+  \begin{equation}
+    G^{\bm{A}}_{SH}
+    =\int\mathrm{d}^3\bm{r} \left[\frac{1 }{2m^* } \left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi \cdot \left(\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi^* + \frac{\left(\nabla\times\bm{A} \right)^2 }{2\mu_0 } - \left(\nabla\times\bm{A} \right)\cdot\bm{H} \right],
+  \end{equation}
+  对 $\bm{A} $ 的变分为
+  \begin{equation}
+    \begin{aligned}
+      \delta_{\bm{A}}G^{\bm{A}}_{SH}
+      &=\int\mathrm{d}^3\bm{r} \left[\frac{1 }{2m^* }\left[\left(-q\delta\bm{A} \right)\psi\cdot\left(\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi^* + \left(-\mathrm{i}\hbar\nabla-q\bm{A} \right)\psi\cdot\left(-q\delta\bm{A} \right)\psi^* \right]  \right] \\
+      &+\int\mathrm{d}^3\bm{r} \left[\frac{1 }{\mu_0 } \bm{B}\cdot\left(\nabla\times\delta\bm{A} \right) - \bm{H}\cdot\left(\nabla\times\delta\bm{A} \right) \right] \\
+      &=\int\mathrm{d}^3\bm{r} \left[\frac{\mathrm{i}\hbar q }{2m^* }\left(\psi^*\nabla\psi-\psi\nabla\psi^* \right) + \frac{q^2 }{m^* }\left|\psi \right|^2\bm{A}  \right]\cdot\delta\bm{A} \\
+      &+\int\mathrm{d}^3\bm{r} \left[\frac{1 }{\mu_0 } \bm{B}\cdot\left(\nabla\times\delta\bm{A} \right) - \bm{H}\cdot\left(\nabla\times\delta\bm{A} \right) \right]
+    \end{aligned}
+  \end{equation}
+  利用公式 $\bm{f}\cdot\left(\nabla\times\bm{g} \right)=\bm{g}\cdot\left(\nabla\times\bm{f} \right)-\nabla\cdot\left(\bm{f}\times\bm{g} \right) $，以及高斯散度定理，考虑均匀外磁场 $\bm{H},\nabla\times\bm{H}=0 $，上述第二项可化为
+  \begin{equation}
+    \begin{aligned}
+      &\int\mathrm{d}^3\bm{r} \left[\frac{1 }{\mu_0 } \bm{B}\cdot\left(\nabla\times\delta\bm{A} \right) - \bm{H}\cdot\left(\nabla\times\delta\bm{A} \right) \right] \\
+      =&\int\mathrm{d}^3\bm{r} \left[\left[\delta\bm{A}\cdot\left(\nabla\times\frac{\bm{B} }{\mu_0 }  \right) - \nabla\cdot\left(\frac{\bm{B} }{\mu_0 }\times\delta\bm{A}  \right) \right] - \left[\delta\bm{A}\cdot\left(\nabla\times\bm{H} \right) - \nabla\cdot\left(\bm{H}\times\delta\bm{A} \right) \right] \right] \\
+      =&\int\mathrm{d}^3\bm{r} \frac{1 }{\mu_0 }\left(\nabla\times\bm{B}  \right)\cdot\delta\bm{A} - \int\mathrm{d}^3\bm{r} \nabla\cdot\left(\left(\frac{\bm{B} }{\mu_0 }-\bm{H}  \right)\times\delta\bm{A} \right) \\
+      =&\int\mathrm{d}^3\bm{r} \frac{1 }{\mu_0 }\left(\nabla\times\bm{B}  \right)\cdot\delta\bm{A} - \oint\mathrm{d}\bm{S}\cdot \left(\left(\frac{\bm{B} }{\mu_0 }-\bm{H}  \right)\times\delta\bm{A} \right) \\
+      =&\int\mathrm{d}^3\bm{r} \frac{1 }{\mu_0 }\left(\nabla\times\bm{B}  \right)\cdot\delta\bm{A} + \oint \left(\left(\frac{\bm{B} }{\mu_0 }-\bm{H}  \right)\times\mathrm{d}\bm{S} \right)\cdot\delta\bm{A} ,
+    \end{aligned}
+  \end{equation}
+  于是有
+  \begin{equation}
+    \begin{aligned}
+      \delta_{\bm{A}}G^{\bm{A}}_{SH}
+      &=\int\mathrm{d}^3\bm{r} \left[\frac{\mathrm{i}\hbar q }{2m^* }\left(\psi^*\nabla\psi-\psi\nabla\psi^* \right) + \frac{q^2 }{m^* }\left|\psi \right|^2\bm{A} + \frac{1 }{\mu_0 }\left(\nabla\times\bm{B}  \right) \right]\cdot\delta\bm{A} \\
+      &+\oint \left(\left(\frac{\bm{B} }{\mu_0 }-\bm{H}  \right)\times\mathrm{d}\bm{S} \right)\cdot\delta\bm{A}.
+    \end{aligned}
+  \end{equation}
+  由 $\delta_{\bm{A}}G^{\bm{A}}_{SH}=0 $，以及 $\delta\bm{A} $ 的任意性，可得 GL2 和第二个边界条件：
+  \begin{equation}
+    \frac{1 }{\mu_0 }\nabla\times\bm{B}
+    =\frac{\hbar q }{2\mathrm{i}m^* }\left(\psi^*\nabla\psi-\psi\nabla\psi^* \right) - \frac{q^2 }{m^* }\left|\psi \right|^2\bm{A}
+    =\bm{J}_s,
+  \end{equation}
+  \begin{equation}
+    \bm{n}\times\left(\frac{\bm{B} }{\mu_0 }-\bm{H}  \right)
+    =0,
+  \end{equation}
+  其中
+  \begin{equation}
+    \begin{aligned}
+      \bm{J}_s
+      &=\frac{\hbar q }{2\mathrm{i}m^* }\left(\psi^*\nabla\psi-\psi\nabla\psi^* \right) - \frac{q^2 }{m^* }\left|\psi \right|^2\bm{A} \\
+      &=\frac{\hbar q }{2\mathrm{i}m^* } \left[\left|\psi \right|\mathrm{e}^{-\mathrm{i}\theta} \left(\mathrm{e}^{\mathrm{i}\theta}\nabla\left|\psi \right| + \mathrm{i}\mathrm{e}^{\mathrm{i}\theta}\left|\psi \right|\nabla\theta \right) - \left|\psi \right|\mathrm{e}^{\mathrm{i}\theta}\left(\mathrm{e}^{-\mathrm{i}\theta}\nabla\left|\psi \right| - \mathrm{i}\mathrm{e}^{-\mathrm{i}\theta}\left|\psi \right|\nabla\theta \right) \right] - \frac{q^2 }{m^* }\left|\psi \right|^2\bm{A} \\
+      &=\frac{q\left|\psi \right|^2 }{m^* }\left(\hbar\nabla\theta-q\bm{A} \right). 
+    \end{aligned}
+  \end{equation}
 \end{answer}
 
-\clearpage
 \begin{problem}
 利用 GL 理论中得到的相干长度 $\xi_{\mathrm{GL}}$、穿透深度 $\lambda_{\mathrm{GL}}$ 以及热力学临界磁场 $H_C$ 的表达式，推导如下关系：
 \begin{equation*}
@@ -165,8 +258,48 @@
 \end{problem}
 
 \begin{answer}
-% 在此填写答案。
-\par\vspace{6cm}
+  均匀无电流体系，GL 理论自由能密度差为
+  \begin{equation}
+    f_s-f_n = \alpha\left|\Psi \right|^2 +\frac{\beta }{2 }\left|\Psi \right|^4, 
+  \end{equation}
+  上式对 $\left|\Psi \right|^2 $ 求导，并令其为零，得到平衡态下满足
+  \begin{equation}
+    \alpha +\beta \left|\Psi \right|^2 = 0,\quad
+    \left|\Psi_0 \right|^2 = \frac{-\alpha }{\beta }, 
+  \end{equation}
+  代回自由能密度差：
+  \begin{equation}
+    f_s-f_n
+    =\frac{-\alpha^2 }{2\beta }. 
+  \end{equation}
+  临界磁场与凝聚能的关系：
+  \begin{equation}
+    f_n-f_s = \frac{\mu_0 H_C^2}{2 } = \frac{B_C^2 }{2\mu_0 }, 
+  \end{equation}
+  于是有
+  \begin{equation}
+    B_C = \left|\alpha \right|\sqrt{\frac{\mu_0 }{\beta } }.
+  \end{equation}
+  GL 理论给出的相干长度、穿透深度分别为：
+  \begin{equation}
+    \xi^2 = \frac{\hbar^2 }{2m^*\left|\alpha \right| },\quad
+    \lambda^2 = \frac{m^*\beta }{\mu_0 q^2 \left|\alpha \right| },
+  \end{equation}
+  二者相乘可约去质量：
+  \begin{equation}
+    \xi^2 \lambda^2
+    =\frac{\hbar^2 \beta }{2\mu_0 q^2\left|\alpha \right|^2 } ,\quad
+    \left|\alpha \right|\sqrt{\frac{\mu_0 }{\beta } }
+    =\frac{\hbar }{\sqrt{2}\xi\lambda\left|q \right| }. 
+  \end{equation}
+  利用磁通量子 $\Phi_0=h/\left|q \right|=2\pi\hbar/\left|q \right| $ 可得：
+  \begin{equation}
+    B_C
+    =\left|\alpha \right|\sqrt{\frac{\mu_0 }{\beta } }
+    =\frac{\hbar }{\sqrt{2}\xi\lambda\left|q \right| }
+    =\frac{\left|q \right|\Phi_0/(2\pi) }{\sqrt{2}\xi\lambda\left|q \right| } 
+    =\frac{\Phi_0 }{2\sqrt{2} \pi \xi \lambda } .
+  \end{equation}
 \end{answer}
 
 \end{document}

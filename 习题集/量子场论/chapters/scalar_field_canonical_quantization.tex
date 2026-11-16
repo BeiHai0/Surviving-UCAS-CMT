@@ -1,0 +1,354 @@
+\chapter{标量场的正则量子化}
+\section{知识点}
+\subsection{正则变量与模展开}
+
+Klein-Gordon 方程：
+\begin{equation}
+  \left(\partial_\mu \partial^\mu + m^2 \right)\phi(x)=0.
+\end{equation}
+
+洛伦兹变换下标量场的变换规律：
+\begin{equation}
+  \phi'(x')=\phi(x),\quad x'=\Lambda x.
+\end{equation}
+
+实标量场的拉格朗日密度：
+\begin{equation}
+  \mathcal L=\frac12(\partial_\mu\phi)(\partial^\mu\phi)-\frac12m^2\phi^2,\quad
+  \pi=\dot\phi,
+\end{equation}
+复标量场的拉格朗日密度：
+\begin{equation}
+  \mathcal L=\partial_\mu\phi^\dag\partial^\mu\phi-m^2\phi^\dag\phi,\quad
+  \pi=\dot\phi^\dag,\pi^\dag=\dot\phi,
+\end{equation}
+两者均满足 $(\Box+m^2)\phi=0$。
+
+复标量场的展开为
+\begin{equation}
+  \phi(x)=\int\frac{\mathrm{d}^3\bm{p}}{(2\pi)^{3/2}\sqrt{2E_{\bm p}}}
+  \left[a(\bm p)\mathrm{e}^{-\mathrm{i}p\cdot x}+b^\dag(\bm p)\mathrm{e}^{\mathrm{i}p\cdot x}\right].
+\end{equation}
+其中 $p=\left(E_{\bm{p}},\bm{p} \right),E_{\bm{p}}=\sqrt{\bm{p}^2+m^2} $；
+
+实标量场取 $b=a$，实标量场的展开为
+\begin{equation}
+  \phi(x)=\int\frac{\mathrm{d}^3\bm{p}}{(2\pi)^{3/2}\sqrt{2E_{\bm p}}}
+  \left[a(\bm p)\mathrm{e}^{-\mathrm{i}p\cdot x}+a^\dag(\bm p)\mathrm{e}^{\mathrm{i}p\cdot x}\right].
+\end{equation}
+
+等时对易关系为
+\begin{equation}
+  [\phi(t,\bm x),\pi(t,\bm y)]=[\phi^\dag(t,\bm x),\pi^\dag(t,\bm y)]=\mathrm{i}\delta^{(3)}(\bm x-\bm y),
+\end{equation}
+其他基本等时对易子为零。这等价于 $[a(\bm p),a^\dag(\bm q)]=[b(\bm p),b^\dag(\bm q)]=\delta^{(3)}(\bm p-\bm q)$，其他模对易子为零。
+\subsection{Fock空间、守恒量与因果性}
+真空由 $a\Ket0=b\Ket0=0$ 定义。$a^\dag\Ket0$ 和 $b^\dag\Ket0$ 分别是粒子和反粒子态；Bose态对交换对称。正规序后的自由场守恒量为
+\begin{align}
+  :H:&=\int\mathrm{d}^3\bm{p}\,E_{\bm p}(a^\dag a+b^\dag b),&
+  :\bm P:&=\int\mathrm{d}^3\bm{p}\,\bm p(a^\dag a+b^\dag b),\\
+  :Q:&=q\int\mathrm{d}^3\bm{p}\,(a^\dag a-b^\dag b).
+\end{align}
+以上算符乘积均在同一动量处取值。实场的能量和动量只保留一组 $a^\dag a$，无此独立相位荷。未正规序的每个实场振子贡献零点能 $E_{\bm p}/2$；自由理论的正规序减去真空常数，不应据此断言所有真空效应均不存在。
+
+定义两点函数与场对易子
+\begin{align}
+  D^+(z)&=\int\frac{\mathrm{d}^3\bm{p}}{(2\pi)^3\,2E_{\bm p}}\mathrm{e}^{-\mathrm{i}p\cdot z},\\
+  [\phi(x),\phi^\dag(y)]&=D^+(x-y)-D^+(y-x).
+\end{align}
+当 $z^2<0$ 时可变换到 $z^0=0$ 的参考系，此时积分在 $\bm p\mapsto-\bm p$ 下相消；利用测度不变性，类空间隔的对易子在任意惯性系均为零。这是微观因果性；单独的 $D^+$ 在类空间隔不必为零。
+\subsection{传播子约定}
+为避免不同教材的额外 $\mathrm{i}$，本文直接把时序真空期望记为 $G_F$：
+\begin{equation}
+  G_F(z)=\Braket{0|T\phi(x)\phi^\dag(y)|0}
+  =\int\frac{\mathrm{d}^4p}{(2\pi)^4}\frac{\mathrm{i}\,\mathrm{e}^{-\mathrm{i}p\cdot z}}{p^2-m^2+\mathrm{i}0},\qquad
+  (\Box+m^2)G_F(z)=-\mathrm{i}\delta^{(4)}(z).
+\end{equation}
+这里 $z=x-y$，$T$ 把较晚时刻放在左边，$\mathrm{i}0$ 是极点的Feynman处方；与原书的关系是 $G_F=\mathrm{i}\Delta_F$。等时对易子决定微分时序乘积产生的接触项。
+
+\section{习题}
+本节的场均按算符处理，实场指Hermitian场，复共轭改为Hermitian共轭。自由场的局域双线性量用Wick正规序定义；题给未正规序的能量同时保留真空常数。场算符严格说是算符值分布，乘积须按下文给定的正规化或正规序理解。
+\begin{problem}
+  求自由Klein--Gordon方程的一般解：
+  \begin{equation}
+    \left(\Box+m^2\right)\phi(x)=0.
+  \end{equation}
+\end{problem}
+
+\begin{solution}
+  $\Box=\partial_t^2-\nabla^2$。先取试探平面波
+  \begin{equation}
+    \phi(t,\bm{x})=C\,\mathrm{e}^{-\mathrm{i}\omega t+\mathrm{i}\bm{p}\cdot\bm{x}},
+    \qquad C\ne0,
+  \end{equation}
+  其中 $C$ 为与时空坐标无关的算符振幅，$\bm{p}$ 为实三维动量。由
+  \begin{equation}
+    \partial_t^2\phi=-\omega^2\phi,\qquad
+    \nabla^2\phi=-\bm{p}^2\phi,
+  \end{equation}
+  代入Klein--Gordon方程得到
+  \begin{equation}
+    (-\omega^2+\bm{p}^2+m^2)\phi=0.
+  \end{equation}
+  非零平面波存在的条件即色散关系
+  \begin{equation}
+    \omega^2=\bm{p}^2+m^2,\qquad
+    \omega=\pm E_{\bm{p}},\qquad E_{\bm{p}}=\sqrt{\bm{p}^2+m^2}.
+  \end{equation}
+  因此每个空间动量对应正、负两个频率分支。由于方程线性且齐次，可将不同动量及两种频率的平面波叠加：
+  \begin{equation}
+    \phi(t,\bm{x})=\int\frac{\mathrm{d}^3\bm{p}}{(2\pi)^{3/2}}
+    \left[C_+(\bm{p})\mathrm{e}^{-\mathrm{i}E_{\bm{p}}t+\mathrm{i}\bm{p}\cdot\bm{x}}
+    +C_-(\bm{p})\mathrm{e}^{\mathrm{i}E_{\bm{p}}t+\mathrm{i}\bm{p}\cdot\bm{x}}\right].
+  \end{equation}
+  在负频项中作变量替换 $\bm{p}\mapsto-\bm{p}$，并定义
+  $a(\bm{p})=\sqrt{2E_{\bm{p}}}C_+(\bm{p})$、
+  $b^\dag(\bm{p})=\sqrt{2E_{\bm{p}}}C_-(-\bm{p})$，可写成后续各题采用的形式
+  \begin{equation}
+    \boxed{\phi(x)=\int\frac{\mathrm{d}^3\bm{p}}{(2\pi)^{3/2}\sqrt{2E_{\bm{p}}}}
+    \left[a(\bm{p})\mathrm{e}^{-\mathrm{i}p\cdot x}
+    +b^\dag(\bm{p})\mathrm{e}^{\mathrm{i}p\cdot x}\right]},
+    \qquad p^\mu=(E_{\bm{p}},\bm{p}).
+  \end{equation}
+  其中 $p\cdot x=E_{\bm{p}}t-\bm{p}\cdot\bm{x}$。这里 $a,b$ 是湮灭算符；若 $\phi$ 为实场，比较 $\phi^\dag=\phi$ 的正、负频项得 $b=a$。
+\end{solution}
+
+
+\begin{problem}
+  设 $\phi$ 为自由Klein--Gordon方程的解，计算
+  \begin{equation}
+    Q=\mathrm{i}q\int \mathrm{d}^3\bm{x}
+    \left(
+    \phi^\dag\frac{\partial\phi}{\partial t}
+    -\frac{\partial\phi^\dag}{\partial t}\phi
+    \right).
+  \end{equation}
+\end{problem}
+
+\begin{solution}
+  采用Hermitian且正规序的算符定义
+  \begin{equation}
+    Q=\mathrm{i}q\int\mathrm{d}^3\bm{x}\,:
+    [\phi^\dag\dot\phi-(\dot\phi^\dag)\phi]:.
+  \end{equation}
+  正规序内可以将题给Bose双线性表达式改排为上述次序，不能在未正规序的乘积中直接当成复数交换。
+  代入上一题的算符展开。空间积分给出 $(2\pi)^3\delta^{(3)}(\bm p-\bm k)$；正频配对的系数为 $-\mathrm{i}(E_{\bm p}+E_{\bm k})/(2\sqrt{E_{\bm p}E_{\bm k}})$，负频配对相反，交叉项系数为 $E_{\bm p}-E_{\bm k}$，在 $\bm k=-\bm p$ 时消失。因此未正规序的同一次序表达式形式上为
+  \begin{equation}
+    Q_{\mathrm{bare}}=q\int\mathrm{d}^3\bm p\,(a^\dag a-bb^\dag).
+  \end{equation}
+  使用 $bb^\dag=b^\dag b+[b,b^\dag]$，减去真空常数，得到
+  \begin{equation}
+    \boxed{Q=q\int\mathrm{d}^3\bm p\,(a^\dag a-b^\dag b)}.
+  \end{equation}
+  裸式的发散常数应先在有限盒及截止下理解。正规序令 $Q\Ket0=0$，粒子与反粒子的电荷分别为 $q,-q$。实场 $b=a$ 时此相位荷为零。
+\end{solution}
+
+
+\begin{problem}
+  自由实标量场的Hamiltonian为
+  \begin{equation}
+    H=\frac12\int \mathrm{d}^3\bm{x}
+    \left[
+    (\partial_0\phi)^2+(\nabla\phi)^2+m^2\phi^2
+    \right].
+  \end{equation}
+  将Klein--Gordon方程的一般Hermitian场解代入，计算 $H$。
+\end{problem}
+
+\begin{solution}
+  实场满足 $\phi^\dag=\phi$，令 $\phi=u+u^\dag$，其中
+  \begin{equation}
+    u(x)=\int\frac{\mathrm{d}^3\bm p}{(2\pi)^{3/2}\sqrt{2E_{\bm p}}}a(\bm p)\mathrm{e}^{-\mathrm{i}p\cdot x}.
+  \end{equation}
+  保持算符次序代入 $H$。$uu$ 与 $u^\dag u^\dag$ 项的系数在空间积分给出的 $\bm k=-\bm p$ 处为
+  \begin{equation}
+    -E_{\bm p}E_{\bm k}-\bm p\cdot\bm k+m^2=-E_{\bm p}^2+\bm p^2+m^2=0.
+  \end{equation}
+  混合项不能直接合并为两倍同一乘积，分别留下 $aa^\dag$ 与 $a^\dag a$。由 $E_{\bm p}^2=\bm p^2+m^2$，得
+  \begin{equation}
+    H=\frac12\int\mathrm{d}^3\bm p\,E_{\bm p}(aa^\dag+a^\dag a)
+    =\int\mathrm{d}^3\bm p\,E_{\bm p}a^\dag a+E_0 I.
+  \end{equation}
+  在有限周期盒及有限模截止下，$E_0=\frac12\sum_{\bm p}E_{\bm p}$，是每个实场振子的零点能；去掉截止时发散。正规序能量为
+  \begin{equation}
+    \boxed{:H:=\int\mathrm{d}^3\bm p\,E_{\bm p}a^\dag(\bm p)a(\bm p)}.
+  \end{equation}
+  不能把量子结果写成经典振幅的 $|a|^2$；能量本征值由各模占据数决定。
+\end{solution}
+
+
+\begin{problem}
+  实标量场的动量为
+  \begin{equation}
+    \bm{P}=-\int \mathrm{d}^3\bm{x}\,
+    (\partial_0\phi)\nabla\phi.
+  \end{equation}
+  将Klein--Gordon方程的一般Hermitian场解代入，计算 $\bm{P}$。
+\end{problem}
+
+\begin{solution}
+  取 $\phi=u+u^\dag$。先将总动量写为Hermitian形式
+  $\bm P=-\frac12\int\mathrm{d}^3\bm x\,[\dot\phi\nabla\phi+(\nabla\phi)\dot\phi]$，在对称正则化下与题给总动量一致。
+  同号频率项正比于
+  \begin{equation}
+    \int\mathrm{d}^3\bm p\,\bm p\,a(\bm p)a(-\bm p)\mathrm{e}^{-2\mathrm{i}E_{\bm p}t}=0.
+  \end{equation}
+  因为 $[a(\bm p),a(-\bm p)]=0$，除 $\bm p$ 外的乘积为偶函数；产生算符项同理。
+  两个交叉项分别为 $\frac12\int\mathrm{d}^3\bm p\,\bm p\,aa^\dag$ 和 $\frac12\int\mathrm{d}^3\bm p\,\bm p\,a^\dag a$，故
+  \begin{equation}
+    \bm P=\frac12\int\mathrm{d}^3\bm p\,\bm p(aa^\dag+a^\dag a),\qquad
+    \boxed{:\bm P:=\int\mathrm{d}^3\bm p\,\bm p\,a^\dag a}.
+  \end{equation}
+  真空项在 $\bm p\leftrightarrow-\bm p$ 对称的盒与截止下相消，真空动量为零。实场的Hermitian性不要求正、反方向的占据数相同，故一般态总动量不必为零。
+\end{solution}
+
+
+\begin{problem}
+  设 $\phi$ 满足自由Klein--Gordon方程。证明流密度
+  \begin{equation}
+    j_\mu=-\frac{\mathrm{i}}2
+    \left(
+    (\partial_\mu\phi^\dag)\phi-\phi^\dag\partial_\mu\phi
+    \right)
+  \end{equation}
+  满足连续性方程 $\partial^\mu j_\mu=0$。
+\end{problem}
+
+\begin{solution}
+  采用自由场的Wick正规序定义局域电流：
+  \begin{equation}
+    j_\mu=\frac{\mathrm{i}}2:
+    [\phi^\dag\partial_\mu\phi-(\partial_\mu\phi^\dag)\phi]:.
+  \end{equation}
+  这是题给经典流的算符版本，Hermitian共轭代替复共轭，且明确乘积次序。微分与自由场正规序相容，按乘积法则
+  \begin{align}
+    \partial^\mu j_\mu
+    &=\frac{\mathrm{i}}2:
+    [(\partial^\mu\phi^\dag)(\partial_\mu\phi)-(\partial_\mu\phi^\dag)(\partial^\mu\phi)
+    +\phi^\dag\Box\phi-(\Box\phi^\dag)\phi]:\\
+    &=\frac{\mathrm{i}}2:[\phi^\dag\Box\phi-(\Box\phi^\dag)\phi]:=0.
+  \end{align}
+  前两个导数项在相同算符次序下由度规对称性抵消，无须交换两个场。最后使用算符方程 $\Box\phi=-m^2\phi$ 及其共轭，质量项抵消。若边界无净通量，则 $\int\mathrm{d}^3\bm x\,j^0$ 守恒；按本题归一化，上一题型的电荷为 $Q=2q\int\mathrm{d}^3\bm x\,j^0$。
+\end{solution}
+
+
+\begin{problem}
+  设 $\phi$ 为外电磁势 $A_\mu$ 中Klein--Gordon方程的解。证明流密度
+  \begin{equation}
+    j_\mu=-\frac{\mathrm{i}}2
+    \left(
+    (\partial_\mu\phi^\dag)\phi-\phi^\dag\partial_\mu\phi
+    \right)
+    -qA_\mu\phi^\dag\phi
+  \end{equation}
+  满足连续性方程 $\partial_\mu j^\mu=0$。
+\end{problem}
+
+\begin{solution}
+  本题按题意保留 $A_\mu(x)$ 为给定实外场，仅将 $\phi$ 量子化；若把 $A_\mu$ 也量子化，就变成相互作用理论而非外势问题。定义 $D_\mu=\partial_\mu+\mathrm{i}qA_\mu$、$\overline D_\mu=\partial_\mu-\mathrm{i}qA_\mu$，并采用有序电流
+  \begin{equation}
+    j^\mu=\frac{\mathrm{i}}2[\phi^\dag D^\mu\phi-(D^\mu\phi)^\dag\phi]
+    =\frac{\mathrm{i}}2[\phi^\dag\partial^\mu\phi-(\partial^\mu\phi^\dag)\phi]-qA^\mu\phi^\dag\phi.
+  \end{equation}
+  以下等式先在正则化意义下理解。外势为数值函数，所以由乘积法则可直接得到
+  \begin{equation}
+    \partial_\mu j^\mu=\frac{\mathrm{i}}2
+    [\phi^\dag D_\mu D^\mu\phi-(D_\mu D^\mu\phi)^\dag\phi].
+  \end{equation}
+  具体地，两个 $\partial\phi^\dag\partial\phi$ 项以相同次序相消，其余外势项合为 $-q\partial_\mu(A^\mu\phi^\dag\phi)$；没有交换场算符。由 $(D_\mu D^\mu+m^2)\phi=0$ 及其Hermitian共轭，右边为零。
+  对给定外场选定一个满足场方程的Gaussian参考态，可用相应模的Wick乘积定义上述双线性量；其减去的二点函数同样满足场方程，故上述守恒推导保持成立。一般时变外势不能沿用无外场平面波真空的正规序。若进一步要求局域规范协变的重整化电流，则须采用保持该守恒恒等式的复合算符重整化处方；本题不计算相应量子修正。
+\end{solution}
+
+
+\begin{problem}[A；原书7.1]
+  由实场的等时正则关系推导模算符代数。先从 $\phi,\pi$ 的Fourier积分反解 $a,a^\dag$，再计算对易子，检查所有归一化因子。
+\end{problem}
+
+\begin{solution}
+  沿用场算符约定，$\pi=\dot\phi$。定义 $f_{\bm p}(x)=\mathrm{e}^{-\mathrm{i}p\cdot x}/[(2\pi)^{3/2}\sqrt{2E_{\bm p}}]$。由模展开和空间Fourier积分反解得
+  \begin{align}
+    a(\bm p)&=\int\frac{\mathrm{d}^3\bm{x}}{(2\pi)^{3/2}}\mathrm{e}^{\mathrm{i}p\cdot x}
+    \left[\sqrt{\frac{E_{\bm p}}2}\phi+\frac{\mathrm{i}}{\sqrt{2E_{\bm p}}}\pi\right],\\
+    a^\dag(\bm q)&=\int\frac{\mathrm{d}^3\bm{y}}{(2\pi)^{3/2}}\mathrm{e}^{-\mathrm{i}q\cdot y}
+    \left[\sqrt{\frac{E_{\bm q}}2}\phi-\frac{\mathrm{i}}{\sqrt{2E_{\bm q}}}\pi\right].
+  \end{align}
+  取同一时刻。$[\phi,\phi]=[\pi,\pi]=0$，两个交叉项给出
+  \begin{equation}
+    [a(\bm p),a^\dag(\bm q)]=\tfrac12\left(\sqrt{E_{\bm p}/E_{\bm q}}+\sqrt{E_{\bm q}/E_{\bm p}}\right)
+    \mathrm{e}^{\mathrm{i}(E_{\bm p}-E_{\bm q})t}\delta^{(3)}(\bm p-\bm q)
+    =\delta^{(3)}(\bm p-\bm q).
+  \end{equation}
+  $[a(\bm p),a(\bm q)]$ 含同样平方根之差乘 $\delta^{(3)}(\bm p+\bm q)$，由 $E_{-\bm p}=E_{\bm p}$ 为零；取Hermitian共轭得 $[a^\dag,a^\dag]=0$。
+\end{solution}
+
+\begin{problem}[A；原书7.3]
+  将复场模展开代入Hamiltonian、动量和 $\mathrm{U}(1)$ 荷，求正规序表达式。说明交叉项如何消失及粒子、反粒子的能量和电荷。
+\end{problem}
+
+\begin{solution}
+  取 $\pi=\dot\phi^\dag$，采用Hermitian的荷密度 $\mathrm{i}q[\phi^\dag\dot\phi-(\dot\phi^\dag)\phi]$，在正规序内与经典题给次序等价。
+  将本章模展开代入空间积分，$\int\mathrm{d}^3\bm{x}\,\mathrm{e}^{\mathrm{i}(\bm p-\bm k)\cdot\bm x}=(2\pi)^3\delta^{(3)}(\bm p-\bm k)$。能量中的 $a^\dag b^\dag,ba$ 项系数在 $\bm k=-\bm p$ 时为 $-E_{\bm p}^2+\bm p^2+m^2=0$；荷交叉项含 $E_{\bm p}-E_{\bm k}$；动量交叉项对 $\bm p\mapsto-\bm p$ 为奇。剩下
+  \begin{align}
+    H&=\int\mathrm{d}^3\bm p\,E_{\bm p}(a^\dag a+bb^\dag),\\
+    \bm P&=\int\mathrm{d}^3\bm p\,\bm p(a^\dag a+bb^\dag),\qquad
+    Q=q\int\mathrm{d}^3\bm p\,(a^\dag a-bb^\dag).
+  \end{align}
+  连续模的真空常数须先用有限盒及截断理解。用 $bb^\dag=b^\dag b+[b,b^\dag]$，正规序减去常数后得
+  \begin{equation}
+    :P^\mu:=\int\mathrm{d}^3\bm p\,p^\mu(a^\dag a+b^\dag b),\qquad
+    :Q:=q\int\mathrm{d}^3\bm p\,(a^\dag a-b^\dag b).
+  \end{equation}
+  $a^\dag\Ket0$、$b^\dag\Ket0$ 均有能量 $E_{\bm p}>0$，电荷分别为 $q,-q$。这与经典公式中两组振幅的能量同号、电荷异号对应。
+\end{solution}
+
+\begin{problem}[A；原书7.6(a)、(c)--(e)、7.7]
+  计算 $[P^\mu,\phi(x)]$、$[H,a^\dag(\bm k)a(\bm q)]$、$[Q,P^\mu]$ 和 $[N,H]$，其中实场 $N=\int\mathrm{d}^3\bm{p}\,a^\dag a$。对复场证明 $\mathrm{e}^{\mathrm{i}\alpha Q}\phi\mathrm{e}^{-\mathrm{i}\alpha Q}=\mathrm{e}^{-\mathrm{i}q\alpha}\phi$。
+\end{problem}
+
+\begin{solution}
+  以下守恒荷均取正规序，省略冒号。由 $[a^\dag(\bm k)a(\bm k),a(\bm p)]=-\delta^{(3)}(\bm k-\bm p)a(\bm p)$ 得
+  \begin{equation}
+    [P^\mu,a(\bm p)]=-p^\mu a(\bm p),\qquad [P^\mu,a^\dag(\bm p)]=p^\mu a^\dag(\bm p).
+  \end{equation}
+  对 $b,b^\dag$ 同样成立。代入场展开，和指数的导数逐项比较得到 $[P^\mu,\phi(x)]=-\mathrm{i}\partial^\mu\phi(x)$。由乘积对易法则，
+  \begin{equation}
+    [H,a^\dag(\bm k)a(\bm q)]=(E_{\bm k}-E_{\bm q})a^\dag(\bm k)a(\bm q).
+  \end{equation}
+  各模数算符相互对易，故 $[Q,P^\mu]=0$、$[N,H]=0$。此外 $[Q,a]=-qa$、$[Q,b^\dag]=-qb^\dag$，所以 $[Q,\phi]=-q\phi$。令 $F(\alpha)=\mathrm{e}^{\mathrm{i}\alpha Q}\phi\mathrm{e}^{-\mathrm{i}\alpha Q}$，则 $F'=-\mathrm{i}qF$、$F(0)=\phi$，故 $F(\alpha)=\mathrm{e}^{-\mathrm{i}q\alpha}\phi$。
+\end{solution}
+
+\begin{problem}[A；原书7.17、6.1，合并改写]
+  由模展开计算实场时序二点函数，写出其四维动量积分及极点处方；直接对时序乘积作用 $\Box+m^2$，证明接触项为 $-\mathrm{i}\delta^{(4)}(x-y)$。
+\end{problem}
+
+\begin{solution}
+  由 $a\Ket0=0$ 及 $\Braket{0|a(\bm p)a^\dag(\bm q)|0}=\delta^{(3)}(\bm p-\bm q)$，得
+  \begin{equation}
+    D^+(z)=\Braket{0|\phi(x)\phi(y)|0}=\int\frac{\mathrm{d}^3\bm p}{(2\pi)^3 2E_{\bm p}}\mathrm{e}^{-\mathrm{i}p\cdot z}.
+  \end{equation}
+  因此 $G_F(z)=\theta(z^0)D^+(z)+\theta(-z^0)D^+(-z)$。对
+  \begin{equation}
+    \int\frac{\mathrm{d}p^0}{2\pi}\frac{\mathrm{i}\mathrm{e}^{-\mathrm{i}p^0z^0}}{(p^0)^2-E_{\bm p}^2+\mathrm{i}0}
+  \end{equation}
+  作围道积分：$z^0>0$ 闭合下半平面取 $E_{\bm p}-\mathrm{i}0$ 极点，$z^0<0$ 闭合上半平面取 $-E_{\bm p}+\mathrm{i}0$ 极点，各给出对应的 $1/(2E_{\bm p})$ 模，故
+  \begin{equation}
+    G_F(z)=\int\frac{\mathrm{d}^4p}{(2\pi)^4}\frac{\mathrm{i}\mathrm{e}^{-\mathrm{i}p\cdot z}}{p^2-m^2+\mathrm{i}0}.
+  \end{equation}
+  对时序积求一次时间导数产生 $\delta(x^0-y^0)[\phi(x),\phi(y)]=0$。再求一次产生 $\delta(x^0-y^0)[\dot\phi(x),\phi(y)]=-\mathrm{i}\delta^{(4)}(x-y)$。其余部分由齐次场方程消失，故 $(\Box_x+m^2)G_F=-\mathrm{i}\delta^{(4)}$。
+\end{solution}
+
+\begin{problem}[B；原书7.15]
+  计算自由实标量场的 $\Braket{0|\phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4)|0}$，用二点函数表示。此处没有时间排序，不可擅自换成Feynman传播子。
+\end{problem}
+
+\begin{solution}
+  将每个实场写成湮灭部分与产生部分。将最左侧的湮灭部分向右移动，利用其与其余场的对易子为数值 $D^+(x_1-x_j)$，到达真空后余项为零；左侧产生部分被 $\Bra0$ 湮灭。于是
+  \begin{align}
+    \Braket{0|\phi_1\phi_2\phi_3\phi_4|0}
+    ={}&D^+(x_1-x_2)D^+(x_3-x_4)\\
+    &+D^+(x_1-x_3)D^+(x_2-x_4)
+    +D^+(x_1-x_4)D^+(x_2-x_3).
+  \end{align}
+  这是自由真空的三种成对收缩，每个二点函数保持原来的场次序；没有时间排序，因此不是 $G_F$。
+\end{solution}
+

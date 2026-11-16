@@ -1,0 +1,173 @@
+\chapter{电磁场的正则量子化}
+\section{知识点}
+\subsection{规范自由度与约束}
+依据原书第9章及5.7、5.8、6.16。令 $A^\mu=(A^0,\bm A)$，$F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$，$\bm E=-\dot{\bm A}-\nabla A^0$，$\bm B=\nabla\times\bm A$，则
+\begin{equation}
+  \mathcal L=-\frac14F_{\mu\nu}F^{\mu\nu}-j^\mu A_\mu,\quad
+  \partial_\mu F^{\mu\nu}=j^\nu,\quad
+  \partial_\mu F_{\nu\rho}+\partial_\nu F_{\rho\mu}+\partial_\rho F_{\mu\nu}=0.
+\end{equation}
+最后一式为恒等式。外源耦合的规范不变性要求 $\partial_\mu j^\mu=0$ 及合适边界条件。以 $A_\mu$ 为坐标时 $\pi^\mu=-F^{0\mu}$，故 $\pi^0=0$；Gauss定律也是约束，四个势分量不是四个独立物理振子。
+\subsection{Coulomb规范}
+取无外源、自由空间和无穷远衰减条件。$\nabla\cdot\bm A=0$ 与Gauss定律给出 $\nabla^2 A^0=0$，此时可取 $A^0=0$；有源时不能直接如此处理。对Euclidean三维坐标 $\bm A$，共轭动量 $\bm\Pi=\dot{\bm A}=-\bm E$，有
+\begin{equation}
+  [A_i(t,\bm x),\Pi_j(t,\bm y)]=\mathrm{i}\delta^\perp_{ij}(\bm x-\bm y),\quad
+  \delta^\perp_{ij}(\bm z)=\int\frac{\mathrm{d}^3\bm{k}}{(2\pi)^3}\left(\delta_{ij}-\frac{k_i k_j}{\bm k^2}\right)\mathrm{e}^{\mathrm{i}\bm k\cdot\bm z}.
+\end{equation}
+故 $[A_i,E_j]=-\mathrm{i}\delta^\perp_{ij}$。这里三维下标不是四维 $A_\mu$ 的空间下标。
+两个实横向极化满足 $\bm k\cdot\bm\epsilon_\lambda=0$、$\bm\epsilon_\lambda\cdot\bm\epsilon_{\lambda'}=\delta_{\lambda\lambda'}$ 及 $\sum_{\lambda=1}^2\epsilon_{\lambda i}\epsilon_{\lambda j}=\delta_{ij}-k_i k_j/\bm k^2$。模展开为
+\begin{equation}
+  \bm A(x)=\sum_{\lambda=1}^2\int\frac{\mathrm{d}^3\bm{k}}{(2\pi)^{3/2}\sqrt{2\omega_{\bm k}}}\bm\epsilon_\lambda
+  \left[a_\lambda(\bm k)\mathrm{e}^{-\mathrm{i}k\cdot x}+a_\lambda^\dag(\bm k)\mathrm{e}^{\mathrm{i}k\cdot x}\right],\quad\omega_{\bm k}=|\bm k|.
+\end{equation}
+模代数为 $[a_\lambda(\bm k),a_{\lambda'}^\dag(\bm q)]=\delta_{\lambda\lambda'}\delta^{(3)}(\bm k-\bm q)$，其他对易子为零。正规序守恒量为
+\begin{equation}
+  :H:=\sum_{\lambda=1}^2\int\mathrm{d}^3\bm{k}\,\omega_{\bm k}a_\lambda^\dag a_\lambda,\qquad
+  :\bm P:=\sum_{\lambda=1}^2\int\mathrm{d}^3\bm{k}\,\bm k a_\lambda^\dag a_\lambda.
+\end{equation}
+物理光子只有两个横向极化，圆偏振可选为螺旋度 $\pm1$ 的本征态。
+\subsection{协变量子化与物理态条件}
+加入规范固定项 $\mathcal L_{\mathrm{gf}}=-\frac14F^2-\frac1{2\xi}(\partial_\mu A^\mu)^2$。取Feynman规范 $\xi=1$，略去全散度后为 $-\frac12(\partial_\mu A_\nu)(\partial^\mu A^\nu)$。对后者 $\pi^\nu=-\dot A^\nu$，有
+\begin{equation}
+  [A^\mu(t,\bm x),\dot A^\nu(t,\bm y)]=-\mathrm{i}g^{\mu\nu}\delta^{(3)}(\bm x-\bm y).
+\end{equation}
+四个实极化的标签度规为 $\eta_{\lambda\lambda'}=\operatorname{diag}(1,-1,-1,-1)$，满足
+\begin{equation}
+  g_{\mu\nu}\epsilon_\lambda^\mu\epsilon_{\lambda'}^\nu=\eta_{\lambda\lambda'},\qquad
+  \sum_{\lambda=0}^3\eta_{\lambda\lambda}\epsilon_\lambda^\mu\epsilon_\lambda^\nu=g^{\mu\nu}.
+\end{equation}
+原书第50页的四极化正交式统一采用负Kronecker符号，与时间样极化定义不相容，此处按度规修正。四分量模展开的形式与前节相同，但求和扩展到四极化，模代数为
+\begin{equation}
+  [a_\lambda(\bm k),a_{\lambda'}^\dag(\bm q)]=-\eta_{\lambda\lambda'}\delta^{(3)}(\bm k-\bm q).
+\end{equation}
+时间样模产生负范数态。Lorenz条件不能作为全算符恒等式强加，而采用Gupta--Bleuler条件
+\begin{equation}
+  (\partial_\mu A^\mu)^{(+)}\Ket{\mathrm{phys}}=0.
+\end{equation}
+$(+)$ 为含湮灭算符的正频部分。取 $\epsilon_0^\mu=(1,\bm0)$、$\epsilon_3^\mu=(0,\hat{\bm k})$ 时等价于 $(a_0-a_3)\Ket{\mathrm{phys}}=0$。物理子空间再对零范数规范态取商，留下两个横向自由度。
+Feynman规范的时序二点函数为
+\begin{equation}
+  G_{A,F}^{\mu\nu}(x-y)=\Braket{0|TA^\mu(x)A^\nu(y)|0}
+  =\int\frac{\mathrm{d}^4k}{(2\pi)^4}\frac{-\mathrm{i}g^{\mu\nu}\mathrm{e}^{-\mathrm{i}k\cdot(x-y)}}{k^2+\mathrm{i}0}.
+\end{equation}
+势的传播子依赖规范，不可与Coulomb规范的横向传播子混用。
+\section{习题}
+\begin{problem}[A；原书9.1、9.2]
+  从四极化展开和模代数求等时的 $[A^\mu,\dot A^\nu]$ 及非等时的 $[A^\mu(x),A^\nu(y)]$，说明极化完备关系的作用。
+\end{problem}
+
+\begin{solution}
+  定义无质量标量对易函数
+  \begin{equation}
+    C_0(z)=\int\frac{\mathrm{d}^3\bm k}{(2\pi)^3 2|\bm k|}
+    (\mathrm{e}^{-\mathrm{i}k\cdot z}-\mathrm{e}^{\mathrm{i}k\cdot z}),\qquad z=x-y.
+  \end{equation}
+  代入四极化展开，只有 $[a_\lambda,a_{\lambda'}^\dag]$ 及反向对易子贡献。模代数给出 $-\eta_{\lambda\lambda'}$，与极化完备式结合为 $-g^{\mu\nu}$，故
+  \begin{equation}
+    [A^\mu(x),A^\nu(y)]=-g^{\mu\nu}C_0(x-y).
+  \end{equation}
+  等时 $C_0=0$，且 $\partial_{z^0}C_0|_{z^0=0}=-\mathrm{i}\delta^{(3)}(\bm z)$。由于 $\partial_{y^0}=-\partial_{z^0}$，
+  \begin{equation}
+    [A^\mu(t,\bm x),\dot A^\nu(t,\bm y)]=-\mathrm{i}g^{\mu\nu}\delta^{(3)}(\bm x-\bm y).
+  \end{equation}
+  时间样与空间样模的不同符号正是恢复Minkowski张量结构所必需的。
+\end{solution}
+
+\begin{problem}[A；依据原书9.H--9.J的补充练习]
+  在无源Coulomb规范中，由横向模推导横向正则关系；由 $H=\frac12\int\mathrm{d}^3x(\bm E^2+\bm B^2)$ 求正规序Hamiltonian。为何不能用普通 $\delta_{ij}\delta^{(3)}$？
+\end{problem}
+
+\begin{solution}
+  对 $\Pi_j=\dot A_j$ 的三维欧氏分量，正负频交叉对易给出
+  \begin{equation}
+    [A_i(t,\bm x),\Pi_j(t,\bm y)]
+    =\mathrm{i}\int\frac{\mathrm{d}^3\bm k}{(2\pi)^3}\sum_{\lambda=1}^2
+    \epsilon_{\lambda i}\epsilon_{\lambda j}\mathrm{e}^{\mathrm{i}\bm k\cdot(\bm x-\bm y)}
+    =\mathrm{i}\delta^\perp_{ij}(\bm x-\bm y).
+  \end{equation}
+  普通 $\delta_{ij}\delta^{(3)}$ 不满足 $\partial_i\delta^\perp_{ij}=0$，会与算符约束 $\nabla\cdot\bm A=0$ 冲突。
+  在 $H$ 中，$\bm E$ 的模系数为 $\mathrm{i}\omega\bm\epsilon_\lambda$，$\bm B$ 的为 $\mathrm{i}\bm k\times\bm\epsilon_\lambda$。同号频率项在 $\bm k'=-\bm k$ 时因 $\omega^2=\bm k^2$ 抵消。异号项用
+  $(\bm k\times\bm\epsilon_\lambda)\cdot(\bm k\times\bm\epsilon_{\lambda'})=\bm k^2\delta_{\lambda\lambda'}$，得到
+  \begin{equation}
+    H=\frac12\sum_{\lambda=1}^2\int\mathrm{d}^3\bm k\,\omega_{\bm k}(a_\lambda^\dag a_\lambda+a_\lambda a_\lambda^\dag),\qquad
+    :H:=\sum_{\lambda=1}^2\int\mathrm{d}^3\bm k\,\omega_{\bm k}a_\lambda^\dag a_\lambda.
+  \end{equation}
+  差值为两组横向谐振子的真空能，应先以有限盒和截止正规化后再减去。
+\end{solution}
+
+\begin{problem}[A；原书9.3]
+  计算 $[E_i(x),E_j(y)]$、$[B_i(x),B_j(y)]$、$[E_i(x),B_j(y)]$ 及其等时极限。注明导数作用于 $x$ 还是 $y$，检查规范无关性。
+\end{problem}
+
+\begin{solution}
+  仍用上一题定义的 $C_0(z)$，下式所有 $\partial_i,\partial_0$ 均作用于 $z=x-y$。三维指标为Euclidean指标，$\epsilon_{123}=1$。由协变势的对易子可得 $[A_i,A_j]=\delta_{ij}C_0$、$[A^0,A^0]=-C_0$、混合项为零。用 $E_i=-\partial_{x^0}A_i-\partial_{x^i}A^0$ 和 $B_i=\epsilon_{iab}\partial_{x^a}A_b$，每个 $y$ 导数化为负的 $z$ 导数，得
+  \begin{align}
+    [E_i(x),E_j(y)]&=(-\delta_{ij}\partial_0^2+\partial_i\partial_j)C_0(z),\\
+    [B_i(x),B_j(y)]&=(-\delta_{ij}\nabla^2+\partial_i\partial_j)C_0(z),\\
+    [E_i(x),B_j(y)]&=\epsilon_{j\ell i}\partial_0\partial_\ell C_0(z).
+  \end{align}
+  第二式用了 $\epsilon_{iab}\epsilon_{jcb}=\delta_{ij}\delta_{ac}-\delta_{ic}\delta_{aj}$。因 $\Box C_0=0$，前两式也相等。取等时，$C_0=0$、$\partial_0C_0=-\mathrm{i}\delta^{(3)}$，故
+  \begin{equation}
+    [E_i,E_j]_{t=t'}=[B_i,B_j]_{t=t'}=0,\qquad
+    [E_i(t,\bm x),B_j(t,\bm y)]=-\mathrm{i}\epsilon_{ij\ell}\partial_{x^\ell}\delta^{(3)}(\bm x-\bm y).
+  \end{equation}
+  规范改变只会在势的二点结构中增加纯梯度项；场强反对称导数将其消去。在Coulomb规范中，旋度同样杀掉横向投影的纵向部分，得到相同结果。
+\end{solution}
+
+\begin{problem}[A；原书9.7(a)，节选并补充讨论]
+  构造波包 $\Ket\chi=\int\mathrm{d}^3\bm{k}\,f(\bm k)(a_0^\dag-a_3^\dag)\Ket0$，其中 $\int\mathrm{d}^3\bm{k}|f|^2=1$。验证物理态条件并求范数，与单独时间样光子态比较，解释零范数态的意义。
+\end{problem}
+
+\begin{solution}
+  令 $L(\bm q)=a_0(\bm q)-a_3(\bm q)$。由四极化代数，
+  \begin{equation}
+    [L(\bm q),a_0^\dag(\bm k)-a_3^\dag(\bm k)]
+    =[-1+1]\delta^{(3)}(\bm q-\bm k)=0.
+  \end{equation}
+  又 $L\Ket0=0$，所以 $L(\bm q)\Ket\chi=0$。同一计算给出
+  $\Braket{\chi|\chi}=\int\mathrm{d}^3\bm k\,|f|^2(-1+1)=0$。
+  单独时间样波包 $\Ket{\chi_0}=\int\mathrm{d}^3\bm k\,f a_0^\dag\Ket0$ 的范数为 $-1$，且不满足物理态条件。
+  $\Ket\chi$ 虽为非零Fock向量，却是物理子空间中的零范数规范方向：对任意物理态 $\Ket\Phi$，$\Braket{\Phi|\chi}=0$，因为其共轭条件为 $\Bra\Phi L^\dag=0$。将这些方向取商后才得到正定的横向光子空间。
+\end{solution}
+
+\begin{problem}[B；原书9.5、9.9(c)]
+  对沿 $z$ 轴传播的光子，研究 $a_\pm^\dag=(a_1^\dag\pm\mathrm{i}a_2^\dag)/\sqrt2$，由旋转生成元确定单光子态螺旋度，说明偏振和旋转约定。
+\end{problem}
+
+\begin{solution}
+  取 $\bm\epsilon_1=\bm e_x$、$\bm\epsilon_2=\bm e_y$，主动旋转 $U(R_z(\theta))=\mathrm{e}^{-\mathrm{i}\theta J_z}$。矢量表示的生成元为 $(S_z)_{ij}=-\mathrm{i}\epsilon_{3ij}$，因而
+  \begin{equation}
+    S_z\bm e_x=\mathrm{i}\bm e_y,\quad S_z\bm e_y=-\mathrm{i}\bm e_x,\quad
+    S_z\frac{\bm e_x\pm\mathrm{i}\bm e_y}{\sqrt2}
+    =\pm\frac{\bm e_x\pm\mathrm{i}\bm e_y}{\sqrt2}.
+  \end{equation}
+  沿正 $z$ 轴的动量在此旋转下不变，故旋转仅作用于极化，
+  \begin{equation}
+    U a_\pm^\dag(k\bm e_z)\Ket0=\mathrm{e}^{\mp\mathrm{i}\theta}a_\pm^\dag(k\bm e_z)\Ket0.
+  \end{equation}
+  对 $\theta$ 求导得 $J_z$ 本征值为 $\pm1$，也就是 $\bm J\cdot\hat{\bm k}$ 的螺旋度。对一般方向可旋转基底得到相同两个本征值；偏振基的整体相位不改变物理态，互换圆偏振标签或改用反向传播则需相应检查正负号。
+\end{solution}
+
+\begin{problem}[B；原书6.16]
+  对含规范固定项的自由电磁场求动量空间二次型的逆及传播子张量结构，检验 $\xi=1$ 的结果。明确Green函数是否包含额外 $\mathrm{i}$。
+\end{problem}
+
+\begin{solution}
+  对作用量分部积分写为 $S=\frac12\int\mathrm{d}^4x\,A_\mu K^{\mu\nu}A_\nu$，其中
+  \begin{equation}
+    K^{\mu\nu}=g^{\mu\nu}\Box-(1-\xi^{-1})\partial^\mu\partial^\nu,
+    \qquad K^{\mu\nu}(k)=-k^2g^{\mu\nu}+(1-\xi^{-1})k^\mu k^\nu.
+  \end{equation}
+  对 $k^2\ne0$ 定义 $P_L^{\mu\nu}=k^\mu k^\nu/k^2$、$P_T=g-P_L$。利用 $P_L^2=P_L$、$P_T^2=P_T$、$P_LP_T=0$，
+  \begin{equation}
+    K=-k^2(P_T+\xi^{-1}P_L),\qquad
+    K^{-1}=-\frac1{k^2}(P_T+\xi P_L).
+  \end{equation}
+  这里 $\xi\ne0$；Landau规范取 $\xi\to0$ 极限。量子时序二点函数为 $G_F=\mathrm{i}K_F^{-1}$，加Feynman处方得到
+  \begin{equation}
+    G_F^{\mu\nu}(k)=-\frac{\mathrm{i}g^{\mu\nu}}{k^2+\mathrm{i}0}
+    +\frac{\mathrm{i}(1-\xi)k^\mu k^\nu}{(k^2+\mathrm{i}0)^2}.
+  \end{equation}
+  纵向双极点按同一Feynman边界值理解；它不是未经规定的两个分布的乘积。$\xi=1$ 时仅剩 $-\mathrm{i}g^{\mu\nu}/(k^2+\mathrm{i}0)$。不含额外 $\mathrm{i}$ 的经典Green函数是 $K_F^{-1}$，满足 $KK_F^{-1}=I$；相应 $KG_F=\mathrm{i}I$。
+\end{solution}
+

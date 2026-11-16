@@ -1,0 +1,177 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+% inline 选项用于启用 enumerate* 行内列表环境。
+\usepackage[inline]{enumitem}
+\usepackage{fancyhdr}
+
+% ============================================================
+% 基本信息：只需修改下面几项
+% ============================================================
+\newcommand{\coursename}{群论}
+\newcommand{\assignmentnumber}{第三章作业}
+\newcommand{\teachername}{\underline{\makebox[2.8cm][c]{}}}
+\newcommand{\studentname}{\underline{\makebox[2.8cm][c]{}}}
+\newcommand{\studentid}{\underline{\makebox[3.0cm][c]{}}}
+
+% ============================================================
+% 数学公式书写规范
+% ============================================================
+% 1. 行内公式使用一对美元符号。
+% 2. 独立成行的公式统一使用 equation 环境，不使用反斜杠方括号形式。
+% 3. 虚数单位 i、自然常数 e 和微分符号 d 均使用直立体 \mathrm。
+%
+
+% 独立公式的推荐写法：
+% \begin{equation}
+%   ...
+% \end{equation}
+%
+
+% ============================================================
+% 页面样式
+% ============================================================
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{\assignmentnumber}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+% 列表参数
+% ============================================================
+% enumerate 是每个条目 另起一行 的普通编号列表。
+% label 决定编号格式：\alph* 依次产生 a、b、c，外加括号后显示为 (a)、(b)、(c)。
+\setlist[enumerate,1]{
+  label=(\alph*),
+  leftmargin=3.2em,
+  itemsep=0.55em,
+  topsep=0.45em
+}
+
+% inlineenum 是基于 enumerate* 定义的行内编号列表。
+% 所有格式均在此处统一设置，正文中不必为每一道题重复填写参数。
+% label 决定编号格式；labelsep 决定编号与本项正文之间的距离。
+% itemjoin 决定相邻条目之间插入的内容。
+% itemjoin* 决定最后两个条目之间插入的内容，通常与 itemjoin 保持一致。
+% 内容过长时，行内列表仍会自动换行。
+\newlist{inlineenum}{enumerate*}{1}
+\setlist[inlineenum,1]{
+  label=(\alph*),
+  labelsep=0.5em,
+  itemjoin={；\quad},
+  itemjoin*={；\quad}
+}
+
+% 其他常用 label 写法：
+%   label=\arabic*.     -> 1. 2. 3.
+%   label=(\arabic*)   -> (1) (2) (3)
+%   label=\alph*)      -> a) b) c)
+%   label=(\roman*)    -> (i) (ii) (iii)
+%   label=\Alph*.      -> A. B. C.
+
+% ============================================================
+% 题目与回答环境
+% ============================================================
+% problem 使用独立计数器，每次进入环境时自动加一。
+% \chinese{problem} 将题号显示为“一”“二”“三”等中文数字。
+% \refstepcounter 使题目可以配合 \label 和 \ref 进行交叉引用。
+% “题目一”等题目标识使用白底黑字描边框，与黑底白字的“回答”标签相区分。
+\newcounter{problem}
+\newenvironment{problem}
+  {\refstepcounter{problem}%
+   \par\medskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 题目\chinese{problem}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+% answer 环境用于书写答案。
+% “回答”使用黑底白字标签，保证黑白打印时仍有醒目的视觉区分；
+% 答案结束处会自动添加一条黑色细分隔线。
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{4pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 回答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\smallskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \coursename\quad \assignmentnumber}\par
+  \vspace{0.7em}
+  \small
+  教师：\teachername\qquad
+  姓名：\studentname\qquad
+  学号：\studentid
+\end{center}
+\vspace{0.4em}
+
+% 教材印刷页第 76 页，第 11--13 题。
+\setcounter{problem}{10}
+
+\begin{problem}
+计算 $\mathrm{T}$ 群三维不可约表示 $D^{T}$ 自直乘约化的相似变换矩阵 $X$：
+\begin{equation*}
+  X^{-1}\left\{D^{T}(R)\otimes D^{T}(R)\right\}X
+  =\bigoplus_j a_j D^{j}(R).
+\end{equation*}
+\end{problem}
+
+\begin{answer}
+  \rule{0pt}{3.5cm}
+\end{answer}
+
+\begin{problem}
+试计算第 1 章习题第 19 题给出的群的特征标表。
+\end{problem}
+
+\begin{answer}
+  \rule{0pt}{3.5cm}
+\end{answer}
+
+\begin{problem}
+设 $\mathrm{D}_3$ 群元素是在二维空间中的坐标变换
+\begin{equation*}
+  \begin{pmatrix}x'\\y'\end{pmatrix}
+  =R\begin{pmatrix}x\\y\end{pmatrix},
+  \qquad R\in\mathrm{D}_3,
+\end{equation*}
+取生成元 $D$ 和 $A$，它们的变换矩阵正是它们在二维表示
+$D^{E}(\mathrm{D}_3)$ 中的表示矩阵
+\begin{equation*}
+  D=D^{E}(D)=\frac12
+  \begin{pmatrix}-1&-\sqrt{3}\\\sqrt{3}&-1\end{pmatrix},
+  \qquad
+  A=D^{E}(A)=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{equation*}
+已知下列函数基架设的四维函数空间对 $\mathrm{D}_3$ 群保持不变：
+\begin{equation*}
+  \psi_1(x,y)=x^3,\quad
+  \psi_2(x,y)=x^2y,\quad
+  \psi_3(x,y)=xy^2,\quad
+  \psi_4(x,y)=y^3,
+\end{equation*}
+试计算 $\mathrm{D}_3$ 群在此空间关于这组函数基的线性表示，即计算 $\mathrm{D}_3$
+群生成元在此表示中的表示矩阵。然后，把此表示约化为 $\mathrm{D}_3$ 群不可约表示的直和，
+把此函数基组合为分属各不等价不可约表示的函数基。
+\end{problem}
+
+\begin{answer}
+  \rule{0pt}{5cm}
+\end{answer}
+
+\end{document}

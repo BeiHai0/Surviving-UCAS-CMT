@@ -1,0 +1,37 @@
+\chapter{数学基础}
+
+\section{向量与内积}
+
+\begin{problem}[向量的模长]
+在三维欧氏空间的标准正交基下，向量的坐标为
+$\bm{a}=(1,2,2)$。求其模长 $\lVert\bm{a}\rVert$。
+\end{problem}
+
+\begin{solution}
+欧氏模长由内积定义，因此
+\begin{equation}
+    \lVert\bm{a}\rVert
+    =\sqrt{\bm{a}\cdot\bm{a}}
+    =\sqrt{1^2+2^2+2^2}=3.
+\end{equation}
+\end{solution}
+
+\section{定积分}
+
+\begin{problem}[指数函数的积分]
+设 $a>0$ 为实数，计算
+\begin{equation}
+    I(a)\coloneqq\int_0^\infty \mathrm{e}^{-ax}\,\mathrm{d}x.
+\end{equation}
+\end{problem}
+
+\begin{solution}
+先在有限区间上积分，再取上限趋于无穷的极限：
+\begin{align}
+    I(a)
+    &=\lim_{R\to\infty}\int_0^R \mathrm{e}^{-ax}\,\mathrm{d}x\\
+    &=\lim_{R\to\infty}\frac{1-\mathrm{e}^{-aR}}{a}
+    =\frac{1}{a}.
+\end{align}
+条件 $a>0$ 保证指数项随 $R\to\infty$ 衰减为零。
+\end{solution}

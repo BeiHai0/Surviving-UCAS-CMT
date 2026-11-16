@@ -1,0 +1,50 @@
+% !TeX program = xelatex
+\documentclass[UTF8,12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage{style}
+\title{第 13--17 次课讲义照片勘误}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+页码按 PDF 文件页序计。以下各项已在讲义第三章的对应位置更正或补充。
+
+\section*{公式更正}
+\begin{enumerate}
+\item \textbf{1027-14，第 31 页，Euler 角对应的转轴分量。}
+在照片第 30 页的 $R_z\left(\alpha\right)R_y\left(\beta\right)R_z\left(\gamma\right)$ 约定下，
+转轴的 $x$ 分量对应
+\begin{equation*}
+n_x\sin\frac{\theta}{2}=-\sin\frac{\beta}{2}\sin\frac{\alpha-\gamma}{2}.
+\end{equation*}
+照片漏写负号。正文用 $n_x\sin\left(\theta/2\right)$ 直接比较矩阵元，避免在 $\sin\left(\theta/2\right)=0$ 时相除。
+
+\item \textbf{1105-17，第 37、40 页，自旋的时间反演。}
+第 37 页的无量纲 $S_z$ 矩阵右下元应为 $-1/2$。
+第 40 页逐分量检验的第 \textup{(c)} 项右侧应为 $-\hat S_z$。三个分量都满足
+$\hat\Theta\hat S_i\hat\Theta^{-1}=-\hat S_i$。
+\end{enumerate}
+
+\section*{证明与适用条件}
+\begin{enumerate}
+\item \textbf{1029-15，第 25 页，Wigner 矩阵的积分范围。}
+涉及整数与半整数表示时，统一在 $\mathrm{SU}\left(2\right)$ 上积分。
+Euler 角的一重 $2\pi$ 范围可在被积式对两个覆盖原像取值相同时使用，正文给出两种归一化。
+
+\item \textbf{1103-16，第 33--36 页，Wigner--Eckart 定理的证明。}
+两组三项齐次关系共享一个非零解，无法由此推出两组系数逐项成比例。
+正文保留矩阵元的阶梯递推，用耦合态的转动变换和 Schur 引理确定与磁量子数无关的比例因子。
+
+\item \textbf{1105-17，第 16--17 页，角动量相干态。}
+对 $j>0$，相反方向的相干态正交。对给定的 $J_x,J_y$，当 $n_x n_y=0$ 时，
+方差乘积达到 Robertson 下界。一般方向的方差乘积还含有对称协方差的平方。
+
+\item \textbf{1105-17，第 32--33 页，简并能级与宇称。}
+在简并能级中仍可选取能量与宇称的共同本征基。
+对于任意初态，守恒的是各宇称分量的权重；初态具有确定宇称时，该宇称在演化中保持。
+
+\item \textbf{1105-17，第 40 页，反幺正算符的平方。}
+若 $\hat\Theta=\hat U K$，一般关系为 $\hat\Theta^2=\hat U\hat U^*$。
+对正文所用的单个自旋 $j$ 表示，物理时间反演给出 $\hat\Theta^2=\left(-1\right)^{2j}\hat I_j$。
+\end{enumerate}
+\end{document}

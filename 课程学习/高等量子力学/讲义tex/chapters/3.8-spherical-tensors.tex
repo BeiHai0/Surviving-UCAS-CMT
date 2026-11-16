@@ -1,0 +1,98 @@
+% 来源：1029-15.pdf，第 26--28 页；1103-16.pdf，第 1--22 页。
+\section{张量算符}
+
+\subsection{直角坐标张量}
+标量算符在转动共轭下不变，矢量算符服从式 \eqref{eq:rotation-vector}。
+一般地，$n$ 阶直角坐标张量算符的每个指标各变换一次：
+\begin{equation}
+\hat U^\dag\hat T_{i_1\cdots i_n}\hat U
+=\sum_{j_1,\ldots,j_n}R_{i_1j_1}\cdots R_{i_nj_n}\hat T_{j_1\cdots j_n}.
+\end{equation}
+改写为 $\hat U\hat T_{i_1\cdots i_n}\hat U^\dag$ 时，将上式中的 $R$ 换成 $R^{\mathsf T}$。
+例如两个矢量算符分量的有序乘积 $\hat T_{ij}=\hat A_i\hat B_j$ 是二阶张量。
+它有九个分量，可分成迹、反对称部分及对称无迹部分：
+\begin{equation}
+\hat T_{ij}
+=\frac{\delta_{ij}}{3}\sum_k\hat T_{kk}
+ +\frac{\hat T_{ij}-\hat T_{ji}}{2}
+ +\left(\frac{\hat T_{ij}+\hat T_{ji}}{2}-\frac{\delta_{ij}}{3}\sum_k\hat T_{kk}\right).
+\end{equation}
+三部分在转动下分别封闭，维数为 $1,3,5$，对应角动量 $0,1,2$。
+
+\subsection{不可约球张量的两种定义}
+若一组算符 $\hat T_{\lambda\mu}$（$\mu=-\lambda,\ldots,\lambda$）在共轭下按角动量 $\lambda$ 的不可约表示变换，
+便称其为秩 $\lambda$ 的球张量算符。Wigner 定义为
+\begin{equation}
+\hat U\left(R\right)\hat T_{\lambda\mu}\hat U^\dag\left(R\right)
+=\sum_{\nu=-\lambda}^{\lambda}\hat T_{\lambda\nu}D^\lambda_{\nu\mu}\left(R\right).
+\label{eq:tensor-wigner}
+\end{equation}
+等价的 Racah 定义为
+\begin{align}
+\left[\hat J_z,\hat T_{\lambda\mu}\right]&=\mu\hat T_{\lambda\mu},\\
+\left[\hat J_\pm,\hat T_{\lambda\mu}\right]
+ &=\sqrt{\left(\lambda\mp\mu\right)\left(\lambda\pm\mu+1\right)}
+   \hat T_{\lambda,\mu\pm1}.
+\label{eq:tensor-racah}
+\end{align}
+端点外的分量取零。为证明等价，令转动角为 $\delta\theta$，则式 \eqref{eq:tensor-wigner} 两侧的一阶项分别为
+$-\mathrm{i}\delta\theta\left[\bm n\cdot\hat{\bm J},\hat T_{\lambda\mu}\right]$ 和
+$-\mathrm{i}\delta\theta\sum_\nu\hat T_{\lambda\nu}
+\Braket{\lambda,\nu|\bm n\cdot\hat{\bm J}|\lambda,\mu}$。
+取坐标轴及升降的线性组合即得上述对易关系。
+反过来，这些对易关系使 $\hat U\hat T_{\lambda\mu}\hat U^\dag$ 对转角满足与 $D^\lambda$ 相同的线性方程。
+初值为未转动的分量，故任意有限转角都满足式 \eqref{eq:tensor-wigner}。
+
+秩零时只有 $\hat T_{00}$，它与全部 $\hat J_i$ 对易。对矢量 $\hat{\bm V}$，球分量定义为
+\begin{equation}
+\hat V_{+1}=-\frac{\hat V_x+\mathrm{i}\hat V_y}{\sqrt{2}},\qquad
+\hat V_0=\hat V_z,\qquad
+\hat V_{-1}=\frac{\hat V_x-\mathrm{i}\hat V_y}{\sqrt{2}}.
+\end{equation}
+这是从直角坐标分量到球分量的幺正基变换，矩阵为
+\begin{equation}
+E=\left(\begin{matrix}
+-1/\sqrt{2}&-\mathrm{i}/\sqrt{2}&0\\
+0&0&1\\
+1/\sqrt{2}&-\mathrm{i}/\sqrt{2}&0
+\end{matrix}\right),\qquad
+E R^{\mathsf T} E^\dag=\left(D^1\left(R\right)\right)^{\mathsf T}.
+\end{equation}
+最后一式也可直接由 $\left[\hat J_i,\hat V_j\right]=\mathrm{i}\sum_k\epsilon_{ijk}\hat V_k$
+验证：球分量与 $\hat J_z,\hat J_\pm$ 的对易关系正是 $\lambda=1$ 的 Racah 定义。
+
+\subsection{球张量的耦合与例子}
+将两个球张量 $\hat A_{\lambda_1\mu_1}$、$\hat B_{\lambda_2\mu_2}$ 按次序相乘，定义
+\begin{equation}
+\hat T_{\lambda\mu}
+=\sum_{\mu_1,\mu_2}C_{\lambda_1\mu_1,\lambda_2\mu_2}^{\lambda\mu}
+ \hat A_{\lambda_1\mu_1}\hat B_{\lambda_2\mu_2},
+\qquad
+\left|\lambda_1-\lambda_2\right|\le\lambda\le\lambda_1+\lambda_2 .
+\end{equation}
+转动共轭保持乘积次序，而两个 $D$ 矩阵的乘积按 C--G 公式分块，所以 $\hat T_{\lambda\mu}$ 是秩 $\lambda$ 的球张量。
+由 C--G 正交关系有逆变换
+\begin{equation}
+\hat A_{\lambda_1\mu_1}\hat B_{\lambda_2\mu_2}
+=\sum_{\lambda,\mu}C_{\lambda_1\mu_1,\lambda_2\mu_2}^{\lambda\mu}\hat T_{\lambda\mu}.
+\end{equation}
+
+两个矢量的耦合给出 $\lambda=0,1,2$。对 $\lambda=0,1$，代入 C--G 系数得到
+\begin{align}
+\hat T_{00}&=-\frac{\hat{\bm A}\cdot\hat{\bm B}}{\sqrt{3}},\\
+\hat T_{1\mu}&=\frac{\mathrm{i}}{\sqrt{2}}\left(\hat{\bm A}\times\hat{\bm B}\right)_\mu .
+\end{align}
+例如 $\hat T_{10}=\left(\hat A_{+1}\hat B_{-1}-\hat A_{-1}\hat B_{+1}\right)/\sqrt{2}$。
+对 $\lambda=2$，记直角坐标组合
+$\hat A_\pm=\hat A_x\pm\mathrm{i}\hat A_y$，$\hat B_\pm=\hat B_x\pm\mathrm{i}\hat B_y$，有
+\begin{align}
+\hat T_{2,\pm2}&=\frac{\hat A_\pm\hat B_\pm}{2},\\
+\hat T_{2,\pm1}&=\mp\frac{\hat A_\pm\hat B_z+\hat A_z\hat B_\pm}{2},\\
+\hat T_{20}&=\frac{3\hat A_z\hat B_z-\hat{\bm A}\cdot\hat{\bm B}}{\sqrt{6}}.
+\end{align}
+上述点积、叉积和对称无迹组合均保持 $\hat A$ 在 $\hat B$ 左侧。
+
+球谐函数也给出球张量。对位置的球分量 $r_\mu$，有
+$rY_{1\mu}\left(\theta,\phi\right)=\sqrt{3/\left(4\pi\right)}\,r_\mu$。
+更一般地，把 $Y_{\ell m}\left(\theta,\phi\right)$ 视为角变量上的乘法算符。
+其转动共轭将函数自变量替换为 $R^{-1}\bm r$，因此它与角动量 $\ell$ 的波函数以同一个 $D^\ell$ 矩阵变换。

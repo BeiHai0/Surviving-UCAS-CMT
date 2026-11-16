@@ -1,0 +1,158 @@
+\chapter{Dirac场的正则量子化}
+\section{知识点}
+\subsection{方程、旋量与模展开}
+依据原书第4、6、8章。令 $\bar\psi=\psi^\dag\gamma^0$，则
+\begin{equation}
+  \mathcal L=\bar\psi(\mathrm{i}\gamma^\mu\partial_\mu-m)\psi,\quad
+  (\mathrm{i}\gamma^\mu\partial_\mu-m)\psi=0,\quad
+  \mathrm{i}(\partial_\mu\bar\psi)\gamma^\mu+m\bar\psi=0.
+\end{equation}
+定义 $\alpha^i=\gamma^0\gamma^i$、$\beta=\gamma^0$，单粒子微分算符 $h_D=-\mathrm{i}\bm\alpha\cdot\nabla+\beta m$ 与场论Hamiltonian $H=\int\mathrm{d}^3x\,\psi^\dag h_D\psi$ 必须区分。
+取 $m>0$、$p^0=E_{\bm p}>0$，旋量约定为
+\begin{gather}
+  (\not\!p-m)u_r=0,\quad(\not\!p+m)v_r=0,\quad
+  \bar u_r u_s=\delta_{rs},\quad \bar v_r v_s=-\delta_{rs},\\
+  u_r^\dag u_s=v_r^\dag v_s=\frac{E_{\bm p}}m\delta_{rs},\quad
+  \sum_r u_r\bar u_r=\frac{\not\!p+m}{2m},\quad\sum_r v_r\bar v_r=\frac{\not\!p-m}{2m}.
+\end{gather}
+本归一化不能直接令 $m=0$，须先重标度旋量。模展开为
+\begin{equation}
+  \psi(x)=\sum_{r=1}^2\int\frac{\mathrm{d}^3\bm{p}}{(2\pi)^{3/2}}\sqrt{\frac m{E_{\bm p}}}
+  \left[u_r(p)c_r(\bm p)\mathrm{e}^{-\mathrm{i}p\cdot x}+v_r(p)d_r^\dag(\bm p)\mathrm{e}^{\mathrm{i}p\cdot x}\right].
+\end{equation}
+\subsection{反对易关系、正规序与守恒量}
+共轭动量 $\pi_\psi=\mathrm{i}\psi^\dag$、$\pi_{\bar\psi}=0$。采用等时反对易关系
+\begin{equation}
+  \{\psi_\alpha(t,\bm x),\psi_\beta^\dag(t,\bm y)\}=\delta_{\alpha\beta}\delta^{(3)}(\bm x-\bm y),\qquad
+  \{\psi_\alpha,\psi_\beta\}=\{\psi_\alpha^\dag,\psi_\beta^\dag\}=0.
+\end{equation}
+其模代数为 $\{c_r(\bm p),c_s^\dag(\bm q)\}=\{d_r(\bm p),d_s^\dag(\bm q)\}=\delta_{rs}\delta^{(3)}(\bm p-\bm q)$，其余反对易子为零。真空被 $c_r,d_r$ 湮灭；同一离散单粒子模不能占据两次。连续动量态可用有限盒或波包理解。
+正规序的每次Fermi交换带一个负号，例如 $:cc^\dag:=-c^\dag c$。有
+\begin{align}
+  :H:&=\sum_r\int\mathrm{d}^3\bm{p}\,E_{\bm p}(c_r^\dag c_r+d_r^\dag d_r),\\
+  :\bm P:&=\sum_r\int\mathrm{d}^3\bm{p}\,\bm p(c_r^\dag c_r+d_r^\dag d_r),\qquad
+  :Q:=q\sum_r\int\mathrm{d}^3\bm{p}\,(c_r^\dag c_r-d_r^\dag d_r).
+\end{align}
+电子场取 $q=-e$，$e>0$ 为电荷大小。粒子和反粒子均有正能量且电荷相反。误用Bose对易关系会使负频部分的能量无法转为正定，导致能谱无下界。常用算符恒等式为 $[AB,C]=A\{B,C\}-\{A,C\}B$。
+\subsection{传播子与因果性}
+Fermi时序必须按分量定义：
+\begin{equation}
+  T[\psi_\alpha(x)\bar\psi_\beta(y)]=\theta(x^0-y^0)\psi_\alpha(x)\bar\psi_\beta(y)-\theta(y^0-x^0)\bar\psi_\beta(y)\psi_\alpha(x).
+\end{equation}
+定义 $G_{D,F}(x-y)=\Braket{0|T\psi(x)\bar\psi(y)|0}$，则
+\begin{equation}
+  G_{D,F}(z)=(\mathrm{i}\gamma^\mu\partial_\mu+m)G_F(z)
+  =\int\frac{\mathrm{d}^4p}{(2\pi)^4}\frac{\mathrm{i}(\not\!p+m)\mathrm{e}^{-\mathrm{i}p\cdot z}}{p^2-m^2+\mathrm{i}0}.
+\end{equation}
+由 $(\mathrm{i}\not\!\partial-m)(\mathrm{i}\not\!\partial+m)=-(\Box+m^2)$ 得 $(\mathrm{i}\not\!\partial-m)G_{D,F}=\mathrm{i}\delta^{(4)}I_4$。与原书的关系为 $G_{D,F}=\mathrm{i}S_F$。场的类空反对易子为零；电流等Fermi偶可观测量的类空对易子为零。
+\section{习题}
+\begin{problem}[A；原书4.2、4.4]
+  在Dirac表象求自由正、负频旋量，确定归一化系数，证明两条自旋求和公式。
+\end{problem}
+
+\begin{solution}
+  取两组正交归一的二分量基 $\chi_r,\eta_r$，其完备关系均为 $\sum_r\chi_r\chi_r^\dag=\sum_r\eta_r\eta_r^\dag=I_2$。将 $u=(\varphi,\zeta)^\top$ 代入 $(\not\!p-m)u=0$，得 $\zeta=(\bm\sigma\cdot\bm p)\varphi/(E+m)$；负频方程给出上分量等于下分量乘 $(\bm\sigma\cdot\bm p)/(E+m)$。所以
+  \begin{equation}
+    u_r=\sqrt{\frac{E+m}{2m}}\begin{pmatrix}\chi_r\\ \dfrac{\bm\sigma\cdot\bm p}{E+m}\chi_r\end{pmatrix},\qquad
+    v_r=\sqrt{\frac{E+m}{2m}}\begin{pmatrix}\dfrac{\bm\sigma\cdot\bm p}{E+m}\eta_r\\ \eta_r\end{pmatrix}.
+  \end{equation}
+  这里 $E=\sqrt{\bm p^2+m^2}$，$m>0$。由 $(\bm\sigma\cdot\bm p)^2=\bm p^2I_2$，$\bar u_ru_s=N^2[1-\bm p^2/(E+m)^2]\delta_{rs}=\delta_{rs}$，$\bar v_rv_s=-\delta_{rs}$，固定了 $N$。
+  利用二分量完备关系直接组成分块矩阵：
+  \begin{align}
+    \sum_r u_r\bar u_r&=\frac1{2m}\begin{pmatrix}E+m&-\bm\sigma\cdot\bm p\\\bm\sigma\cdot\bm p&m-E\end{pmatrix}=\frac{\not\!p+m}{2m},\\
+    \sum_r v_r\bar v_r&=\frac1{2m}\begin{pmatrix}E-m&-\bm\sigma\cdot\bm p\\\bm\sigma\cdot\bm p&-E-m\end{pmatrix}=\frac{\not\!p-m}{2m}.
+  \end{align}
+  各标量块均隐含 $I_2$；物理负频模为 $v_r(p)\mathrm{e}^{\mathrm{i}p\cdot x}$，其中 $p^0=E>0$。
+\end{solution}
+
+\begin{problem}[A；原书8.1]
+  从模代数计算 $\{\psi_\alpha(x),\bar\psi_\beta(y)\}$，用标量场对易子及Dirac微分算符表示，验证等时极限及类空间隔的结果。
+\end{problem}
+
+\begin{solution}
+  定义标量对易函数 $C_m(z)=D_m^+(z)-D_m^+(-z)$，其中 $D_m^+$ 是质量为 $m$ 的正频二点函数。代入模展开，只有 $\{c,c^\dag\}$ 和 $\{d^\dag,d\}$ 非零。利用自旋求和，
+  \begin{align}
+    \{\psi_\alpha(x),\bar\psi_\beta(y)\}
+    &=\int\frac{\mathrm{d}^3\bm p}{(2\pi)^3 2E_{\bm p}}
+    [ (\not\!p+m)_{\alpha\beta}\mathrm{e}^{-\mathrm{i}p\cdot z}
+    +(\not\!p-m)_{\alpha\beta}\mathrm{e}^{\mathrm{i}p\cdot z}]\\
+    &=(\mathrm{i}\gamma^\mu\partial_{z^\mu}+m)_{\alpha\beta}C_m(z).
+  \end{align}
+  $\{\psi_\alpha(x),\psi_\beta(y)\}=0$，因为其中所有模反对易子为零。
+  由积分可知 $C_m(0,\bm z)=0$、$\partial_0C_m(0,\bm z)=-\mathrm{i}\delta^{(3)}(\bm z)$，空间导数为零，故等时结果为 $(\gamma^0)_{\alpha\beta}\delta^{(3)}(\bm z)$；右乘 $\gamma^0$ 得标准 $\{\psi,\psi^\dag\}$。类空开区域中 $C_m=0$，其导数亦为零，故反对易子满足微观因果性。
+\end{solution}
+
+\begin{problem}[A；原书8.2、8.3]
+  求正规序能量、动量和电荷的模算符表达式；证明 $\mathrm{i}[H,\psi]=\partial_t\psi$。改用Bose对易关系时重新检查能量符号，解释问题。
+\end{problem}
+
+\begin{solution}
+  利用 $h_Du\mathrm{e}^{-\mathrm{i}p\cdot x}=Eu\mathrm{e}^{-\mathrm{i}p\cdot x}$、$h_Dv\mathrm{e}^{\mathrm{i}p\cdot x}=-Ev\mathrm{e}^{\mathrm{i}p\cdot x}$，以及 $u_r^\dag(\bm p)v_s(-\bm p)=0$，空间积分去掉交叉项。未正规序的三个量分别为
+  \begin{align}
+    H&=\sum_r\int\mathrm{d}^3\bm p\,E_{\bm p}(c_r^\dag c_r-d_rd_r^\dag),\\
+    \bm P&=\sum_r\int\mathrm{d}^3\bm p\,\bm p(c_r^\dag c_r-d_rd_r^\dag),\qquad
+    Q=q\sum_r\int\mathrm{d}^3\bm p\,(c_r^\dag c_r+d_rd_r^\dag).
+  \end{align}
+  Fermi正规序用 $:dd^\dag:=-d^\dag d$，因此
+  \begin{equation}
+    :P^\mu:=\sum_r\int\mathrm{d}^3\bm p\,p^\mu(c_r^\dag c_r+d_r^\dag d_r),\quad
+    :Q:=q\sum_r\int\mathrm{d}^3\bm p\,(c_r^\dag c_r-d_r^\dag d_r).
+  \end{equation}
+  由 $[AB,C]=A\{B,C\}-\{A,C\}B$ 得 $[H,c_r]=-Ec_r$、$[H,d_r^\dag]=Ed_r^\dag$，代入展开便有 $\mathrm{i}[H,\psi]=\partial_t\psi$，与Heisenberg方程一致。
+  若改用正范数的Bose代数，则 $dd^\dag=d^\dag d+1$，正规序能量变成 $\sum_r\int\mathrm{d}^3\bm p\,E(c_r^\dag c_r-d_r^\dag d_r)$。反粒子占据数可任意增大，能量无下界；这不是可通过减去常数修复的问题。
+\end{solution}
+
+\begin{problem}[A；原书6.12、6.13，节选改写]
+  由模展开和Fermi时序定义求Feynman传播子，验证与标量传播子的微分关系及非齐次方程。
+\end{problem}
+
+\begin{solution}
+  由真空模收缩及自旋求和，两个非零分支分别为
+  \begin{align}
+    \Braket{0|\psi_\alpha(x)\bar\psi_\beta(y)|0}
+    &=\int\frac{\mathrm{d}^3\bm p}{(2\pi)^3 2E}(\not\!p+m)_{\alpha\beta}\mathrm{e}^{-\mathrm{i}p\cdot z},\\
+    \Braket{0|\bar\psi_\beta(y)\psi_\alpha(x)|0}
+    &=\int\frac{\mathrm{d}^3\bm p}{(2\pi)^3 2E}(\not\!p-m)_{\alpha\beta}\mathrm{e}^{\mathrm{i}p\cdot z}.
+  \end{align}
+  Fermi时序在第二支前加负号。注意 $(\mathrm{i}\not\!\partial+m)\mathrm{e}^{\mathrm{i}p\cdot z}=(-\not\!p+m)\mathrm{e}^{\mathrm{i}p\cdot z}$，故两支正好合并为
+  \begin{equation}
+    G_{D,F}(z)=(\mathrm{i}\not\!\partial+m)G_F(z)
+    =\int\frac{\mathrm{d}^4p}{(2\pi)^4}\frac{\mathrm{i}(\not\!p+m)}{p^2-m^2+\mathrm{i}0}\mathrm{e}^{-\mathrm{i}p\cdot z}.
+  \end{equation}
+  微分阶跃函数时附加项为 $\mathrm{i}\gamma^0\delta(z^0)[D^+(z)-D^+(-z)]$，等时差为零，因此上述微分关系无额外项。
+  再用Clifford代数得 $(\mathrm{i}\not\!\partial-m)(\mathrm{i}\not\!\partial+m)=-(\Box+m^2)$，所以 $(\mathrm{i}\not\!\partial-m)G_{D,F}=\mathrm{i}\delta^{(4)}I_4$；原书不含前置 $\mathrm{i}$ 的 $S_F=G_{D,F}/\mathrm{i}$ 满足右侧 $\delta^{(4)}I_4$。
+\end{solution}
+
+\begin{problem}[B；原书8.8]
+  对 $c_{r_1}^\dag(\bm p_1)c_{r_2}^\dag(\bm p_2)\Ket0$ 求能量、电荷和总螺旋度，$r_1,r_2$ 标记螺旋度本征态；讨论两模相同的情况。
+\end{problem}
+
+\begin{solution}
+  先在有限盒中取两个不同的归一化单粒子模，连续动量公式由极限得到。记 $h_r=\pm\tfrac12$ 为自旋在各自动量方向的投影。由 $[H,c_r^\dag]=E_{\bm p}c_r^\dag$、$[Q,c_r^\dag]=qc_r^\dag$ 及 $[\mathcal H_{\rm hel},c_r^\dag]=h_rc_r^\dag$，其中 $\mathcal H_{\rm hel}$ 表示各粒子螺旋度的加和，得
+  \begin{equation}
+    E_{12}=E_{\bm p_1}+E_{\bm p_2},\qquad Q_{12}=2q,\qquad h_{12}=h_{r_1}+h_{r_2}.
+  \end{equation}
+  电子取 $q=-e$，故电荷为 $-2e$。若使用 $\bm\Sigma\cdot\hat{\bm p}$ 而非 $\bm S\cdot\hat{\bm p}$ 定义单粒子标签，则对应本征值为上述值的两倍。这里加和不是一般非共线两粒子态的 $\bm J\cdot\hat{\bm P}_{\rm tot}$。两模完全相同时，$(c_r^\dag)^2=\frac12\{c_r^\dag,c_r^\dag\}=0$，所得是零向量，不是可归一化物理态。
+\end{solution}
+
+\begin{problem}[B；原书8.14]
+  将 $\Braket{0|\bar\psi_\alpha(x_1)\psi_\beta(x_2)\psi_\gamma(x_3)\bar\psi_\delta(x_4)|0}$ 表为二点函数组合，保留指标并检查Fermi交换符号。
+\end{problem}
+
+\begin{solution}
+  记 $A=\bar\psi_\alpha(x_1)$、$B=\psi_\beta(x_2)$、$C=\psi_\gamma(x_3)$、$D=\bar\psi_\delta(x_4)$。自由真空满足Fermi Wick展开：把第一个算符与第 $j$ 个配对需跨过 $j-2$ 个算符，因此
+  \begin{equation}
+    \langle ABCD\rangle_0=\langle AB\rangle_0\langle CD\rangle_0
+    -\langle AC\rangle_0\langle BD\rangle_0
+    +\langle AD\rangle_0\langle BC\rangle_0.
+  \end{equation}
+  同电荷的二点函数 $\langle\psi\psi\rangle_0=\langle\bar\psi\bar\psi\rangle_0=0$，所以最后一项为零。明确写出答案：
+  \begin{align}
+    &\Braket{0|\bar\psi_\alpha(x_1)\psi_\beta(x_2)|0}
+    \Braket{0|\psi_\gamma(x_3)\bar\psi_\delta(x_4)|0}\\
+    &\quad-\Braket{0|\bar\psi_\alpha(x_1)\psi_\gamma(x_3)|0}
+    \Braket{0|\psi_\beta(x_2)\bar\psi_\delta(x_4)|0}.
+  \end{align}
+  没有时间排序，各收缩应保持原来的场次序，不得替换成Feynman传播子。
+\end{solution}
+

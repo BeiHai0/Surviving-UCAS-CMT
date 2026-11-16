@@ -1,0 +1,197 @@
+\section{Maxwell 方程与能动张量}
+\label{ex:2.1}
+\textbf{题意。} 从无源 Maxwell 作用量求场方程；构造正则能动张量，并通过全散度改进使其对称，求能量及动量密度。
+
+\subsection*{(a) 变分与四条 Maxwell 方程}
+\phantomsection\label{ex:2.1a}
+以 $A_\nu$ 为独立坐标，
+\begin{equation}
+  S=-\frac14\int\dd^4x\,F_{\mu\nu}F^{\mu\nu},\qquad
+  \delta F_{\mu\nu}=\partial_\mu\delta A_\nu-\partial_\nu\delta A_\mu.
+\end{equation}
+利用反对称性，两个变分项相同：
+\begin{align}
+  \delta S&=-\frac12\int\dd^4x\,F^{\mu\nu}(\partial_\mu\delta A_\nu-\partial_\nu\delta A_\mu)
+  =-\int\dd^4x\,F^{\mu\nu}\partial_\mu\delta A_\nu\\
+  &=\int\dd^4x\,(\partial_\mu F^{\mu\nu})\delta A_\nu
+  -\int_{\partial\Omega}\dd\Sigma_\mu\,F^{\mu\nu}\delta A_\nu.
+\end{align}
+边界项为零且内部变分任意，故 $\partial_\mu F^{\mu\nu}=0$。取 $F^{0i}=-E_i$、$F^{ij}=-\epsilon_{ijk}B_k$，分别令 $\nu=0,i$：
+\begin{gather}
+  \partial_iF^{i0}=\nabla\cdot\bm E=0,\\
+  \partial_0F^{0i}+\partial_jF^{ji}=-\dot E_i+(\nabla\times\bm B)_i=0.
+\end{gather}
+另两条不是独立变分方程，而是 $F=\dd A$ 的恒等式。写 $\bm E=-\dot{\bm A}-\nabla A^0$、$\bm B=\nabla\times\bm A$，有
+\begin{equation}
+  \nabla\cdot\bm B=0,\qquad
+  \nabla\times\bm E+\dot{\bm B}
+  =-\partial_t(\nabla\times\bm A)-\nabla\times\nabla A^0+\dot{\bm B}=0.
+\end{equation}
+因此四条方程为 $\nabla\cdot\bm E=\nabla\cdot\bm B=0$、$\nabla\times\bm B=\dot{\bm E}$、$\nabla\times\bm E=-\dot{\bm B}$。
+
+\subsection*{(b) 正则张量与改进}
+\phantomsection\label{ex:2.1b}
+由 $\partial\mathcal L/\partial(\partial_\mu A_\rho)=-F^{\mu\rho}$，得到
+\begin{equation}
+  T^{\mu\nu}=-F^{\mu\rho}\partial^\nu A_\rho+\frac14g^{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}.
+\end{equation}
+它不显式对称。取题给的 $K^{\lambda\mu\nu}=F^{\mu\lambda}A^\nu$。由于前两指标反对称，
+\begin{equation}
+  \partial_\mu\partial_\lambda K^{\lambda\mu\nu}=0,\qquad
+  \Delta P^\nu=\int\dd^3\bm x\,\partial_iK^{i0\nu}=\oint\dd S_i\,F^{0i}A^\nu.
+\end{equation}
+边界通量为零时，总四动量不变。再用无源方程 $\partial_\lambda F^{\mu\lambda}=0$：
+\begin{align}
+  \widehat T^{\mu\nu}
+  &=T^{\mu\nu}+\partial_\lambda(F^{\mu\lambda}A^\nu)\\
+  &=-F^{\mu\rho}(\partial^\nu A_\rho-\partial_\rho A^\nu)+\frac14g^{\mu\nu}F^2
+  =-F^{\mu\rho}F^\nu{}_{\rho}+\frac14g^{\mu\nu}F^2.
+\end{align}
+第一项为 $-g_{\rho\sigma}F^{\mu\rho}F^{\nu\sigma}$，交换 $\mu,\nu$ 后再交换求和指标 $\rho,\sigma$ 即不变，故张量对称。它只含场强，也规范不变。
+\begin{align}
+  F^2&=2(\bm B^2-\bm E^2),\qquad
+  -F^{0\rho}F^0{}_{\rho}=\bm E^2,\\
+  \widehat T^{00}&=\bm E^2+\frac12(\bm B^2-\bm E^2)=\boxed{\frac12(\bm E^2+\bm B^2)},\\
+  \widehat T^{0i}&=-F^{0j}F^i{}_j=E_j\epsilon_{ijk}B_k
+  =\boxed{(\bm E\times\bm B)_i}.
+\end{align}
+因此能量密度为场能平方和的一半，动量密度等于 Poynting 矢量（$c=1$）。
+
+\section{复标量场及内部对称性}
+\label{ex:2.2}
+\textbf{题意。} 求复标量场的正则量子化、粒子谱和电荷；推广到两个及 $n$ 个等质量复标量场。
+\begin{equation}
+  \mathcal L=\partial_\mu\phi^*\partial^\mu\phi-m^2\phi^*\phi.
+\end{equation}
+\subsection*{(a) 正则变量与 Heisenberg 方程}
+\phantomsection\label{ex:2.2a}
+将 $\phi,\phi^*$ 当作独立变量，$\pi=\dot\phi^*$、$\pi^*=\dot\phi$。量子化后星号改为 Hermitian 共轭，等时关系为
+\begin{equation}
+  [\phi(\bm x),\pi(\bm y)]=[\phi^\dag(\bm x),\pi^\dag(\bm y)]=\ii\delta^{(3)}(\bm x-\bm y),
+\end{equation}
+其余基本对易子为零。Legendre 变换给出
+\begin{equation}
+  H=\int\dd^3\bm x\,[\pi^\dag\pi+\nabla\phi^\dag\cdot\nabla\phi+m^2\phi^\dag\phi].
+\end{equation}
+对 $\phi$ 求时间导数，仅动量项贡献：
+\begin{equation}
+  \dot\phi(\bm x)=\ii[H,\phi(\bm x)]
+  =\ii\int\dd^3\bm y\,\pi^\dag(\bm y)[\pi(\bm y),\phi(\bm x)]=\pi^\dag(\bm x).
+\end{equation}
+接着对 $\pi^\dag$ 求导。梯度项中 $[\partial_{y^i}\phi^\dag(\bm y),\pi^\dag(\bm x)]=\ii\partial_{y^i}\delta^{(3)}(\bm y-\bm x)$，故
+\begin{align}
+  \dot\pi^\dag(\bm x)
+  &=-\int\dd^3\bm y\,\partial_{y^i}\delta^{(3)}(\bm y-\bm x)\partial_{y^i}\phi(\bm y)
+  -m^2\phi(\bm x)\\
+  &=\nabla^2\phi(\bm x)-m^2\phi(\bm x).
+\end{align}
+两式合并为 $(\Box+m^2)\phi=0$，其共轭同样成立。
+
+\subsection*{(b) 模展开与两类粒子}
+\phantomsection\label{ex:2.2b}
+取 $p^0=E_{\bm p}=\sqrt{\bm p^2+m^2}$，展开
+\begin{equation}
+  \phi(x)=\intp\frac1{\sqrt{2E_{\bm p}}}
+  [a_{\bm p}\ee^{-\ii p\cdot x}+b_{\bm p}^\dag\ee^{\ii p\cdot x}].
+\end{equation}
+其共轭及时间导数确定 $\phi^\dag,\pi,\pi^\dag$。正则关系等价于
+\begin{equation}
+  [a_{\bm p},a_{\bm q}^\dag]=[b_{\bm p},b_{\bm q}^\dag]=(2\pi)^3\delta^{(3)}(\bm p-\bm q),
+\end{equation}
+其余为零。反解例如
+\begin{equation}
+  a_{\bm p}=\int\dd^3\bm x\,\ee^{\ii p\cdot x}
+  \left(\sqrt{\frac E2}\phi+\frac{\ii}{\sqrt{2E}}\dot\phi\right),
+\end{equation}
+代回等时对易子即可验证归一化。
+将模展开代入 $H$，空间积分使异号频率配对满足 $\bm q=\bm p$，同号频率配对满足 $\bm q=-\bm p$。后者的系数为
+\begin{equation}
+  -E_{\bm p}E_{-\bm p}-\bm p\cdot(-\bm p)+m^2=-E_{\bm p}^2+\bm p^2+m^2=0.
+\end{equation}
+前者各有系数 $(E^2+\bm p^2+m^2)/(2E)=E$，所以
+\begin{equation}
+  H=\intp E_{\bm p}(a_{\bm p}^\dag a_{\bm p}+b_{\bm p}b_{\bm p}^\dag),\qquad
+  :H:=\intp E_{\bm p}(a_{\bm p}^\dag a_{\bm p}+b_{\bm p}^\dag b_{\bm p}).
+\end{equation}
+两种产生算符均满足 $[H,a^\dag]=Ea^\dag$、$[H,b^\dag]=Eb^\dag$，故两类粒子质量都是 $m$。未正规序真空能为每个动量模 $E$，即两组实振子的零点能。
+
+\subsection*{(c) 按题给归一化求电荷}
+\phantomsection\label{ex:2.2c}
+\textbf{题目电荷有 $1/2$ 因子}，不可直接照搬单位电荷公式：
+\begin{equation}
+  Q=\frac{\ii}{2}\int\dd^3\bm x\,:
+  [\phi^\dag\dot\phi-(\dot\phi^\dag)\phi]:.
+\end{equation}
+正频配对的导数系数为 $-2\ii E$，负频配对为 $+2\ii E$；乘展开归一化 $1/(2E)$ 及外面的 $\ii/2$，分别得 $+1/2,-1/2$。交叉项系数为 $E_{\bm p}-E_{-\bm p}=0$。因此
+\begin{equation}
+  \boxed{Q=\frac12\intp(a_{\bm p}^\dag a_{\bm p}-b_{\bm p}^\dag b_{\bm p})},\qquad
+  [Q,a^\dag]=\frac12a^\dag,\quad[Q,b^\dag]=-\frac12b^\dag.
+\end{equation}
+真空电荷取零时，两种单粒子态的电荷为 $+1/2,-1/2$。若把荷改定义为 $2Q$，才是 $+1,-1$。
+
+\subsection*{(d) 等质量多重态与荷代数}
+\phantomsection\label{ex:2.2d}
+将 $a,b$ 视为两分量列矢量，记 $t^i=\sigma^i/2$。同样代入题给的流，得
+\begin{equation}
+  Q^i=\intp[a^\dag t^ia-b^\dag(t^i)^\top b],\qquad
+  Q^0=\frac12\intp(a^\dag a-b^\dag b).
+\end{equation}
+反粒子项的转置来自 $b_a(t^i)_{ab}b_b^\dag\to b_b^\dag(t^i)_{ab}b_a$，不能漏掉，特别是 $\sigma^2$ 为反对称矩阵。
+先对离散模证明一般恒等式：
+\begin{align}
+  [a_a^\dag a_b,a_c^\dag a_d]&=\delta_{bc}a_a^\dag a_d-\delta_{ad}a_c^\dag a_b,\\
+  [a^\dag Ma,a^\dag Na]&=a^\dag[M,N]a.
+\end{align}
+连续模只需同时进行动量积分。两套模彼此对易，且
+$[t^i,t^j]=\ii\epsilon_{ijk}t^k$、$[(t^i)^\top,(t^j)^\top]=-[t^i,t^j]^\top$，所以
+\begin{equation}
+  [Q^i,Q^j]=\ii\epsilon_{ijk}\intp[a^\dag t^ka-b^\dag(t^k)^\top b]
+  =\boxed{\ii\epsilon_{ijk}Q^k},\qquad[Q^0,Q^i]=0.
+\end{equation}
+由于各分量质量相同，$H$ 在内部空间正比单位阵，$[H,Q^A]=0$；四个荷生成 $\mathrm{U}(2)$。
+对 $n$ 个复场，任意 Hermitian $n\times n$ 矩阵 $t^A$ 给出
+\begin{equation}
+  Q^A=\ii\int\dd^3\bm x\,:
+  [\phi_a^\dag t^A_{ab}\dot\phi_b-\dot\phi_a^\dag t^A_{ab}\phi_b]:
+  =\intp[a^\dag t^Aa-b^\dag(t^A)^\top b].
+\end{equation}
+若 $[t^A,t^B]=\ii f^{AB}{}_Ct^C$，则 $[Q^A,Q^B]=\ii f^{AB}{}_CQ^C$；共有 $n^2$ 个 $\mathrm{U}(n)$ 荷。
+教材脚注还指出更大的自由理论对称性：写 $\phi_a=(\varphi_{2a-1}+\ii\varphi_{2a})/\sqrt2$，则
+\begin{equation}
+  \mathcal L=\frac12\sum_{I=1}^{2n}[(\partial\varphi_I)^2-m^2\varphi_I^2],\qquad
+  Q_{IJ}=\int\dd^3\bm x\,(\varphi_I\pi_J-\varphi_J\pi_I),\quad I<J.
+\end{equation}
+这给出 $n(2n-1)$ 个 $\mathrm{SO}(2n)$ 连续旋转荷；$n=2$ 时为六个。额外荷混合 $\phi$ 与 $\phi^*$，一般相互作用不必保留。
+
+\section{类空间隔的标量二点函数}
+\label{ex:2.3}
+\textbf{题意。} 对 $z=x-y$、$z^2=-r^2<0$，求
+\begin{equation}
+  D(z)=\intp\frac{\ee^{-\ii p\cdot z}}{2E_{\bm p}}.
+\end{equation}
+正能壳测度在正时 Lorentz 变换下不变，因此可选 $z^0=0$、$|\bm z|=r>0$。角积分为
+\begin{equation}
+  \int\dd\Omega\,\ee^{\ii pr\cos\theta}=2\pi\int_{-1}^1\dd u\,\ee^{\ii pru}
+  =4\pi\frac{\sin(pr)}{pr},
+\end{equation}
+从而
+\begin{equation}
+  D(r)=\frac1{4\pi^2r}\int_0^\infty\dd p\,\frac{p\sin(pr)}{\sqrt{p^2+m^2}}.
+\end{equation}
+为说明 Bessel 函数的出现，先计算 $I(r)=\int_0^\infty\dd p\,\cos(pr)/\sqrt{p^2+m^2}$。
+用 $a^{-1/2}=\pi^{-1/2}\int_0^\infty\dd s\,s^{-1/2}\ee^{-as}$ 和 Gaussian 积分，
+\begin{align}
+  I(r)&=\frac1{\sqrt\pi}\int_0^\infty\dd s\,s^{-1/2}\ee^{-m^2s}
+  \int_0^\infty\dd p\,\ee^{-sp^2}\cos(pr)\\
+  &=\frac12\int_0^\infty\frac{\dd s}{s}\ee^{-m^2s-r^2/(4s)}=K_0(mr).
+\end{align}
+可先加收敛因子再交换积分；最后一式是第二类修正 Bessel 函数的积分表示。由 $K_0'(z)=-K_1(z)$，
+\begin{equation}
+  \boxed{D(z)=D(r)=-\frac1{4\pi^2r}\frac{\dd I}{\dd r}
+  =\frac{m}{4\pi^2r}K_1(mr)},\qquad r=\sqrt{-z^2}.
+\end{equation}
+检验：$K_1(z)\sim1/z$ 给出无质量极限 $D(r)\to1/(4\pi^2r^2)$；$mr\gg1$ 时
+\begin{equation}
+  D(r)\sim\frac{\sqrt m}{4\sqrt2\pi^{3/2}r^{3/2}}\ee^{-mr}.
+\end{equation}
+类空二点函数非零并不违反因果性：$D(z)=D(-z)$，所以场对易子 $D(z)-D(-z)$ 为零。

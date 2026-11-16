@@ -1,0 +1,585 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+\usepackage[inline]{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ============================================================
+% 基本信息
+% ============================================================
+\newcommand{\coursename}{高等量子力学}
+\newcommand{\assignmentnumber}{第 5 次作业}
+\newcommand{\teachername}{\underline{\makebox[2.8cm][c]{金彪}}}
+\newcommand{\studentname}{\underline{\makebox[2.8cm][c]{林照翔}}}
+\newcommand{\studentid}{\underline{\makebox[3.0cm][c]{202628001207046}}}
+
+% ============================================================
+% 页面样式
+% ============================================================
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{\assignmentnumber}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+% 列表参数
+% ============================================================
+\setlist[enumerate,1]{
+  label=(\alph*),
+  leftmargin=3.2em,
+  itemsep=0.55em,
+  topsep=0.45em
+}
+
+\newlist{inlineenum}{enumerate*}{1}
+\setlist[inlineenum,1]{
+  label=(\alph*),
+  labelsep=0.5em,
+  itemjoin={；\quad},
+  itemjoin*={；\quad}
+}
+
+% ============================================================
+% 题目与回答空间
+% ============================================================
+\newcounter{problem}
+\newenvironment{problem}
+  {\refstepcounter{problem}%
+   \par\medskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 题目\chinese{problem}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{4pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 回答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\smallskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\newcommand{\answerspace}[1]{\par\vspace*{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \coursename\quad \assignmentnumber}\par
+  \vspace{0.7em}
+  \small
+  教师：\teachername\qquad
+  姓名：\studentname\qquad
+  学号：\studentid
+\end{center}
+\vspace{0.4em}
+
+% 沿用原题连续编号；本份从第 27 题开始。
+\setcounter{problem}{26}
+
+\begin{problem}
+设 $\hat{\bm J}=\hat{\bm J}_1+\hat{\bm J}_2$，计算
+\begin{equation}
+\left[\hat J^2,\hat J_{1x}\right].
+\end{equation}
+\end{problem}
+
+\begin{answer}
+  \begin{equation}
+    \begin{aligned}
+      \left[\hat J^2,\hat J_{1x}\right]
+      &=\left[\left(\hat{\bm{J}}_1+\hat{\bm{J}}_2 \right)\cdot\left(\hat{\bm{J}}_1+\hat{\bm{J}}_2 \right) , \hat{J}_{1x} \right]
+      =\left[\hat{J}_1^2 + \hat{J}_2^2 + 2\hat{\bm{J}}_1\cdot\hat{\bm{J}}_2 , \hat{J}_{1x} \right] \\
+      &=2\left[\hat{\bm{J}}_1\cdot\hat{\bm{J}}_2 , \hat{J}_{1x} \right]
+      =2\left[\hat{J}_{1x}\hat{J}_{2x} + \hat{J}_{1y}\hat{J}_{2y} + \hat{J}_{1z}\hat{J}_{2z} , \hat{J}_{1x} \right] \\
+      &=2 \left(\left[\hat{J}_{1y},\hat{J}_{1x} \right]\hat{J}_{2y} + \left[\hat{J}_{1z},\hat{J}_{1x} \right]\hat{J}_{2z} \right) \\
+      &=2 \left(-\mathrm{i} \hbar \hat{J}_{1z} \hat{J}_{2y} + \mathrm{i}\hbar \hat{J}_{1y} \hat{J}_{2z} \right) \\
+      &=2\mathrm{i}\hbar \left(\hat{J}_{1y} \hat{J}_{2z} - \hat{J}_{1z} \hat{J}_{2y} \right).
+    \end{aligned}
+  \end{equation}
+\end{answer}
+\clearpage
+
+\begin{problem}
+设角动量 $j=3/2$。求 $\hat J_x,\hat J_y,\hat J_z$ 的矩阵表达式（取 $\hat J^2$--$\hat J_z$ 表象）。
+\end{problem}
+
+\begin{answer}
+  $j=3/2,m=3/2,1/2,-1/2,-3/2 $。约定基矢顺序按照磁量子数从大到小排列，取为：
+  \begin{equation}
+    \Ket{\frac{3 }{2 } ,\frac{3 }{2 } },\Ket{\frac{3 }{2 },\frac{1 }{2 } },\Ket{\frac{3 }{2 },\frac{-1 }{2 } },\Ket{\frac{3 }{2 },\frac{- 3 }{2 } }.
+  \end{equation}
+  由本征方程
+  \begin{equation}
+    \hat{J}^2 \Ket{j,m } = \hbar^2 j(j+1) \Ket{j,m },\qquad
+    \hat{J}_z \Ket{j,m } = \hbar m \Ket{j,m },
+  \end{equation}
+  首先有：
+  \begin{equation}
+    \hat{J}_z \to \frac{\hbar }{2 } 
+    \begin{pmatrix}
+      3 &0 &0 &0 \\
+      0 &1 &0 &0 \\
+      0 &0 &-1 &0 \\
+      0 &0 &0 &-3
+    \end{pmatrix}.
+  \end{equation}
+  升降算符：
+  \begin{equation}
+    \hat{J}_\pm = \hat{J}_x\pm\mathrm{i}\hat{J}_y,\qquad
+    \hat{J}_x = \frac{1 }{2 }\left(\hat{J}_+ + \hat{J}_- \right),\qquad
+    \hat{J}_y = \frac{1 }{2\mathrm{i} }\left(\hat{J}_+ - \hat{J}_- \right),
+  \end{equation}
+  \begin{equation}
+    \hat{J}_\pm \Ket{j,m } = \hbar \sqrt{j(j+1)-m(m\pm1)}\Ket{j,m\pm1 }.
+  \end{equation}
+  升降算符矩阵元：
+  \begin{equation}
+    \begin{aligned}
+      \Braket{j,m|\hat{J}_\pm|j,m' }
+      &=\hbar \sqrt{j(j+1)-m'(m'\pm1)}\Braket{j,m|j,m'\pm1 } \\
+      &=\hbar \sqrt{j(j+1)-m'(m'\pm1)} \delta_{m,m'\pm1} \\
+    \end{aligned}
+  \end{equation}
+  $\hat{J}_x $ 算符矩阵元：
+  \begin{equation}
+    \begin{aligned}
+      \Braket{j,m|\hat{J}_x|j,m' }
+      &=\frac{1 }{2 } \Braket{j,m|\left(\hat{J}_+ + \hat{J}_- \right)|j,m' } \\
+      &=\frac{\hbar }{2 } \left(\sqrt{j(j+1)-m'(m'+1)} \delta_{m,m'+1} + \sqrt{j(j+1)-m'(m'-1)} \delta_{m,m'-1} \right),
+    \end{aligned}
+  \end{equation}
+  $\hat{J}_x $ 的矩阵表达式：
+  \begin{equation}
+    \hat{J}_x\to \frac{\hbar }{2 }
+    \begin{pmatrix}
+      0 &\sqrt{3} &0 &0 \\
+      \sqrt{3} &0 &2 &0 \\
+      0 &2 &0 &\sqrt{3} \\
+      0 &0 &\sqrt{3} &0
+    \end{pmatrix}.
+  \end{equation}
+  $\hat{J}_y $ 算符矩阵元：
+  \begin{equation}
+    \begin{aligned}
+      \Braket{j,m|\hat{J}_y|j,m' }
+      &=\frac{1 }{2\mathrm{i} } \Braket{j,m|\left(\hat{J}_+ - \hat{J}_- \right)|j,m' } \\
+      &=\frac{\hbar }{2\mathrm{i} } \left(\sqrt{j(j+1)-m'(m'+1)} \delta_{m,m'+1} - \sqrt{j(j+1)-m'(m'-1)} \delta_{m,m'-1} \right),
+    \end{aligned}
+  \end{equation}
+  $\hat{J}_y $ 矩阵表达式：
+  \begin{equation}
+    \hat{J}_y\to \frac{\hbar }{2\mathrm{i} } 
+    \begin{pmatrix}
+      0 &\sqrt{3} &0 &0 \\
+      -\sqrt{3} &0 &2 &0 \\
+      0 &-2 &0 &\sqrt{3} \\
+      0 &0 &-\sqrt{3} &0
+    \end{pmatrix}
+    =\frac{\hbar }{2 }
+    \begin{pmatrix}
+      0 &-\sqrt{3}\mathrm{i} &0 &0 \\
+      \sqrt{3}\mathrm{i} &0 &-2\mathrm{i} &0 \\
+      0 &2\mathrm{i} &0 &-\sqrt{3}\mathrm{i} \\
+      0 &0 &\sqrt{3}\mathrm{i} &0
+    \end{pmatrix} .
+  \end{equation}
+\end{answer}
+\clearpage
+
+\begin{problem}
+利用 Schwinger 方法证明：
+\begin{equation}
+\hat J_+\Ket{j,m}=\sqrt{\left(j-m\right)\left(j+m+1\right)}\Ket{j,m+1},
+\end{equation}
+其中
+\begin{equation}
+\hat J_+=\hat a_1^\dag\hat a_2,\qquad
+\Ket{j,m}=\frac{\left(\hat a_1^\dag\right)^{j+m}\left(\hat a_2^\dag\right)^{j-m}}
+{\sqrt{\left(j+m\right)!\left(j-m\right)!}}\Ket{0}.
+\end{equation}
+\end{problem}
+
+\begin{answer}
+  首先考虑单模玻色子产生湮灭算符，满足
+  \begin{equation}
+    \left[a,a^\dag \right] = 1,\qquad
+    a a^\dag = 1 + a^\dag a,
+  \end{equation}
+  则有
+  \begin{equation}
+    \begin{aligned}
+      a \left(a^\dag \right)^n
+      &=\left(1+a^\dag a \right)\left(a^\dag \right)^{n-1} 
+      =\left(a^\dag \right)^{n-1} + a^\dag a \left(a^\dag \right)^{n-1}
+      =\left(a^\dag \right)^{n-1} + a^\dag \left(1+a^\dag a \right)\left(a^\dag \right)^{n-2} \\
+      &=2 \left(a^\dag \right)^{n-1} + \left(a^\dag \right)^2 a \left(a^\dag \right)^{n-2} =\cdots \\
+      &=n \left(a^\dag \right)^{n-1} + \left(a^\dag \right)^n a.
+    \end{aligned}
+  \end{equation}
+  对于双模玻色子，利用
+  \begin{equation}
+    \left[\hat{a}_i,\hat{a}_j^\dag \right] = \delta_{ij},\quad
+    \hat{a}_i\Ket{0 } = 0,
+  \end{equation}
+  有：
+  \begin{equation}
+    \begin{aligned}
+      \hat{J}_+ \Ket{j,m }
+      &=\left(\hat{a}_1^\dag \hat{a}_2\right) \frac{\left(\hat{a}_1^\dag \right)^{j+m} \left(\hat{a}_2^\dag \right)^{j-m} }{\sqrt{(j+m)!(j-m)!} } \Ket{0 } 
+      =\frac{\left(\hat{a}_1^\dag \right)^{j+m+1} \hat{a}_2 \left(\hat{a}_2^\dag \right)^{j-m} }{\sqrt{(j+m)!(j-m)!} } \Ket{0 } \\
+      &=\frac{\left(\hat{a}_1^\dag \right)^{j+m+1} \left((j-m)\left(\hat{a}_2^\dag \right)^{j-m-1} + \left(\hat{a}_2^\dag \right)^{j-m} \hat{a}_2 \right) }{\sqrt{(j+m)!(j-m)!} } \Ket{0 } \\
+      &=\sqrt{(j-m)(j+m+1)}\frac{\left(\hat{a}_1^\dag \right)^{j+m+1} \left(\hat{a}_2^\dag \right)^{j-m-1} }{\sqrt{(j+m+1)!(j-m-1)!} } \Ket{0 } \\
+      &=\sqrt{(j-m)(j+m+1)} \Ket{j,m+1 }.
+    \end{aligned}
+  \end{equation}
+\end{answer}
+\clearpage
+
+\begin{problem}
+设 $j_1=1,j_2=1$。
+\begin{enumerate}
+\item 列出无耦合表象基矢和耦合表象基矢（各 9 个）。
+\item 利用 C--G 系数的正交关系和递推关系，计算所有相关的 C--G 系数。
+\item 利用 Edmonds 的 C--G 系数通式，算出所有相关的 C--G 系数。
+\end{enumerate}
+\end{problem}
+
+\begin{answer}
+  \begin{enumerate}
+    \item 非耦合表象基矢：
+    \begin{equation}
+      \Ket{j_1,m_1 }\Ket{j_2,m_2 }\equiv \Ket{j_1,m_1 }_1\otimes \Ket{j_2,m_2 }_2,\qquad j_1=j_2=1,\qquad m_1,m_2=1,0,-1.
+    \end{equation}
+    耦合表象基矢记为 $\Ket{j,m } $：
+    \begin{equation}
+      j=2,\quad m=2,1,0,-1,-2;\quad
+      j=1,\quad m=1,0,-1;\quad
+      j=0,\quad m=0.
+    \end{equation}
+    \item CG 系数就是耦合表象基矢按非耦合表象基矢展开的系数。
+    
+    \begin{itemize}
+    \item $m=2 $，允许的 $j $ 只有 $j=2 $。
+      
+      由于 $m=m_1+m_2 $，因此 $\Ket{2,2 } $，只有 $\Ket{1,1 }\Ket{1,1 } $ 能用于展开，于是有：
+    \begin{equation}
+      \Ket{2,2 }
+      =\Ket{1,1 }\Ket{1,1 }.
+    \end{equation}
+    \item $m=1 $，允许的 $j $ 有 $j=1,2 $。
+    
+    利用 $\hat{J}_- = \hat{J}_{1-} + \hat{J}_{2-} $ 以及
+    \begin{equation}
+      \hat{J}_- \Ket{j,m }
+      =\hbar \sqrt{j(j+1)-m(m-1)}\Ket{j,m-1 },
+    \end{equation}
+    \begin{equation}
+      \hat{J}_{i-} \Ket{j_i,m_i } = \hbar \sqrt{j_i(j_i+1)-m_i(m_i-1)} \Ket{j_i,m_i-1 },
+    \end{equation}
+    把 $\hat{J}_- = \hat{J}_{1-} + \hat{J}_{2-} $ 分别作用 $\Ket{2,2 } $ 展开式两侧：
+    \begin{equation}
+      \hat{J}_- \Ket{2,2 } = \left(\hat{J}_{1-} + \hat{J}_{2-} \right) \Ket{1,1 }\Ket{1,1 },\quad
+      2\Ket{2,1 } = \sqrt{2}\Ket{1,0 }\Ket{1,1 } + \sqrt{2}\Ket{1,1 }\Ket{1,0 },
+    \end{equation}
+    \begin{equation}
+      \Ket{2,1 } = \frac{1 }{\sqrt{2} }\Ket{1,0 }\Ket{1,1 } + \frac{1 }{\sqrt{2} }\Ket{1,1 }\Ket{1,0 }.  
+    \end{equation}
+    $m=1 $ 的子空间内另一个基矢 $\Ket{1,1 } $ 应与 $\Ket{2,1 } $ 正交。约定展开系数中第一子系统磁量子数 $m_1 $ 最大那项前面系数为正，则有
+    \begin{equation}
+      \Ket{1,1 }
+      =\frac{-1 }{\sqrt{2} }\Ket{1,0 }\Ket{1,1 } + \frac{1 }{\sqrt{2} }\Ket{1,1 }\Ket{1,0 }.
+    \end{equation}
+    \item $m=0 $，允许的 $j $ 有 $j=0,1,2 $。
+    
+    把 $\hat{J}_-=\hat{J}_{1-}+\hat{J}_{2-} $ 分别作用到 $\Ket{2,1 },\Ket{1,1 } $ 展开式两侧可得：
+    \begin{equation}
+      \Ket{2,0 }
+      =\frac{1 }{\sqrt{6} }\Ket{1,-1 }\Ket{1,1 } + \frac{2 }{\sqrt{6} }\Ket{1,0 }\Ket{1,0 } + \frac{1 }{\sqrt{6} }\Ket{1,1 }\Ket{1,-1 },   
+    \end{equation}
+    \begin{equation}
+      \Ket{1,0 }
+      =\frac{-1 }{\sqrt{2} } \Ket{1,-1 }\Ket{1,1 } + \frac{1 }{\sqrt{2} } \Ket{1,1 } \Ket{1,-1 },
+    \end{equation}
+    $m=0 $ 子空间内另一个矢量 $\Ket{0,0 } $ 应与 $\Ket{2,0 },\Ket{1,0 } $ 都正交。约定展开系数中第一子系统磁量子数 $m_1 $ 最大那项前面系数为正，则有：
+    \begin{equation}
+      \Ket{0,0 }
+      =\frac{1 }{\sqrt{3} }\Ket{1,-1 }\Ket{1,1 } + \frac{-1 }{\sqrt{3} }\Ket{1,0 }\Ket{1,0 } + \frac{1 }{\sqrt{3} }\Ket{1,1 }\Ket{1,-1 }.
+    \end{equation}
+    \item $m=-2 $，允许的 $j $ 有 $j=2 $。
+    考虑 $\Ket{2,-2 } $，由于 $m=m_1+m_2 $，只有 $\Ket{1,-1 }\Ket{1,-1 } $ 能满足，因此有：
+    \begin{equation}
+      \Ket{2,-2 }
+      =\Ket{1,-1 }\Ket{1,-1 },
+    \end{equation}
+    \item $m=-1 $，允许的 $j $ 有 $j=1,2 $。
+    利用 $\hat{J}_+=\hat{J}_{1+}+\hat{J}_{2+} $ 以及
+    \begin{equation}
+      \hat{J}_+ \Ket{j,m }
+      =\hbar\sqrt{j(j+1)-m(m+1)}\Ket{j,m+1 },
+    \end{equation}
+    把 $\hat{J}_+=\hat{J}_{1+}+\hat{J}_{2+} $ 分别作用到 $\Ket{2,-2 } $ 展开式两侧，可得：
+    \begin{equation}
+      \Ket{2,-1 }
+      =\frac{1 }{\sqrt{2} }\Ket{1,0 }\Ket{1,-1 } + \frac{1 }{\sqrt{2} }\Ket{1,-1 }\Ket{1,0 }, 
+    \end{equation}
+    $m=-1 $ 子空间内另一基矢 $\Ket{1,-1 } $ 与 $\Ket{2,-1 } $ 正交，约定第一子系统磁量子数大的那项系数为正，则有：
+    \begin{equation}
+      \Ket{1,-1 }
+      =\frac{1 }{\sqrt{2} }\Ket{1,0 }\Ket{1,-1 } + \frac{-1 }{\sqrt{2} }\Ket{1,-1 }\Ket{1,0 }.
+    \end{equation}
+    \end{itemize}
+表中第 $(m_1,m_2)$ 行、第 $(j,m)$ 列的元素为
+$C^{jm}_{j_1m_1j_2m_2}=\Braket{j_1,m_1;j_2,m_2|j,m}$，空白项表示零。
+    \begin{equation}
+      \begingroup
+      \setlength{\arraycolsep}{5pt}
+      \renewcommand{\arraystretch}{1.45}
+      \begin{array}{c|c|cc|ccc|cc|c}
+        (m_1,m_2)\backslash(j,m)
+          & (2,2) & (2,1) & (1,1) & (2,0) & (1,0) & (0,0)
+          & (2,-1) & (1,-1) & (2,-2) \\
+        \hline
+        (1,1)
+          & 1 & & & & & & & & \\
+        \hline
+        (1,0)
+          & & \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & & & & & & \\
+        (0,1)
+          & & \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} & & & & & & \\
+        \hline
+        (1,-1)
+          & & & & \frac{1}{\sqrt{6}} & \frac{1}{\sqrt{2}}
+          & \frac{1}{\sqrt{3}} & & & \\
+        (0,0)
+          & & & & \frac{2}{\sqrt{6}} &
+          & -\frac{1}{\sqrt{3}} & & & \\
+        (-1,1)
+          & & & & \frac{1}{\sqrt{6}} & -\frac{1}{\sqrt{2}}
+          & \frac{1}{\sqrt{3}} & & & \\
+        \hline
+        (0,-1)
+          & & & & & & & \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & \\
+        (-1,0)
+          & & & & & & & \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} & \\
+        \hline
+        (-1,-1)
+          & & & & & & & & & 1
+      \end{array}
+      \endgroup
+      \label{eq:cg-1x1-table}
+    \end{equation}
+    \item CG 系数的 Edmonds 公式为
+    \begin{equation}
+      \begin{aligned}
+        C^{jm}_{j_1m_1,j_2m_2}
+        &= C^{jm}_{j_1m_1,j_2(m-m_1)} \\
+        &=
+        \sqrt{
+          \frac{(2j+1)(j_1+j_2-j)!}
+          {(j_1+j_2+j+1)!(j_1+j-j_2)!(j_2+j-j_1)!}
+        } \\
+        &\quad\times
+        \sqrt{
+          \frac{(j_1-m_1)!(j_2+m_1-m)!(j+m)!(j-m)!}
+          {(j_1+m_1)!(j_2+m-m_1)!}
+        } \\
+        &\quad\times
+        \sum_{k=0}^{j-m}
+        (-1)^{j_1-m_1-k}
+        \frac{
+          (j_1+m_1+k)!(j_2+j-m_1-k)!
+        }{
+          k!(j-m-k)!(j_1-m_1-k)!(j_2-j+m_1+k)!
+        } .
+      \end{aligned}
+      \label{eq:edmonds-cg}
+    \end{equation}
+    当 $m_1+m_2\ne m$ 时，CG 系数为零。以下取 $m_2=m-m_1$，并令 $j_1=j_2=1$。将式 \eqref{eq:edmonds-cg} 中的第一个根式记为 $P_j$，第二个根式的平方记为 $Q$，求和记为 $S$，则
+    \begin{equation}
+      P_2=\frac{1}{\sqrt{96}},\qquad P_1=\frac{1}{\sqrt{8}},\qquad P_0=\frac{1}{\sqrt{3}},
+      \qquad C^{jm}_{1,m_1,1,m_2}=P_j\sqrt{Q}\,S.
+    \end{equation}
+
+    以 $C^{2,2}_{1,1,1,1}$ 为例，只有 $k=0$，因此
+    \begin{equation}
+      C^{2,2}_{1,1,1,1}
+      =\frac{1 }{\sqrt{96} } 
+      \sqrt{\frac{0!0!4!0!}{2!2!}}
+      \frac{2!2!}{0!0!0!0!}
+      =1.
+    \end{equation}
+    再以 $C^{1,0}_{1,0,1,0}$ 为例，$k=0,1$ 均可取，且 $Q=1$，所以
+    \begin{equation}
+      C^{1,0}_{1,0,1,0}
+      =\frac{1}{\sqrt{8}}\sqrt{1}
+      \left(-\frac{1!2!}{0!1!1!0!}+\frac{2!1!}{1!0!0!1!}\right)
+      =0.
+    \end{equation}
+    其余系数按同样的方法代入。下表列出所有满足 $m_1+m_2=m$ 的情形：
+    \begin{equation}
+      \begin{array}{cc|c|c|rr|c}
+        j&m&(m_1,m_2)&k&Q&S&C^{jm}_{1m_1,1m_2}\\
+        \hline
+        2&2&(1,1)&0&6&4&1\\
+        2&1&(1,0)&0&3&4&\frac{1}{\sqrt{2}}\\
+        2&1&(0,1)&1&3&4&\frac{1}{\sqrt{2}}\\
+        2&0&(1,-1)&0&4&2&\frac{1}{\sqrt{6}}\\
+        2&0&(0,0)&1&4&4&\frac{2}{\sqrt{6}}\\
+        2&0&(-1,1)&2&4&2&\frac{1}{\sqrt{6}}\\
+        2&-1&(0,-1)&1&12&2&\frac{1}{\sqrt{2}}\\
+        2&-1&(-1,0)&2&12&2&\frac{1}{\sqrt{2}}\\
+        2&-2&(-1,-1)&2&96&1&1\\
+        \hline
+        1&1&(1,0)&0&1&2&\frac{1}{\sqrt{2}}\\
+        1&1&(0,1)&0&1&-2&-\frac{1}{\sqrt{2}}\\
+        1&0&(1,-1)&0&1&2&\frac{1}{\sqrt{2}}\\
+        1&0&(0,0)&0,1&1&0&0\\
+        1&0&(-1,1)&1&1&-2&-\frac{1}{\sqrt{2}}\\
+        1&-1&(0,-1)&0,1&4&1&\frac{1}{\sqrt{2}}\\
+        1&-1&(-1,0)&1,2&4&-1&-\frac{1}{\sqrt{2}}\\
+        \hline
+        0&0&(1,-1)&0&1&1&\frac{1}{\sqrt{3}}\\
+        0&0&(0,0)&0&1&-1&-\frac{1}{\sqrt{3}}\\
+        0&0&(-1,1)&0&1&1&\frac{1}{\sqrt{3}}
+      \end{array}
+    \end{equation}
+    将上表按 $m$ 排列后，所得系数与式 \eqref{eq:cg-1x1-table} 一致。
+  \end{enumerate}
+\end{answer}
+\clearpage
+
+\begin{problem}
+三个角动量的耦合：设 $j_1=1/2,j_2=1/2,j_3=1/2$。
+\begin{enumerate}
+\item 列出所有无耦合表象基矢。
+\item 求所有耦合表象基矢。
+\end{enumerate}
+\end{problem}
+
+\begin{answer}
+  \begin{enumerate}
+    \item 非耦合表象基矢为：
+    \begin{equation}
+      \Ket{m_1,m_2,m_3 }
+      \equiv \Ket{m_1 }_1\otimes\Ket{m_2 }_2\otimes\Ket{m_3 }_3,\quad
+      m_1,m_2,m_3=\pm\frac{1 }{2 } .
+    \end{equation}
+    按总磁量子数 $m $ 分组：
+    \begin{equation}
+      \begin{array}{c|c}
+        m & \text{非耦合表象基矢}\\
+        \hline
+        +\tfrac32 & \Ket{+\tfrac12,+\tfrac12,+\tfrac12}\\
+        \hline
+                  & \Ket{+\tfrac12,+\tfrac12,-\tfrac12}\\
+        +\tfrac12 & \Ket{+\tfrac12,-\tfrac12,+\tfrac12}\\
+                  & \Ket{-\tfrac12,+\tfrac12,+\tfrac12}\\
+        \hline
+                  & \Ket{+\tfrac12,-\tfrac12,-\tfrac12}\\
+        -\tfrac12 & \Ket{-\tfrac12,+\tfrac12,-\tfrac12}\\
+                  & \Ket{-\tfrac12,-\tfrac12,+\tfrac12}\\
+        \hline
+        -\tfrac32 & \Ket{-\tfrac12,-\tfrac12,-\tfrac12}
+      \end{array}
+    \end{equation}
+    \item 首先耦合 $j_1=\frac{1 }{2 }  $ 和 $j_2=\frac{1 }{2 }  $，再耦合 $j_3=\frac{1 }{2 }  $。$j_1,j_2 $ 耦合，总角动量可取 $j_{12}=1,0 $。
+    
+      用 $\Ket{j_{12};j,m}_{123}$ 表示三个角动量的耦合基矢，其中 $j_{12}$ 标记前两个角动量的耦合结果。
+
+      $j_{12}=1 $，$m_{12}=1,0,-1 $：
+      \begin{equation}
+        \Ket{j_{12}=1,m_{12}=1 }_{12} = \Ket{\frac{1 }{2 }  }_1\Ket{\frac{1 }{2 }  }_2,
+      \end{equation}
+      \begin{equation}
+        \Ket{1,0 }_{12} = \frac{1 }{\sqrt{2} }\Ket{\frac{-1 }{2 }  }_1\Ket{\frac{1 }{2 }  }_2 + \frac{1 }{\sqrt{2} }\Ket{\frac{1 }{2 }  }_1\Ket{\frac{-1 }{2 }  }_2, 
+      \end{equation}
+      \begin{equation}
+        \Ket{1,-1 }_{12} = \Ket{\frac{-1 }{2 }  }_1\Ket{\frac{-1 }{2 }  }_2.
+      \end{equation}
+      $j_{12}=1 $ 与 $j_3=\frac{1 }{2 }  $ 耦合，总角动量可取 $j=\frac{3 }{2 },\frac{1 }{2 }   $。
+        
+        首先考虑 $\Ket{1;\frac{3 }{2 },\frac{3 }{2 }}_{123} $，其只能由 $\Ket{j_{12}=1,m_{12}=1 }_{12}\Ket{j_3=\frac{1 }{2 } , m_3=\frac{1 }{2 }  }_3 $ 展开，因此有
+        \begin{equation}
+          \begin{aligned}
+            \Ket{1;\frac{3 }{2 },\frac{3 }{2 }}_{123}
+            &=\Ket{j_{12}=1,m_{12}=1 }_{12} \Ket{j_3=\frac{1 }{2 } ,m_3=\frac{1 }{2 }  }_3 \\
+            &=\Ket{\frac{1 }{2 }  }_1\Ket{\frac{1 }{2 }  }_2\Ket{\frac{1 }{2 }  }_3.
+          \end{aligned}
+        \end{equation}
+        用总角动量降算符 $\hat{J}_-=\hat{J}_{12-}+\hat{J}_{3-}=\hat{J}_{1-}+\hat{J}_{2-}+\hat{J}_{3-} $ 分别作用，可得：
+        \begin{equation}
+          \begin{aligned}
+            \Ket{1;\frac{3 }{2 },\frac{1 }{2 }}_{123}
+            &=\sqrt{\frac{2 }{3 } }\Ket{j_{12}=1,m_{12}=0 }_{12}\Ket{\frac{1 }{2 }  }_3 + \frac{1 }{\sqrt{3} }\Ket{j_{12}=1,m_{12}=1 }_{12}\Ket{\frac{-1 }{2 }  }_3  \\
+            &=\frac{1 }{\sqrt{3} }\left(\Ket{\frac{-1 }{2 }  }_1\Ket{\frac{1 }{2 }  }_2\Ket{\frac{1 }{2 }  }_3 + \Ket{\frac{1 }{2 }  }_1\Ket{\frac{-1 }{2 }  }_2\Ket{\frac{1 }{2 }  }_3 + \Ket{\frac{1 }{2 }  }_1\Ket{\frac{1 }{2 }  }_2\Ket{\frac{-1 }{2 }  }_3  \right),
+          \end{aligned}
+        \end{equation}
+        \begin{equation}
+          \begin{aligned}
+            \Ket{1;\frac{3 }{2 },\frac{-1 }{2 }}_{123}
+            &=\frac{1 }{\sqrt{3} }\Ket{j_{12}=1,m_{12}=-1 }_{12}\Ket{\frac{1 }{2 }  }_3 + \sqrt{\frac{2 }{3 } }\Ket{j_{12}=1,m_{12}=0 }_{12}\Ket{\frac{-1 }{2 }  }_3  \\
+            &=\frac{1 }{\sqrt{3} }\left(\Ket{\frac{-1 }{2 }  }_1\Ket{\frac{-1 }{2 }  }_2\Ket{\frac{1 }{2 }  }_3 + \Ket{\frac{-1 }{2 }  }_1\Ket{\frac{1 }{2 }  }_2\Ket{\frac{-1 }{2 }  }_3 + \Ket{\frac{1 }{2 }  }_1\Ket{\frac{-1 }{2 }  }_2\Ket{\frac{-1 }{2 }  }_3 \right),
+          \end{aligned}
+        \end{equation}
+        \begin{equation}
+          \begin{aligned}
+            \Ket{1;\frac{3 }{2 },\frac{-3 }{2 }}_{123}
+            =\Ket{\frac{-1 }{2 }  }_1\Ket{\frac{-1 }{2 }  }_2\Ket{\frac{-1 }{2 }  }_3.
+          \end{aligned}
+        \end{equation}
+        在 $j_{12}=1,\ m=\frac{1 }{2 }$ 的子空间内，$\Ket{1;\frac{1 }{2 },\frac{1 }{2 }}_{123} $ 与 $\Ket{1;\frac{3 }{2 },\frac{1 }{2 }}_{123} $ 正交。约定第一子系统（12耦合系统）磁量子数 $m_{12} $ 最大那项前面系数为正，则有
+        \begin{equation}
+          \begin{aligned}
+            \Ket{1;\frac{1 }{2 },\frac{1 }{2 }}_{123}
+            &=\frac{-1 }{\sqrt{3} } \Ket{j_{12}=1,m_{12}=0 }_{12}\Ket{\frac{1 }{2 }  }_3 + \sqrt{\frac{2 }{3 } }\Ket{j_{12}=1,m_{12}=1 }_{12}\Ket{\frac{-1 }{2 }  }_3 \\
+            &=\frac{-1 }{\sqrt{6} } \Ket{\frac{-1 }{2 }  }_1\Ket{\frac{1 }{2 }  }_2\Ket{\frac{1 }{2 }  }_3 + \frac{-1 }{\sqrt{6} } \Ket{\frac{1 }{2 }  }_1\Ket{\frac{-1 }{2 }  }_2\Ket{\frac{1 }{2 }  }_3 + \frac{2 }{\sqrt{6} } \Ket{\frac{1 }{2 }  }_1\Ket{\frac{1 }{2 }  }_2\Ket{\frac{-1 }{2 }  }_3,
+          \end{aligned}
+        \end{equation}
+      对 $\Ket{1;\frac{1 }{2 },\frac{1 }{2 }}_{123} $ 展开式两边作用总角动量降算符 $\hat{J}_-=\hat{J}_{12-}+\hat{J}_{3-}=\hat{J}_{1-}+\hat{J}_{2-}+\hat{J}_{3-} $，可得：
+      \begin{equation}
+        \begin{aligned}
+          \Ket{1;\frac{1 }{2 },\frac{-1 }{2 }}_{123}
+          &=\frac{-2 }{\sqrt{6} }\Ket{\frac{-1 }{2 } }_1\Ket{\frac{-1 }{2 } }_2\Ket{\frac{1 }{2 } }_3 + \frac{1 }{\sqrt{6} }\Ket{\frac{-1 }{2 } }_1\Ket{\frac{1 }{2 } }_2\Ket{\frac{-1 }{2 } }_3 \\
+          &\quad+ \frac{1 }{\sqrt{6} }\Ket{\frac{1 }{2 } }_1\Ket{\frac{-1 }{2 } }_2\Ket{\frac{-1 }{2 } }_3.
+        \end{aligned}
+      \end{equation}
+      $j_{12}=0 $，$m_{12}=0 $：
+      
+      $j_{12}=0 $ 与 $j_3=\frac{1 }{2 }  $ 耦合，总角动量可取 $j=\frac{1 }{2 }  $。
+      由 $m_{12}=0 $ 子空间内 $\Ket{0,0 }_{12} $ 与 $\Ket{1,0 }_{12} $ 正交，结合系数约定，可得：
+      \begin{equation}
+        \Ket{0,0 }_{12} = \frac{-1 }{\sqrt{2} }\Ket{\frac{-1 }{2 }  }_1\Ket{\frac{1 }{2 }  }_2 + \frac{1 }{\sqrt{2} }\Ket{\frac{1 }{2 }  }_1\Ket{\frac{-1 }{2 }  }_2,
+      \end{equation}
+      首先考虑 $\Ket{0;\frac{1 }{2 },\frac{1 }{2 }}_{123} $，其只能由 $\Ket{0,0 }_{12}\Ket{\frac{1 }{2 }  }_3 $ 展开，因此有：
+      \begin{equation}
+        \begin{aligned}
+          \Ket{0;\frac{1 }{2 },\frac{1 }{2 }}_{123}
+          &=\Ket{0,0 }_{12}\Ket{\frac{1 }{2 }  }_3 \\
+          &=\frac{-1 }{\sqrt{2} }\Ket{\frac{-1 }{2 }  }_1\Ket{\frac{1 }{2 }  }_2\Ket{\frac{1 }{2 }  }_3 + \frac{1 }{\sqrt{2} }\Ket{\frac{1 }{2 }  }_1\Ket{\frac{-1 }{2 }  }_2\Ket{\frac{1 }{2 }  }_3,
+        \end{aligned}
+      \end{equation}
+      利用总角动量降算符，可得：
+      \begin{equation}
+        \begin{aligned}
+          \Ket{0;\frac{1 }{2 },\frac{-1 }{2 }}_{123}
+        &=\Ket{0,0 }_{12}\Ket{\frac{-1 }{2 }  }_3 \\
+        &=\frac{-1 }{\sqrt{2} }\Ket{\frac{-1 }{2 }  }_1\Ket{\frac{1 }{2 }  }_2\Ket{\frac{-1 }{2 }  }_3 + \frac{1 }{\sqrt{2} }\Ket{\frac{1 }{2 }  }_1\Ket{\frac{-1 }{2 }  }_2\Ket{\frac{-1 }{2 }  }_3.
+        \end{aligned}
+      \end{equation}
+  \end{enumerate}
+\end{answer}
+
+\end{document}

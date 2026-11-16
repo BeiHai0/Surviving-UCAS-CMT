@@ -1,0 +1,145 @@
+\section{Lorentz 群及其表示}
+\label{ex:3.1}
+\textbf{题意。} 将 Lorentz 代数分解成两套角动量代数，构造左右手旋量表示，并证明 $(1/2,1/2)$ 是四矢量表示。
+\subsection*{(a) 旋转、boost 与两套角动量代数}
+\phantomsection\label{ex:3.1a}
+从题给
+\begin{equation}
+  [J^{\mu\nu},J^{\rho\sigma}]=\ii(g^{\nu\rho}J^{\mu\sigma}-g^{\mu\rho}J^{\nu\sigma}
+  -g^{\nu\sigma}J^{\mu\rho}+g^{\mu\sigma}J^{\nu\rho})
+\end{equation}
+出发，令 $L_i=\epsilon_{ijk}J^{jk}/2$、$K_i=J^{0i}$，反解为 $J^{ij}=\epsilon_{ijk}L_k$。例如
+\begin{align}
+  [K_i,K_j]&=[J^{0i},J^{0j}]=-\ii J^{ij}=-\ii\epsilon_{ijk}L_k,\\
+  [L_i,K_j]&=\frac12\epsilon_{iab}[J^{ab},J^{0j}]
+  =\frac{\ii}{2}\epsilon_{iab}(-\delta_{bj}K_a+\delta_{aj}K_b)
+  =\ii\epsilon_{ijk}K_k.
+\end{align}
+把两对空间指标代入同一公式并用 $\epsilon$ 缩并，得到 $[L_i,L_j]=\ii\epsilon_{ijk}L_k$。定义
+\begin{equation}
+  J_{\pm i}=\frac12(L_i\pm\ii K_i).
+\end{equation}
+不省略交叉项，有
+\begin{align}
+  [J_{+i},J_{+j}]&=\frac14([L_i,L_j]+\ii[L_i,K_j]+\ii[K_i,L_j]-[K_i,K_j])\\
+  &=\frac14(2\ii\epsilon_{ijk}L_k-2\epsilon_{ijk}K_k)
+  =\ii\epsilon_{ijk}J_{+k},\\
+  [J_{-i},J_{-j}]&=\frac14(2\ii\epsilon_{ijk}L_k+2\epsilon_{ijk}K_k)
+  =\ii\epsilon_{ijk}J_{-k},\\
+  [J_{+i},J_{-j}]&=\frac14([L_i,L_j]-\ii[L_i,K_j]+\ii[K_i,L_j]+[K_i,K_j])=0.
+\end{align}
+这里分解的是复化 Lie 代数；Lorentz 群本身不是两个紧致旋转群的直积。有限维不可约表示以 $(j_+,j_-)$ 标记，旋量是连通 Lorentz 群的双覆盖群的表示。
+
+\subsection*{(b) 两个 Weyl 表示}
+\phantomsection\label{ex:3.1b}
+由 $L=J_++J_-$、$K=-\ii(J_+-J_-)$，以及无穷小变换 $1-\ii\bm\theta\cdot\bm L-\ii\bm\beta\cdot\bm K$：
+\begin{align}
+  (\tfrac12,0):\quad &\bm J_+=\tfrac12\bm\sigma,\quad\bm J_-=0,
+  &\psi_L'&=\left(1-\frac\ii2\bm\theta\cdot\bm\sigma-\frac12\bm\beta\cdot\bm\sigma\right)\psi_L,\\
+  (0,\tfrac12):\quad &\bm J_+=0,\quad\bm J_-=\tfrac12\bm\sigma,
+  &\psi_R'&=\left(1-\frac\ii2\bm\theta\cdot\bm\sigma+\frac12\bm\beta\cdot\bm\sigma\right)\psi_R.
+\end{align}
+纯旋转与纯 boost 分别指数化为 $\ee^{-\ii\bm\theta\cdot\bm\sigma/2}$ 及 $\ee^{\mp\bm\beta\cdot\bm\sigma/2}$，其中有限 boost 的 $\bm\beta$ 表示快度参数。两种旋量旋转规律相同，boost 符号相反，正是教材的左右手表示。
+
+\subsection*{(c) 矩阵形式的四矢量}
+\phantomsection\label{ex:3.1c}
+Pauli 恒等式 $\sigma^{i\top}\sigma^2=-\sigma^2\sigma^i$ 给出
+\begin{equation}
+  \psi_L^\top\sigma^2\ \longmapsto\
+  \psi_L^\top\sigma^2\left(1+\frac\ii2\bm\theta\cdot\bm\sigma+\frac12\bm\beta\cdot\bm\sigma\right).
+\end{equation}
+因此张量积表示可写成矩阵 $V=V^0I_2+V^i\sigma^i$，其变分为
+\begin{equation}
+  \delta V=-\frac\ii2[\bm\theta\cdot\bm\sigma,V]
+  +\frac12\{\bm\beta\cdot\bm\sigma,V\}.
+\end{equation}
+逐项用 $[\sigma^i,\sigma^j]=2\ii\epsilon_{ijk}\sigma^k$、$\{\sigma^i,\sigma^j\}=2\delta_{ij}$：
+\begin{equation}
+  \delta V=(\bm\beta\cdot\bm V)I_2
+  +(\bm\theta\times\bm V+\bm\beta V^0)\cdot\bm\sigma.
+\end{equation}
+比较单位阵和三个 Pauli 矩阵系数，得到
+\begin{equation}
+  \boxed{\delta V^0=\bm\beta\cdot\bm V,\qquad
+  \delta\bm V=\bm\theta\times\bm V+\bm\beta V^0}.
+\end{equation}
+这就是四矢量的无穷小旋转及 boost。另一个检验为 $\det V=(V^0)^2-\bm V^2$；$V'=M_RVM_R^\dag$、$\det M_R=1$ 保持此行列式。
+
+\section{Gordon 恒等式}
+\label{ex:3.2}
+\textbf{题意。} 对同质量的在壳正能旋量，令 $q=p'-p$，证明矢量流的 Gordon 分解。
+由 $(\slsh p-m)u(p)=0$ 及 $\bar u(p')(\slsh p'-m)=0$，对于 $m\ne0$，
+\begin{equation}
+  2m\bar u(p')\gamma^\mu u(p)
+  =\bar u(p')[\slsh p'\gamma^\mu+\gamma^\mu\slsh p]u(p).
+\end{equation}
+用 $\gamma^\alpha\gamma^\mu=g^{\alpha\mu}-\ii\sigma^{\alpha\mu}$，分别化简两个乘积：
+\begin{align}
+  \slsh p'\gamma^\mu&=p'_\alpha(g^{\alpha\mu}-\ii\sigma^{\alpha\mu})
+  =p'^\mu+\ii\sigma^{\mu\nu}p'_\nu,\\
+  \gamma^\mu\slsh p&=p_\nu(g^{\mu\nu}-\ii\sigma^{\mu\nu})
+  =p^\mu-\ii\sigma^{\mu\nu}p_\nu.
+\end{align}
+两式相加并除以 $2m$，得
+\begin{equation}
+  \boxed{\bar u(p')\gamma^\mu u(p)=
+  \bar u(p')\left[\frac{p'^\mu+p^\mu}{2m}
+  +\frac{\ii\sigma^{\mu\nu}q_\nu}{2m}\right]u(p)}.
+\end{equation}
+第一项是平均动量贡献，第二项是自旋相关贡献。此式依赖两端在壳方程，不能当作任意离壳矩阵恒等式。
+
+\section{无质量旋量乘积}
+\label{ex:3.3}
+\textbf{题意。} 用参考矢量 $k_0^2=0$、$k_1^2=-1$、$k_0\cdot k_1=0$ 固定旋量相位，计算旋量乘积及其反对称性、模平方。
+\subsection*{(a) 运动方程}
+\phantomsection\label{ex:3.3a}
+给定左手旋量 $\slsh k_0u_{L0}=0$，定义 $u_{R0}=\slsh k_1u_{L0}$。Clifford 代数给出
+\begin{equation}
+  \slsh k_0u_{R0}=\slsh k_0\slsh k_1u_{L0}
+  =(2k_0\cdot k_1-\slsh k_1\slsh k_0)u_{L0}=0.
+\end{equation}
+$\{\gamma^5,\slsh k_1\}=0$，所以 $u_{R0}$ 的手征与 $u_{L0}$ 相反。对未来指向的 $p^2=0$、$p\not\parallel k_0$，定义
+\begin{equation}
+  u_L(p)=\frac{\slsh p\,u_{R0}}{\sqrt{2p\cdot k_0}},\qquad
+  u_R(p)=\frac{\slsh p\,u_{L0}}{\sqrt{2p\cdot k_0}}.
+\end{equation}
+再次用 $(\slsh p)^2=p^2I_4=0$，得 $\slsh p\,u_L(p)=\slsh p\,u_R(p)=0$。分母为正实数，平方根取正值。
+
+\subsection*{(b) 指定参考矢量的显式旋量}
+\phantomsection\label{ex:3.3b}
+取 $k_0=(E_0,0,0,-E_0)$、$k_1=(0,1,0,0)$、$E_0>0$。因为
+$k_0\cdot\bar\sigma=\operatorname{diag}(0,2E_0)$，可取
+\begin{equation}
+  u_{L0}=\sqrt{2E_0}\begin{pmatrix}1\\0\\0\\0\end{pmatrix},\qquad
+  \slsh k_1=-\gamma^1,\qquad
+  u_{R0}=\sqrt{2E_0}\begin{pmatrix}0\\0\\0\\1\end{pmatrix}.
+\end{equation}
+令 $P=p^0+p^3>0$、$p_\pm=p^1\pm\ii p^2$，则 $2p\cdot k_0=2E_0P$。显式乘上 $\slsh p$：
+\begin{gather}
+  p\cdot\sigma=\begin{pmatrix}p^0-p^3&-p_-\\-p_+&P\end{pmatrix},\qquad
+  p\cdot\bar\sigma=\begin{pmatrix}P&p_-\\p_+&p^0-p^3\end{pmatrix},\\
+  \boxed{u_L(p)=\begin{pmatrix}-p_-/\sqrt P\\\sqrt P\\0\\0\end{pmatrix},\qquad
+  u_R(p)=\begin{pmatrix}0\\0\\\sqrt P\\p_+/\sqrt P\end{pmatrix}}.
+\end{gather}
+在壳条件给 $p_+p_-=(p^0-p^3)P$，故 $u_{L,R}^\dag u_{L,R}=2p^0$。$P=0$ 正是与 $k_0$ 平行的例外方向，此时要换参考矢量，不是物理奇点。
+
+\subsection*{(c) 旋量乘积}
+\phantomsection\label{ex:3.3c}
+记 $P_i=p_i^0+p_i^3$、$p_{i\pm}=p_i^1\pm\ii p_i^2$。$\gamma^0$ 交换上下两个分块，因此
+\begin{align}
+  s(p_1,p_2)&=\bar u_R(p_1)u_L(p_2)
+  =-\sqrt{\frac{P_1}{P_2}}p_{2-}+\sqrt{\frac{P_2}{P_1}}p_{1-}
+  =\frac{P_2p_{1-}-P_1p_{2-}}{\sqrt{P_1P_2}},\\
+  t(p_1,p_2)&=\bar u_L(p_1)u_R(p_2)
+  =\frac{P_1p_{2+}-P_2p_{1+}}{\sqrt{P_1P_2}}
+  =[s(p_2,p_1)]^*.
+\end{align}
+交换 $1,2$ 后 $s$ 的分子变号、分母不变，故 $s(p_1,p_2)=-s(p_2,p_1)$。模平方逐项展开为
+\begin{align}
+  |s|^2&=\frac{P_2}{P_1}|p_{1-}|^2+\frac{P_1}{P_2}|p_{2-}|^2
+  -(p_{1-}p_{2+}+p_{1+}p_{2-})\\
+  &=P_2(p_1^0-p_1^3)+P_1(p_2^0-p_2^3)
+  -2(p_1^1p_2^1+p_1^2p_2^2)\\
+  &=\boxed{2(p_1^0p_2^0-\bm p_1\cdot\bm p_2)=2p_1\cdot p_2}.
+\end{align}
+因此旋量乘积携带点积的平方根及相位；相位依赖参考旋量约定，而模平方不依赖该约定。

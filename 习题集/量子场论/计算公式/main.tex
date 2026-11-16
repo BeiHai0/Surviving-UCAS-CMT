@@ -1,0 +1,566 @@
+% 在本目录运行 xelatex main.tex 两次。
+\documentclass[UTF8,11pt,a4paper,openany,fontset=fandol]{ctexbook}
+\usepackage{style}
+% 沿用习题模板；公式表取消独立封面，压缩标题与公式间距。
+\ctexset{chapter={beforeskip=0pt,afterskip=12pt},section={beforeskip=8pt,afterskip=4pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}%
+  \setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{3pt}%
+  \setlength{\belowdisplayshortskip}{3pt}}
+\allowdisplaybreaks[1]
+\setlength{\jot}{2pt}
+\raggedbottom
+\let\cleardoublepage\clearpage
+\newcommand{\slsh}[1]{\not\!#1}
+\begin{document}
+  \frontmatter
+  \renewcommand{\contentsname}{量子场论计算公式}
+  \tableofcontents
+  \mainmatter
+
+  \chapter{约定、张量与计算工具}
+  \enlargethispage{12pt}
+  \section{统一约定与 Fourier 公式}
+  \begin{gather*}
+    \hbar=c=1,\quad g_{\mu\nu}=\operatorname{diag}(1,-1,-1,-1),\quad
+    x^\mu=(t,\bm x),\quad \partial_\mu=(\partial_t,\nabla),\quad
+    \Box=\partial_t^2-\nabla^2,\\
+    p\cdot x=E_{\bm p}t-\bm p\cdot\bm x,\quad E_{\bm p}=\sqrt{\bm p^2+m^2},\quad
+    \partial_\mu\mathrm{e}^{\mp\mathrm{i}p\cdot x}=\mp\mathrm{i}p_\mu\mathrm{e}^{\mp\mathrm{i}p\cdot x},\\
+    \int\mathrm{d}^n x\,\mathrm{e}^{\mathrm{i}k\cdot x}=(2\pi)^n\delta^{(n)}(k),\qquad
+    \int\mathrm{d}^n x\,f(x)\partial_i\delta^{(n)}(x-a)=-\partial_i f(a),\\
+    \delta(f(x))=\sum_{f(x_r)=0}\frac{\delta(x-x_r)}{|f'(x_r)|},\qquad
+    \int\mathrm{d}^4p\,\theta(p^0)\delta(p^2-m^2)f(p)
+    =\int\frac{\mathrm{d}^3\bm p}{2E_{\bm p}}f(E_{\bm p},\bm p).
+  \end{gather*}
+  最后一个测度在正时 Lorentz 变换下不变；根 $x_r$ 须为单根。
+
+  \section{Lorentz 与 Poincaré 变换}
+  \begin{gather*}
+    x'=\Lambda x+a,\quad \Lambda^\top g\Lambda=g,\quad
+    \Lambda^{-1}=g^{-1}\Lambda^\top g,\quad \det\Lambda=\pm1,\\
+    x'_\mu=(\Lambda^{-1})^\nu{}_\mu x_\nu=\Lambda_\mu{}^\nu x_\nu,\qquad
+    \Lambda^\mu{}_\nu=\delta^\mu{}_\nu+\omega^\mu{}_\nu+O(\omega^2),\quad
+    \omega_{\mu\nu}=-\omega_{\nu\mu},\\
+    T'^{\mu_1\cdots\mu_r}{}_{\nu_1\cdots\nu_s}(x')=
+    \Lambda^{\mu_1}{}_{\alpha_1}\cdots\Lambda^{\mu_r}{}_{\alpha_r}
+    (\Lambda^{-1})^{\beta_1}{}_{\nu_1}\cdots(\Lambda^{-1})^{\beta_s}{}_{\nu_s}
+    T^{\alpha_1\cdots\alpha_r}{}_{\beta_1\cdots\beta_s}(x),\\
+    (\Lambda_1,a_1)(\Lambda_2,a_2)=(\Lambda_1\Lambda_2,a_1+\Lambda_1a_2),\quad
+    (\Lambda,a)^{-1}=(\Lambda^{-1},-\Lambda^{-1}a),\quad \text{单位元 }(I,0).
+  \end{gather*}
+
+  \section{反对称张量缩并}
+  取 $\varepsilon^{0123}=1$、$\varepsilon_{0123}=-1$；三维欧氏符号取 $\epsilon_{123}=1$。
+  定义 $\delta^{a_1\cdots a_r}_{b_1\cdots b_r}=\det(\delta^{a_i}{}_{b_j})$。
+  \begin{gather*}
+    \varepsilon_{\alpha\beta\gamma\delta}A^\alpha{}_\mu A^\beta{}_\nu A^\gamma{}_\rho A^\delta{}_\sigma
+    =\varepsilon_{\mu\nu\rho\sigma}\det A,\qquad
+    \varepsilon^{\mu\nu\rho\sigma}\varepsilon_{\alpha\beta\gamma\delta}
+    =-\delta^{\mu\nu\rho\sigma}_{\alpha\beta\gamma\delta},\\
+    \varepsilon^{\mu\nu\rho\sigma}\varepsilon_{\mu\beta\gamma\delta}=-\delta^{\nu\rho\sigma}_{\beta\gamma\delta},\qquad
+    \varepsilon^{\mu\nu\rho\sigma}\varepsilon_{\mu\nu\gamma\delta}
+    =-2(\delta^\rho{}_\gamma\delta^\sigma{}_\delta-\delta^\rho{}_\delta\delta^\sigma{}_\gamma),\\
+    \varepsilon^{\mu\nu\rho\sigma}\varepsilon_{\mu\nu\rho\delta}=-6\delta^\sigma{}_\delta,\quad
+    \varepsilon^{\mu\nu\rho\sigma}\varepsilon_{\mu\nu\rho\sigma}=-24,\quad
+    \epsilon_{iab}\epsilon_{jcb}=\delta_{ij}\delta_{ac}-\delta_{ic}\delta_{aj}.
+  \end{gather*}
+
+  \section{算符运算}
+  \begin{gather*}
+    [AB,C]=A[B,C]+[A,C]B=A\{B,C\}-\{A,C\}B,\\
+    [A,BC]=[A,B]C+B[A,C],\qquad
+    \mathrm{e}^{A}B\mathrm{e}^{-A}=B+[A,B]+\frac1{2!}[A,[A,B]]+\cdots,\\
+    \dot O=\mathrm{i}[H,O]+(\partial_tO)_{\mathrm{explicit}},\qquad
+    [P^\mu,\Phi(x)]=-\mathrm{i}\partial^\mu\Phi(x).
+  \end{gather*}
+
+  \chapter{经典场论、变分与守恒量}
+  \section{变分与 Noether 公式}
+  场及一阶导数的作用量；$\pi_a^\mu=\partial\mathcal L/\partial(\partial_\mu\phi_a)$。
+  \begin{gather*}
+    \delta S=\int_\Omega\mathrm{d}^4x\,
+    \left(\frac{\partial\mathcal L}{\partial\phi_a}-\partial_\mu\pi_a^\mu\right)\delta\phi_a
+    +\int_{\partial\Omega}\mathrm{d}\Sigma_\mu\,\pi_a^\mu\delta\phi_a,\qquad
+    \partial_\mu\pi_a^\mu-\frac{\partial\mathcal L}{\partial\phi_a}=0,\\
+    \pi_a=\pi_a^0,\quad \mathcal H=\pi_a\dot\phi_a-\mathcal L,\quad
+    H=\int\mathrm{d}^3\bm x\,\mathcal H,\quad
+    \dot\phi_a=\frac{\delta H}{\delta\pi_a},\quad \dot\pi_a=-\frac{\delta H}{\delta\phi_a}.
+  \end{gather*}
+  复场 $\phi,\phi^*$ 独立变分；
+  边界项须为零：固定端点 $\delta\phi=0$；
+  \begin{gather*}
+    \delta_0\phi_a=\phi'_a(x)-\phi_a(x)=\delta\phi_a-\delta x^\nu\partial_\nu\phi_a,\qquad
+    \delta\mathcal L+\mathcal L\partial_\mu\delta x^\mu=\partial_\mu K^\mu,\\
+    j^\mu=\pi_a^\mu\delta_0\phi_a+\mathcal L\delta x^\mu-K^\mu
+    =\pi_a^\mu\delta\phi_a-T^{\mu\nu}\delta x_\nu-K^\mu,\qquad \partial_\mu j^\mu=0,\\
+    T^{\mu\nu}=\pi_a^\mu\partial^\nu\phi_a-g^{\mu\nu}\mathcal L,\quad
+    Q=\int\mathrm{d}^3\bm x\,j^0,\quad
+    \frac{\mathrm{d}Q}{\mathrm{d}t}=-\oint\bm j\cdot\mathrm{d}\bm S.
+  \end{gather*}
+  守恒流去掉共同无穷小参数；总荷守恒还需边界无净通量。
+  \begin{align*}
+    \tfrac12(\partial\phi)^2-\tfrac12m^2\phi^2
+    &=-\tfrac12\phi(\Box+m^2)\phi+\tfrac12\partial_\mu(\phi\partial^\mu\phi),\\
+    \bar\psi(\mathrm{i}\slsh\partial-m)\psi
+    &=\tfrac{\mathrm{i}}2[\bar\psi\gamma^\mu\partial_\mu\psi-(\partial_\mu\bar\psi)\gamma^\mu\psi]
+    -m\bar\psi\psi+\tfrac{\mathrm{i}}2\partial_\mu(\bar\psi\gamma^\mu\psi).
+  \end{align*}
+  全散度不改内部方程；边界条件仍须检查。
+
+  \section{常见场方程与 Hamilton 密度}
+  \begin{align*}
+    \mathcal L_s=\tfrac12(\partial\phi)^2-V(\phi):&\quad
+    \Box\phi+V'(\phi)=0,\quad\pi=\dot\phi,\quad
+    \mathcal H_s=\tfrac12\pi^2+\tfrac12(\nabla\phi)^2+V(\phi),\\
+    \mathcal L_c=\partial_\mu\phi^*\partial^\mu\phi-m^2\phi^*\phi:&\quad
+    (\Box+m^2)\phi=0,\quad\pi=\dot\phi^*,\quad\pi^*=\dot\phi,\\
+    &\quad\mathcal H_c=\pi\pi^*+\nabla\phi^*\cdot\nabla\phi+m^2\phi^*\phi,\\
+    \mathcal L_D=\bar\psi(\mathrm{i}\slsh\partial-m)\psi:&\quad
+    (\mathrm{i}\slsh\partial-m)\psi=0,\quad
+    \mathrm{i}(\partial_\mu\bar\psi)\gamma^\mu+m\bar\psi=0,\\
+    &\quad\pi_\psi=\mathrm{i}\psi^\dag,\quad\pi_{\bar\psi}=0,\quad
+    \mathcal H_D=\psi^\dag(-\mathrm{i}\bm\alpha\cdot\nabla+\beta m)\psi.
+  \end{align*}
+  $\bar\psi=\psi^\dag\gamma^0$，$\alpha^i=\gamma^0\gamma^i$，$\beta=\gamma^0$；Dirac 动量是约束。
+  \begin{gather*}
+    V=\tfrac12m^2\phi^2+\tfrac\lambda4\phi^4
+    \ \Longrightarrow\ (\Box+m^2)\phi+\lambda\phi^3=0,\\
+    \mathcal L=-\tfrac14F^2+\tfrac12m^2A_\mu A^\mu
+    \ \Longrightarrow\ \partial_\mu F^{\mu\nu}+m^2A^\nu=0,\quad m^2\partial_\nu A^\nu=0,\\
+    \mathcal L=-(\partial_\mu A^\nu)(\partial_\nu A^\mu)+\tfrac12m^2A^2
+    +\tfrac\lambda2(\partial\cdot A)^2
+    \ \Longrightarrow\ (\lambda-2)\partial_\rho(\partial\cdot A)-m^2A_\rho=0.
+  \end{gather*}
+  Proca 场 $m\ne0$ 时推出 $\partial\cdot A=0$、$(\Box+m^2)A^\nu=0$；$m=0$ 时 Lorenz 条件是规范选择。
+
+  \section{规范耦合与习题中的相互作用}
+  统一取 $D_\mu=\partial_\mu+\mathrm{i}qA_\mu$、$A'_\mu=A_\mu+\partial_\mu\Lambda$、
+  $\phi'=\mathrm{e}^{-\mathrm{i}q\Lambda}\phi$。习题中 $D_\mu=\partial_\mu-\mathrm{i}eA_\mu$ 对应 $q=-e$。
+  \begin{gather*}
+    [D_\mu,D_\nu]=\mathrm{i}qF_{\mu\nu},\qquad
+    D_\mu D^\mu=\Box+2\mathrm{i}qA^\mu\partial_\mu+\mathrm{i}q(\partial\cdot A)-q^2A^2,\\
+    \mathcal L=(D_\mu\phi)^*D^\mu\phi-m^2|\phi|^2-\tfrac14F^2:
+    \quad (D_\mu D^\mu+m^2)\phi=0,\quad\partial_\mu F^{\mu\nu}=j^\nu,\\
+    j^\mu=\mathrm{i}q[\phi^*D^\mu\phi-(D^\mu\phi)^*\phi]
+    =\mathrm{i}q(\phi^*\partial^\mu\phi-\partial^\mu\phi^*\phi)-2q^2A^\mu|\phi|^2.
+  \end{gather*}
+  外势习题用半归一化流 $\widetilde j^\mu=\frac{\mathrm{i}}2[\phi^\dag D^\mu\phi-(D^\mu\phi)^\dag\phi]$：
+  \begin{equation*}
+    \partial_\mu\widetilde j^\mu=\tfrac{\mathrm{i}}2[\phi^\dag D^2\phi-(D^2\phi)^\dag\phi]=0.
+  \end{equation*}
+  同点算符乘积需一致正则化；自由场用正规序。外势为数值函数。
+
+  对 $\mathcal L=\mathcal L_D+\frac12(\partial\phi)^2-\frac12m^2\phi^2
+  +\frac\lambda4\phi^4-\mathrm{i}g\bar\psi\gamma^5\psi\phi$：
+  \begin{gather*}
+    (\mathrm{i}\slsh\partial-m-\mathrm{i}g\gamma^5\phi)\psi=0,\quad
+    \mathrm{i}(\partial_\mu\bar\psi)\gamma^\mu+m\bar\psi+\mathrm{i}g\phi\bar\psi\gamma^5=0,\\
+    (\Box+m^2)\phi-\lambda\phi^3+\mathrm{i}g\bar\psi\gamma^5\psi=0.
+  \end{gather*}
+
+  \section{相位流、轴流及内部旋转}
+  \begin{gather*}
+    \delta\phi=-\mathrm{i}q\alpha\phi:\quad
+    j_s^\mu=\mathrm{i}q(\phi^*\partial^\mu\phi-\partial^\mu\phi^*\phi),\qquad
+    \delta\psi=-\mathrm{i}q\alpha\psi:\quad j_D^\mu=q\bar\psi\gamma^\mu\psi,\\
+    j_5^\mu=\bar\psi\gamma^\mu\gamma^5\psi,\quad
+    \partial_\mu j_5^\mu=2\mathrm{i}m\bar\psi\gamma^5\psi,\quad
+    \psi'=\mathrm{e}^{\mathrm{i}\alpha\gamma^5}\psi:\ \bar\psi'=\bar\psi\mathrm{e}^{\mathrm{i}\alpha\gamma^5}.
+  \end{gather*}
+  最后一变换直接提取的 Noether 流为 $-j_5^\mu$；此处轴流公式仅用于自由理论。
+  两实场 $\mathcal L=\frac12\sum_a(\partial\phi_a)^2-\frac12m^2R^2-\lambda R^4$，$R^2=\phi_1^2+\phi_2^2$：
+  \begin{gather*}
+    \delta\phi_1=-\alpha\phi_2,\quad\delta\phi_2=\alpha\phi_1,\quad
+    j^\mu=\phi_1\partial^\mu\phi_2-\phi_2\partial^\mu\phi_1,\quad
+    Q=\int\mathrm{d}^3\bm x\,(\phi_1\pi_2-\phi_2\pi_1),\\
+    [\Box+m^2+4\lambda R^2]\phi_a=0,\qquad
+    \phi=(\phi_1+\mathrm{i}\phi_2)/\sqrt2:\quad
+    \phi'=\mathrm{e}^{\mathrm{i}\alpha}\phi,\quad \lambda R^4=4\lambda|\phi|^4.
+  \end{gather*}
+
+  \section{能动张量与角动量}
+  \begin{gather*}
+    T_s^{\mu\nu}=\partial^\mu\phi\partial^\nu\phi-g^{\mu\nu}\mathcal L_s,\quad
+    T_D^{\mu\nu}=\mathrm{i}\bar\psi\gamma^\mu\partial^\nu\psi-g^{\mu\nu}\mathcal L_D,\quad
+    T_A^{\mu\nu}=-F^{\mu\rho}\partial^\nu A_\rho-g^{\mu\nu}\mathcal L_A,\\
+    M^{\lambda\mu\nu}=x^\mu T^{\lambda\nu}-x^\nu T^{\lambda\mu}+S^{\lambda\mu\nu},\quad
+    P^\nu=\int\mathrm{d}^3\bm x\,T^{0\nu},\quad J^{\mu\nu}=\int\mathrm{d}^3\bm x\,M^{0\mu\nu},\\
+    S_s^{\lambda\mu\nu}=0,\quad S_D^{\lambda\mu\nu}=\tfrac12\bar\psi\gamma^\lambda\sigma^{\mu\nu}\psi,\quad
+    S_A^{\lambda\mu\nu}=F^{\lambda\nu}A^\mu-F^{\lambda\mu}A^\nu,\\
+    \partial_\lambda S^{\lambda\mu\nu}=T^{\nu\mu}-T^{\mu\nu},\qquad
+    \Theta^{\mu\nu}=T_A^{\mu\nu}+\partial_\rho(F^{\mu\rho}A^\nu)
+    =-F^{\mu\rho}F^\nu{}_{\rho}+\tfrac14g^{\mu\nu}F^2.
+  \end{gather*}
+  $\sigma^{\mu\nu}=\mathrm{i}[\gamma^\mu,\gamma^\nu]/2$。改进式用于无源 Maxwell 场；
+  $\Delta P^\nu=\oint\mathrm{d}S_i F^{0i}A^\nu=0$ 时总动量不变。
+
+  \chapter{标量场的正则量子化}
+  \section{模展开、反解与对易关系}
+  \begin{gather*}
+    \phi(x)=\int\frac{\mathrm{d}^3\bm p}{(2\pi)^{3/2}\sqrt{2E_{\bm p}}}
+    [a(\bm p)\mathrm{e}^{-\mathrm{i}p\cdot x}+b^\dag(\bm p)\mathrm{e}^{\mathrm{i}p\cdot x}],\quad p^0=E_{\bm p},\\
+    \pi=\dot\phi^\dag,\quad [\phi(t,\bm x),\pi(t,\bm y)]=\mathrm{i}\delta^{(3)}(\bm x-\bm y),\quad
+    [\phi^\dag(t,\bm x),\pi^\dag(t,\bm y)]=\mathrm{i}\delta^{(3)}(\bm x-\bm y),\\
+    [a(\bm p),a^\dag(\bm q)]=[b(\bm p),b^\dag(\bm q)]=\delta^{(3)}(\bm p-\bm q).
+  \end{gather*}
+  其余基本对易子为零。实场取 $\phi^\dag=\phi$、$b=a$、$\pi=\dot\phi$，只留一组自由度。
+  同一时刻反解（复场将下式的 $\pi$ 换成 $\dot\phi$）：
+  \begin{align*}
+    a(\bm p)&=\int\frac{\mathrm{d}^3\bm x}{(2\pi)^{3/2}}\mathrm{e}^{\mathrm{i}p\cdot x}
+    \left[\sqrt{\frac{E_{\bm p}}2}\phi+\frac{\mathrm{i}}{\sqrt{2E_{\bm p}}}\pi\right],\\
+    a^\dag(\bm p)&=\int\frac{\mathrm{d}^3\bm x}{(2\pi)^{3/2}}\mathrm{e}^{-\mathrm{i}p\cdot x}
+    \left[\sqrt{\frac{E_{\bm p}}2}\phi-\frac{\mathrm{i}}{\sqrt{2E_{\bm p}}}\pi\right]\quad\text{（实场）}.
+  \end{align*}
+
+  \section{守恒量、Fock 态与生成元}
+  \begin{gather*}
+    H_{\mathrm{real}}=\tfrac12\int\mathrm{d}^3\bm p\,E_{\bm p}(aa^\dag+a^\dag a),\qquad
+    :P^\mu:_{\mathrm{real}}=\int\mathrm{d}^3\bm p\,p^\mu a^\dag a,\quad E_0=\tfrac12\sum_{\bm p}E_{\bm p},\\
+    H_{\mathrm{complex}}=\int\mathrm{d}^3\bm p\,E_{\bm p}(a^\dag a+bb^\dag),\quad
+    :P^\mu:_{\mathrm{complex}}=\int\mathrm{d}^3\bm p\,p^\mu(a^\dag a+b^\dag b),\\
+    :Q:=q\int\mathrm{d}^3\bm p\,(a^\dag a-b^\dag b),\qquad
+    \bm P_{\mathrm{real}}=-\tfrac12\int\mathrm{d}^3\bm x\,[\dot\phi\nabla\phi+(\nabla\phi)\dot\phi].
+  \end{gather*}
+  空间积分先给 $\delta^{(3)}(\bm p\mp\bm q)$。能量同号频率项在 $\bm q=-\bm p$ 时
+  $-E_{\bm p}^2+\bm p^2+m^2=0$；荷交叉项含 $E_{\bm p}-E_{\bm q}=0$。
+  以下离散盒模 $\ell$ 归一化为 $[a_\ell,a_{\ell'}^\dag]=\delta_{\ell\ell'}$：
+  \begin{gather*}
+    \Ket{\{n_\ell\}}=\prod_\ell\frac{(a_\ell^\dag)^{n_\ell}}{\sqrt{n_\ell!}}\Ket0,\quad
+    a_\ell\Ket{n_\ell}=\sqrt{n_\ell}\Ket{n_\ell-1},\quad
+    a_\ell^\dag\Ket{n_\ell}=\sqrt{n_\ell+1}\Ket{n_\ell+1},\\
+    [P^\mu,a]=-p^\mu a,\quad[P^\mu,a^\dag]=p^\mu a^\dag,\quad
+    [Q,a]=-qa,\quad[Q,b^\dag]=-qb^\dag,\\
+    [H,a^\dag(\bm k)a(\bm q)]=(E_{\bm k}-E_{\bm q})a^\dag(\bm k)a(\bm q),\quad
+    [Q,P^\mu]=[N,H]=0,\quad N=\int\mathrm{d}^3\bm p\,a^\dag a,\\
+    [Q,\phi]=-q\phi,\qquad
+    \mathrm{e}^{\mathrm{i}\alpha Q}\phi\mathrm{e}^{-\mathrm{i}\alpha Q}=\mathrm{e}^{-\mathrm{i}q\alpha}\phi.
+  \end{gather*}
+  实场无上述独立相位荷；实场不能在复场能量式中直接令 $b=a$，否则重复计数。
+
+  \section{二点函数、传播子及接触项}
+  令 $z=x-y$；下列导数均作用于 $z$。
+  \begin{gather*}
+    D_m^+(z)=\int\frac{\mathrm{d}^3\bm p}{(2\pi)^3 2E_{\bm p}}\mathrm{e}^{-\mathrm{i}p\cdot z},\quad
+    C_m(z)=D_m^+(z)-D_m^+(-z)=[\phi(x),\phi^\dag(y)],\\
+    C_m(0,\bm z)=0,\quad \partial_0C_m(0,\bm z)=-\mathrm{i}\delta^{(3)}(\bm z),\quad
+    (\Box+m^2)C_m=0,\quad C_m(z)=0\ (z^2<0),\\
+    G_F(z)=\Braket{0|T\phi(x)\phi^\dag(y)|0}
+    =\theta(z^0)D_m^+(z)+\theta(-z^0)D_m^+(-z)\\
+    =\int\frac{\mathrm{d}^4p}{(2\pi)^4}\frac{\mathrm{i}\mathrm{e}^{-\mathrm{i}p\cdot z}}{p^2-m^2+\mathrm{i}0},\qquad
+    (\Box+m^2)G_F=-\mathrm{i}\delta^{(4)}(z).
+  \end{gather*}
+  极点 $p^0=+E-\mathrm{i}0,-E+\mathrm{i}0$；$z^0>0$ 闭合下半平面，$z^0<0$ 闭合上半平面。
+  \begin{gather*}
+    \int\frac{\mathrm{d}p^0}{2\pi}\frac{\mathrm{i}\mathrm{e}^{-\mathrm{i}p^0t}}{(p^0)^2-E^2+\mathrm{i}0}
+    =\frac{\theta(t)\mathrm{e}^{-\mathrm{i}Et}+\theta(-t)\mathrm{e}^{\mathrm{i}Et}}{2E},\quad
+    \frac1{x\pm\mathrm{i}0}=\operatorname{PV}\frac1x\mp\mathrm{i}\pi\delta(x),\\
+    \partial_{x^0}T[A(x)B(y)]=T[\dot A(x)B(y)]+\delta(x^0-y^0)[A(x),B(y)]
+    \quad\text{（Bose）}.
+  \end{gather*}
+  第二次时间导数的接触项为 $\delta(z^0)[\dot\phi(x),\phi^\dag(y)]=-\mathrm{i}\delta^{(4)}(z)$。
+  $D_m^+$ 本身在类空处不必为零。原习题约定 $G_F=\mathrm{i}\Delta_F$。
+
+  \section{自由真空四点函数}
+  记 $D_{ij}=D_m^+(x_i-x_j)$、$\phi_i=\phi(x_i)$（实场）：
+  \begin{equation*}
+    \Braket{0|\phi_1\phi_2\phi_3\phi_4|0}=D_{12}D_{34}+D_{13}D_{24}+D_{14}D_{23}.
+  \end{equation*}
+  有时序时各配对换为 $G_F$；无时序时保持原场次序。自由真空奇数点函数为零。
+
+  \input{scalar-quantities}
+  \chapter{Pauli 与 Dirac 矩阵}
+  \section{表示、代数与投影}
+  \begin{gather*}
+    \sigma^1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+    \sigma^2=\begin{pmatrix}0&-\mathrm{i}\\\mathrm{i}&0\end{pmatrix},\quad
+    \sigma^3=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+    \sigma^i\sigma^j=\delta_{ij}I_2+\mathrm{i}\epsilon_{ijk}\sigma^k,\\
+    (\bm\sigma\cdot\bm a)(\bm\sigma\cdot\bm b)
+    =(\bm a\cdot\bm b)I_2+\mathrm{i}\bm\sigma\cdot(\bm a\times\bm b),\quad
+    \{\gamma^\mu,\gamma^\nu\}=2g^{\mu\nu}I_4,\\
+    \gamma^5=\mathrm{i}\gamma^0\gamma^1\gamma^2\gamma^3,\quad
+    \sigma^{\mu\nu}=\tfrac{\mathrm{i}}2[\gamma^\mu,\gamma^\nu],\quad
+    \slsh p=\gamma^\mu p_\mu,\quad\gamma^\mu\gamma^\nu=g^{\mu\nu}I_4-\mathrm{i}\sigma^{\mu\nu}.
+  \end{gather*}
+  Dirac 表象（各块为 $2\times2$）：
+  \begin{gather*}
+    \gamma^0=\begin{pmatrix}I_2&0\\0&-I_2\end{pmatrix},\quad
+    \gamma^i=\begin{pmatrix}0&\sigma^i\\-\sigma^i&0\end{pmatrix},\quad
+    \gamma^5=\begin{pmatrix}0&I_2\\I_2&0\end{pmatrix},\quad
+    \bm\Sigma=\begin{pmatrix}\bm\sigma&0\\0&\bm\sigma\end{pmatrix},\\
+    (\gamma^\mu)^\dag=\gamma^0\gamma^\mu\gamma^0,\quad
+    (\gamma^5)^\dag=\gamma^5,\quad (\gamma^5)^2=I_4,\quad
+    \{\gamma^5,\gamma^\mu\}=0,\quad[\gamma^5,\sigma^{\mu\nu}]=0,\\
+    (\slsh p)^2=p^2I_4,\quad \{\slsh a,\slsh b\}=2a\cdot b\,I_4,\quad
+    P_{R,L}=\tfrac12(I_4\pm\gamma^5),\quad P_RP_L=0,\quad P_{R,L}^2=P_{R,L},\quad
+    P_L\gamma^\mu=\gamma^\mu P_R.
+  \end{gather*}
+
+  \textbf{显式矩阵与指标约定}：在上述 Dirac 表象及 $g=\operatorname{diag}(1,-1,-1,-1)$ 下，
+  \begin{gather*}
+    \gamma^0=\begin{pmatrix}
+      1&0&0&0\\0&1&0&0\\0&0&-1&0\\0&0&0&-1
+    \end{pmatrix},\qquad
+    \gamma^1=\begin{pmatrix}
+      0&0&0&1\\0&0&1&0\\0&-1&0&0\\-1&0&0&0
+    \end{pmatrix},\\
+    \gamma^2=\begin{pmatrix}
+      0&0&0&-\mathrm{i}\\0&0&\mathrm{i}&0\\0&\mathrm{i}&0&0\\-\mathrm{i}&0&0&0
+    \end{pmatrix},\qquad
+    \gamma^3=\begin{pmatrix}
+      0&0&1&0\\0&0&0&-1\\-1&0&0&0\\0&1&0&0
+    \end{pmatrix},\\
+    \gamma^5\equiv\mathrm{i}\gamma^0\gamma^1\gamma^2\gamma^3
+    =\begin{pmatrix}
+      0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0
+    \end{pmatrix},\qquad
+    \gamma_\mu=g_{\mu\nu}\gamma^\nu:\quad
+    \gamma_0=\gamma^0,\quad\gamma_i=-\gamma^i\ (i=1,2,3).
+  \end{gather*}
+  时空指标只取 $0,1,2,3$，本表不定义 $\gamma^4$。
+  $\gamma^5$ 中的 $5$ 是名称而非时空指标；若写作 $\gamma_5$，约定 $\gamma_5\equiv\gamma^5$，不通过度规降指标。
+
+  \section{四维缩并与迹}
+  以下标量结果隐含 $I_4$；$\mathrm{Tr}I_4=4$。
+  \begin{gather*}
+    \gamma_\mu\gamma^\mu=4,\quad
+    \gamma_\mu\gamma^\alpha\gamma^\mu=-2\gamma^\alpha,\quad
+    \gamma_\mu\gamma^\alpha\gamma^\beta\gamma^\mu=4g^{\alpha\beta},\quad
+    \gamma_\mu\gamma^\alpha\gamma^\beta\gamma^\rho\gamma^\mu=-2\gamma^\rho\gamma^\beta\gamma^\alpha,\\
+    \mathrm{Tr}(\gamma^{\mu_1}\cdots\gamma^{\mu_{2n+1}})=0,\qquad
+    \mathrm{Tr}(\gamma^\mu\gamma^\nu)=4g^{\mu\nu},\\
+    \mathrm{Tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)
+    =4(g^{\mu\nu}g^{\rho\sigma}-g^{\mu\rho}g^{\nu\sigma}+g^{\mu\sigma}g^{\nu\rho}),\\
+    \mathrm{Tr}\gamma^5=\mathrm{Tr}(\gamma^5\gamma^\mu\gamma^\nu)=0,\qquad
+    \mathrm{Tr}(\gamma^5\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)
+    =-4\mathrm{i}\varepsilon^{\mu\nu\rho\sigma},\\
+    \mathrm{Tr}(\slsh a\slsh b\slsh c\slsh d)
+    =4[(a\cdot b)(c\cdot d)-(a\cdot c)(b\cdot d)+(a\cdot d)(b\cdot c)].
+  \end{gather*}
+  含 $\gamma^5$ 与奇数个普通 $\gamma$ 的迹也为零。先反对易归约，再用迹循环性。
+  本习题常用结果：
+  \begin{equation*}
+    \mathrm{Tr}[(\slsh p-m)\gamma_\mu(1-\gamma^5)(\slsh q+m)\gamma_\nu]
+    =4[p_\mu q_\nu+p_\nu q_\mu-(p\cdot q+m^2)g_{\mu\nu}
+    -\mathrm{i}\varepsilon_{\mu\nu\alpha\beta}p^\alpha q^\beta].
+  \end{equation*}
+
+  \chapter{Dirac 场的正则量子化}
+  \section{旋量、归一化与完备性}
+  取 $m>0$、$p^0=E>0$；$\chi_r,\eta_r$ 是正交归一的二分量基，$r=1,2$。
+  \begin{gather*}
+    u_r(p)=\sqrt{\frac{E+m}{2m}}\begin{pmatrix}\chi_r\\\dfrac{\bm\sigma\cdot\bm p}{E+m}\chi_r\end{pmatrix},\qquad
+    v_r(p)=\sqrt{\frac{E+m}{2m}}\begin{pmatrix}\dfrac{\bm\sigma\cdot\bm p}{E+m}\eta_r\\\eta_r\end{pmatrix},\\
+    (\slsh p-m)u_r=0,\quad(\slsh p+m)v_r=0,\quad
+    \bar u_ru_s=\delta_{rs},\quad\bar v_rv_s=-\delta_{rs},\quad\bar u_r(p)v_s(p)=0,\\
+    u_r^\dag(p)u_s(p)=v_r^\dag(p)v_s(p)=\frac Em\delta_{rs},\quad
+    u_r^\dag(\bm p)v_s(-\bm p)=0,\\
+    \sum_r u_r(p)\bar u_r(p)=\frac{\slsh p+m}{2m},\quad
+    \sum_r v_r(p)\bar v_r(p)=\frac{\slsh p-m}{2m},\quad
+    \frac mE\sum_r[u_r(\bm p)u_r^\dag(\bm p)+v_r(-\bm p)v_r^\dag(-\bm p)]=I_4.
+  \end{gather*}
+  此归一化不能直接令 $m=0$；先用 $U=\sqrt{2m}\,u$、$V=\sqrt{2m}\,v$ 重标度。
+
+  \section{模展开、反对易与守恒荷}
+  \begin{gather*}
+    \psi(x)=\sum_r\int\frac{\mathrm{d}^3\bm p}{(2\pi)^{3/2}}\sqrt{\frac m{E_{\bm p}}}
+    [u_r(p)c_r(\bm p)\mathrm{e}^{-\mathrm{i}p\cdot x}+v_r(p)d_r^\dag(\bm p)\mathrm{e}^{\mathrm{i}p\cdot x}],\\
+    \{c_r(\bm p),c_s^\dag(\bm q)\}=\{d_r(\bm p),d_s^\dag(\bm q)\}
+    =\delta_{rs}\delta^{(3)}(\bm p-\bm q),\quad
+    \{\psi_\alpha(t,\bm x),\psi_\beta^\dag(t,\bm y)\}=\delta_{\alpha\beta}\delta^{(3)}(\bm x-\bm y),\\
+    H=\sum_r\int\mathrm{d}^3\bm p\,E_{\bm p}(c_r^\dag c_r-d_rd_r^\dag),\quad
+    Q=q\sum_r\int\mathrm{d}^3\bm p\,(c_r^\dag c_r+d_rd_r^\dag),\\
+    :P^\mu:=\sum_r\int\mathrm{d}^3\bm p\,p^\mu(c_r^\dag c_r+d_r^\dag d_r),\quad
+    :Q:=q\sum_r\int\mathrm{d}^3\bm p\,(c_r^\dag c_r-d_r^\dag d_r).
+  \end{gather*}
+  其余基本反对易子为零；$c_r\Ket0=d_r\Ket0=0$。
+  Fermi 正规序 $:dd^\dag:=-d^\dag d$；误用 Bose 代数使反粒子能量为负且无下界。
+  \begin{gather*}
+    [H,c_r^\dag]=E_{\bm p}c_r^\dag,\quad [H,d_r^\dag]=E_{\bm p}d_r^\dag,\quad
+    [Q,c_r^\dag]=qc_r^\dag,\quad[Q,d_r^\dag]=-qd_r^\dag,\quad
+    \mathrm{i}[H,\psi]=\partial_t\psi,\\
+    h=\tfrac12\bm\Sigma\cdot\hat{\bm p},\quad h_r=\pm\tfrac12,\qquad
+    E_{12}=E_{\bm p_1}+E_{\bm p_2},\quad Q_{12}=2q,\quad h_{12}=h_{r_1}+h_{r_2}.
+  \end{gather*}
+  最后一行对应两个粒子的螺旋度本征模 $c_{r_1}^\dag c_{r_2}^\dag\Ket0$；同一离散模 $(c_r^\dag)^2=0$。
+  电子 $q=-e$。螺旋度之和一般不等于 $\bm J\cdot\hat{\bm P}_{\mathrm{tot}}$。
+
+  \input{dirac-quantities}
+  \section{因果性、传播子及 Fermi 收缩}
+  \begin{gather*}
+    \{\psi_\alpha(x),\bar\psi_\beta(y)\}
+    =(\mathrm{i}\slsh\partial_z+m)_{\alpha\beta}C_m(z),\qquad
+    \{\psi_\alpha(x),\psi_\beta(y)\}=0,\\
+    T[\psi_\alpha(x)\bar\psi_\beta(y)]
+    =\theta(z^0)\psi_\alpha(x)\bar\psi_\beta(y)-\theta(-z^0)\bar\psi_\beta(y)\psi_\alpha(x),\\
+    G_{D,F}(z)=\Braket{0|T\psi(x)\bar\psi(y)|0}
+    =(\mathrm{i}\slsh\partial_z+m)G_F(z)
+    =\int\frac{\mathrm{d}^4p}{(2\pi)^4}\frac{\mathrm{i}(\slsh p+m)\mathrm{e}^{-\mathrm{i}p\cdot z}}{p^2-m^2+\mathrm{i}0},\\
+    (\mathrm{i}\slsh\partial-m)(\mathrm{i}\slsh\partial+m)=-(\Box+m^2),\qquad
+    (\mathrm{i}\slsh\partial-m)G_{D,F}=\mathrm{i}\delta^{(4)}I_4,\qquad G_{D,F}=\mathrm{i}S_F.
+  \end{gather*}
+  类空处场反对易子为零；Fermi 偶可观测量的对易子为零。
+  \begin{align*}
+    \Braket{0|\psi_\alpha(x)\bar\psi_\beta(y)|0}
+    &=\int\frac{\mathrm{d}^3\bm p}{(2\pi)^3 2E}(\slsh p+m)_{\alpha\beta}\mathrm{e}^{-\mathrm{i}p\cdot z},\\
+    \Braket{0|\bar\psi_\beta(y)\psi_\alpha(x)|0}
+    &=\int\frac{\mathrm{d}^3\bm p}{(2\pi)^3 2E}(\slsh p-m)_{\alpha\beta}\mathrm{e}^{\mathrm{i}p\cdot z}.
+  \end{align*}
+  记 $\langle X\rangle_0\equiv\Braket{0|X|0}$，对自由场线性 Fermi 算符：
+  \begin{equation*}
+    \langle ABCD\rangle_0=\langle AB\rangle_0\langle CD\rangle_0
+    -\langle AC\rangle_0\langle BD\rangle_0+\langle AD\rangle_0\langle BC\rangle_0.
+  \end{equation*}
+  每跨过一个 Fermi 算符变号；$\langle\psi\psi\rangle_0=\langle\bar\psi\bar\psi\rangle_0=0$。
+  原次序为 $\bar\psi_\alpha\psi_\beta\psi_\gamma\bar\psi_\delta$ 时只剩前两项。
+
+  \chapter{电磁场的正则量子化}
+  \section{场强、约束与 Coulomb 规范}
+  $A^\mu=(A^0,\bm A)$；本章 $A_i,E_i,B_i,k_i$ 均指三维欧氏分量，不能当作四维降指标分量。
+  \begin{gather*}
+    F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu,\quad
+    \bm E=-\dot{\bm A}-\nabla A^0,\quad\bm B=\nabla\times\bm A,\quad
+    F^{0i}=-E_i,\quad F^{ij}=-\epsilon_{ijk}B_k,\\
+    \mathcal L=-\tfrac14F_{\mu\nu}F^{\mu\nu}-j^\mu A_\mu,\quad
+    \partial_\mu F^{\mu\nu}=j^\nu,\quad
+    \partial_\mu F_{\nu\rho}+\partial_\nu F_{\rho\mu}+\partial_\rho F_{\mu\nu}=0,\\
+    \pi^\mu\equiv\frac{\partial\mathcal L}{\partial\dot A_\mu}=-F^{0\mu},\quad\pi^0=0,\quad
+    \nabla\cdot\bm E=j^0,\quad F^2=2(\bm B^2-\bm E^2),\\
+    H=\tfrac12\int\mathrm{d}^3\bm x\,(\bm E^2+\bm B^2),\qquad
+    \bm P=\int\mathrm{d}^3\bm x\,(\bm E\times\bm B)\quad\text{（自由场）}.
+  \end{gather*}
+  规范变换 $A_\mu\to A_\mu+\partial_\mu\Lambda$；外源须满足 $\partial_\mu j^\mu=0$。
+  Coulomb 规范 $\nabla\cdot\bm A=0$；无源且无穷远衰减时 $\nabla^2A^0=0\Rightarrow A^0=0$。
+  有源时 $\nabla^2A^0=-j^0$，不可直接令 $A^0=0$。
+  \begin{gather*}
+    \bm\pi=\dot{\bm A}=-\bm E,\quad
+    [A_i(t,\bm x),\pi_j(t,\bm y)]=\mathrm{i}\delta^\perp_{ij}(\bm x-\bm y),\quad
+    [A_i,E_j]=-\mathrm{i}\delta^\perp_{ij},\\
+    \delta^\perp_{ij}(\bm z)=\int\frac{\mathrm{d}^3\bm k}{(2\pi)^3}
+    \left(\delta_{ij}-\frac{k_i k_j}{\bm k^2}\right)\mathrm{e}^{\mathrm{i}\bm k\cdot\bm z},\qquad
+    \partial_i\delta^\perp_{ij}=0.
+  \end{gather*}
+
+  \section{横向模、守恒量与螺旋度}
+  实极化基 $\lambda=1,2$，$\omega_{\bm k}=|\bm k|$、$k^0=\omega_{\bm k}$：
+  \begin{gather*}
+    \bm k\cdot\bm{\varepsilon}(\bm{k},\lambda)=0,\quad
+    \bm{\varepsilon}(\bm{k},\lambda)\cdot\bm{\varepsilon}(\bm{k},\lambda')=\delta_{\lambda\lambda'},\quad
+    \sum_{\lambda=1}^2\varepsilon_i(\bm{k},\lambda)\varepsilon_j(\bm{k},\lambda)=\delta_{ij}-\frac{k_i k_j}{\bm k^2},\\
+    \bm A(x)=\sum_{\lambda=1}^2\int\frac{\mathrm{d}^3\bm k}{(2\pi)^{3/2}\sqrt{2\omega_{\bm k}}}
+    \bm{\varepsilon}(\bm{k},\lambda)[a_\lambda(\bm k)\mathrm{e}^{-\mathrm{i}k\cdot x}+a_\lambda^\dag(\bm k)\mathrm{e}^{\mathrm{i}k\cdot x}],\\
+    [a_\lambda(\bm k),a_{\lambda'}^\dag(\bm q)]=\delta_{\lambda\lambda'}\delta^{(3)}(\bm k-\bm q),\quad
+    :P^\mu:=\sum_{\lambda=1}^2\int\mathrm{d}^3\bm k\,k^\mu a_\lambda^\dag a_\lambda,\quad
+    E_0=\tfrac12\sum_{\bm k,\lambda}\omega_{\bm k}.
+  \end{gather*}
+  取 $\bm k=k\bm e_z$（$k>0$）、$\bm{\varepsilon}(\bm{k},1)=\bm e_x$、$\bm{\varepsilon}(\bm{k},2)=\bm e_y$，主动旋转：
+  \begin{gather*}
+    (S_z)_{ij}=-\mathrm{i}\epsilon_{3ij},\quad
+    S_z\frac{\bm e_x\pm\mathrm{i}\bm e_y}{\sqrt2}=\pm\frac{\bm e_x\pm\mathrm{i}\bm e_y}{\sqrt2},\quad
+    a_\pm^\dag=\frac{a_1^\dag\pm\mathrm{i}a_2^\dag}{\sqrt2},\\
+    U(R_z(\theta))=\mathrm{e}^{-\mathrm{i}\theta J_z},\qquad
+    U a_\pm^\dag\Ket0=\mathrm{e}^{\mp\mathrm{i}\theta}a_\pm^\dag\Ket0,\qquad h_\pm=\pm1.
+  \end{gather*}
+
+  \section{协变量子化与物理态}
+  极化矢量记为 $\varepsilon^\mu(\bm{k},\lambda)$；$\lambda$ 是极化标签，$\mu$ 是时空指标，区别于四指标 Levi--Civita 张量。
+  \textbf{四极化基（实线偏振）}：固定 $\bm k\ne0$，取
+  $\bm{\varepsilon}(\bm{k},1),\bm{\varepsilon}(\bm{k},2),\hat{\bm k}$ 为三维正交归一基；$\lambda=0,1,2,3$ 依次表示类时、两个横向、纵向极化。
+  \begin{gather*}
+    \varepsilon^\mu(\bm{k},0)=(1,\bm0),\quad
+    \varepsilon^\mu(\bm{k},1)=(0,\bm{\varepsilon}(\bm{k},1)),\\
+    \varepsilon^\mu(\bm{k},2)=(0,\bm{\varepsilon}(\bm{k},2)),\quad
+    \varepsilon^\mu(\bm{k},3)=(0,\hat{\bm k}),\qquad
+    g_{\lambda\lambda'}=\operatorname{diag}(1,-1,-1,-1).
+  \end{gather*}
+  \textbf{正交归一}（Minkowski 内积；所有极化矢量取同一动量）：
+  \begin{gather*}
+    g_{\mu\nu}\varepsilon^\mu(\bm{k},\lambda)\varepsilon^\nu(\bm{k},\lambda')
+    =g_{\lambda\lambda'},\qquad \lambda,\lambda'=0,1,2,3,\\
+    \varepsilon(\bm{k},0)\cdot\varepsilon(\bm{k},0)=1,\quad
+    \varepsilon(\bm{k},r)\cdot\varepsilon(\bm{k},s)=-\delta_{rs}\ (r,s=1,2,3),\quad
+    \varepsilon(\bm{k},0)\cdot\varepsilon(\bm{k},r)=0.
+  \end{gather*}
+  \textbf{完备性}（极化指标求和，$\mu,\nu$ 为自由时空指标）：
+  \begin{gather*}
+    \sum_{\lambda=0}^3g_{\lambda\lambda}
+    \varepsilon^\mu(\bm{k},\lambda)\varepsilon^\nu(\bm{k},\lambda)
+    =\varepsilon^\mu(\bm{k},0)\varepsilon^\nu(\bm{k},0)-\sum_{r=1}^3\varepsilon^\mu(\bm{k},r)\varepsilon^\nu(\bm{k},r)
+    =g^{\mu\nu},\\
+    \sum_{\lambda=0}^3g_{\lambda\lambda}
+    \varepsilon^\mu(\bm{k},\lambda)\varepsilon_\nu(\bm{k},\lambda)=\delta^\mu{}_\nu,
+    \qquad \varepsilon_\nu(\bm{k},\lambda)=g_{\nu\rho}\varepsilon^\rho(\bm{k},\lambda),\\
+    \sum_{\lambda,\lambda'=0}^3g_{\lambda\lambda'}
+    \varepsilon^\mu(\bm{k},\lambda)\varepsilon^\nu(\bm{k},\lambda')
+    =\sum_{\lambda=0}^3g_{\lambda\lambda}\varepsilon^\mu(\bm{k},\lambda)\varepsilon^\nu(\bm{k},\lambda)
+    =g^{\mu\nu}.
+  \end{gather*}
+  最后一式先用 $g_{\lambda\lambda'}$ 的对角性消去 $\lambda'$ 求和，再用完备性；四极化正交式不能统一写成 $-\delta_{\lambda\lambda'}$。
+  \textbf{Feynman 规范与模代数}：
+  \begin{gather*}
+    \mathcal L_{\mathrm{gf}}=-\tfrac14F^2-\frac1{2\xi}(\partial\cdot A)^2,\qquad
+    \xi=1:\quad\mathcal L_{\mathrm{gf}}\simeq-\tfrac12(\partial_\mu A_\nu)(\partial^\mu A^\nu),\\
+    [A^\mu(t,\bm x),\dot A^\nu(t,\bm y)]=-\mathrm{i}g^{\mu\nu}\delta^{(3)}(\bm x-\bm y),\\
+    [a_\lambda(\bm k),a_{\lambda'}^\dag(\bm q)]=-g_{\lambda\lambda'}\delta^{(3)}(\bm k-\bm q).
+  \end{gather*}
+  $\simeq$ 表示相差全散度。四分量及时间分量显式展开为（实极化基）：
+  \begin{gather*}
+    A^\mu(x)=\sum_{\lambda=0}^3\int\frac{\mathrm{d}^3\bm k}{(2\pi)^{3/2}\sqrt{2\omega_{\bm k}}}
+    \varepsilon^\mu(\bm k,\lambda)
+    [a_\lambda(\bm k)\mathrm{e}^{-\mathrm{i}k\cdot x}+a_\lambda^\dag(\bm k)\mathrm{e}^{\mathrm{i}k\cdot x}],\\
+    A^0(x)=\int\frac{\mathrm{d}^3\bm k}{(2\pi)^{3/2}\sqrt{2\omega_{\bm k}}}
+    [a_0(\bm k)\mathrm{e}^{-\mathrm{i}k\cdot x}+a_0^\dag(\bm k)\mathrm{e}^{\mathrm{i}k\cdot x}],\quad
+    \mathrm{e}^{-\mathrm{i}k\cdot x}=\mathrm{e}^{-\mathrm{i}\omega t}\mathrm{e}^{\mathrm{i}\bm k\cdot\bm x}.
+  \end{gather*}
+  等时对易子中 $\delta^{(3)}(\bm k-\bm q)$ 令 $\omega_{\bm k}=\omega_{\bm q}$，时间相位抵消，只剩三维内积。
+  用圆偏振等复极化基时，产生项乘 $\varepsilon^{\mu *}$，正交与完备关系中的第二个极化矢量也须复共轭。
+  \begin{gather*}
+    (\partial\cdot A)^{(+)}\Ket{\mathrm{phys}}=0,\qquad
+    \varepsilon^\mu(\bm{k},0)=(1,\bm0),\quad\varepsilon^\mu(\bm{k},3)=(0,\hat{\bm k})
+    \ \Longrightarrow\ (a_0-a_3)\Ket{\mathrm{phys}}=0,\\
+    \Ket\chi=\int\mathrm{d}^3\bm k\,f(\bm k)(a_0^\dag-a_3^\dag)\Ket0,\quad
+    \int\mathrm{d}^3\bm k\,|f|^2=1:\quad
+    \Braket{\chi|\chi}=0,\quad (a_0-a_3)\Ket\chi=0.
+  \end{gather*}
+  $(+)$ 为湮灭部分；单独时间样波包范数 $-1$，不满足物理态条件。
+  物理子空间对零范数规范态取商，留下两个横向自由度。
+
+  \input{em-quantities}
+  \section{场强对易子}
+  Feynman 规范 $[A^\mu(x),A^\nu(y)]=-g^{\mu\nu}C_0(z)$。
+  以下 $z=x-y$，所有导数作用于 $z$；$C_0$ 是前述 $C_m$ 的 $m=0$ 情形。
+  \begin{align*}
+    [E_i(x),E_j(y)]&=(-\delta_{ij}\partial_0^2+\partial_i\partial_j)C_0(z),\\
+    [B_i(x),B_j(y)]&=(-\delta_{ij}\nabla^2+\partial_i\partial_j)C_0(z),\\
+    [E_i(x),B_j(y)]&=\epsilon_{j\ell i}\partial_0\partial_\ell C_0(z).
+  \end{align*}
+  因 $\Box C_0=0$，前两式相等；由 $C_0(0,\bm z)=0$、$\partial_0C_0(0,\bm z)=-\mathrm{i}\delta^{(3)}(\bm z)$：
+  \begin{gather*}
+    [E_i(t,\bm x),E_j(t,\bm y)]=[B_i(t,\bm x),B_j(t,\bm y)]=0,\\
+    [E_i(t,\bm x),B_j(t,\bm y)]=-\mathrm{i}\epsilon_{ij\ell}\partial_{x^\ell}\delta^{(3)}(\bm x-\bm y).
+  \end{gather*}
+  势二点函数的纯梯度项被反对称场强导数消去；场强结果规范无关。
+
+  \section{二次型求逆与光子传播子}
+  $S=\frac12\int\mathrm{d}^4x\,A_\mu K^{\mu\nu}A_\nu$。对 $k^2\ne0$、$\xi\ne0$：
+  \begin{gather*}
+    K^{\mu\nu}=g^{\mu\nu}\Box-(1-\xi^{-1})\partial^\mu\partial^\nu,\quad
+    K^{\mu\nu}(k)=-k^2g^{\mu\nu}+(1-\xi^{-1})k^\mu k^\nu,\\
+    P_L^{\mu\nu}=\frac{k^\mu k^\nu}{k^2},\quad P_T^{\mu\nu}=g^{\mu\nu}-P_L^{\mu\nu},\quad
+    P_L^2=P_L,\quad P_T^2=P_T,\quad P_LP_T=0,\\
+    K=-k^2(P_T+\xi^{-1}P_L),\qquad K^{-1}=-\frac1{k^2}(P_T+\xi P_L),\\
+    G_{A,F}^{\mu\nu}(k)=\mathrm{i}(K_F^{-1})^{\mu\nu}
+    =-\frac{\mathrm{i}g^{\mu\nu}}{k^2+\mathrm{i}0}
+    +\frac{\mathrm{i}(1-\xi)k^\mu k^\nu}{(k^2+\mathrm{i}0)^2},\\
+    \xi=1:\quad G_{A,F}^{\mu\nu}(x-y)=\Braket{0|TA^\mu(x)A^\nu(y)|0}
+    =\int\frac{\mathrm{d}^4k}{(2\pi)^4}\frac{-\mathrm{i}g^{\mu\nu}\mathrm{e}^{-\mathrm{i}k\cdot(x-y)}}{k^2+\mathrm{i}0}.
+  \end{gather*}
+  投影乘法用一个指标降下后的矩阵；$KK_F^{-1}=I$，$KG_{A,F}=\mathrm{i}I$。
+  双极点按同一 Feynman 边界值理解；Landau 规范取 $\xi\to0$ 极限。
+  \input{cpt}
+  \input{exam-identities}
+\end{document}

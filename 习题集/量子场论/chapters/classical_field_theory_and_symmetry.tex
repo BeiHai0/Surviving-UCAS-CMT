@@ -1,0 +1,339 @@
+\chapter{经典场论与对称性}
+\section{知识点}
+\subsection{作用量、变分与正则形式}
+设作用量只依赖场及其一阶导数：
+\begin{equation}
+  S[\phi]=\int_\Omega\mathrm{d}^4x\,\mathcal L(\phi_a,\partial_\mu\phi_a),\qquad
+  \Pi_a^\mu=\frac{\partial\mathcal L}{\partial(\partial_\mu\phi_a)}.
+\end{equation}
+复场 $\phi,\phi^*$ 在变分时作为独立变量。固定坐标的变分经分部积分得到
+\begin{equation}
+  \delta S=\int_\Omega\mathrm{d}^4x\left(\frac{\partial\mathcal L}{\partial\phi_a}-\partial_\mu\Pi_a^\mu\right)\delta\phi_a
+  +\int_{\partial\Omega}\mathrm{d}\Sigma_\mu\,\Pi_a^\mu\delta\phi_a.
+\end{equation}
+边界上固定场，即 $\delta\phi_a|_{\partial\Omega}=0$，且内部变分任意，才可推出Euler--Lagrange方程
+\begin{equation}
+  \frac{\partial\mathcal L}{\partial\phi_a} - \partial_\mu\frac{\partial\mathcal{L} }{\partial(\partial_\mu\phi_a) } 
+  =0.
+\end{equation}
+
+共轭动量、Hamilton密度和Hamiltonian分别为
+\begin{equation}
+  \pi_a=\frac{\partial\mathcal{L} }{\dot{\phi}_a } \qquad \mathcal H=\pi_a\dot\phi_a-\mathcal L,\qquad H=\int\mathrm{d}^3x\,\mathcal H.
+\end{equation}
+
+\subsection{Noether定理：定义、推导与守恒荷}
+考虑连续无穷小坐标变换 $x'^\mu=x^\mu+\delta x^\mu$，$\delta\phi_a=\phi'_a(x')-\phi_a(x)$，若作用量在此变换下不变，则守恒流
+\begin{equation}
+  j^\mu 
+  =\frac{\partial\mathcal{L} }{\partial(\partial_\mu\phi_a) }\delta\phi_a - T^{\mu\nu}\delta x_\nu 
+\end{equation}
+的散度为零，即
+\begin{equation}
+  \partial_\mu j^\mu = 0,
+\end{equation}
+其中能动张量为
+\begin{equation}
+  T^{\mu\nu}
+  =\frac{\partial\mathcal{L} }{\partial(\partial_\mu\phi_a) } \partial_\nu\phi_a - \mathcal{L}g^{\mu\nu}. 
+\end{equation}
+
+定义相应的荷：
+\begin{equation}
+  Q=\int\mathrm{d}^3x\,j^0,
+\end{equation}
+连续性方程给出
+\begin{equation}
+  \frac{\mathrm{d}Q}{\mathrm{d}t}=-\oint\bm j\cdot\mathrm{d}\bm S
+  =0.
+\end{equation}
+
+\subsection{常用对称性与结果}
+无显式坐标依赖的理论具有平移对称性，$\partial_\mu T^{\mu\nu}=0$，$P^\nu=\int\mathrm{d}^3x\,T^{0\nu}$。Lorentz对称性对应
+\begin{equation}
+  M^{\lambda\mu\nu}=x^\mu T^{\lambda\nu}-x^\nu T^{\lambda\mu}+S^{\lambda\mu\nu},\qquad
+  J^{\mu\nu}=\int\mathrm{d}^3x\,M^{0\mu\nu}.
+\end{equation}
+$S^{\lambda\mu\nu}$ 是由场的内禀Lorentz变换产生的自旋流；标量场此项为零。正则能动张量未必对称。改进 $T^{\mu\nu}\mapsto T^{\mu\nu}+\partial_\rho B^{\rho\mu\nu}$，其中 $B^{\rho\mu\nu}=-B^{\mu\rho\nu}$，不改变局域守恒；在边界项消失时也不改变总四动量。
+
+对 $\mathcal L=\partial_\mu\phi^*\partial^\mu\phi-m^2\phi^*\phi$，取 $\delta\phi=-\mathrm{i}q\alpha\phi$，所得流为
+\begin{equation}
+  j^\mu=\mathrm{i}q\bigl(\phi^*\partial^\mu\phi-(\partial^\mu\phi^*)\phi\bigr).
+\end{equation}
+对 $\mathcal L=\bar\psi(\mathrm{i}\gamma^\mu\partial_\mu-m)\psi$，同样的相位约定给出 $j^\mu=q\bar\psi\gamma^\mu\psi$。全局相位参数为常数；局域规范对称性还需变换规范场，不能混同。
+
+对无外源电磁场，规范不变且对称的能动张量可取
+\begin{equation}
+  \Theta^{\mu\nu}=-F^{\mu\rho}F^\nu{}_{\rho}+\frac14g^{\mu\nu}F_{\rho\sigma}F^{\rho\sigma},\qquad
+  \Theta^{00}=\frac12(\bm E^2+\bm B^2).
+\end{equation}
+\section{习题}
+\paragraph{场算符约定}
+以下变分题先在经典Bose场与Grassmann Fermi场的作用量上求Euler--Lagrange方程和Noether流，再将动力学场提升为Heisenberg算符；不把算符当作可交换变量求偏导。解答中用于变分的 $\phi^*$ 在算符结果中表示 $\phi^\dag$，实场满足 $\phi^\dag=\phi$。数值外源、坐标、变换参数及 $\gamma$ 矩阵不因场的量子化而变成Fock空间场算符。
+自由场的守恒荷按正规序理解，复场流采用 $\mathrm{i}q:[\phi^\dag\partial^\mu\phi-(\partial^\mu\phi^\dag)\phi]:$，Dirac流采用 $q:\bar\psi\gamma^\mu\psi:$。相互作用方程中的同点乘积按一致的正则化处方定义；下列由变分得到的是其形式算符方程，不宣称裸乘积已定义或忽略可能的重整化及反常。边界条件与Noether推导的适用条件仍须满足。
+
+
+\begin{problem}[原书5.2；Euler--Lagrange方程]
+  求下列Lagrange密度对应的全部Euler--Lagrange方程：
+  \begin{align}
+    \text{(a)}\quad\mathcal L&=-(\partial_\mu A^\nu)(\partial_\nu A^\mu)
+    +\frac12m^2A_\mu A^\mu+\frac\lambda2(\partial_\mu A^\mu)^2,\\
+    \text{(b)}\quad\mathcal L&=-\frac14F_{\mu\nu}F^{\mu\nu}+\frac12m^2A_\mu A^\mu,\\
+    \text{(c)}\quad\mathcal L&=\frac12(\partial_\mu\phi)(\partial^\mu\phi)-\frac12m^2\phi^2-\frac\lambda4\phi^4,\\
+    \text{(d)}\quad\mathcal L&=(\partial_\mu\phi-\mathrm{i}eA_\mu\phi)
+    (\partial^\mu\phi^*+\mathrm{i}eA^\mu\phi^*)-m^2\phi^*\phi-\frac14F_{\mu\nu}F^{\mu\nu},\\
+    \text{(e)}\quad\mathcal L&=\bar\psi(\mathrm{i}\gamma_\mu\partial^\mu-m)\psi
+    +\frac12(\partial_\mu\phi)(\partial^\mu\phi)-\frac12m^2\phi^2
+    +\frac\lambda4\phi^4-\mathrm{i}g\bar\psi\gamma^5\psi\phi.
+  \end{align}
+  其中 $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$；(c)、(e)中的 $\phi$ 为实场，(d)中的 $\phi$ 为复场。耦合常数均为实数，$e$ 表示电荷耦合常数。
+\end{problem}
+
+\begin{solution}
+  采用 $g_{\mu\nu}=\operatorname{diag}(1,-1,-1,-1)$，取紧支撑变分或使边界项消失的边界条件。对每个独立Bose场分量 $\Phi$ 使用
+  \begin{equation}
+    \partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu\Phi)}
+    -\frac{\partial\mathcal L}{\partial\Phi}=0.
+  \end{equation}
+  复场 $\phi,\phi^*$ 独立变分；Dirac场 $\psi,\bar\psi$ 独立变分，保持Grassmann因子的顺序。
+
+  \textbf{(a)} 以 $A^\rho$ 为变量，记 $\Theta=\partial_\mu A^\mu$。第一项含两个导数因子，两者都贡献：
+  \begin{equation}
+    \frac{\partial\mathcal L}{\partial(\partial_\kappa A^\rho)}
+    =-2\partial_\rho A^\kappa+\lambda\Theta\delta^\kappa{}_{\rho},
+    \qquad\frac{\partial\mathcal L}{\partial A^\rho}=m^2A_\rho.
+  \end{equation}
+  交换平直时空中的偏导次序，得到
+  \begin{equation}
+    \boxed{(\lambda-2)\partial_\rho\Theta-m^2A_\rho=0}.
+  \end{equation}
+  注意题中的动能项是交叉缩并 $(\partial_\mu A^\nu)(\partial_\nu A^\mu)$，不是 $(\partial_\mu A_\nu)(\partial^\mu A^\nu)$，因此不能凭经验补上 $\Box A_\rho$。事实上
+  \begin{equation}
+    (\partial_\mu A^\nu)(\partial_\nu A^\mu)-\Theta^2
+    =\partial_\mu\left(A^\nu\partial_\nu A^\mu-A^\mu\Theta\right),
+  \end{equation}
+  也说明其体内方程只含 $\partial_\rho\Theta$。
+
+  \textbf{(b)} 以 $A_\nu$ 为变量，利用 $F^{\mu\nu}=-F^{\nu\mu}$，
+  \begin{equation}
+    \delta\mathcal L=-F^{\mu\nu}\partial_\mu\delta A_\nu+m^2A^\nu\delta A_\nu.
+  \end{equation}
+  分部积分后得到
+  \begin{equation}
+    \boxed{\partial_\mu F^{\mu\nu}+m^2A^\nu=0},\qquad
+    (\Box+m^2)A^\nu-\partial^\nu(\partial_\mu A^\mu)=0.
+  \end{equation}
+  再求散度，由反对称性得 $m^2\partial_\nu A^\nu=0$；只有 $m\ne0$ 时才能由此推出Lorenz条件。
+
+  \textbf{(c)} 有 $\partial\mathcal L/\partial(\partial_\mu\phi)=\partial^\mu\phi$、
+  $\partial\mathcal L/\partial\phi=-m^2\phi-\lambda\phi^3$，所以
+  \begin{equation}
+    \boxed{(\Box+m^2)\phi+\lambda\phi^3=0}.
+  \end{equation}
+
+  \textbf{(d)} 定义 $D_\mu=\partial_\mu-\mathrm{i}eA_\mu$、$\overline D_\mu=\partial_\mu+\mathrm{i}eA_\mu$，则 $(D_\mu\phi)^*=\overline D_\mu\phi^*$。对 $\phi^*$ 变分，
+  \begin{equation}
+    \delta_{\phi^*}S=\int\mathrm{d}^4x\,
+    \left[(D_\mu\phi)(\partial^\mu+\mathrm{i}eA^\mu)\delta\phi^*-m^2\phi\delta\phi^*\right]
+    =-\int\mathrm{d}^4x\,[(D_\mu D^\mu+m^2)\phi]\delta\phi^*.
+  \end{equation}
+  与对 $\phi$ 的变分合并，得到两条互为复共轭的方程
+  \begin{equation}
+    \boxed{(D_\mu D^\mu+m^2)\phi=0},\qquad
+    \boxed{(\overline D_\mu\overline D^\mu+m^2)\phi^*=0}.
+  \end{equation}
+  例如第一式展开为
+  \begin{equation}
+    [\Box-2\mathrm{i}eA^\mu\partial_\mu-\mathrm{i}e(\partial_\mu A^\mu)-e^2A_\mu A^\mu+m^2]\phi=0.
+  \end{equation}
+  $A_\nu$ 也是动力学场，不能漏掉其方程。物质部分的变分为
+  \begin{equation}
+    \delta_A\mathcal L_{\mathrm{matter}}
+    =\mathrm{i}e[\phi^*D^\nu\phi-\phi(D^\nu\phi)^*]\delta A_\nu.
+  \end{equation}
+  与Maxwell项合并，得
+  \begin{align}
+    \boxed{\partial_\mu F^{\mu\nu}=j^\nu},\qquad
+    j^\nu&=\mathrm{i}e[\phi(D^\nu\phi)^*-\phi^*D^\nu\phi]\\
+    &=\mathrm{i}e(\phi\partial^\nu\phi^*-\phi^*\partial^\nu\phi)
+    -2e^2A^\nu\phi^*\phi.
+  \end{align}
+  此电流的符号由本题 $D_\mu=\partial_\mu-\mathrm{i}eA_\mu$ 固定。其散度在标量场运动方程成立时为零，与 $\partial_\nu\partial_\mu F^{\mu\nu}=0$ 相容。
+
+  \textbf{(e)} 对 $\bar\psi$ 变分无需分部积分，得到
+  \begin{equation}
+    \boxed{(\mathrm{i}\gamma^\mu\partial_\mu-m-\mathrm{i}g\gamma^5\phi)\psi=0}.
+  \end{equation}
+  对 $\psi$ 变分时，将 $\mathrm{i}\bar\psi\gamma^\mu\partial_\mu\delta\psi$ 分部积分；保持 $\delta\psi$ 在右侧，得到
+  \begin{equation}
+    \boxed{\mathrm{i}(\partial_\mu\bar\psi)\gamma^\mu+m\bar\psi
+    +\mathrm{i}g\phi\bar\psi\gamma^5=0}.
+  \end{equation}
+  实标量场的无导数偏导为
+  \begin{equation}
+    \frac{\partial\mathcal L}{\partial\phi}
+    =-m^2\phi+\lambda\phi^3-\mathrm{i}g\bar\psi\gamma^5\psi,
+  \end{equation}
+  因而
+  \begin{equation}
+    \boxed{(\Box+m^2)\phi-\lambda\phi^3+\mathrm{i}g\bar\psi\gamma^5\psi=0}.
+  \end{equation}
+  这三条方程构成耦合系统。(e)的四次项在Lagrange密度中为正号，与(c)不同，故两者场方程中的 $\lambda\phi^3$ 项符号相反。
+\end{solution}
+
+\begin{problem}[A；原书5.2(c)、5.3]
+  对实标量场 $\mathcal L=\frac12\partial_\mu\phi\partial^\mu\phi-\frac12m^2\phi^2-\frac\lambda4\phi^4$ 推导运动方程。再对一维有限区间 $0<x<L$ 内的自由场直接变分作用量，列出边界项，并讨论使变分原理成立的边界条件。
+\end{problem}
+
+\begin{solution}
+  有 $\partial\mathcal L/\partial\phi=-m^2\phi-\lambda\phi^3$、$\partial\mathcal L/\partial(\partial_\mu\phi)=\partial^\mu\phi$，故
+  \begin{equation}
+    (\Box+m^2)\phi+\lambda\phi^3=0.
+  \end{equation}
+  对有限时段 $[t_1,t_2]$ 及 $[0,L]$ 的自由场，直接分部积分给出
+  \begin{align}
+    \delta S={}&-\int_{t_1}^{t_2}\mathrm{d}t\int_0^L\mathrm{d}x\,
+    (\ddot\phi-\partial_x^2\phi+m^2\phi)\delta\phi\\
+    &+\left[\int_0^L\mathrm{d}x\,\dot\phi\delta\phi\right]_{t_1}^{t_2}
+    -\int_{t_1}^{t_2}\mathrm{d}t\,[\partial_x\phi\,\delta\phi]_0^L.
+  \end{align}
+  时间端点固定场。空间端点可取Dirichlet条件 $\delta\phi=0$，或自由端点的自然Neumann条件 $\partial_x\phi=0$；也可用周期条件使两端边界项相消。一般非齐次Neumann或Robin条件需配合适当边界作用量，不能直接丢弃边界项。
+\end{solution}
+
+\begin{problem}[A；原书5.4--5.6]
+  证明Lagrange密度增加全散度不改变体内运动方程。分别将实标量场和Dirac场的Lagrange密度改写为 $-\frac12\phi(\Box+m^2)\phi$ 和 $\frac{\mathrm{i}}2[\bar\psi\gamma^\mu\partial_\mu\psi-(\partial_\mu\bar\psi)\gamma^\mu\psi]-m\bar\psi\psi$，明确所差的全散度。
+\end{problem}
+
+\begin{solution}
+  若 $\mathcal L' =\mathcal L+\partial_\mu K^\mu$，则 $S'-S=\int_{\partial\Omega}\mathrm{d}\Sigma_\mu K^\mu$。对内部紧支撑变分，该项变分为零，因此内部Euler--Lagrange方程相同；完整边界值问题仍可能改变。
+  利用乘积法则，
+  \begin{align}
+    \tfrac12(\partial\phi)^2-\tfrac12m^2\phi^2
+    &=-\tfrac12\phi(\Box+m^2)\phi+\tfrac12\partial_\mu(\phi\partial^\mu\phi),\\
+    \bar\psi(\mathrm{i}\gamma^\mu\partial_\mu-m)\psi
+    &=\tfrac{\mathrm{i}}2[\bar\psi\gamma^\mu\partial_\mu\psi-(\partial_\mu\bar\psi)\gamma^\mu\psi]-m\bar\psi\psi
+    +\tfrac{\mathrm{i}}2\partial_\mu(\bar\psi\gamma^\mu\psi).
+  \end{align}
+  所以所差的全散度分别为最后一项；两式均未使用运动方程。
+\end{solution}
+
+\begin{problem}[A；原书5.10]
+  求实标量场、复标量场和自由Dirac场的共轭动量及正则Hamiltonian。说明复场为何需要两组正则变量，Dirac场的动量关系有何特殊之处。
+\end{problem}
+
+\begin{solution}
+  从速度项逐项求导，再作Legendre变换。实场有
+  \begin{equation}
+    \pi=\dot\phi,\qquad \mathcal H=\tfrac12\pi^2+\tfrac12(\nabla\phi)^2+\tfrac12m^2\phi^2.
+  \end{equation}
+  复场把 $\phi,\phi^*$ 独立变分，等价于两个实场，得到
+  \begin{equation}
+    \pi=\dot\phi^*,\quad\pi^*=\dot\phi,\qquad
+    \mathcal H=\pi\pi^*+\nabla\phi^*\cdot\nabla\phi+m^2\phi^*\phi.
+  \end{equation}
+  对题给非对称形式的Dirac密度，$\mathcal L=\mathrm{i}\psi^\dag\dot\psi+\mathrm{i}\bar\psi\gamma^i\partial_i\psi-m\bar\psi\psi$，故
+  \begin{equation}
+    \pi_\psi=\mathrm{i}\psi^\dag,\quad \pi_{\bar\psi}=0,\qquad
+    \mathcal H=\psi^\dag(-\mathrm{i}\bm\alpha\cdot\nabla+\beta m)\psi.
+  \end{equation}
+  均有 $H=\int\mathrm{d}^3\bm{x}\,\mathcal H$。Dirac动量不含速度，是约束关系，不能反解速度；经典Fermi场应使用Grassmann变量与一致的左右导数约定，量子化采用约束处理后的反对易关系。
+\end{solution}
+
+\begin{problem}[A；原书5.14]
+  验证复标量场与Dirac场的全局 $\mathrm{U}(1)$ 对称性，用Noether定理求守恒流和总荷，并利用运动方程独立检查连续性方程。
+\end{problem}
+
+\begin{solution}
+  取 $\delta\phi=-\mathrm{i}q\alpha\phi$、$\delta\phi^*=\mathrm{i}q\alpha\phi^*$，其中 $\alpha$ 为常数，各双线性项的相位相消，故作用量不变。代入 $j^\mu=\sum_a\Pi_a^\mu\delta\phi_a/\alpha$ 得
+  \begin{equation}
+    j_s^\mu=\mathrm{i}q(\phi^*\partial^\mu\phi-\phi\partial^\mu\phi^*),\qquad Q_s=\int\mathrm{d}^3\bm{x}\,j_s^0.
+  \end{equation}
+  直接求导得 $\partial_\mu j_s^\mu=\mathrm{i}q(\phi^*\Box\phi-\phi\Box\phi^*)=0$，其中质量项由两条场方程抵消。
+  Dirac场取 $\delta\psi=-\mathrm{i}q\alpha\psi$、$\delta\bar\psi=\mathrm{i}q\alpha\bar\psi$，得到
+  \begin{equation}
+    j_D^\mu=q\bar\psi\gamma^\mu\psi,\quad Q_D=q\int\mathrm{d}^3\bm{x}\,\psi^\dag\psi.
+  \end{equation}
+  用 $(\partial_\mu\bar\psi)\gamma^\mu=\mathrm{i}m\bar\psi$、$\gamma^\mu\partial_\mu\psi=-\mathrm{i}m\psi$，散度两项抵消。总荷守恒还要求边界无净通量；量子场的荷采用正规序。
+\end{solution}
+
+\begin{problem}[A；原书5.18(a)，节选]
+  对实标量场、Dirac场与自由电磁场，由平移和Lorentz对称性求正则能动张量及角动量流。分清轨道项和自旋项，并写出相应守恒荷。
+\end{problem}
+
+\begin{solution}
+  平移的固定坐标变分为 $\delta_0\Phi=-a^\nu\partial_\nu\Phi$，代入Noether流提取 $-a_\nu$ 的系数，得 $T^{\lambda\nu}=\sum_a\Pi_a^\lambda\partial^\nu\Phi_a-g^{\lambda\nu}\mathcal L$。三种场分别为
+  \begin{align}
+    T_s^{\lambda\nu}&=\partial^\lambda\phi\partial^\nu\phi-g^{\lambda\nu}\mathcal L_s,\\
+    T_D^{\lambda\nu}&=\mathrm{i}\bar\psi\gamma^\lambda\partial^\nu\psi-g^{\lambda\nu}\mathcal L_D,\\
+    T_A^{\lambda\nu}&=-F^{\lambda\rho}\partial^\nu A_\rho-g^{\lambda\nu}\mathcal L_A.
+  \end{align}
+  Lorentz变换除坐标变化外还有分量变化：标量为零，旋量为 $\delta\psi=-\mathrm{i}\omega_{\mu\nu}\sigma^{\mu\nu}\psi/4$，矢量为 $\delta A^\mu=\omega^\mu{}_\nu A^\nu$。将它们代入Noether式，提取参数后得到
+  \begin{equation}
+    M^{\lambda\mu\nu}=x^\mu T^{\lambda\nu}-x^\nu T^{\lambda\mu}+S^{\lambda\mu\nu},
+  \end{equation}
+  其中对非对称Dirac密度及坐标 $A_\rho$，
+  \begin{equation}
+    S_s^{\lambda\mu\nu}=0,\quad
+    S_D^{\lambda\mu\nu}=\tfrac12\bar\psi\gamma^\lambda\sigma^{\mu\nu}\psi,\quad
+    S_A^{\lambda\mu\nu}=F^{\lambda\nu}A^\mu-F^{\lambda\mu}A^\nu.
+  \end{equation}
+  例如电磁场的 $\Pi^{\lambda\rho}=-F^{\lambda\rho}$ 与矢量生成元相乘即给出最后一式。守恒荷为
+  \begin{equation}
+    P^\nu=\int\mathrm{d}^3\bm{x}\,T^{0\nu},\qquad
+    J^{\mu\nu}=\int\mathrm{d}^3\bm{x}\,[x^\mu T^{0\nu}-x^\nu T^{0\mu}+S^{0\mu\nu}].
+  \end{equation}
+  运动方程给出 $\partial_\lambda T^{\lambda\nu}=0$ 及 $\partial_\lambda S^{\lambda\mu\nu}=T^{\nu\mu}-T^{\mu\nu}$，后者恰好抵消轨道流的散度。边界项消失时总荷守恒。改变Lagrange密度的全散度会改变这些局域正则流，但不改变相容边界条件下的总荷。
+\end{solution}
+
+\begin{problem}[A；原书5.7、5.8]
+  从 $\mathcal L=-\frac14F_{\mu\nu}F^{\mu\nu}+\frac12m^2A_\mu A^\mu$ 推导运动方程。分别讨论 $m\ne0$ 和 $m=0$ 时，$\partial_\mu A^\mu=0$ 是否由运动方程推出，以及 $A_\mu\mapsto A_\mu+\partial_\mu\Lambda$ 是否为对称性。
+\end{problem}
+
+\begin{solution}
+  变分场强项用 $\delta F_{\mu\nu}=\partial_\mu\delta A_\nu-\partial_\nu\delta A_\mu$，分部积分后
+  \begin{equation}
+    \delta S=\int\mathrm{d}^4x\,(\partial_\mu F^{\mu\nu}+m^2A^\nu)\delta A_\nu+\text{边界项}.
+  \end{equation}
+  故 $\partial_\mu F^{\mu\nu}+m^2A^\nu=0$。再作用 $\partial_\nu$，对称的双导数与反对称的 $F$ 缩并为零，所以 $m^2\partial_\nu A^\nu=0$。$m\ne0$ 时Lorenz条件是方程的推论，且场满足 $(\Box+m^2)A^\nu=0$；质量项破坏任意局域规范变换。$m=0$ 时仅得恒等式 $0=0$，Lorenz条件需选取规范。此时 $F$ 在 $A_\mu\mapsto A_\mu+\partial_\mu\Lambda$ 下不变，作用量规范不变。
+\end{solution}
+
+\begin{problem}[B；原书5.11]
+  对 $\mathcal L=\frac12\sum_{a=1}^2(\partial\phi_a)^2-\frac12m^2(\phi_1^2+\phi_2^2)-\lambda(\phi_1^2+\phi_2^2)^2$，验证二维内部旋转对称性，求流与荷，并用 $\phi=(\phi_1+\mathrm{i}\phi_2)/\sqrt2$ 解释其与相位对称性的联系。
+\end{problem}
+
+\begin{solution}
+  令 $\delta\phi_1=-\alpha\phi_2$、$\delta\phi_2=\alpha\phi_1$。$\delta(\phi_1^2+\phi_2^2)=0$，导数平方之和也不变，故 $\delta\mathcal L=0$。流与荷为
+  \begin{equation}
+    j^\mu=\phi_1\partial^\mu\phi_2-\phi_2\partial^\mu\phi_1,\qquad
+    Q=\int\mathrm{d}^3\bm{x}\,(\phi_1\pi_2-\phi_2\pi_1).
+  \end{equation}
+  运动方程为 $\Box\phi_a+[m^2+4\lambda(\phi_1^2+\phi_2^2)]\phi_a=0$，代入 $\partial_\mu j^\mu=\phi_1\Box\phi_2-\phi_2\Box\phi_1$ 即得零。
+  用 $\phi=(\phi_1+\mathrm{i}\phi_2)/\sqrt2$，变换为 $\phi'=\mathrm{e}^{\mathrm{i}\alpha}\phi$，且
+  \begin{equation}
+    \mathcal L=\partial_\mu\phi^*\partial^\mu\phi-m^2|\phi|^2-4\lambda|\phi|^4,\qquad
+    j^\mu=-\mathrm{i}(\phi^*\partial^\mu\phi-\phi\partial^\mu\phi^*).
+  \end{equation}
+  电流的符号对应本题选择的正相位，不应与负相位约定混用。
+\end{solution}
+
+\begin{problem}[B；原书5.16、5.18(b)，两项独立]
+  （1）研究 $\psi\mapsto\mathrm{e}^{\mathrm{i}\alpha\gamma^5}\psi$ 下自由Dirac作用量的变化，求轴流及其散度，判断质量项的影响。（2）为电磁场构造能动张量的改进项，使结果对称且规范不变，并说明总四动量不变所需的边界条件。
+\end{problem}
+
+\begin{solution}
+  （1）由 $\{\gamma^5,\gamma^0\}=0$ 得 $\bar\psi'=\bar\psi\mathrm{e}^{\mathrm{i}\alpha\gamma^5}$。常参数变换保持动能项，质量项变为 $-m\bar\psi\mathrm{e}^{2\mathrm{i}\alpha\gamma^5}\psi$，故一阶 $\delta\mathcal L=-2\mathrm{i}\alpha m\bar\psi\gamma^5\psi$。取通常的轴流定义
+  \begin{equation}
+    j_5^\mu=\bar\psi\gamma^\mu\gamma^5\psi,\qquad
+    \partial_\mu j_5^\mu=2\mathrm{i}m\bar\psi\gamma^5\psi.
+  \end{equation}
+  推导时第一项 $(\partial_\mu\bar\psi)\gamma^\mu\gamma^5\psi=\mathrm{i}m\bar\psi\gamma^5\psi$，第二项用反对易关系移过 $\gamma^5$ 也得到同样结果。无质量自由理论轴流守恒；此处不涉及耦合规范场后的量子反常。按题给正相位直接提取Noether参数所得流为 $-j_5^\mu$，整体符号不影响守恒判断。
+
+  （2）取 $B^{\rho\mu\nu}=F^{\mu\rho}A^\nu$，它在 $\rho,\mu$ 间反对称。无源Maxwell方程使
+  \begin{align}
+    \Theta^{\mu\nu}&=T_A^{\mu\nu}+\partial_\rho(F^{\mu\rho}A^\nu)\\
+    &=-F^{\mu\rho}(\partial^\nu A_\rho-\partial_\rho A^\nu)+\tfrac14g^{\mu\nu}F^2
+    =-F^{\mu\rho}F^\nu{}_{\rho}+\tfrac14g^{\mu\nu}F^2.
+  \end{align}
+  场强收缩项对 $\mu,\nu$ 对称，且仅含 $F$，故规范不变。$\Delta P^\nu=\oint\mathrm{d}S_i\,F^{0i}A^\nu$；无穷远该通量为零或周期边界相消时总四动量不变。
+\end{solution}
+

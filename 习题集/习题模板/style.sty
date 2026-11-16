@@ -1,0 +1,46 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style}[2026/11/13 Simple exercise style]
+
+% 目录参考讲义样式：四边均为 2.5 cm；其他页面采用加宽版心。
+\RequirePackage[margin=2.5cm]{geometry}
+\newcommand{\exercisebodygeometry}{%
+    \newgeometry{left=1.5cm,right=1.5cm,top=2.5cm,bottom=2.5cm}%
+}
+\AtBeginDocument{\exercisebodygeometry}
+% 目录保留 12pt 字号及参考讲义页边距；正文使用主文件指定的字号。
+\AddToHook{cmd/tableofcontents/before}{\restoregeometry\begingroup\fontsize{12pt}{14.5pt}\selectfont}
+\AddToHook{cmd/tableofcontents/after}{\clearpage\endgroup\exercisebodygeometry}
+
+% mathtools 自动加载 amsmath，提供 \coloneqq、\mathclap、矩阵扩展等。
+\RequirePackage{mathtools}
+\RequirePackage{amssymb}  % AMS 数学符号及 \mathbb
+\RequirePackage{amsthm}   % 定理与证明环境
+\RequirePackage{bm}       % 粗体数学符号，如 \bm{\alpha}
+\RequirePackage{mathrsfs} % 花体字母，如 \mathscr{L}
+\RequirePackage{cancel}   % 公式消去线，如 \cancel{x}
+\RequirePackage{braket}   % \Bra、\Ket、\Braket 等 Dirac 记号
+
+% 目录使用默认排版，并提供黑色可点击链接与 PDF 书签。
+\RequirePackage{xcolor}
+\RequirePackage{hyperref}
+\RequirePackage{bookmark}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=green!40!black,
+    urlcolor=blue!60!black
+}
+
+% 问题按章编号，正文使用直立字体；可用可选参数添加问题标题。
+\theoremstyle{definition}
+\newtheorem{problem}{问题}[chapter]
+
+% 解答沿用 definition 样式，显示最近一道问题的编号；放在对应问题之后。
+% 使用独立计数器生成交叉引用锚点，不推进问题编号。
+\newtheorem{solution}{解答}[chapter]
+\renewcommand{\thesolution}{\theproblem}
+
+% 仅目录中的章编号使用阿拉伯数字，正文章标题保持不变。
+\ctexset{chapter/tocline={\CTEXifname{\protect\numberline{\arabic{chapter}\hspace{.3em}}}{}#2}}
+
+\endinput

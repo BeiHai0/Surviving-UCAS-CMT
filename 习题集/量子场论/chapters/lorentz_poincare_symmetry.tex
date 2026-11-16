@@ -1,0 +1,289 @@
+\chapter{Lorentz与Poincaré对称性}
+\section{知识点}
+
+Minkowski 空间 $M_4 $ 是一个以四维实矢量空间为平移空间的仿射空间；选取原点后可用该实矢量空间描述。在选取一组基矢 $\left\{e_\mu,\mu=0,1,2,3 \right\} $ 后，其中的矢量 $x $ 可表达为 $x=x^\mu e_\mu $，其中 $x^\mu $ 称为逆变矢量（的分量）。
+
+度规（分量）$g_{\mu\nu}=\mathrm{diag}(1,-1,-1,-1) $，逆度规（分量）$g^{\mu\nu}=\mathrm{diag}(1,-1,-1,-1) $。利用度规/逆度规可以把逆变/协变矢量变为协变/逆变矢量：
+\begin{equation}
+  g_{\mu\nu}x^\nu=x_\mu,\quad
+  g^{\mu\nu}x_\nu=x^\mu.
+\end{equation}
+
+Minkowski 空间中两个矢量 $x,y $ 的内积，记为 $x\cdot y $，定义为 
+\begin{equation}
+  x\cdot y = x_\mu y^\mu = g_{\mu\nu} x^\mu y^\nu.
+\end{equation}
+
+Lorentz 变换是保持长度 $x'^2=x^2 $ 的坐标的线性变换：
+\begin{equation}
+  x'^\mu = \Lambda^\mu{}_{\nu} x^\nu,
+\end{equation}
+其中 $x'^\mu,x^\mu $ 分别是同一事件在两个不同惯性系内的（逆变）坐标。 $\Lambda^\mu{}_{\nu} $ 作为 $\mu $ 行 $\nu $ 列矩阵元，构成 Lorentz 变换矩阵 $\Lambda $，其满足：
+\begin{equation}
+  \Lambda^\top g \Lambda = g,
+\end{equation}
+其中矩阵 $g $ 的 $\mu $ 行 $\nu $ 列矩阵元为 $g_{\mu\nu} $。
+
+协变分量的变换规律为：
+\begin{equation}
+  x'_\mu
+  =\left(\Lambda^{-1} \right)^\nu{}_{\mu} x_\nu
+  =\Lambda_\mu{}^{\nu} x_\nu,
+\end{equation}
+
+设 $u=u^\mu e_\mu $ 是切空间中的矢量，对偶空间中的矢量 $\theta^\mu $ 由 $\theta^\mu(e_\nu)=\delta^\mu{}_\nu $ 定义。
+
+Minkowski 时空中的 $(m,n) $ 型张量的定义为：
+\begin{equation}
+  T
+  =T^{\mu_1\cdots\mu_m}{}_{\nu_1\cdots\nu_n}(x) e_{\mu_1}\otimes \cdots \otimes e_{\mu_m} \otimes \theta^{\nu_1}\otimes\cdots\otimes \theta^{\nu_n},
+\end{equation}
+其分量的变换规律为
+\begin{equation}
+  T'^{\mu_1\cdots\mu_m}{}_{\nu_1\cdots\nu_n}(x')
+  =\Lambda^{\mu_1}{}_{\alpha_1}\cdots\Lambda^{\mu_m}{}_{\alpha_m}\left(\Lambda^{-1} \right)^{\beta_1}{}_{\nu_1}\cdots\left(\Lambda^{-1} \right)^{\beta_n}{}_{\nu_n} T^{\alpha_1\cdots\alpha_m}{}_{\beta_1\cdots\beta_n}(x).
+\end{equation}
+
+
+Poincaré 变换为 $(\Lambda,a) $ 由 Lorentz 变换和平移变换构成：
+\begin{equation}
+  (\Lambda,a)x = \Lambda x+a.
+\end{equation}
+
+Poincaré 变换不改变任意两个矢量的间隔：
+\begin{equation}
+  \left(x'-y' \right)^2 = (x-y)^2.
+\end{equation}
+
+约定 Levi-civita 张量满足 $\varepsilon^{0123}=1,\varepsilon_{0123}=-1 $。
+
+以下 $\epsilon$ 与 $\varepsilon$ 表示同一Levi--Civita张量，指标均取 $0,1,2,3$。在 $\varepsilon^{0123}=1$ 的约定下，行列式可写为：
+\begin{equation}
+  \mathrm{det}(A)
+  =\varepsilon^{\mu\nu\lambda\rho} A^0{}_{\mu} A^1{}_{\nu} A^2{}_\lambda A^3{}_\rho.
+\end{equation}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{习题}
+\begin{problem}
+  从 $x'^\mu=\Lambda^\mu{}_{\nu} x^\nu$ 以及间隔不变性 $x'^2=x^2 $ 出发，证明：
+  \begin{equation}
+    \Lambda^\top g \Lambda = g.
+  \end{equation}
+\end{problem}
+
+\begin{solution}
+  \begin{equation}
+    \begin{aligned}
+      x'^2
+      =g_{\mu\nu} x'^\mu x'^\nu
+      =g_{\mu\nu} \Lambda^\mu{}_\alpha \Lambda^\nu{}_\beta x^\alpha x^\beta,
+    \end{aligned}
+  \end{equation}
+  \begin{equation}
+    \begin{aligned}
+      x^2
+      =g_{\alpha\beta} x^\alpha x^\beta,
+    \end{aligned}
+  \end{equation}
+  由 $x'^2=x^2 $ 可得
+  \begin{equation}
+    g_{\mu\nu} \Lambda^\mu{}_\alpha \Lambda^\nu{}_\beta
+    =g_{\alpha\beta}.
+  \end{equation}
+  $\Lambda^\mu{}_\alpha $ 是 $\Lambda $ 矩阵的 $\mu $ 行 $\alpha $ 列矩阵元，记为 $\Lambda^\mu{}_\alpha = \left[\Lambda \right]_{\mu\alpha} $；$g_{\mu\nu} $ 是矩阵 $g $ 的 $\mu $ 行 $\nu $ 列矩阵元，记为 $g_{\mu\nu}=\left[g \right]_{\mu\nu} $，则有
+  \begin{equation}
+    \begin{aligned}
+      \left[g \right]_{\mu\nu} \left[\Lambda \right]_{\mu\alpha} \left[\Lambda \right]_{\nu\beta}
+      =\left[g \right]_{\alpha\beta},\quad
+      \left[\Lambda^\top \right]_{\alpha\mu} \left[g \right]_{\mu\nu} \left[\Lambda \right]_{\nu\beta}
+      =\left[g \right]_{\alpha\beta},\quad
+      \left[\Lambda^\top g \Lambda \right]_{\alpha\beta}
+      =\left[g \right]_{\alpha\beta},\quad
+      \Lambda^\top g \Lambda = g.
+    \end{aligned}
+  \end{equation}
+\end{solution}
+
+\begin{problem}
+  从 $\Lambda^\top g \Lambda=g $ 出发，证明协变矢量的变换规律：
+  \begin{equation}
+    x'_\mu
+    =\left(\Lambda^{-1} \right)^\nu{}_\mu x_\nu
+    =\Lambda_\mu{}^\nu x_\nu.
+  \end{equation}
+\end{problem}
+
+\begin{solution}
+  \begin{equation}
+    \begin{aligned}
+      x'_\mu
+      =g_{\mu\nu} x'^\nu
+      =g_{\mu\nu} \Lambda^\nu{}_{\lambda} x^\lambda
+      =g_{\mu\nu} \Lambda^\nu{}_{\lambda} g^{\lambda\rho} x_\rho,
+    \end{aligned}
+  \end{equation}
+  \begin{equation}
+    \begin{aligned}
+      g_{\mu\nu} \Lambda^\nu{}_{\lambda} g^{\lambda\rho}
+      =\left[g \right]_{\mu\nu} \left[\Lambda \right]_{\nu\lambda} \left[g^{-1} \right]_{\lambda\rho}
+    \end{aligned}
+    =\left[g \Lambda g^{-1} \right]_{\mu\rho},
+  \end{equation}
+  \begin{equation}
+    \Lambda^\top g \Lambda = g,\quad
+    g \Lambda g^{-1} = \left(\Lambda^{-1} \right)^\top,
+  \end{equation}
+  \begin{equation}
+    \left[g \Lambda g^{-1} \right]_{\mu\rho}
+    =\left[\left(\Lambda^{-1} \right)^\top \right]_{\mu\rho}
+    =\left[\Lambda^{-1} \right]_{\rho\mu}
+    =\left(\Lambda^{-1} \right)^\rho{}_{\mu},
+  \end{equation}
+  代回可得
+  \begin{equation}
+    \begin{aligned}
+      x'_\mu
+      =\left(\Lambda^{-1} \right)^\rho{}_{\mu} x_\rho.
+    \end{aligned}
+  \end{equation}
+  再注意到
+  \begin{equation}
+    \begin{aligned}
+      g_{\mu\nu} \Lambda^\nu{}_{\lambda} g^{\lambda\rho}
+      =\Lambda_\mu{}^\rho,
+    \end{aligned}
+  \end{equation}
+  综上有
+  \begin{equation}
+    x'_\mu
+    =\left(\Lambda^{-1} \right)^\rho{}_{\mu} x_\rho
+    =\Lambda_\mu{}^\rho x_\rho.
+  \end{equation}
+
+\end{solution}
+
+\begin{problem}
+  考虑无穷小 Lorentz 变换：
+  \begin{equation}
+    \Lambda^\mu{}_\nu = \delta^\mu{}_{\nu} + \omega^\mu{}_\nu,\qquad \left|\omega^\mu{}_\nu \right|\ll 1,
+  \end{equation}
+  证明 $\omega_{\mu\nu} $ 满足反对称性：
+  \begin{equation}
+    \omega_{\mu\nu}=-\omega_{\nu\mu}.
+  \end{equation}
+\end{problem}
+
+\begin{solution}
+  将 $\Lambda=I+\omega$ 代入度规不变性并只保留一阶项：
+  \begin{equation}
+    g+\omega^\top g+g\omega+O(\omega^2)=g.
+  \end{equation}
+  因此 $g_{\alpha\nu}\omega^\alpha{}_\mu+g_{\mu\alpha}\omega^\alpha{}_\nu=0$，即 $\omega_{\nu\mu}+\omega_{\mu\nu}=0$。六个独立参数中，三个 $\omega_{0i}$ 对应boost，三个 $\omega_{ij}$ 对应空间旋转；这里的反对称性指降指标后的参数，而非混合指标矩阵的普通反对称性。
+\end{solution}
+
+
+\begin{problem}
+  证明：
+  \begin{equation}
+    \epsilon_{\alpha\beta\gamma\delta}
+    A^\alpha{}_\mu A^\beta{}_\nu A^\gamma{}_\lambda A^\delta{}_\sigma
+    = \epsilon_{\mu\nu\lambda\sigma}\det A.
+  \end{equation}
+\end{problem}
+
+\begin{solution}
+  记左边为 $B_{\mu\nu\lambda\sigma}$。交换任意两个自由指标，再交换对应的求和指标，由 $\epsilon$ 的反对称性得到 $B$ 变号。因此重复指标时为零，其余分量均由 $B_{0123}$ 决定：
+  \begin{equation}
+    B_{\mu\nu\lambda\sigma}=\frac{B_{0123}}{\epsilon_{0123}}\epsilon_{\mu\nu\lambda\sigma}.
+  \end{equation}
+  用排列展开计算
+  \begin{equation}
+    B_{0123}=\epsilon_{0123}\sum_{\pi\in S_4}\operatorname{sgn}(\pi)
+    \prod_{j=0}^3 A^{\pi(j)}{}_j
+    =\epsilon_{0123}\sum_{\tau\in S_4}\operatorname{sgn}(\tau)\prod_{i=0}^3A^i{}_{\tau(i)}
+    =\epsilon_{0123}\det A.
+  \end{equation}
+  第二个等号令 $\tau=\pi^{-1}$，利用逆排列与原排列同奇偶，并重排可交换的数值乘积。代回即得所证恒等式；不要求 $A$ 可逆。
+\end{solution}
+
+
+\begin{problem}
+  证明：
+  \begin{equation}
+    \epsilon^{\mu\nu\rho\sigma}\epsilon_{\alpha\beta\gamma\delta}
+    = -\begin{vmatrix}
+      \delta^\mu{}_\alpha & \delta^\mu{}_\beta & \delta^\mu{}_\gamma & \delta^\mu{}_\delta \\
+      \delta^\nu{}_\alpha & \delta^\nu{}_\beta & \delta^\nu{}_\gamma & \delta^\nu{}_\delta \\
+      \delta^\rho{}_\alpha & \delta^\rho{}_\beta & \delta^\rho{}_\gamma & \delta^\rho{}_\delta \\
+      \delta^\sigma{}_\alpha & \delta^\sigma{}_\beta & \delta^\sigma{}_\gamma & \delta^\sigma{}_\delta
+    \end{vmatrix},
+  \end{equation}
+  并计算下列缩并：
+  \begin{equation}
+    \epsilon^{\mu\nu\rho\sigma}\epsilon_{\mu\beta\gamma\delta},
+    \qquad
+    \epsilon^{\mu\nu\rho\sigma}\epsilon_{\mu\nu\gamma\delta},
+    \qquad
+    \epsilon^{\mu\nu\rho\sigma}\epsilon_{\mu\nu\rho\delta},
+    \qquad
+    \epsilon^{\mu\nu\rho\sigma}\epsilon_{\mu\nu\rho\sigma}.
+  \end{equation}
+\end{problem}
+
+\begin{solution}
+  先把八个指标视为自由指标。任一组有重复时，左边为零，右边有相同的两行或两列也为零。若两组各自互异，则均为 $(0,1,2,3)$ 的排列。上下两组的排列符号分别为 $s,t$，左边为 $-st$，右边行列式由单位矩阵分别交换行、列得到，值为 $st$。整体负号来自 $\epsilon^{0123}\epsilon_{0123}=-1$。
+
+  定义广义Kronecker符号 $\delta^{a_1\cdots a_r}_{b_1\cdots b_r}=\det(\delta^{a_i}{}_{b_j})$，则逐次缩并给出
+  \begin{align}
+    \epsilon^{\mu\nu\rho\sigma}\epsilon_{\mu\beta\gamma\delta}&=-\delta^{\nu\rho\sigma}_{\beta\gamma\delta},\\
+    \epsilon^{\mu\nu\rho\sigma}\epsilon_{\mu\nu\gamma\delta}&=-2(\delta^\rho{}_{\gamma}\delta^\sigma{}_{\delta}-\delta^\rho{}_{\delta}\delta^\sigma{}_{\gamma}),\\
+    \epsilon^{\mu\nu\rho\sigma}\epsilon_{\mu\nu\rho\delta}&=-6\delta^\sigma{}_{\delta},\\
+    \epsilon^{\mu\nu\rho\sigma}\epsilon_{\mu\nu\rho\sigma}&=-24.
+  \end{align}
+  系数可直接计数：缩并 $k$ 个指标后，未缩并指标互异时，剩余 $k$ 个指标只能取其补集的 $k!$ 种排列；两侧排列符号相乘使每项同号。由此得到一般形式 $-k!\delta^{a_1\cdots a_{4-k}}_{b_1\cdots b_{4-k}}$。
+\end{solution}
+
+
+\begin{problem}
+  Poincaré变换 $(\Lambda,a)$ 定义为
+  \begin{equation}
+    x'^\mu = \Lambda^\mu{}_\nu x^\nu + a^\mu.
+  \end{equation}
+  求群的乘法规则，即 $(\Lambda_1,a_1)(\Lambda_2,a_2)$，
+  并确定群的单位元和逆元。
+\end{problem}
+
+\begin{solution}
+  规定右侧变换先作用。依次变换得到
+  \begin{equation}
+    x\mapsto\Lambda_2x+a_2\mapsto\Lambda_1\Lambda_2x+\Lambda_1a_2+a_1,
+  \end{equation}
+  故 $(\Lambda_1,a_1)(\Lambda_2,a_2)=(\Lambda_1\Lambda_2,a_1+\Lambda_1a_2)$。单位元为 $(I,0)$。令乘积等于单位元，先解矩阵部分再解平移部分，得
+  \begin{equation}
+    (\Lambda,a)^{-1}=(\Lambda^{-1},-\Lambda^{-1}a).
+  \end{equation}
+  左右相乘都给出 $(I,0)$。平移参数被前一个Lorentz变换作用，表明该群是半直积而非直积。
+\end{solution}
+

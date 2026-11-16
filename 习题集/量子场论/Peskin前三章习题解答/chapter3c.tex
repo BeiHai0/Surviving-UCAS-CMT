@@ -1,0 +1,256 @@
+\section{Fierz 重排}
+\label{ex:3.6}
+\textbf{题意。} 归一化 16 个 Dirac 矩阵基，推导一般重排系数，并计算标量乘积与矢量乘积的重排。
+本题 $u_i$ 为可交换数值旋量；若换成 Grassmann 场并保持相同重排次序，还需一次 Fermi 交换的整体负号。
+\subsection*{(a) 正交归一的 16 元基}
+\phantomsection\label{ex:3.6a}
+取下列矩阵，括号中写明取值范围：
+\begin{equation}
+  \boxed{\Gamma^A=\{I_4;\ \gamma^0,\ii\gamma^1,\ii\gamma^2,\ii\gamma^3;
+  \ \gamma^5;\ \ii\gamma^0\gamma^5,\gamma^1\gamma^5,\gamma^2\gamma^5,\gamma^3\gamma^5;
+  \ \ii\sigma^{01},\ii\sigma^{02},\ii\sigma^{03},\sigma^{12},\sigma^{13},\sigma^{23}\}}.
+\end{equation}
+各矩阵平方为 $I_4$，因此自身乘积的迹为 $4$。不同类型由奇数矩阵迹或 $\gamma^5$ 迹公式正交；同类型不同指标由度规非对角元为零而正交，故
+\begin{equation}
+  \mathrm{Tr}(\Gamma^A\Gamma^B)=4\delta^{AB}.
+\end{equation}
+例如 $(\gamma^i)^2=-I$，所以需乘 $\ii$；$(\sigma^{0i})^2=-I$ 也需乘 $\ii$；$(\gamma^0\gamma^5)^2=-I$ 同理。正交性保证线性独立，16 个矩阵恰张成全部复 $4\times4$ 矩阵。
+
+\subsection*{(b) 用指标求重排系数}
+\phantomsection\label{ex:3.6b}
+对任意矩阵 $M$，展开 $M=m_A\Gamma^A$ 并取迹，得
+\begin{equation}
+  M=\frac14\sum_A\Gamma^A\mathrm{Tr}(\Gamma^AM).
+\end{equation}
+这等价于基完备关系 $\frac14\sum_A(\Gamma^A)_{ab}(\Gamma^A)_{cd}=\delta_{ad}\delta_{bc}$。
+将待求的恒等式写成纯矩阵指标形式：
+\begin{equation}
+  (\Gamma^A)_{ab}(\Gamma^B)_{cd}
+  =\sum_{C,D}C^{AB}{}_{CD}(\Gamma^C)_{ad}(\Gamma^D)_{cb}.
+\end{equation}
+两边乘 $(\Gamma^E)_{da}(\Gamma^F)_{bc}$，对 $a,b,c,d$ 求和。右边为
+$16C^{AB}{}_{EF}$；左边依次沿 $d\to a\to b\to c\to d$ 收缩，得到
+$\mathrm{Tr}(\Gamma^E\Gamma^A\Gamma^F\Gamma^B)$。所以
+\begin{equation}
+  \boxed{C^{AB}{}_{CD}=\frac1{16}\mathrm{Tr}(\Gamma^C\Gamma^A\Gamma^D\Gamma^B)}.
+\end{equation}
+再乘 $\bar u_{1a}u_{2b}\bar u_{3c}u_{4d}$，因各分量可交换，便得到题目要求的双线性重排。
+
+\subsection*{(c) 标量与矢量的显式重排}
+\phantomsection\label{ex:3.6c}
+先令 $A=B=I$，系数为 $\delta^{CD}/4$。把 (a) 中各基矩阵的因子 $\ii$ 平方还原，得到
+\begin{align}
+  (\bar u_1u_2)(\bar u_3u_4)=\frac14\bigl[&
+  (\bar u_1u_4)(\bar u_3u_2)
+  +(\bar u_1\gamma^\mu u_4)(\bar u_3\gamma_\mu u_2)\\
+  &+\frac12(\bar u_1\sigma^{\mu\nu}u_4)(\bar u_3\sigma_{\mu\nu}u_2)
+  -(\bar u_1\gamma^\mu\gamma^5u_4)(\bar u_3\gamma_\mu\gamma^5u_2)\\
+  &+(\bar u_1\gamma^5u_4)(\bar u_3\gamma^5u_2)\bigr].
+\end{align}
+张量的 $1/2$ 是因为 $\mu,\nu$ 全求和将每个独立反对称分量计数两次。
+
+矢量缩并的系数为 $\frac1{16}\mathrm{Tr}(\Gamma^C\gamma^\mu\Gamma^D\gamma_\mu)$。计算所需的五种缩并为
+\begin{gather}
+  \gamma^\mu I\gamma_\mu=4I,\qquad
+  \gamma^\mu\gamma^\alpha\gamma_\mu=-2\gamma^\alpha,\qquad
+  \gamma^\mu\sigma^{\alpha\beta}\gamma_\mu=0,\\
+  \gamma^\mu\gamma^\alpha\gamma^5\gamma_\mu=2\gamma^\alpha\gamma^5,\qquad
+  \gamma^\mu\gamma^5\gamma_\mu=-4\gamma^5.
+\end{gather}
+第二式由反对易关系得；第三式将 $\sigma^{\alpha\beta}$ 展开后，两种次序都给 $4g^{\alpha\beta}$，相减为零；后两式将 $\gamma^5$ 移过末尾矩阵即可。相对于标量重排，各类系数乘 $4,-2,0,2,-4$，所以
+\begin{align}
+  (\bar u_1\gamma^\mu u_2)(\bar u_3\gamma_\mu u_4)
+  ={}&(\bar u_1u_4)(\bar u_3u_2)
+  -\frac12(\bar u_1\gamma^\mu u_4)(\bar u_3\gamma_\mu u_2)\\
+  &-\frac12(\bar u_1\gamma^\mu\gamma^5u_4)(\bar u_3\gamma_\mu\gamma^5u_2)
+  -(\bar u_1\gamma^5u_4)(\bar u_3\gamma^5u_2).
+\end{align}
+两个公式都是表示无关的矩阵恒等式，不依赖旋量在壳或具体动量。
+
+\section{离散对称性}
+\label{ex:3.7}
+\textbf{题意。} 求反对称张量双线性在 $P,C,T$ 下的性质；构造复标量场的离散变换及电流变换；说明 Hermitian 局域 Lorentz 标量的 CPT 性质。
+本节写变换为 $UOU^{-1}$；$P,C$ 为幺正，$T$ 为反幺正，特别有 $T\ii T^{-1}=-\ii$。不影响双线性的整体场相位取教材约定。
+\subsection*{(a) 张量双线性的符号}
+\phantomsection\label{ex:3.7a}
+记 $B^{\mu\nu}=:\bar\psi\sigma^{\mu\nu}\psi:$，并记 $s_0=1,s_i=-1$（$s_\mu$ 不参与求和）。宇称作用为 $P\psi(t,\bm x)P^{-1}=\gamma^0\psi(t,-\bm x)$，所以
+\begin{equation}
+  P B^{\mu\nu}(t,\bm x)P^{-1}
+  =\bar\psi(t,-\bm x)\gamma^0\sigma^{\mu\nu}\gamma^0\psi(t,-\bm x)
+  =s_\mu s_\nu B^{\mu\nu}(t,-\bm x).
+\end{equation}
+这里用 $\gamma^0\gamma^\mu\gamma^0=s_\mu\gamma^\mu$。
+
+电荷共轭矩阵可取 $\mathsf C=\ii\gamma^2\gamma^0$，满足 $\mathsf C\gamma^{\mu\top}\mathsf C^{-1}=-\gamma^\mu$。由于转置反转对易子的次序，
+\begin{equation}
+  \mathsf C(\sigma^{\mu\nu})^\top\mathsf C^{-1}
+  =-\frac\ii2[-\gamma^\mu,-\gamma^\nu]=-\sigma^{\mu\nu}.
+\end{equation}
+把共轭场换回 $\bar\psi\cdots\psi$ 次序时，Fermi 交换与 $\bar\psi^c$ 的负号相消，因此
+\begin{equation}
+  C B^{\mu\nu}(x)C^{-1}=-B^{\mu\nu}(x).
+\end{equation}
+正规序移除了交换时无关的真空接触常数。
+
+时间反演取 $T\psi(t,\bm x)T^{-1}=B\psi(-t,\bm x)$，$B=\gamma^1\gamma^3$。
+它满足 $B^{-1}\gamma^{\mu *}B=s_\mu\gamma^\mu$。注意 $\sigma^{\mu\nu}$ 定义中的 $\ii$ 也被共轭：
+\begin{equation}
+  B^{-1}\sigma^{\mu\nu *}B
+  =-\frac\ii2[s_\mu\gamma^\mu,s_\nu\gamma^\nu]
+  =-s_\mu s_\nu\sigma^{\mu\nu}.
+\end{equation}
+由此
+\begin{equation}
+  T B^{\mu\nu}(t,\bm x)T^{-1}=-s_\mu s_\nu B^{\mu\nu}(-t,\bm x).
+\end{equation}
+汇总如下，表中已将变换后的坐标省略：
+\begin{center}
+  \begin{tabular}{c|cccc}
+    分量 & $P$ & $C$ & $T$ & $CPT$\\\hline
+    $B^{0i}$ & $-$ & $-$ & $+$ & $+$\\
+    $B^{ij}$ & $+$ & $-$ & $-$ & $+$
+  \end{tabular}
+\end{center}
+
+\subsection*{(b) 复标量场及其电流}
+\phantomsection\label{ex:3.7b}
+采用第 2.2 题展开，定义真空在三种变换下不变，并以以下规则定义模算符变换：
+\begin{gather}
+  P a_{\bm p}P^{-1}=a_{-\bm p},\quad P b_{\bm p}P^{-1}=b_{-\bm p},\\
+  T a_{\bm p}T^{-1}=a_{-\bm p},\quad T b_{\bm p}T^{-1}=b_{-\bm p},\quad T\ii T^{-1}=-\ii,\\
+  C a_{\bm p}C^{-1}=b_{\bm p},\quad C b_{\bm p}C^{-1}=a_{\bm p}.
+\end{gather}
+它们保持模代数并延伸到整个 Fock 空间。对 $P$，在积分中换元 $\bm p\to-\bm p$，空间指数反号而时间指数不变，故 $P\phi(t,\bm x)P^{-1}=\phi(t,-\bm x)$。
+对 $T$，反幺正性首先把指数共轭，随后换元 $\bm p\to-\bm p$：
+\begin{equation}
+  T\phi(t,\bm x)T^{-1}
+  =\intp\frac1{\sqrt{2E}}[a_{\bm p}\ee^{\ii Et+\ii\bm p\cdot\bm x}
+  +b_{\bm p}^\dag\ee^{-\ii Et-\ii\bm p\cdot\bm x}]
+  =\phi(-t,\bm x).
+\end{equation}
+对 $C$，交换 $a,b$ 后正好得到 $C\phi(x)C^{-1}=\phi^\dag(x)$。
+
+电流按本小问的归一化为
+\begin{equation}
+  j^\mu=\ii:[\phi^\dag\partial^\mu\phi-(\partial^\mu\phi^\dag)\phi]:.
+\end{equation}
+$P$ 使空间导数反号、时间导数不变，所以 $j^0$ 偶、$j^i$ 奇。$C$ 交换 $\phi,\phi^\dag$ 后，正规序内重排得到 $-j^\mu$。
+$T$ 使 $\ii$ 反号，同时 $\partial_t\phi(-t,\bm x)=-\dot\phi(-t,\bm x)$；两个负号使 $j^0$ 为偶，而空间导数没有额外负号，所以 $j^i$ 为奇：
+\begin{center}
+  \begin{tabular}{c|ccc}
+    & $P$（$t,-\bm x$） & $C$（$t,\bm x$） & $T$（$-t,\bm x$）\\\hline
+    $j^0$ & $+$ & $-$ & $+$\\
+    $j^i$ & $-$ & $-$ & $-$
+  \end{tabular}
+\end{center}
+这些结果符合电荷密度在空间/时间反演下不变、电流在速度反转时变号、电荷共轭翻转电荷的物理解释。
+
+\subsection*{(c) Hermitian 局域 Lorentz 标量的 CPT}
+\phantomsection\label{ex:3.7c}
+令 $\Theta=CPT$。这里讨论同一点处的场与有限阶导数构成的 Lorentz 标量，乘积采用正规序或保持这些对称性的局域定义；不引入固定外部矢量。结论中的 $CPT=+1$ 是
+\begin{equation}
+  \boxed{\Theta\mathcal O(x)\Theta^{-1}=\mathcal O(-x)},
+\end{equation}
+不是说坐标 $x$ 保持不变。
+
+先看基本构件。复标量满足 $\Theta\phi(x)\Theta^{-1}=\phi^\dag(-x)$；每个导数因 $x\to-x$ 多给一个负号。Dirac 双线性的 CPT 符号按其 Lorentz 指标个数为
+\begin{center}
+  \begin{tabular}{c|c|c}
+    构件 & 指标数 & CPT 符号\\\hline
+    $\bar\psi\psi,\ \ii\bar\psi\gamma^5\psi$ & 0 & $+$\\
+    $\bar\psi\gamma^\mu\psi,\ \bar\psi\gamma^\mu\gamma^5\psi$ & 1 & $-$\\
+    $\bar\psi\sigma^{\mu\nu}\psi$ & 2 & $+$\\
+    $\partial_\mu$ & 1 & $-$
+  \end{tabular}
+\end{center}
+前两行可由与 (a) 相同的矩阵共轭计算得到；最后两行已在前面求出。因而每个张量指标贡献一个负号。一个 Lorentz 标量的指标只能由 $g_{\mu\nu}$ 成对收缩，或由 $\varepsilon_{\mu\nu\rho\sigma}$ 四个一组收缩；总数为偶数，总符号为正。伪标量也不额外变号，因为完整反演的行列式为 $+1$。
+
+对于含多个 Fermi 因子的局域项，先用完整 Dirac 矩阵基重排为双线性收缩；带两个 $\psi$ 或两个 $\bar\psi$ 的项可将一个写成电荷共轭场，再作相同的双线性分解。共轭反转次序所需的 Fermi 符号必须保留，它们恰与 Hermitian 共轭的次序一致。于是对一般标量单项式 $M$，该计算给出
+\begin{equation}
+  \Theta M(x)\Theta^{-1}=M^\dag(-x).
+\end{equation}
+一个 Hermitian 局域项可写成 $\mathcal O=cM+c^*M^\dag$。由于 $\Theta$ 反幺正，系数同时共轭，
+\begin{equation}
+  \Theta\mathcal O(x)\Theta^{-1}
+  =c^*M^\dag(-x)+cM(-x)=\mathcal O(-x).
+\end{equation}
+例如 $\ii(M-M^\dag)$ 中的 $\ii$ 也要变号，否则会误判 CPT。这是本题在自由场局域复合算符层面的验证；一般相互作用量子场论的 CPT 定理还要求局域性、Lorentz 协变性等条件。
+
+\section{正电子素与选择定则}
+\label{ex:3.8}
+\textbf{题意。} 求电子--正电子的 S、P、D 束缚态 $J^{PC}$，并讨论湮灭光子数与单光子跃迁。
+用光谱记号 ${}^{2S+1}L_J$，其中 $S=0,1$，$L=0,1,2$ 对应 S、P、D 波，$|L-S|\le J\le L+S$。
+\subsection*{(a) 宇称、电荷共轭与完整列表}
+\phantomsection\label{ex:3.8a}
+空间反演使相对坐标 $\bm r\to-\bm r$，轨道球谐函数给 $(-1)^L$；电子与正电子内禀宇称相反，乘积为 $-1$。因此
+\begin{equation}
+  \boxed{P=(-1)^{L+1}}.
+\end{equation}
+电荷共轭交换电子与正电子：交换相对坐标给 $(-1)^L$，自旋波函数交换给单态 $-1$、三重态 $+1$，统一为 $(-1)^{S+1}$；将交换后的产生算符重排为原来的电子在前、正电子在后，还给一个 Fermi 负号。因此
+\begin{equation}
+  \boxed{C=(-1)^L(-1)^{S+1}(-1)=(-1)^{L+S}}.
+\end{equation}
+逐一列出所有允许的 $J$：
+\begin{center}
+  \begin{tabular}{c|c|c|c|c}
+    波 & 状态 & $J$ & $P$ & $J^{PC}$\\\hline
+    S & ${}^1S_0$ & 0 & $-$ & $0^{-+}$\\
+    S & ${}^3S_1$ & 1 & $-$ & $1^{--}$\\\hline
+    P & ${}^1P_1$ & 1 & $+$ & $1^{+-}$\\
+    P & ${}^3P_0$ & 0 & $+$ & $0^{++}$\\
+    P & ${}^3P_1$ & 1 & $+$ & $1^{++}$\\
+    P & ${}^3P_2$ & 2 & $+$ & $2^{++}$\\\hline
+    D & ${}^1D_2$ & 2 & $-$ & $2^{-+}$\\
+    D & ${}^3D_1$ & 1 & $-$ & $1^{--}$\\
+    D & ${}^3D_2$ & 2 & $-$ & $2^{--}$\\
+    D & ${}^3D_3$ & 3 & $-$ & $3^{--}$
+  \end{tabular}
+\end{center}
+
+\subsection*{(b) 光子数、湮灭与跃迁}
+\phantomsection\label{ex:3.8b}
+相互作用 $H_{\mathrm{int}}=\int\dd^3\bm x\,eA_\mu j^\mu$ 要在 $P,C$ 下不变。电子电流的变换要求
+\begin{equation}
+  P:A^0(t,\bm x)\to A^0(t,-\bm x),\quad\bm A(t,\bm x)\to-\bm A(t,-\bm x),
+  \qquad C:A^\mu\to-A^\mu.
+\end{equation}
+每个光子的产生算符在 $C$ 下取负号，所以 $n$ 光子态有 $C=(-1)^n$。于是湮灭的必要条件为
+\begin{equation}
+  \boxed{(-1)^n=C_{\mathrm{initial}}=(-1)^{L+S}}.
+\end{equation}
+一个有质量束缚态不能在真空中湮灭成单个实光子：四动量守恒将要求 $M^2=k^2=0$。因此
+\begin{equation}
+  {}^1S_0\ (C=+):\quad 2\gamma,4\gamma,\ldots;\qquad
+  {}^3S_1\ (C=-):\quad 3\gamma,5\gamma,\ldots.
+\end{equation}
+最少光子数过程为通常的主导通道。这说明基态自旋单态可以衰变为两光子，三重态最少需要三光子；并不排除更多光子的稀有衰变。
+
+\textbf{角动量补充限制。} 光子数奇偶只给必要条件。两个实光子不能组成总角动量 $J=1$：同螺旋度时螺旋度差为零，Bose 对称性要求偶 $J$；异螺旋度时差的绝对值为 $2$，要求 $J\ge2$。因此 ${}^3P_1(1^{++})$ 虽然 $C=+$，仍不能衰变为两光子，最低允许的纯光子数是四。
+对上表状态，最低由这些守恒律允许的纯光子通道为
+\begin{center}
+  \begin{tabular}{c|l}
+    光子数 & 状态\\\hline
+    2 & ${}^1S_0,\ {}^3P_0,\ {}^3P_2,\ {}^1D_2$\\
+    3 & ${}^3S_1,\ {}^1P_1,\ {}^3D_1,\ {}^3D_2,\ {}^3D_3$\\
+    4 & ${}^3P_1$
+  \end{tabular}
+\end{center}
+这是对称性许可列表，不是衰变率计算；高角动量波函数还会造成动力学抑制。
+
+\textbf{单光子跃迁。} 对 $i\to f+\gamma$，电荷共轭守恒要求
+\begin{equation}
+  C_i=-C_f,\qquad \boxed{L_i+S_i+L_f+S_f\ \text{为奇数}}.
+\end{equation}
+如果辐射为角动量 $\ell_\gamma\ge1$ 的多极光子，还须满足
+\begin{gather}
+  |J_i-J_f|\le\ell_\gamma\le J_i+J_f,\qquad 0\not\to0,\\
+  E\ell_\gamma:\quad P_iP_f=(-1)^{\ell_\gamma},\qquad
+  M\ell_\gamma:\quad P_iP_f=(-1)^{\ell_\gamma+1}.
+\end{gather}
+在长波长非相对论近似中，主要两类是：
+\begin{align}
+  E1:&\quad\Delta L=\pm1,\quad\Delta S=0,\quad\Delta J=0,\pm1\ (0\not\to0),\\
+  M1:&\quad\Delta L=0,\quad S=0\leftrightarrow1,\quad\Delta J=0,\pm1\ (0\not\to0).
+\end{align}
+E1 算符正比相对坐标 $\bm r$，是空间秩 1、奇宇称、自旋无关的算符；M1 的电子/正电子磁矩组合正比 $\bm S_e-\bm S_p$，在自旋交换下为奇，故连接自旋单态与三重态。这说明这些定则的来源。
+严格长波长极限下 M1 不改变轨道径向波函数，正交性还给出 $\Delta n=0$；不同 $n$ 的 M1 可由有限波长或相对论修正产生，但受抑制。以上所有跃迁还要求初态能量高于末态。

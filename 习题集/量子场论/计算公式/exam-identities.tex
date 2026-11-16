@@ -1,0 +1,106 @@
+  \chapter{难以现场推导的恒等式与 Peskin 补充}
+  本章用于前三章习题检索；Majorana 与超对称为补充内容。除明确注明外，归一化仍沿用前文。
+  \section{Lorentz 代数与 Weyl 表象}
+  $L_i=\epsilon_{ijk}J^{jk}/2$、$K_i=J^{0i}$、$J_{\pm i}=(L_i\pm\mathrm{i}K_i)/2$：
+  \begin{gather*}
+    [L_i,L_j]=\mathrm{i}\epsilon_{ijk}L_k,\quad[L_i,K_j]=\mathrm{i}\epsilon_{ijk}K_k,\quad
+    [K_i,K_j]=-\mathrm{i}\epsilon_{ijk}L_k,\\
+    [J_{\pm i},J_{\pm j}]=\mathrm{i}\epsilon_{ijk}J_{\pm k},\quad[J_{+i},J_{-j}]=0,\\
+    \psi_L'=\mathrm{e}^{-\mathrm{i}\bm\theta\cdot\bm\sigma/2-\bm\beta\cdot\bm\sigma/2}\psi_L,\qquad
+    \psi_R'=\mathrm{e}^{-\mathrm{i}\bm\theta\cdot\bm\sigma/2+\bm\beta\cdot\bm\sigma/2}\psi_R.
+  \end{gather*}
+  指数为所指定 Lie 代数元的指数；$\bm\beta$ 为快度参数，非速度。有限旋转与 boost 一般不对易。
+  Weyl 表象（与前文 Dirac 表象分开使用）：
+  \begin{gather*}
+    \sigma^\mu=(I_2,\bm\sigma),\quad\bar\sigma^\mu=(I_2,-\bm\sigma),\quad
+    \gamma_W^\mu=\begin{pmatrix}0&\sigma^\mu\\\bar\sigma^\mu&0\end{pmatrix},\quad
+    \gamma_W^5=\operatorname{diag}(-I_2,I_2),\\
+    \sigma^\mu\bar\sigma^\nu+\sigma^\nu\bar\sigma^\mu=2g^{\mu\nu}I_2,\quad
+    (p\cdot\sigma)(p\cdot\bar\sigma)=p^2I_2,\quad
+    \sigma^2(\sigma^i)^\top\sigma^2=-\sigma^i,\\
+    \gamma_W^\mu=U\gamma_D^\mu U^\dag,\quad\psi_W=U\psi_D,\qquad
+    U=\frac1{\sqrt2}\begin{pmatrix}I_2&-I_2\\I_2&I_2\end{pmatrix}.
+  \end{gather*}
+
+  \section{归一化换算与无质量旋量乘积}
+  本表 $[a,a^\dag]=\delta^{(3)}$；Peskin 的 $[a_P,a_P^\dag]=(2\pi)^3\delta^{(3)}$。
+  \begin{gather*}
+    a_P=(2\pi)^{3/2}a,\quad U_r=\sqrt{2m}\,u_r,\quad V_r=\sqrt{2m}\,v_r,\quad
+    \bar U_rU_s=2m\delta_{rs},\quad U_r^\dag U_s=2E\delta_{rs},\\
+    \sum_rU_r\bar U_r=\slsh p+m,\quad\sum_rV_r\bar V_r=\slsh p-m,\quad
+    U_r=\begin{pmatrix}\sqrt{p\cdot\sigma}\,\xi_r\\\sqrt{p\cdot\bar\sigma}\,\xi_r\end{pmatrix},\quad
+    V_r=\begin{pmatrix}\sqrt{p\cdot\sigma}\,\eta_r\\-\sqrt{p\cdot\bar\sigma}\,\eta_r\end{pmatrix}.
+  \end{gather*}
+  后两式仅在 Weyl 表象，平方根为正半定矩阵平方根，$p^0>0$；$\xi_r,\eta_r$ 正交归一。
+  自旋基与 $V$ 的整体相位可另选，完备关系不变。
+
+  无质量 $p^0=|\bm p|$，取 $P=p^0+p^3>0$、$p_\pm=p^1\pm\mathrm{i}p^2$；固定相位后：
+  \begin{gather*}
+    U_L(p)=\begin{pmatrix}-p_-/\sqrt P\\\sqrt P\\0\\0\end{pmatrix},\quad
+    U_R(p)=\begin{pmatrix}0\\0\\\sqrt P\\p_+/\sqrt P\end{pmatrix},\quad
+    U_{L,R}^\dag U_{L,R}=2p^0,\\
+    s(p_1,p_2)=\bar U_R(p_1)U_L(p_2)
+    =\frac{P_2p_{1-}-P_1p_{2-}}{\sqrt{P_1P_2}},\quad
+    t(p_1,p_2)=\bar U_L(p_1)U_R(p_2)=s(p_2,p_1)^*,\\
+    s(p_1,p_2)=-s(p_2,p_1),\qquad |s(p_1,p_2)|^2=2p_1\cdot p_2.
+  \end{gather*}
+  $P=0$ 时换参考方向，不能直接代入含 $1/\sqrt P$ 的表达式。无质量粒子的手征与螺旋度一致；反粒子态的对应相反。
+
+  \section{Fierz：完整基与可直接代入的重排}
+  可交换数值旋量定义 $S_{ij}=\bar u_i u_j$、$P_{ij}=\bar u_i\gamma^5u_j$、
+  $V_{ij}^\mu=\bar u_i\gamma^\mu u_j$、$A_{ij}^\mu=\bar u_i\gamma^\mu\gamma^5u_j$、
+  $T_{ij}^{\mu\nu}=\bar u_i\sigma^{\mu\nu}u_j$。此处 $P_{ij}$ 不含 $\mathrm{i}$。
+  \begin{align*}
+    S_{12}S_{34}&=\tfrac14[S_{14}S_{32}+V_{14}^\mu V_{32\mu}
+    +\tfrac12T_{14}^{\mu\nu}T_{32\mu\nu}-A_{14}^\mu A_{32\mu}+P_{14}P_{32}],\\
+    V_{12}^\mu V_{34\mu}&=S_{14}S_{32}-\tfrac12V_{14}^\mu V_{32\mu}
+    -\tfrac12A_{14}^\mu A_{32\mu}-P_{14}P_{32}.
+  \end{align*}
+  若 $u_i$ 换成 Grassmann 奇场并按相同顺序重排，右边整体再乘 $-1$。
+  对所有其余重排可用下列完整系数公式，无须记忆整张表：
+  \begin{gather*}
+    \Gamma^A=\{I;\gamma^0,\mathrm{i}\gamma^i;\gamma^5;
+    \mathrm{i}\gamma^0\gamma^5,\gamma^i\gamma^5;\mathrm{i}\sigma^{0i},\sigma^{ij}\ (i<j)\},\quad i,j=1,2,3,\\
+    \mathrm{Tr}(\Gamma^A\Gamma^B)=4\delta^{AB},\qquad
+    M=\tfrac14\sum_A\Gamma^A\mathrm{Tr}(\Gamma^AM),\\
+    (\Gamma^A)_{ab}(\Gamma^B)_{cd}=\sum_{C,D}
+    \frac{\mathrm{Tr}(\Gamma^C\Gamma^A\Gamma^D\Gamma^B)}{16}
+    (\Gamma^C)_{ad}(\Gamma^D)_{cb}.
+  \end{gather*}
+
+  \section{Majorana 场的质量、流与计数}
+  两分量 Grassmann 左手场 $\chi$；本节用 Weyl 表象，$\epsilon_2=\mathrm{i}\sigma^2$，$m$ 为实数：
+  \begin{gather*}
+    \mathcal L_M=\mathrm{i}\chi^\dag\bar\sigma^\mu\partial_\mu\chi
+    +\frac{\mathrm{i}m}{2}(\chi^\top\sigma^2\chi-\chi^\dag\sigma^2\chi^*),\quad
+    \mathrm{i}\bar\sigma^\mu\partial_\mu\chi=m\epsilon_2\chi^*,\quad(\Box+m^2)\chi=0,\\
+    \Psi_M=\mathrm{i}\begin{pmatrix}\chi\\\epsilon_2\chi^*\end{pmatrix},\quad
+    \Psi_M^c=\Psi_M,\quad\mathcal L_M=\tfrac12\bar\Psi_M(\mathrm{i}\slsh\partial-m)\Psi_M
+    \quad\text{（相差全散度）},\\
+    j_\chi^\mu=\chi^\dag\bar\sigma^\mu\chi,\quad
+    \partial_\mu j_\chi^\mu=m(\chi^\top\sigma^2\chi+\chi^\dag\sigma^2\chi^*),\quad
+    :\bar\Psi_M\gamma^\mu\Psi_M:=0,\\
+    \{\chi_a(t,\bm x),\chi_b^\dag(t,\bm y)\}=\delta_{ab}\delta^{(3)}(\bm x-\bm y),\quad
+    :H_M:=\sum_{s=1}^2\int\mathrm{d}^3\bm p\,E_{\bm p}a_s^\dag a_s.
+  \end{gather*}
+  有质量 Majorana 场仅一组两自旋模，粒子即反粒子，无独立 $\mathrm{U}(1)$ 电荷。
+  $N$ 个等质量 Majorana 场具有 $\mathrm{O}(N)$ 内部对称性；复 Dirac 场等价于两个简并实 Majorana 场。
+
+  \section{超对称题的辅助场与超势}
+  仅对应 Peskin 3.5；$\chi_i,\epsilon$ 为 Grassmann 奇量，$\phi_i,F_i$ 为复 Bose 场。
+  $W_i=\partial W/\partial\phi_i$，$W_{ij}=\partial_i\partial_jW$，$W$ 全纯。
+  \begin{gather*}
+    \delta\phi_i=-\mathrm{i}\epsilon^\top\sigma^2\chi_i,\quad
+    \delta\chi_i=\epsilon F_i+\sigma^\mu\partial_\mu\phi_i\sigma^2\epsilon^*,\quad
+    \delta F_i=-\mathrm{i}\epsilon^\dag\bar\sigma^\mu\partial_\mu\chi_i,\\
+    \mathcal L=\partial_\mu\phi_i^*\partial^\mu\phi_i+
+    \mathrm{i}\chi_i^\dag\bar\sigma^\mu\partial_\mu\chi_i+F_i^*F_i
+    +[F_iW_i+\tfrac{\mathrm{i}}2W_{ij}\chi_i^\top\sigma^2\chi_j+\text{共轭项}],\\
+    F_i=-W_i^*,\qquad V(\phi)=\sum_i|W_i|^2,\qquad
+    W=\tfrac m2\phi^2\ \Rightarrow\ m_{\mathrm B}=m_{\mathrm F}=|m|,\\
+    W=\tfrac g3\phi^3:\quad
+    \Box\phi+2|g|^2|\phi|^2\phi+\mathrm{i}g^*\chi^\dag\sigma^2\chi^*=0,\quad
+    \mathrm{i}\bar\sigma\cdot\partial\chi-2\mathrm{i}g^*\phi^*\sigma^2\chi^*=0.
+  \end{gather*}
+  二维 Schouten 恒等式（$S=\sigma^2$）：$S_{ab}S_{cd}+S_{ac}S_{db}+S_{ad}S_{bc}=0$；
+  与对称 $W_{ijk}$ 缩并后，超势变分中的三旋量项为零。

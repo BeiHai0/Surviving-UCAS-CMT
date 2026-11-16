@@ -1,0 +1,1625 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[left=2.05cm,right=2.05cm,top=2.1cm,bottom=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage[inline]{enumitem}
+\usepackage{xcolor,fancyhdr,needspace,longtable,booktabs}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={量子场论第一至三章作业解答汇编},pdfauthor={林照翔},bookmarksnumbered=false}
+\ctexset{section={number={},format=\Large\bfseries},subsection={number={},format=\large\bfseries}}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\lhead{量子场论｜第一至三章作业解答}\rhead{\small\nouppercase{\rightmark}}
+\cfoot{\thepage}
+\renewcommand{\subsectionmark}[1]{\markright{#1}}
+\setlist[enumerate]{label=(\arabic*),leftmargin=2.7em,itemsep=0.2em}
+\newlist{inlineenum}{enumerate*}{1}
+\setlist[inlineenum]{label=(\arabic*),itemjoin={；\quad}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\slp}{\not p}
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\exercise}[2]{\Needspace{9\baselineskip}\subsection{(#1) #2}}
+\newenvironment{question}{\begingroup\small\noindent\textbf{题目}\quad}{\par\endgroup\smallskip}
+\newenvironment{solution}{\Needspace{5\baselineskip}\noindent\textbf{解答}\quad}{\par\medskip}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 量子场论作业解答汇编}\par\medskip
+{\large 第一章至第三章}\par\medskip
+教师：\underline{乔从丰、刘泽茏}\qquad 姓名：\underline{林照翔}\par
+学号：\underline{202628001207046}
+\end{center}
+\noindent 本册按原作业题号汇编，共 36 题。每题保留题意、所求公式与推导；目录和 PDF 书签可直接跳转。第一章沿用已有答案，第二章补全说明并订正笔误，第三章整理本次讨论的解答。
+\step{统一约定}除黑体辐射题显式保留常数外，取 $\hbar=c=1$，
+\begin{equation*}
+g^{\mu\nu}=\operatorname{diag}(1,-1,-1,-1),\quad p\cdot x=p^0t-\bm p\cdot\bm x,
+\quad E_{\bm p}=\sqrt{\bm p^2+m^2}.
+\end{equation*}
+三维矢量用粗体，$\nabla$ 不加粗；$\dag$ 表示厄米共轭，$\mathsf T$ 表示转置。传播子约定为
+\begin{equation*}
+\ii\Delta_F(x-y)=\Braket{0|T\phi(x)\phi(y)|0},\qquad
+\ii S_F(x-y)=\Braket{0|T\Psi(x)\bar\Psi(y)|0}.
+\end{equation*}
+离散占据数态先在有限体积中定义；连续动量下，模式算符及其对易关系按分布理解。题号与教材对应，公式编号按本册章节重新连续编排。
+\tableofcontents
+\clearpage
+
+
+\section{第一章}
+
+\exercise{1.1.1}{简正模式平均能量}
+
+\begin{question}
+
+推导任意简正模式的平均能量（教材式（1.10））：
+\begin{equation}
+\begin{aligned}
+\langle E_n\rangle
+&=\frac{\displaystyle\sum_{j=0}^{\infty}(jE_n)\mathrm{e}^{-jE_n\beta}}
+{\displaystyle\sum_{j=0}^{\infty}\mathrm{e}^{-jE_n\beta}}
+=-\frac{\mathrm{d}}{\mathrm{d}\beta}\ln\frac{1}{1-\mathrm{e}^{-h\nu_n\beta}}\\
+&=\frac{h\nu_n}{\mathrm{e}^{h\nu_n\beta}-1}
+=\frac{\hbar\omega_n}{\mathrm{e}^{\hbar\omega_n\beta}-1}.
+\end{aligned}
+\end{equation}
+其中 $E_n=h\nu_n$ 为该模式的能量量子，$j=0,1,2,\ldots$ 为激发数，$\beta=1/(k_{\mathrm B}T)$，$\omega_n=2\pi\nu_n$，$\hbar=h/(2\pi)$。
+
+\end{question}
+
+\begin{solution}
+
+\begin{equation}
+       \begin{aligned}
+          \Braket{E_n }
+          &=\frac{\sum_{j=0}^{\infty} jE_n \mathrm{e}^{-j E_n\beta} }{\sum_{j=0}^{\infty} \mathrm{e}^{-j E_n \beta} }
+          =\frac{-\frac{\partial }{\partial \beta } \sum_{j=0}^{\infty} \mathrm{e}^{-j E_n\beta} }{\sum_{j=0}^{\infty} \mathrm{e}^{-j E_n \beta} } \\ 
+          &=-\left(1-\mathrm{e}^{-E_n \beta} \right) \frac{\partial }{\partial \beta } \frac{1 }{1-\mathrm{e}^{-E_n \beta} }
+          =-\frac{\partial }{\partial \beta } \ln\left(\frac{1 }{1-\mathrm{e}^{-E_n \beta} }  \right) \\
+          &=\frac{\partial }{\partial \beta } \ln\left(1-\mathrm{e}^{-E_n \beta} \right)
+          =\frac{E_n \mathrm{e}^{-E_n \beta} }{1-\mathrm{e}^{-E_n \beta} }
+          =\frac{E_n  }{\mathrm{e}^{E_n \beta} - 1 } \\
+          &=\frac{h\nu_n }{\mathrm{e}^{h\nu_n \beta}-1}
+          =\frac{\hbar\omega_n }{\mathrm{e}^{\hbar\omega_n\beta}-1 } .
+       \end{aligned}
+     \end{equation}
+
+\end{solution}
+
+\exercise{1.1.2}{黑体能量密度与辐出度}
+
+\begin{question}
+
+推导斯特藩--玻尔兹曼黑体辐射公式（教材式（1.13））：
+\begin{equation}
+E(T)=\int_0^\infty I(\nu,T)\,\mathrm{d}\nu
+=\int_0^\infty\frac{\hbar}{\pi^2c^3}
+\frac{\omega^3}{\mathrm{e}^{\hbar\omega\beta}-1}\,\mathrm{d}\omega
+=a_{\mathrm B}T^4,
+\qquad a_{\mathrm B}=\frac{8\pi^5k_{\mathrm B}^4}{15h^3c^3}.
+\end{equation}
+其中 $E(T)$ 为总辐射能量密度，$I(\nu,T)$ 为单位频率的辐射能量密度，$c$ 为光速。相应的辐射出射度满足
+\begin{equation}
+M(T)=\sigma T^4,\qquad \sigma=\frac14a_{\mathrm B}c.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+构造无量纲变量 $x=\hbar\omega / (k_{\mathrm{B}}T) $，则有
+    \begin{equation}
+      \begin{aligned}
+        E(T)
+        &=\int_0^\infty I(\nu,T)\mathrm{d}\nu
+        =\int_0^\infty\frac{\hbar}{\pi^2c^3}
+        \frac{\omega^3}{\mathrm{e}^{\hbar\omega\beta}-1}\mathrm{d}\omega \\
+        &=\frac{k_{\mathrm{B}}^4 T^4 }{\pi^2 c^3 \hbar^3 } \int_{0}^{+\infty} \frac{x^3 }{\mathrm{e}^{x}-1 }\mathrm{d}x.
+      \end{aligned}
+    \end{equation}
+    利用积分公式
+    \begin{equation}
+      \int_{0}^{+\infty} \frac{x^3 }{\mathrm{e}^{x}-1 }\mathrm{d}x
+      =\frac{\pi^4 }{15 }, 
+    \end{equation}
+    可得黑体腔内电磁能量密度：
+    \begin{equation}
+      \begin{aligned}
+        E(T)
+        =\frac{k_{\mathrm{B}}^4 T^4 }{\pi^2 c^3 \hbar^3 } \int_{0}^{+\infty} \frac{x^3 }{\mathrm{e}^{x}-1 }\mathrm{d}x
+        =\frac{k_{\mathrm{B}}^4\pi^2 }{15 c^3 \hbar^3 } T^4 
+        =\frac{8\pi^5 k_{\mathrm{B}}^4 }{15 c^3 h^3 } T^4
+        =a_{\mathrm{B}} T^4.
+      \end{aligned}
+    \end{equation}
+    考虑 $\Delta t $ 时间内黑体表面 $\Delta A $ 面积上辐射的能量。只有以面元为球心，$c\Delta t$ 为半径的内半球中的光子才能通过面元跑出去。辐出度定义为单位时间单位表面积向外辐射的能量。采用球坐标，把面元放在坐标原点，球坐标极轴为 $z $ 轴，面元的内法线为 $y $ 轴。
+
+    考虑 $(r,\theta,\phi) $ 点处的体积元 $\mathrm{d}V= r^2\sin\theta\mathrm{d}r\mathrm{d}\theta\mathrm{d}\phi $，设面元内法线与体元半径的夹角为 $\alpha $，则 $\cos\alpha=\sin\theta\sin\phi $。$\Delta A$ 对体元张开的立体角为 $\mathrm{d}\Omega=\Delta A\cos\alpha/r^2 $，$\mathrm{d}V $ 在初始时刻有 $E(T)\mathrm{d}V $ 能量的光子，但辐射方向均匀。这些光子在 $\Delta t $ 时间后有 $E(T)\mathrm{d}V \mathrm{d}\Omega/(4\pi)  $ 穿过面元，积分就得到：
+    \begin{equation}
+      \begin{aligned}
+        M(T) \Delta t \Delta A
+        &=\int_{r=0}^{c\Delta t} \int_{\theta=0}^{\theta=\pi} \int_{\phi=0}^{\phi=\pi} E(T) \left(r^2\sin\theta\mathrm{d}r\mathrm{d}\theta\mathrm{d}\phi \right) \frac{ \Delta A \cos\alpha/r^2 }{4\pi } \\
+        &=\frac{c\Delta A \Delta t E(T)}{4\pi } \int_{0}^{\pi} \sin^2\theta \mathrm{d}\theta \int_{0}^{\pi}\sin\phi \mathrm{d}\phi \\
+        &=\frac{c\Delta A\Delta t E(T)}{4 }.
+      \end{aligned}
+    \end{equation}
+    于是：
+    \begin{equation}
+      \begin{aligned}
+        M(T)
+        =\frac{c }{4  } E(T)
+        =\frac{1 }{4 } a_{\mathrm{B}} c T^4 
+        =\sigma T^4.
+      \end{aligned}
+    \end{equation}
+
+\end{solution}
+
+\exercise{1.3.1}{Levi-Civita 张量的降指标}
+
+\begin{question}
+
+根据定义求 $\epsilon_{0123}$ 的值。
+
+\end{question}
+
+\begin{solution}
+
+由于 $\varepsilon^{0123}=1 $，利用度规有
+    \begin{equation}
+      \varepsilon_{0123}
+      =g_{0\mu}g_{1\nu}g_{2\lambda}g_{3\rho} \varepsilon^{\mu\nu\lambda\rho}
+      =g_{00}g_{11}g_{22}g_{33} \varepsilon^{0123}
+      =-1.
+    \end{equation}
+
+\end{solution}
+
+\exercise{1.3.2}{两个 Levi-Civita 张量的缩并}
+
+\begin{question}
+
+证明：
+\begin{equation}
+\epsilon^{\mu\nu\lambda\rho}\epsilon_{\mu'\nu'\lambda\rho}
+=2\bigl(\delta^\mu_{\nu'}\delta^\nu_{\mu'}-\delta^\mu_{\mu'}\delta^\nu_{\nu'}\bigr).
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+由于 $\varepsilon^{\mu\nu\lambda\rho}\varepsilon_{\mu'\nu'\lambda\rho} $ 关于 $\mu,\nu $ 反对称，关于 $\mu',\nu' $ 反对称，且两个 $\varepsilon $ 非零必有 $\left\{\mu,\nu \right\}=\left\{\mu',\nu' \right\} $，因此设
+    \begin{equation}
+      \varepsilon^{\mu\nu\lambda\rho}\varepsilon_{\mu'\nu'\lambda\rho}
+      =A \left(\delta^\mu_{\mu'}\delta^{\nu}_{\nu'} - \delta^{\mu}_{\nu'} \delta^{\nu}_{\mu'} \right),
+    \end{equation}
+    其中 $A $ 是待定系数。为了确定待定系数，取 $(\mu=\mu'=0,\nu=\nu'=1) $，有
+    \begin{equation}
+      \varepsilon^{01\lambda\rho}\varepsilon_{01\lambda\rho}
+      =A,\qquad
+      \Longrightarrow
+      A
+      =\varepsilon^{0123} \varepsilon_{0123} + \varepsilon^{0132}\varepsilon_{0132}
+      =-2,
+    \end{equation}
+    因此
+    \begin{equation}
+      \varepsilon^{\mu\nu\lambda\rho}\varepsilon_{\mu'\nu'\lambda\rho}
+      =-2 \left(\delta^\mu_{\mu'}\delta^{\nu}_{\nu'} - \delta^{\mu}_{\nu'} \delta^{\nu}_{\mu'} \right)      
+      =2\left(\delta^\mu_{\nu'}\delta^\nu_{\mu'}-\delta^\mu_{\mu'}\delta^\nu_{\nu'}\right).
+    \end{equation}
+
+\end{solution}
+
+\exercise{1.3.3}{质量壳上的 delta 积分}
+
+\begin{question}
+
+证明
+\begin{equation}
+\int_{-\infty}^{+\infty}\mathrm{d}k^0\,
+\delta\left(k^2-m^2\right)\theta\left(k^0\right)=\frac{1}{2\omega_{\bm{k}}},
+\qquad \omega_{\bm{k}}=\sqrt{\bm{k}^2+m^2}.
+\end{equation}
+其中 $k^2=(k^0)^2-\bm{k}^2$，$\theta$ 为阶跃函数，$\delta$ 为狄拉克 $\delta$ 函数。
+
+\end{question}
+
+\begin{solution}
+
+利用 delta 函数复合函数公式
+    \begin{equation}
+      \delta\left(f(x) \right)
+      =\sum_{i} \frac{\delta(x-x_i) }{\left|f'(x_i) \right| }, 
+    \end{equation}
+    其中 $x_i $ 是 $f(x) $ 的单根，有：
+    \begin{equation}
+      \begin{aligned}
+        &\int_{-\infty}^{+\infty}\mathrm{d}k^0\delta\left(k^2-m^2\right)\theta\left(k^0\right) \\
+        =&\int_{-\infty}^{+\infty}\mathrm{d}k^0\delta\left[\left(k^0+\sqrt{\bm{k}^2+m^2} \right)\left(k^0-\sqrt{\bm{k}^2+m^2} \right)\right]\theta\left(k^0\right) \\
+        =&\int_{-\infty}^{+\infty}\mathrm{d}k^0 \left[\frac{\delta\left(k^0+\sqrt{\bm{k}^2+m^2} \right) }{2\sqrt{\bm{k}^2+m^2} } + \frac{\delta\left(k^0-\sqrt{\bm{k}^2+m^2} \right) }{2\sqrt{\bm{k}^2+m^2} }  \right] \theta\left(k^0 \right) \\
+        =&\int_{-\infty}^{+\infty}\mathrm{d}k^0 \frac{\delta\left(k^0-\sqrt{\bm{k}^2+m^2} \right) }{2\sqrt{\bm{k}^2+m^2} }
+        =\frac{1 }{2\sqrt{\bm{k}^2+m^2} } \\
+        =&\frac{1 }{2\omega_{\bm{k}} }. 
+      \end{aligned}
+    \end{equation}
+
+\end{solution}
+
+\exercise{1.3.4}{四维积分测度}
+
+\begin{question}
+
+证明四维积分测度 $\mathrm{d}^4k$ 在洛伦兹变换下不变，即对于 $k'^\mu=\Lambda^\mu{}_{\nu}k^\nu$，有
+\begin{equation}
+\mathrm{d}^4k'=\mathrm{d}^4k.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+四维动量的变换规律为
+    \begin{equation}
+      k'^\mu = \Lambda^\mu{}_{\nu} k^\nu,\quad
+      \frac{\partial k'^\mu}{\partial k^\nu}
+      =\Lambda^\mu{}_\nu.
+    \end{equation}
+    由于 $\Lambda $ 保度规：
+    \begin{equation}
+      \Lambda^\top g \Lambda = g,
+    \end{equation}
+    两边取行列式可得：
+    \begin{equation}
+      \mathrm{det}\left(\Lambda^\top \Lambda \right)
+      =\mathrm{det}^2\left(\Lambda \right)
+      =1,\quad
+      \left|\mathrm{det}\left(\Lambda \right) \right|
+      =1.
+    \end{equation}
+    于是
+    \begin{equation}
+      \mathrm{d}^4k'
+      =\left|\mathrm{det}\left(\Lambda \right) \right|\mathrm{d}^4k
+      =\mathrm{d}^4k.
+    \end{equation}
+
+\end{solution}
+
+\exercise{1.3.5}{正能质量壳测度}
+
+\begin{question}
+
+证明正能量质量壳上的积分测度具有洛伦兹不变性：
+\begin{equation}
+\frac{\mathrm{d}^3\bm{k}'}{2\omega_{\bm{k}'}}
+=\frac{\mathrm{d}^3\bm{k}}{2\omega_{\bm{k}}},
+\qquad \omega_{\bm{k}}=\sqrt{\bm{k}^2+m^2}.
+\end{equation}
+这里取保持时间定向的洛伦兹变换，积分区域随变换相应映射；原题写作证明 $\displaystyle\int\frac{\mathrm{d}^3\bm{k}}{2\omega_{\bm{k}}}$ 为洛伦兹不变的。
+
+\end{question}
+
+\begin{solution}
+
+由练习 1.3.4 有：
+    \begin{equation}
+      \int \mathrm{d}^4k' \delta\left(k'^2-m^2 \right) \theta\left(k'^0 \right) F(k')
+      =\int \mathrm{d}^4k \delta\left(k^2-m^2 \right) \theta\left(k^0 \right) F(\Lambda k),
+    \end{equation}
+    再结合 练习 1.3.3，上式化为
+    \begin{equation}
+      \int\frac{\mathrm{d}^3\bm{k}' }{2\omega_{\bm{k}'} } F(\omega_{\bm{k}'},\bm{k}')
+      =\int \frac{\mathrm{d}^3\bm{k} }{2\omega_{\bm{k}} } F\left[\Lambda\left(\omega_{\bm{k}},\bm{k} \right) \right],\qquad
+      k'=\Lambda k.
+    \end{equation}
+    由 $F(k) $ 的任意性，就有
+    \begin{equation}
+      \frac{\mathrm{d}^3\bm{k}'}{2\omega_{\bm{k}'}}
+      =\frac{\mathrm{d}^3\bm{k}}{2\omega_{\bm{k}}}.
+    \end{equation}
+
+\end{solution}
+
+\exercise{1.4.1}{多自由度拉格朗日方程}
+
+\begin{question}
+
+根据相互作用的哈密顿原理，推导多自由度体系的拉格朗日方程（教材式（1.51））：
+\begin{equation}
+\frac{\partial L}{\partial q_i}-\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot q_i}=0,\qquad i=1,\ldots,n.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+作用量为
+    \begin{equation}
+      S = \int_{t_1}^{t_2}\mathrm{d}t L\left(q,\dot{q} \right),
+    \end{equation}
+    采用爱因斯坦求和约定，作用量的变分为
+    \begin{equation}
+      \begin{aligned}
+        \delta S
+        &=\int_{t_1}^{t_2}\mathrm{d}t \left(\frac{\partial L }{\partial q_i }\delta q_i + \frac{\partial L }{\partial \dot{q}_i }\delta \dot{q}_i   \right) \\
+        &=\int_{t_1}^{t_2}\mathrm{d}t \left(\frac{\partial L }{\partial q_i }\delta q_i + \frac{\partial L }{\partial \dot{q}_i } \frac{\mathrm{d} }{\mathrm{d}t }  \delta q_i  \right) \\
+        &=\int_{t_1}^{t_2}\mathrm{d}t \left(\frac{\partial L }{\partial q_i }\delta q_i + \frac{\mathrm{d} }{\mathrm{d}t } \left(\frac{\partial L }{\partial \dot{q}_i } \delta q_i \right) - \left(\frac{\mathrm{d} }{\mathrm{d}t } \frac{\partial L }{\partial \dot{q}_i } \delta q_i  \right) \right) \\
+        &=\int_{t_1}^{t_2}\mathrm{d}t \left(\frac{\partial L }{\partial q_i } - \frac{\mathrm{d} }{\mathrm{d}t }\frac{\partial L }{\partial \dot{q}_i }    \right) \delta q_i,
+      \end{aligned}
+    \end{equation}
+    其中，由于要求边界上 $\delta q_i(t_1)=\delta q_i(t_2)=0 $，因此积分中全微分项为零。由 $\delta q_i $ 的任意性，得到：
+    \begin{equation}
+      \frac{\partial L }{\partial q_i } - \frac{\mathrm{d} }{\mathrm{d}t } \frac{\partial L }{\partial \dot{q}_i }
+      =0.  
+    \end{equation}
+
+\end{solution}
+
+\exercise{1.4.2}{哈密顿正则方程}
+
+\begin{question}
+
+由拉格朗日运动方程和哈密顿量的定义 $H=\sum_{i=1}^n p_i\dot q_i-L$，推导经典动力系统的哈密顿正则运动方程（教材式（1.54））：
+\begin{equation}
+\dot q_i=\frac{\partial H}{\partial p_i},\qquad \dot p_i=-\frac{\partial H}{\partial q_i},\qquad i=1,\ldots,n.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+广义动量定义为
+    \begin{equation}
+      p_i
+      =\frac{\partial L }{\partial \dot{q}_i }. 
+    \end{equation}
+    对哈密顿量微分：
+    \begin{equation}
+      \begin{aligned}
+        \mathrm{d}H
+        &=p_i\mathrm{d}\dot{q}_i + \dot{q}_i\mathrm{d}p_i - \frac{\partial L }{\partial q_i }\mathrm{d}q_i - \frac{\partial L }{\partial \dot{q}_i } \mathrm{d}\dot{q}_i \\
+        &=p_i\mathrm{d}\dot{q}_i + \dot{q}_i\mathrm{d}p_i - \frac{\partial L }{\partial q_i }\mathrm{d}q_i - p_i \mathrm{d}\dot{q}_i \\
+        &=-\frac{\partial L }{\partial q_i } \mathrm{d}q_i + \dot{q}_i \mathrm{d}p_i.
+      \end{aligned}
+    \end{equation}
+    结合拉格朗日方程，有：
+    \begin{equation}
+      \begin{aligned}
+        \mathrm{d}H
+        &=-\frac{\mathrm{d} }{\mathrm{d}t } \left(\frac{\partial L }{\partial \dot{q}_i } \right) \mathrm{d}q_i + \dot{q}_i \mathrm{d}p_i \\
+        &=-\dot{p}_i\mathrm{d}q_i + \dot{q}_i\mathrm{d}p_i,
+      \end{aligned}
+    \end{equation}
+    由上式，可得哈密顿量对自变量的偏微分为：
+    \begin{equation}
+      \frac{\partial H}{\partial q_i } = -\dot{p}_i,\qquad
+      \frac{\partial H }{\partial p_i } = \dot{q}_i, 
+    \end{equation}
+    也即
+    \begin{equation}
+      \dot q_i=\frac{\partial H}{\partial p_i},\qquad \dot p_i=-\frac{\partial H}{\partial q_i}.
+    \end{equation}
+
+\end{solution}
+
+\exercise{1.4.3}{经典力学量的时间演化}
+
+\begin{question}
+
+设经典力学量 $G=G(p,q)$ 不显含时间，推导教材式（1.55）：
+\begin{equation}
+\dot G=\sum_{i=1}^n\left(\frac{\partial H}{\partial p_i}\frac{\partial G}{\partial q_i}-\frac{\partial H}{\partial q_i}\frac{\partial G}{\partial p_i}\right).
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+由于 $G=G(q,p) $，于是：
+    \begin{equation}
+      \begin{aligned}
+        \dot{G}
+        &=\frac{\partial G }{\partial q_i }\dot{q}_i + \frac{\partial G }{\partial p_i }\dot{p}_i \\
+        &=\frac{\partial G }{\partial q_i }\frac{\partial H }{\partial p_i } - \frac{\partial G }{\partial p_i }\frac{\partial H }{\partial q_i } \\
+        &=\frac{\partial H}{\partial p_i}\frac{\partial G}{\partial q_i}-\frac{\partial H}{\partial q_i}\frac{\partial G}{\partial p_i}.   
+      \end{aligned}
+    \end{equation}
+
+\end{solution}
+
+\exercise{1.4.4}{正则量子化与运动方程}
+
+\begin{question}
+
+取 $\hbar=1$，由力学量的经典哈密顿正则运动方程及正则量子化关系，推导量子力学的正则运动方程（教材式（1.57））：
+\begin{equation}
+\dot q_i=\mathrm{i}[H,q_i],\qquad \dot p_i=\mathrm{i}[H,p_i],\qquad i=1,\ldots,n.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+经典力学中，利用泊松括号有
+    \begin{equation}
+      \dot{G}
+      =\left\{G,H \right\},\qquad
+      \dot{q}_i
+      =\left\{q_i,H \right\},\qquad
+      \dot{p}_i
+      =\left\{p_i,H \right\}.
+    \end{equation}
+    正则量子化规则为，把物理量变成算符，以及：
+    \begin{equation}
+      \left\{A,B \right\} \to \frac{1 }{\mathrm{i} }\left[A,B \right],\qquad
+      \left[q_i,p_j \right] = \mathrm{i}\delta_{ij},
+    \end{equation}
+    于是
+    \begin{equation}
+      \dot{q}_i
+      =\frac{1 }{\mathrm{i} }  \left[q_i,H \right]
+      =\mathrm{i} \left[H,q_i \right],\qquad
+      \dot{p}_i
+      =\frac{1 }{\mathrm{i} } \left[p_i,H \right]
+      =\mathrm{i} \left[H,p_i \right].
+    \end{equation}
+
+\end{solution}
+
+\exercise{1.4.5}{海森堡方程}
+
+\begin{question}
+
+取 $\hbar=1$，设海森堡绘景中的力学量算符 $G$ 不显含时间，推导教材式（1.58）：
+\begin{equation}
+\dot G=\mathrm{i}[H,G].
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+薛定谔方程为
+    \begin{equation}
+      \mathrm{i}\frac{\mathrm{d} }{\mathrm{d}t }\Ket{\psi_S(t) } = H_S \Ket{\psi_S(t) },
+    \end{equation}
+    引入时间演化算符满足 $\Ket{\psi_S(t) }=U(t,t_0)\Ket{\psi_S(t_0) } $，其时间演化满足：
+    \begin{equation}
+      \mathrm{i}\frac{\partial U(t,t_0)}{\partial t }
+      =H_S U(t,t_0).
+    \end{equation}
+    海森堡绘景中的算符定义为
+    \begin{equation}
+      G_H(t)
+      =U^\dag(t,t_0) G_S U(t,t_0),
+    \end{equation}
+    其时间演化满足：
+    \begin{equation}
+      \begin{aligned}
+        \dot{G}_H(t)
+        &=\frac{\partial U^\dag(t,t_0) }{\partial t } G_S U(t,t_0) + U^\dag(t,t_0) G_S \frac{\partial U(t,t_0)}{\partial t } \\
+        &=\mathrm{i} U^\dag(t,t_0) H_S G_S U(t,t_0) - \mathrm{i} U^\dag(t,t_0) G_S H_S U(t,t_0) \\
+        &=\mathrm{i} U^\dag(t,t_0) H_S U(t,t_0) U^\dag(t,t_0) G_S U(t,t_0) - \mathrm{i} U^\dag(t,t_0) G_S U(t,t_0) U^\dag(t,t_0) H_S U(t,t_0) \\
+        &=\mathrm{i} \left[H_H,G_H \right].
+      \end{aligned}
+    \end{equation}
+    省略海森堡绘景的下标就得到：
+    \begin{equation}
+      \dot{G}
+      =\mathrm{i} \left[H,G \right].
+    \end{equation}
+
+\end{solution}
+
+\exercise{1.5.1}{简谐振子的运动方程}
+
+\begin{question}
+
+由简谐振子的拉格朗日量 $L=\tfrac12m\dot q^{\,2}-\tfrac12\kappa q^2$，推导其运动方程（教材式（1.60））：
+\begin{equation}
+m\ddot q=-\kappa q.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+\begin{equation}
+    \frac{\partial L }{\partial q } = -\kappa q,\qquad
+    \frac{\partial L }{\partial \dot{q} } = m\dot{q},
+  \end{equation}
+  代入拉格朗日方程得到：
+  \begin{equation}
+    -\kappa q - m\ddot{q} = 0,\qquad
+    \ddot{q} + \frac{\kappa }{m } q = 0. 
+  \end{equation}
+
+\end{solution}
+
+\clearpage\section{第二章}
+
+\exercise{2.1.1}{场的欧拉--拉格朗日方程}
+
+\begin{question}
+
+设拉格朗日密度为 $\mathcal L(\phi_a,\partial_\mu\phi_a)$，由最小作用量原理推导场的运动方程（教材式（2.16））：
+\begin{equation}
+\frac{\partial\mathcal L}{\partial\phi_a}-\partial_\mu\left(\frac{\partial\mathcal L}{\partial(\partial_\mu\phi_a)}\right)=0.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+取作用量 $S=\int_\Omega\dd^4x\,\mathcal L(\phi_a,\partial_\mu\phi_a)$，在边界上固定场，即 $\delta\phi_a|_{\partial\Omega}=0$。在固定坐标下 $\delta(\partial_\mu\phi_a)=\partial_\mu\delta\phi_a$，于是
+\begin{align}
+\delta S&=\int_\Omega\dd^4x\left[
+\frac{\partial\mathcal L}{\partial\phi_a}\delta\phi_a+
+\frac{\partial\mathcal L}{\partial(\partial_\mu\phi_a)}\partial_\mu\delta\phi_a\right]\\
+&=\int_\Omega\dd^4x\left[\frac{\partial\mathcal L}{\partial\phi_a}
+-\partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu\phi_a)}\right]\delta\phi_a
++\int_{\partial\Omega}\dd\Sigma_\mu\,
+\frac{\partial\mathcal L}{\partial(\partial_\mu\phi_a)}\delta\phi_a.
+\end{align}
+最后一项由边界条件为零。作用量驻值要求 $\delta S=0$，且内部各分量的变分独立而任意，故
+\begin{equation}
+\boxed{\frac{\partial\mathcal L}{\partial\phi_a}
+-\partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu\phi_a)}=0.}
+\end{equation}
+这里使用的是驻作用量原理，作用量不必在物理解上取得严格最小值。
+
+
+\end{solution}
+
+\exercise{2.2.1}{庞加莱变换与守恒量}
+
+\begin{question}
+
+查找文献阅读关于庞加莱（Poincar\'e）变换与相应的守恒量部分。
+
+\end{question}
+
+\begin{solution}
+
+庞加莱变换由洛伦兹变换与时空平移构成：
+\begin{equation}
+x'^\mu=\Lambda^\mu{}_{\nu}x^\nu+a^\mu,\qquad \Lambda^{\mathsf T}g\Lambda=g.
+\end{equation}
+无穷小形式为 $\delta x^\mu=a^\mu+\omega^\mu{}_{\nu}x^\nu$，其中 $\omega_{\mu\nu}=-\omega_{\nu\mu}$。独立参数共十个：四个平移、三个空间转动、三个 boost（不同惯性系之间的相对运动变换）。
+\step{平移与四动量}对不显含坐标的拉格朗日密度，正则能动张量为
+\begin{equation}
+T^{\mu\nu}=\frac{\partial\mathcal L}{\partial(\partial_\mu\phi_a)}\partial^\nu\phi_a-g^{\mu\nu}\mathcal L.
+\end{equation}
+利用场方程展开 $\partial_\mu T^{\mu\nu}$ 后，场方程项和链式法则项抵消，故 $\partial_\mu T^{\mu\nu}=0$。若无穷远通量为零，则
+\begin{equation}
+P^\nu=\int\dd^3\bm x\,T^{0\nu},\qquad
+\dot P^\nu=-\int\dd^3\bm x\,\partial_iT^{i\nu}=0.
+\end{equation}
+时间平移对应 $H=P^0$ 守恒；空间平移对应 $\bm P$ 守恒。
+\step{洛伦兹变换与角动量流}一般含自旋场的诺特流为
+\begin{equation}
+M^{\lambda\mu\nu}=x^\mu T^{\lambda\nu}-x^\nu T^{\lambda\mu}+S^{\lambda\mu\nu},
+\qquad \partial_\lambda M^{\lambda\mu\nu}=0.
+\end{equation}
+$S^{\lambda\mu\nu}$ 是场分量自身的自旋流；标量场中该项为零。相应守恒荷
+\begin{equation}
+J^{\mu\nu}=\int\dd^3\bm x\,M^{0\mu\nu}
+\end{equation}
+中，$J^{ij}$ 对应空间转动和总角动量守恒；$J^{0i}$ 对应 boost。
+若采用对称化的能动张量 $\Theta^{\mu\nu}$，自旋贡献已包含其中，
+\begin{equation}
+J^{0i}=tP^i-\int\dd^3\bm x\,x^i\Theta^{00},\qquad
+\frac{\dd}{\dd t}\int\dd^3\bm x\,x^i\Theta^{00}=P^i.
+\end{equation}
+这说明孤立体系的能量中心匀速运动。这里守恒的是整个 $J^{0i}$，其表达式可以显含时间。以上十个守恒荷均由作用量的庞加莱对称性和诺特定理联系起来。
+
+
+\end{solution}
+
+\exercise{2.3.1}{场的哈密顿正则方程}
+
+\begin{question}
+
+推导场的哈密顿正则运动方程（教材式（2.67）中的两个方程）：
+\begin{equation}
+\begin{aligned}
+\dot\phi_a&=\frac{\partial\mathcal H}{\partial\pi_a}
+-\nabla\cdot\frac{\partial\mathcal H}{\partial(\nabla\pi_a)},\\
+\dot\pi_a&=-\frac{\partial\mathcal H}{\partial\phi_a}
++\nabla\cdot\frac{\partial\mathcal H}{\partial(\nabla\phi_a)}.
+\end{aligned}
+\end{equation}
+其中 $\phi_a$ 为场分量，$\pi_a=\partial\mathcal L/\partial\dot\phi_a$ 为正则共轭动量，$\mathcal H$ 为哈密顿量密度；空间梯度项取决于 $\mathcal H$ 对 $\nabla\pi_a$、$\nabla\phi_a$ 的依赖。可参考教材式（2.10）的积分形式。
+
+\end{question}
+
+\begin{solution}
+
+已知场的拉格朗日方程，定义
+\begin{equation}
+L=\int\dd^3\bm x\,\mathcal L,
+\qquad\pi_a=\frac{\partial\mathcal L}{\partial\dot\phi_a},
+\qquad H=\int\dd^3\bm x\,\pi_a\dot\phi_a-L.
+\end{equation}
+假设速度与动量之间的勒让德变换可逆，并取边界变分为零或场足够快衰减。固定时刻的场方程是
+\begin{equation}
+\dot\pi_a=\frac{\partial\mathcal L}{\partial\phi_a}
+-\partial_i\frac{\partial\mathcal L}{\partial(\partial_i\phi_a)}.
+\end{equation}
+对勒让德变换作变分，$\pi_a\delta\dot\phi_a$ 项互相抵消：
+\begin{align}
+\delta H&=\int\dd^3\bm x\left[
+\dot\phi_a\delta\pi_a-\frac{\partial\mathcal L}{\partial\phi_a}\delta\phi_a
+-\frac{\partial\mathcal L}{\partial(\partial_i\phi_a)}\partial_i\delta\phi_a\right]\\
+&=\int\dd^3\bm x\left[\dot\phi_a\delta\pi_a-
+\left(\frac{\partial\mathcal L}{\partial\phi_a}-\partial_i\frac{\partial\mathcal L}{\partial(\partial_i\phi_a)}\right)\delta\phi_a\right]\\
+&=\int\dd^3\bm x\,(\dot\phi_a\delta\pi_a-\dot\pi_a\delta\phi_a).
+\end{align}
+另一方面，若 $H=\int\dd^3\bm x\,\mathcal H(\phi_a,\pi_a,\nabla\phi_a,\nabla\pi_a)$，则分部积分后
+\begin{align}
+\delta H=\int\dd^3\bm x\,\bigg[&
+\left(\frac{\partial\mathcal H}{\partial\phi_a}-\partial_i\frac{\partial\mathcal H}{\partial(\partial_i\phi_a)}\right)\delta\phi_a\\
+&+\left(\frac{\partial\mathcal H}{\partial\pi_a}-\partial_i\frac{\partial\mathcal H}{\partial(\partial_i\pi_a)}\right)\delta\pi_a\bigg].\nonumber
+\end{align}
+在相空间中 $\delta\phi_a$、$\delta\pi_a$ 独立，比较系数得到
+\begin{equation}
+\boxed{\begin{aligned}
+\dot\phi_a&=\frac{\partial\mathcal H}{\partial\pi_a}-\nabla\cdot\frac{\partial\mathcal H}{\partial(\nabla\pi_a)},\\
+\dot\pi_a&=-\frac{\partial\mathcal H}{\partial\phi_a}+\nabla\cdot\frac{\partial\mathcal H}{\partial(\nabla\phi_a)}.
+\end{aligned}}
+\end{equation}
+等价地，$\dot\phi_a=\delta H/\delta\pi_a$、$\dot\pi_a=-\delta H/\delta\phi_a$。通常的一阶局域拉格朗日密度经直接勒让德变换后不含 $\nabla\pi_a$，此时第一式的梯度项为零。广义坐标是每个空间点的 $\phi_a(t,\bm x)$，广义速度是 $\dot\phi_a$，动量是 $\pi_a$；空间导数作为场构型的空间依赖保留在哈密顿密度中。规范场存在约束时，应先作相应的约束处理。
+
+
+\end{solution}
+
+\clearpage\section{第三章}
+
+\step{本章量子化约定}实标量场的展开和正则对易关系为
+\begin{align}
+\phi(x)&=\int\frac{\dd^3\bm p}{\sqrt{(2\pi)^3\,2E_{\bm p}}}
+\left(a_{\bm p}\ee^{-\ii p\cdot x}+a_{\bm p}^\dag\ee^{\ii p\cdot x}\right),\quad \pi=\dot\phi,\\
+[\phi(t,\bm x),\pi(t,\bm y)]&=\ii\delta^{(3)}(\bm x-\bm y),\quad
+[\phi,\phi]_{\text{等时}}=[\pi,\pi]_{\text{等时}}=0.
+\end{align}
+狄拉克旋量取 $\bar u_ru_s=\delta_{rs}$、$\bar v_rv_s=-\delta_{rs}$，因此自旋求和带 $1/(2m)$，场展开带 $\sqrt{m/E_{\bm p}}$。第 3.3 节对电磁势使用 Feynman 规范下的协变量子化；第 3.4 节的时间反演是反幺正变换，必须同时复共轭数值系数。
+
+
+\exercise{3.1.1}{实标量场的模式对易子}
+
+\begin{question}
+
+推导实标量场产生、湮灭算符的对易关系（式（3.16）、（3.17））：
+\begin{equation}
+[\hat a_{\bm p},\hat a_{\bm p'}^\dag]=\delta^{(3)}(\bm p-\bm p'),
+\qquad
+[\hat a_{\bm p},\hat a_{\bm p'}]=[\hat a_{\bm p}^\dag,\hat a_{\bm p'}^\dag]=0.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+在 $t=0$，由场展开及其时间导数反解出
+\begin{align}
+a_{\bm p}&=\frac{1}{\sqrt{(2\pi)^3\,2E_{\bm p}}}\int\dd^3\bm x\,\ee^{-\ii\bm p\cdot\bm x}
+[E_{\bm p}\phi(\bm x)+\ii\pi(\bm x)],\\
+a_{\bm q}^\dag&=\frac{1}{\sqrt{(2\pi)^3\,2E_{\bm q}}}\int\dd^3\bm y\,\ee^{\ii\bm q\cdot\bm y}
+[E_{\bm q}\phi(\bm y)-\ii\pi(\bm y)].
+\end{align}
+括号内的对易子为
+\begin{align}
+&[E_{\bm p}\phi(\bm x)+\ii\pi(\bm x),E_{\bm q}\phi(\bm y)-\ii\pi(\bm y)]\nonumber\\
+&\quad=-\ii E_{\bm p}[\phi(\bm x),\pi(\bm y)]+\ii E_{\bm q}[\pi(\bm x),\phi(\bm y)]
+=(E_{\bm p}+E_{\bm q})\delta^{(3)}(\bm x-\bm y).
+\end{align}
+完成空间积分，利用 $\int\dd^3\bm x\,\ee^{-\ii(\bm p-\bm q)\cdot\bm x}=(2\pi)^3\delta^{(3)}(\bm p-\bm q)$，得到
+\begin{equation}
+[a_{\bm p},a_{\bm q}^\dag]
+=\frac{E_{\bm p}+E_{\bm q}}{2\sqrt{E_{\bm p}E_{\bm q}}}\delta^{(3)}(\bm p-\bm q)
+=\delta^{(3)}(\bm p-\bm q).
+\end{equation}
+两个湮灭算符的计算只有交叉项变号：
+\begin{equation}
+[a_{\bm p},a_{\bm q}]
+=\frac{E_{\bm q}-E_{\bm p}}{2\sqrt{E_{\bm p}E_{\bm q}}}\delta^{(3)}(\bm p+\bm q)=0,
+\end{equation}
+因为 $\bm q=-\bm p$ 时 $E_{\bm q}=E_{\bm p}$。取厄米共轭，得到 $[a_{\bm p}^\dag,a_{\bm q}^\dag]=0$。
+
+
+\end{solution}
+
+\exercise{3.1.2}{实标量场动量与数算符守恒}
+
+\begin{question}
+
+推导实标量场的动量及守恒关系（式（3.22）、（3.25））：
+\begin{align}
+P^i&=-\int\mathrm{d}^3\bm x\,\pi\,\partial_i\phi
+=\int\mathrm{d}^3\bm p\,\frac{p^i}{2}
+(a_{\bm p}^\dag a_{\bm p}+a_{\bm p}a_{\bm p}^\dag),\\
+[H,N_{\bm p}]&=0,\qquad [\bm P,N_{\bm p}]=0,
+\qquad N_{\bm p}=a_{\bm p}^\dag a_{\bm p}.
+\end{align}
+
+\end{question}
+
+\begin{solution}
+
+从 $\mathcal L=\tfrac12\partial_\mu\phi\partial^\mu\phi-\tfrac12m^2\phi^2$ 得到
+\begin{equation}
+T^{\mu\nu}=\partial^\mu\phi\partial^\nu\phi-g^{\mu\nu}\mathcal L,
+\qquad P^i=\int\dd^3\bm x\,T^{0i}=-\int\dd^3\bm x\,\pi\partial_i\phi.
+\end{equation}
+负号来自 $\partial^i=-\partial_i$。在 $t=0$，
+\begin{align}
+\pi(\bm x)&=-\ii\int\frac{\dd^3\bm p}{(2\pi)^{3/2}}\sqrt{\frac{E_{\bm p}}2}
+(a_{\bm p}\ee^{\ii\bm p\cdot\bm x}-a_{\bm p}^\dag\ee^{-\ii\bm p\cdot\bm x}),\\
+\nabla\phi(\bm x)&=\ii\int\frac{\dd^3\bm q}{\sqrt{(2\pi)^3\,2E_{\bm q}}}\bm q
+(a_{\bm q}\ee^{\ii\bm q\cdot\bm x}-a_{\bm q}^\dag\ee^{-\ii\bm q\cdot\bm x}).
+\end{align}
+代入并作空间积分，对角项给 $\delta^{(3)}(\bm p-\bm q)$，两个湮灭或两个产生算符项给 $\delta^{(3)}(\bm p+\bm q)$，结果为
+\begin{equation}
+\bm P=\frac12\int\dd^3\bm p\,\bm p
+(a_{\bm p}a_{\bm p}^\dag+a_{\bm p}^\dag a_{\bm p}
++a_{\bm p}a_{-\bm p}+a_{\bm p}^\dag a_{-\bm p}^\dag).
+\end{equation}
+设 $\bm I=\int\dd^3\bm p\,\bm p\,a_{\bm p}a_{-\bm p}$，变量替换 $\bm p\mapsto-\bm p$ 并交换对易的两个算符，得 $\bm I=-\bm I$，故该项为零。两个产生算符项同理。因此
+\begin{equation}
+\boxed{P^i=\int\dd^3\bm p\,\frac{p^i}{2}(a_{\bm p}^\dag a_{\bm p}+a_{\bm p}a_{\bm p}^\dag).}
+\end{equation}
+自由哈密顿量去掉真空常数后为 $:H:=\int\dd^3\bm p\,E_{\bm p}N_{\bm p}$，动量正规序为 $:\bm P:=\int\dd^3\bm p\,\bm pN_{\bm p}$。由乘积对易公式，
+\begin{align}
+[N_{\bm p},N_{\bm q}]&=a_{\bm p}^\dag[a_{\bm p},a_{\bm q}^\dag]a_{\bm q}
++a_{\bm q}^\dag[a_{\bm p}^\dag,a_{\bm q}]a_{\bm p}\\
+&=\delta^{(3)}(\bm p-\bm q)(a_{\bm p}^\dag a_{\bm q}-a_{\bm q}^\dag a_{\bm p})=0.
+\end{align}
+因此 $\boxed{[H,N_{\bm p}]=[\bm P,N_{\bm p}]=0}$。真空常数与任何算符对易，不影响结论。
+
+
+\end{solution}
+
+\exercise{3.1.3}{占据数态与总粒子数}
+
+\begin{question}
+
+证明总粒子数算符在占据数态上的作用（式（3.40））：
+\begin{equation}
+N\Ket{n_{\bm p_1},\ldots,n_{\bm p_m}}
+=\left(\sum_{i=1}^m n_{\bm p_i}\right)\Ket{n_{\bm p_1},\ldots,n_{\bm p_m}}.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+先取有限体积的离散模式，$[a_j,a_k^\dag]=\delta_{jk}$。定义 $N_j=a_j^\dag a_j$、$N=\sum_jN_j$，则
+\begin{equation}
+[N_j,a_k^\dag]=\delta_{jk}a_k^\dag,
+\qquad [N_j,(a_k^\dag)^n]=n\delta_{jk}(a_k^\dag)^n.
+\end{equation}
+第二式来自将对易子逐项作用到 $n$ 个产生算符上，每项相同。归一化占据数态为
+\begin{equation}
+\Ket{n_1,\ldots,n_m}=\prod_{k=1}^{m}\frac{(a_k^\dag)^{n_k}}{\sqrt{n_k!}}\Ket0.
+\end{equation}
+将 $N_j$ 移至所有产生算符右边，只有第 $j$ 个模式给出 $n_j$；又因 $N_j\Ket0=0$，故
+\begin{equation}
+N_j\Ket{n_1,\ldots,n_m}=n_j\Ket{n_1,\ldots,n_m}.
+\end{equation}
+求和即得
+\begin{equation}
+\boxed{N\Ket{n_{\bm p_1},\ldots,n_{\bm p_m}}
+=\left(\sum_{j=1}^m n_{\bm p_j}\right)\Ket{n_{\bm p_1},\ldots,n_{\bm p_m}}.}
+\end{equation}
+总粒子数是每个模式占据数之和。连续极限下，严格的归一化态可用波包构造。
+
+
+\end{solution}
+
+\exercise{3.1.4}{Pauli--Jordan 函数的初始条件}
+
+\begin{question}
+
+证明式（3.49）：
+\begin{equation}
+\left.\frac{\partial}{\partial x^0}\Delta(x^0,\bm x)\right|_{x^0=0}
+=-\delta^{(3)}(\bm x).
+\end{equation}
+其中 $\mathrm{i}\Delta(x)=[\phi(x),\phi(0)]$。
+
+\end{question}
+
+\begin{solution}
+
+从定义 $\ii\Delta(x)=[\phi(x),\phi(0)]$ 出发，仅对第一个场的时间变量求导：
+\begin{equation}
+\ii\partial_{x^0}\Delta(x)=[\dot\phi(x),\phi(0)].
+\end{equation}
+在 $x^0=0$ 利用 $\dot\phi=\pi$ 及正则对易关系，
+\begin{align}
+\left.\ii\partial_{x^0}\Delta(x)\right|_{x^0=0}
+&=[\pi(0,\bm x),\phi(0,\bm0)]\\
+&=-[\phi(0,\bm0),\pi(0,\bm x)]
+=-\ii\delta^{(3)}(\bm x).
+\end{align}
+除以 $\ii$，得到所求 $\boxed{\left.\partial_{x^0}\Delta(x)\right|_{x^0=0}=-\delta^{(3)}(\bm x)}$。另有 $\Delta(0,\bm x)=0$，这两个条件决定自由场对易函数的初始数据。
+
+
+\end{solution}
+
+\exercise{3.1.5}{复标量场的动量}
+
+\begin{question}
+
+推导复标量场的动量算符（式（3.64））：
+\begin{equation}
+\bm P=-\int\mathrm{d}^3\bm x\,(\pi\nabla\phi+\pi^\dag\nabla\phi^\dag)
+=\int\mathrm{d}^3\bm p\,\bm p\,(N_a+N_b),
+\end{equation}
+其中 $N_a=a_{\bm p}^\dag a_{\bm p}$、$N_b=b_{\bm p}^\dag b_{\bm p}$。
+
+\end{question}
+
+\begin{solution}
+
+复标量场 $\mathcal L=\partial_\mu\phi^\dag\partial^\mu\phi-m^2\phi^\dag\phi$ 中，$\phi,\phi^\dag$ 作为独立变量，
+\begin{equation}
+\pi=\dot\phi^\dag,\qquad\pi^\dag=\dot\phi,\qquad
+\bm P=-\int\dd^3\bm x\,(\dot\phi^\dag\nabla\phi+\dot\phi\nabla\phi^\dag).
+\end{equation}
+场展开为
+\begin{align}
+\phi(x)&=\int\frac{\dd^3\bm p}{\sqrt{(2\pi)^3\,2E_{\bm p}}}
+(a_{\bm p}\ee^{-\ii p\cdot x}+b_{\bm p}^\dag\ee^{\ii p\cdot x}),\\
+\phi^\dag(x)&=\int\frac{\dd^3\bm p}{\sqrt{(2\pi)^3\,2E_{\bm p}}}
+(a_{\bm p}^\dag\ee^{\ii p\cdot x}+b_{\bm p}\ee^{-\ii p\cdot x}).
+\end{align}
+$a,b$ 各自满足玻色对易关系，两组之间全部对易。在 $t=0$ 分别计算两项，空间积分后得到
+\begin{align}
+-\int\dd^3\bm x\,\dot\phi^\dag\nabla\phi
+&=\frac12\int\dd^3\bm p\,\bm p
+(a_{\bm p}^\dag a_{\bm p}+b_{\bm p}b_{\bm p}^\dag+a_{\bm p}^\dag b_{-\bm p}^\dag+b_{\bm p}a_{-\bm p}),\\
+-\int\dd^3\bm x\,\dot\phi\nabla\phi^\dag
+&=\frac12\int\dd^3\bm p\,\bm p
+(a_{\bm p}a_{\bm p}^\dag+b_{\bm p}^\dag b_{\bm p}+a_{\bm p}b_{-\bm p}+b_{\bm p}^\dag a_{-\bm p}^\dag).
+\end{align}
+混合项在 $\bm p\mapsto-\bm p$ 后两两抵消，例如
+\begin{equation}
+\int\dd^3\bm p\,\bm p\,b_{\bm p}a_{-\bm p}
+=-\int\dd^3\bm p\,\bm p\,a_{\bm p}b_{-\bm p}.
+\end{equation}
+余下的对角项经正规序得到
+\begin{equation}
+\boxed{:\bm P:=\int\dd^3\bm p\,\bm p
+(a_{\bm p}^\dag a_{\bm p}+b_{\bm p}^\dag b_{\bm p})
+=\int\dd^3\bm p\,\bm p(N_a+N_b).}
+\end{equation}
+若以对称动量求和定义真空，真空动量为零，故教材省略正规序符号写成同样结果。粒子和反粒子的动量贡献同号。
+
+
+\end{solution}
+
+\exercise{3.1.6}{守恒荷与复标量场}
+
+\begin{question}
+
+求复标量场与守恒荷的对易子 $[Q,\phi]$、$[Q,\phi^\dag]$，其中
+$Q=q\int\mathrm{d}^3\bm p\,(N_a-N_b)$，$q$ 是粒子电荷。
+
+\end{question}
+
+\begin{solution}
+
+由 $[a_{\bm p}^\dag a_{\bm p},a_{\bm k}]=-\delta^{(3)}(\bm p-\bm k)a_{\bm p}$ 及其共轭，
+\begin{equation}
+\begin{aligned}
+[Q,a_{\bm k}]&=-qa_{\bm k},&[Q,a_{\bm k}^\dag]&=qa_{\bm k}^\dag,\\
+[Q,b_{\bm k}]&=qb_{\bm k},&[Q,b_{\bm k}^\dag]&=-qb_{\bm k}^\dag.
+\end{aligned}
+\end{equation}
+代入上一题的场展开，$\phi$ 中的 $a$ 和 $b^\dag$ 都给出 $-q$，而 $\phi^\dag$ 中的 $a^\dag,b$ 都给出 $+q$，因此
+\begin{equation}
+\boxed{[Q,\phi(x)]=-q\phi(x),\qquad[Q,\phi^\dag(x)]=q\phi^\dag(x).}
+\end{equation}
+若 $Q\Ket\chi=Q_0\Ket\chi$，则 $Q\phi\Ket\chi=(Q_0-q)\phi\Ket\chi$。因此 $\phi$ 将态的电荷降低 $q$：它既能湮灭电荷 $q$ 的粒子，也能产生电荷 $-q$ 的反粒子。
+
+
+\end{solution}
+
+\exercise{3.1.7}{标量 Feynman 传播子与积分回路}
+
+\begin{question}
+
+证明标量场费曼传播子的动量积分表示（式（3.81）），并说明积分回路如何选择：
+\begin{equation}
+\Delta_F(x-y)=\lim_{\epsilon\to0^+}
+\int\frac{\mathrm{d}^4p}{(2\pi)^4}
+\frac{\mathrm{e}^{-\mathrm{i}p\cdot(x-y)}}{p^2-m^2+\mathrm{i}\epsilon}.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+记 $z=x-y$、$t=z^0$。平面波展开和 $a_{\bm p}\Ket0=0$ 给出
+\begin{equation}
+\Braket{0|\phi(x)\phi(y)|0}
+=\int\frac{\dd^3\bm p}{(2\pi)^3\,2E_{\bm p}}\ee^{-\ii p\cdot z}.
+\end{equation}
+将时间排序的第二项中 $\bm p$ 换为 $-\bm p$，得到
+\begin{equation}
+\ii\Delta_F(z)=\int\frac{\dd^3\bm p}{(2\pi)^3\,2E_{\bm p}}\ee^{\ii\bm p\cdot\bm z}
+\left[\theta(t)\ee^{-\ii E_{\bm p}t}+\theta(-t)\ee^{\ii E_{\bm p}t}\right].
+\end{equation}
+考察能量积分
+\begin{equation}
+I(t)=\lim_{\epsilon\to0^+}\int_{-\infty}^{\infty}\frac{\dd p^0}{2\pi}
+\frac{\ee^{-\ii p^0t}}{(p^0)^2-E_{\bm p}^2+\ii\epsilon}.
+\end{equation}
+极点位于 $p^0\simeq E_{\bm p}-\ii\epsilon/(2E_{\bm p})$ 和 $p^0\simeq-E_{\bm p}+\ii\epsilon/(2E_{\bm p})$。令 $p^0=u+\ii v$，则 $|\ee^{-\ii p^0t}|=\ee^{vt}$。
+\begin{enumerate}
+\item $t>0$：在下半平面闭合，顺时针，只包围正能极点，故
+\begin{equation}
+I(t)=-\ii\frac{\ee^{-\ii E_{\bm p}t}}{2E_{\bm p}}.
+\end{equation}
+\item $t<0$：在上半平面闭合，逆时针，只包围负能极点，故
+\begin{equation}
+I(t)=\ii\frac{\ee^{\ii E_{\bm p}t}}{-2E_{\bm p}}
+=-\ii\frac{\ee^{\ii E_{\bm p}t}}{2E_{\bm p}}.
+\end{equation}
+\end{enumerate}
+与时间排序表达式比较，得到
+\begin{equation}
+\boxed{\Delta_F(x-y)=\lim_{\epsilon\to0^+}\int\frac{\dd^4p}{(2\pi)^4}
+\frac{\ee^{-\ii p\cdot(x-y)}}{p^2-m^2+\ii\epsilon}.}
+\end{equation}
+若将极点画在实轴上，积分路径从左向右，等价地从负能极点下方绕过、从正能极点上方绕过。这保证正频率部分向未来传播、负频率部分按时间排序向过去传播。注意本册 $\Delta_F$ 的积分分子不带 $\ii$，时间排序真空期望值是 $\ii\Delta_F$。
+
+
+\end{solution}
+
+\exercise{3.2.1}{狄拉克双线性标量}
+
+\begin{question}
+
+证明 $\overline\Psi\Psi$ 是洛伦兹标量。教材提示可参考恒等式
+$\gamma^\rho\gamma^\mu\gamma_\rho=-2\gamma^\mu$。
+注意 $\overline\Psi\Psi$ 是标量，而 $\Psi_\alpha\overline\Psi_\beta$ 是矩阵的分量。
+
+\end{question}
+
+\begin{solution}
+
+洛伦兹变换下 $x'=\Lambda x$、$\Psi'(x')=S(\Lambda)\Psi(x)$。令 $\sigma^{\mu\nu}=\tfrac\ii2[\gamma^\mu,\gamma^\nu]$，由 $(\gamma^\mu)^\dag=\gamma^0\gamma^\mu\gamma^0$，有
+\begin{equation}
+(\sigma^{\mu\nu})^\dag=-\frac\ii2[(\gamma^\nu)^\dag,(\gamma^\mu)^\dag]
+=\gamma^0\sigma^{\mu\nu}\gamma^0.
+\end{equation}
+对实参数 $\omega_{\mu\nu}$，旋量表示 $S=\exp(-\ii\omega_{\mu\nu}\sigma^{\mu\nu}/4)$ 满足
+\begin{equation}
+S^\dag=\gamma^0\exp(+\ii\omega_{\mu\nu}\sigma^{\mu\nu}/4)\gamma^0
+=\gamma^0S^{-1}\gamma^0.
+\end{equation}
+所以
+\begin{equation}
+\bar\Psi'(x')=\Psi^\dag(x)S^\dag\gamma^0=\bar\Psi(x)S^{-1},
+\qquad \boxed{\bar\Psi'(x')\Psi'(x')=\bar\Psi(x)\Psi(x).}
+\end{equation}
+空间反演 $S=\gamma^0$ 也保持此量不变，因此是标量而非赝标量。这里旋量指标全部收缩，$\bar\Psi\Psi=\sum_\alpha\bar\Psi_\alpha\Psi_\alpha$；而 $\Psi_\alpha\bar\Psi_\beta$ 是矩阵 $\Psi\bar\Psi$ 的分量，变换为 $S(\Psi\bar\Psi)S^{-1}$。
+教材提示的恒等式也可直接由反对易关系证明：
+\begin{equation}
+\gamma^\rho\gamma^\mu\gamma_\rho
+=(2g^{\rho\mu}-\gamma^\mu\gamma^\rho)\gamma_\rho
+=2\gamma^\mu-4\gamma^\mu=-2\gamma^\mu.
+\end{equation}
+
+
+\end{solution}
+
+\exercise{3.2.2}{第五个伽马矩阵}
+
+\begin{question}
+
+证明式（3.124）：
+\begin{equation}
+\gamma_5^2=I,\qquad \{\gamma^5,\gamma^\mu\}=0,
+\qquad \gamma_5=\gamma^5=\mathrm{i}\gamma^0\gamma^1\gamma^2\gamma^3.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+由 $\gamma_5=\ii\gamma^0\gamma^1\gamma^2\gamma^3$，将第二组矩阵与第一组配对，需要 $3+2+1=6$ 次反对易交换，因此
+\begin{align}
+\gamma_5^2&=-\gamma^0\gamma^1\gamma^2\gamma^3\gamma^0\gamma^1\gamma^2\gamma^3\\
+&=-(-1)^6(\gamma^0)^2(\gamma^1)^2(\gamma^2)^2(\gamma^3)^2
+=-(I)(-I)(-I)(-I)=I.
+\end{align}
+任一固定的 $\gamma^\mu$ 与乘积中另外三个不同指标的伽马矩阵反对易，而与同指标的矩阵对易，故
+\begin{equation}
+\gamma^\mu(\gamma^0\gamma^1\gamma^2\gamma^3)
+=(-1)^3(\gamma^0\gamma^1\gamma^2\gamma^3)\gamma^\mu.
+\end{equation}
+乘以 $\ii$ 得
+\begin{equation}
+\boxed{\gamma_5^2=I,\qquad\gamma^\mu\gamma_5=-\gamma_5\gamma^\mu.}
+\end{equation}
+$5$ 是矩阵的标签，不是四维时空指标；$\gamma_5=\gamma^5$ 是记号约定，不是用四维度规升降指标的结果。
+
+
+\end{solution}
+
+\exercise{3.2.3}{四个伽马矩阵的迹}
+
+\begin{question}
+
+求证四个狄拉克矩阵的迹恒等式：
+\begin{equation}
+\mathrm{Tr}[\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma]
+=4(g^{\mu\nu}g^{\rho\sigma}-g^{\mu\rho}g^{\nu\sigma}+g^{\mu\sigma}g^{\nu\rho}).
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+对 $\{\gamma^\mu,\gamma^\nu\}=2g^{\mu\nu}I$ 取迹，利用循环性及 $\mathrm{Tr}I=4$：
+\begin{equation}
+\mathrm{Tr}(\gamma^\mu\gamma^\nu)=4g^{\mu\nu}.
+\end{equation}
+设 $T=\mathrm{Tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)$。将第一个 $\gamma^\mu$ 依次向右移动：
+\begin{align}
+T&=2g^{\mu\nu}\mathrm{Tr}(\gamma^\rho\gamma^\sigma)
+-\mathrm{Tr}(\gamma^\nu\gamma^\mu\gamma^\rho\gamma^\sigma)\\
+&=2g^{\mu\nu}\mathrm{Tr}(\gamma^\rho\gamma^\sigma)
+-2g^{\mu\rho}\mathrm{Tr}(\gamma^\nu\gamma^\sigma)
++\mathrm{Tr}(\gamma^\nu\gamma^\rho\gamma^\mu\gamma^\sigma)\\
+&=2g^{\mu\nu}\mathrm{Tr}(\gamma^\rho\gamma^\sigma)
+-2g^{\mu\rho}\mathrm{Tr}(\gamma^\nu\gamma^\sigma)
++2g^{\mu\sigma}\mathrm{Tr}(\gamma^\nu\gamma^\rho)-T.
+\end{align}
+末项用到了迹的循环性。移项并代入两个矩阵的迹，得
+\begin{equation}
+\boxed{\mathrm{Tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)
+=4(g^{\mu\nu}g^{\rho\sigma}-g^{\mu\rho}g^{\nu\sigma}+g^{\mu\sigma}g^{\nu\rho}).}
+\end{equation}
+
+
+\end{solution}
+
+\exercise{3.2.4}{运动旋量与狄拉克方程}
+
+\begin{question}
+
+验证教材式（3.142）给出的运动系旋量满足狄拉克方程（式（3.143））：
+\begin{equation}
+(\not p-m)u(p,s)=0,\qquad (\not p+m)v(p,s)=0,
+\qquad \not p\equiv\gamma^\mu p_\mu.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+选狄拉克表象。以下写法与通常的运动旋量仅可能相差自旋基底或整体相位，不影响方程。记
+\begin{equation}
+E=E_{\bm p},\quad N=\sqrt{\frac{E+m}{2m}},\quad R=\frac{\bm\sigma\cdot\bm p}{E+m},\qquad
+u_s=N\begin{pmatrix}\chi_s\\R\chi_s\end{pmatrix},\quad
+v_s=N\begin{pmatrix}R\xi_s\\\xi_s\end{pmatrix}.
+\end{equation}
+$\chi_s,\xi_s$ 是正交归一的二分量自旋基。泡利矩阵满足
+\begin{equation}
+(\bm\sigma\cdot\bm p)^2=p_ip_j(\delta_{ij}I+\ii\epsilon_{ijk}\sigma_k)=\bm p^2I,
+\qquad \bm p^2=(E-m)(E+m).
+\end{equation}
+由于 $p_\mu=(E,-\bm p)$，
+\begin{equation}
+\not p=\begin{pmatrix}E&-\bm\sigma\cdot\bm p\\\bm\sigma\cdot\bm p&-E\end{pmatrix}.
+\end{equation}
+直接作分块矩阵乘法：
+\begin{align}
+(\not p-m)u_s
+&=N\begin{pmatrix}(E-m)\chi_s-(\bm\sigma\cdot\bm p)R\chi_s\\
+(\bm\sigma\cdot\bm p)\chi_s-(E+m)R\chi_s\end{pmatrix}
+=N\begin{pmatrix}(E-m-\bm p^2/(E+m))\chi_s\\0\end{pmatrix}=0,\\
+(\not p+m)v_s
+&=N\begin{pmatrix}(E+m)R\xi_s-(\bm\sigma\cdot\bm p)\xi_s\\
+(\bm\sigma\cdot\bm p)R\xi_s+(-E+m)\xi_s\end{pmatrix}
+=N\begin{pmatrix}0\\(\bm p^2/(E+m)-E+m)\xi_s\end{pmatrix}=0.
+\end{align}
+
+
+\end{solution}
+
+\exercise{3.2.5}{相反动量旋量的正交性}
+
+\begin{question}
+
+推导正交关系
+\begin{equation}
+u_r^\dag(p)v_s(\tilde p)=v_r^\dag(p)u_s(\tilde p)=0,
+\qquad \tilde p=(p^0,-\bm p).
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+沿用上一题记号，$R^\dag=R$。反转空间动量时 $E,N$ 不变而 $R\mapsto-R$，故
+\begin{equation}
+u_s(\tilde p)=N\begin{pmatrix}\chi_s\\-R\chi_s\end{pmatrix},\qquad
+v_s(\tilde p)=N\begin{pmatrix}-R\xi_s\\\xi_s\end{pmatrix}.
+\end{equation}
+于是
+\begin{align}
+u_r^\dag(p)v_s(\tilde p)
+&=N^2(\chi_r^\dag,\chi_r^\dag R)\begin{pmatrix}-R\xi_s\\\xi_s\end{pmatrix}
+=N^2(-\chi_r^\dag R\xi_s+\chi_r^\dag R\xi_s)=0,\\
+v_r^\dag(p)u_s(\tilde p)
+&=N^2(\xi_r^\dag R,\xi_r^\dag)\begin{pmatrix}\chi_s\\-R\chi_s\end{pmatrix}
+=N^2(\xi_r^\dag R\chi_s-\xi_r^\dag R\chi_s)=0.
+\end{align}
+这里必须注意题目使用的是厄米内积 $u^\dag v$，且第二个旋量的空间动量反号；不要与 $\bar u(p)v(p)=0$ 混淆。
+
+
+\end{solution}
+
+\exercise{3.2.6}{负能投影算符}
+
+\begin{question}
+
+证明负能投影算符的表达式（式（3.169））：
+\begin{equation}
+\Lambda_-(p)=-\sum_s v(p,s)\bar v(p,s)=\frac{-\not p+m}{2m}.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+由 $v_s=N(R\xi_s,\xi_s)^{\mathsf T}$，
+\begin{equation}
+\bar v_s=N(\xi_s^\dag R,-\xi_s^\dag).
+\end{equation}
+利用 $\sum_s\xi_s\xi_s^\dag=I$，得到
+\begin{align}
+\sum_s v_s\bar v_s
+&=N^2\begin{pmatrix}R^2&-R\\R&-I\end{pmatrix}\\
+&=\frac1{2m}\begin{pmatrix}E-m&-\bm\sigma\cdot\bm p\\\bm\sigma\cdot\bm p&-E-m\end{pmatrix}
+=\frac{\not p-m}{2m}.
+\end{align}
+因此
+\begin{equation}
+\boxed{\Lambda_-(p)=-\sum_sv_s(p)\bar v_s(p)=\frac{m-\not p}{2m}.}
+\end{equation}
+在质量壳上 $\not p^{\,2}=p^2I=m^2I$，所以
+\begin{equation}
+\Lambda_-^2=\frac{m^2-2m\not p+\not p^{\,2}}{4m^2}=\Lambda_-.
+\end{equation}
+结合狄拉克方程，$\Lambda_-v_s=v_s$、$\Lambda_-u_s=0$。负号与归一化 $\bar v_rv_s=-\delta_{rs}$ 相配合。另一个自旋求和同理为
+\begin{equation}
+\sum_su_s\bar u_s=N^2\begin{pmatrix}I&-R\\R&-R^2\end{pmatrix}
+=\frac{\not p+m}{2m}.
+\end{equation}
+
+
+\end{solution}
+
+\exercise{3.2.7}{狄拉克场正规序哈密顿量}
+
+\begin{question}
+
+由哈密顿量的定义和狄拉克场的平面波展开，证明正规序哈密顿量（式（3.176））：
+\begin{equation}
+:H:=\int\mathrm{d}^3\bm p\,p^0\sum_s
+[c_s^\dag(p)c_s(p)+d_s^\dag(p)d_s(p)].
+\end{equation}
+其中 $c_s,d_s$ 分别为粒子和反粒子的湮灭算符。
+
+\end{question}
+
+\begin{solution}
+
+从 $\mathcal L=\bar\Psi(\ii\gamma^\mu\partial_\mu-m)\Psi$，得到 $\Pi=\ii\Psi^\dag$ 和
+\begin{equation}
+\mathcal H=\Psi^\dag(-\ii\bm\alpha\cdot\nabla+\beta m)\Psi,
+\qquad \alpha^i=\gamma^0\gamma^i,\quad\beta=\gamma^0.
+\end{equation}
+利用自由场方程，可写 $H=\int\dd^3\bm x\,\Psi^\dag\ii\partial_t\Psi$。采用
+\begin{equation}
+\Psi(x)=\int\frac{\dd^3\bm p}{(2\pi)^{3/2}}\sqrt{\frac m{E_{\bm p}}}
+\sum_s[c_s(\bm p)u_s(p)\ee^{-\ii p\cdot x}+d_s^\dag(\bm p)v_s(p)\ee^{\ii p\cdot x}],
+\end{equation}
+以及 $\{c_r(\bm p),c_s^\dag(\bm q)\}=\{d_r(\bm p),d_s^\dag(\bm q)\}=\delta_{rs}\delta^{(3)}(\bm p-\bm q)$，其他反对易子为零。时间导数产生
+\begin{equation}
+\ii\partial_t\Psi=\int\frac{\dd^3\bm p}{(2\pi)^{3/2}}\sqrt{\frac m{E_{\bm p}}}
+\sum_sE_{\bm p}[c_su_s\ee^{-\ii p\cdot x}-d_s^\dag v_s\ee^{\ii p\cdot x}].
+\end{equation}
+代入 $H$，$c^\dag c$ 和 $dd^\dag$ 项的空间积分给 $\bm q=\bm p$；$c^\dag d^\dag$ 和 $dc$ 项给 $\bm q=-\bm p$，由练习 3.2.5 消失。
+又由显式旋量，
+\begin{equation}
+u_r^\dag u_s=v_r^\dag v_s=\frac{E_{\bm p}}m\delta_{rs},\qquad
+N^2(1+R^2)=\frac{E_{\bm p}}m I.
+\end{equation}
+这与展开系数 $m/E_{\bm p}$ 抵消，故
+\begin{equation}
+H=\int\dd^3\bm p\,E_{\bm p}\sum_s(c_s^\dag c_s-d_sd_s^\dag).
+\end{equation}
+费米正规序交换一次算符产生负号，即 $:d_sd_s^\dag:=-d_s^\dag d_s$，所以
+\begin{equation}
+\boxed{:H:=\int\dd^3\bm p\,p^0\sum_s(c_s^\dag c_s+d_s^\dag d_s).}
+\end{equation}
+真空常数项已去除，粒子与反粒子的激发能量都为正。
+
+
+\end{solution}
+
+\exercise{3.2.8}{费米子传播子}
+
+\begin{question}
+
+推导费米子传播子的表达式（式（3.189））：
+\begin{equation}
+\mathrm{i}S_{F\alpha\beta}(x-y)
+=(\mathrm{i}\not\partial_x+m)_{\alpha\beta}\,\mathrm{i}\Delta_F(x-y).
+\end{equation}
+其中 $\mathrm{i}S_{F\alpha\beta}(x-y)=\Braket{0|T\Psi_\alpha(x)\overline\Psi_\beta(y)|0}$，
+$\not\partial_x=\gamma^\mu\partial/\partial x^\mu$。
+
+\end{question}
+
+\begin{solution}
+
+令 $z=x-y$、$t=z^0$。费米时间排序有交换负号：
+\begin{align}
+\ii S_{F\alpha\beta}(z)
+={}&\theta(t)\Braket{0|\Psi_\alpha(x)\bar\Psi_\beta(y)|0}\nonumber\\
+&-\theta(-t)\Braket{0|\bar\Psi_\beta(y)\Psi_\alpha(x)|0}.
+\end{align}
+由场展开，第一项只有 $cc^\dag$ 的真空收缩，第二项只有 $dd^\dag$ 的收缩。用自旋求和公式可得
+\begin{align}
+\Braket{0|\Psi_\alpha(x)\bar\Psi_\beta(y)|0}
+&=\int\frac{\dd^3\bm p}{(2\pi)^3\,2E_{\bm p}}(\not p+m)_{\alpha\beta}\ee^{-\ii p\cdot z},\\
+\Braket{0|\bar\Psi_\beta(y)\Psi_\alpha(x)|0}
+&=\int\frac{\dd^3\bm p}{(2\pi)^3\,2E_{\bm p}}(\not p-m)_{\alpha\beta}\ee^{\ii p\cdot z}.
+\end{align}
+因此
+\begin{equation}
+\ii S_F(z)=\int\frac{\dd^3\bm p}{(2\pi)^3\,2E_{\bm p}}
+[\theta(t)(\not p+m)\ee^{-\ii p\cdot z}+\theta(-t)(-\not p+m)\ee^{\ii p\cdot z}].
+\end{equation}
+另一方面，同质量标量场的传播子为
+\begin{equation}
+\ii\Delta_F(z)=\int\frac{\dd^3\bm p}{(2\pi)^3\,2E_{\bm p}}
+[\theta(t)\ee^{-\ii p\cdot z}+\theta(-t)\ee^{\ii p\cdot z}].
+\end{equation}
+微分算符作用于指数时，
+\begin{equation}
+(\ii\not\partial_x+m)\ee^{\mp\ii p\cdot z}=(\pm\not p+m)\ee^{\mp\ii p\cdot z}.
+\end{equation}
+作用于阶跃函数还会产生
+\begin{equation}
+\ii\gamma^0\delta(t)\int\frac{\dd^3\bm p}{(2\pi)^3\,2E_{\bm p}}
+(\ee^{\ii\bm p\cdot\bm z}-\ee^{-\ii\bm p\cdot\bm z})=0,
+\end{equation}
+因为第二项作 $\bm p\mapsto-\bm p$ 后与第一项相等。故
+\begin{equation}
+\boxed{\ii S_{F\alpha\beta}(x-y)
+=(\ii\not\partial_x+m)_{\alpha\beta}\,\ii\Delta_F(x-y).}
+\end{equation}
+动量空间中等价地为
+\begin{equation}
+\ii S_F(z)=\int\frac{\dd^4p}{(2\pi)^4}\frac{\ii(\not p+m)}{p^2-m^2+\ii0}\ee^{-\ii p\cdot z}.
+\end{equation}
+
+
+\end{solution}
+
+\exercise{3.3.1}{场强的 Bianchi 恒等式}
+
+\begin{question}
+
+从场强张量的定义出发，证明式（3.218）：
+\begin{equation}
+\partial_\mu\widetilde F^{\mu\nu}=0,\qquad
+\widetilde F^{\mu\nu}=\tfrac12\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma},
+\qquad F_{\rho\sigma}=\partial_\rho A_\sigma-\partial_\sigma A_\rho.
+\end{equation}
+
+\end{question}
+
+\begin{solution}
+
+由定义，
+\begin{align}
+\partial_\mu\widetilde F^{\mu\nu}
+&=\frac12\epsilon^{\mu\nu\rho\sigma}\partial_\mu(\partial_\rho A_\sigma-\partial_\sigma A_\rho)\\
+&=\frac12\epsilon^{\mu\nu\rho\sigma}\partial_\mu\partial_\rho A_\sigma
+-\frac12\epsilon^{\mu\nu\sigma\rho}\partial_\mu\partial_\rho A_\sigma\\
+&=\epsilon^{\mu\nu\rho\sigma}\partial_\mu\partial_\rho A_\sigma.
+\end{align}
+第二行只是在第二项交换求和指标 $\rho,\sigma$。设末式为 $X^\nu$，再交换求和指标 $\mu,\rho$，并假设场足够光滑使偏导数交换，则
+\begin{equation}
+X^\nu=\epsilon^{\rho\nu\mu\sigma}\partial_\rho\partial_\mu A_\sigma
+=-\epsilon^{\mu\nu\rho\sigma}\partial_\mu\partial_\rho A_\sigma=-X^\nu.
+\end{equation}
+故 $\boxed{\partial_\mu\widetilde F^{\mu\nu}=0}$。这就是 Bianchi 恒等式，来自场强的定义，不需要使用运动方程。
+
+
+\end{solution}
+
+\exercise{3.3.2}{电磁拉格朗日密度的洛伦兹不变性}
+
+\begin{question}
+
+证明电磁势的洛伦兹变换（式（3.240））
+\begin{equation}
+L(\Lambda)_{\mu\nu}=g_{\mu\nu}-\frac{\mathrm{i}}2\omega_{\alpha\beta}
+(S^{\alpha\beta})_{\mu\nu}
+\end{equation}
+保持自由电磁场的拉格朗日密度（式（3.229））
+$\mathcal L=-\tfrac14 F_{\mu\nu}F^{\mu\nu}$ 不变。
+其中 $\omega_{\alpha\beta}$ 为无穷小变换参数，$S^{\alpha\beta}$ 为四矢量表示的生成元。
+
+\end{question}
+
+\begin{solution}
+
+题中的生成元表达式是四矢量表示的无穷小形式。证明有限洛伦兹变换下不变，即已包含无穷小情况。记
+\begin{equation}
+x'^\mu=\Lambda^\mu{}_{\nu}x^\nu,\quad
+A'^\mu(x')=\Lambda^\mu{}_{\nu}A^\nu(x),\quad
+g_{\mu\nu}\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}=g_{\rho\sigma}.
+\end{equation}
+链式法则给 $\partial'_\mu=(\Lambda^{-1})^\rho{}_{\mu}\partial_\rho$，结合保持度规的关系，升指标后为 $\partial'^\mu=\Lambda^\mu{}_{\rho}\partial^\rho$。因此
+\begin{align}
+F'^{\mu\nu}(x')
+&=\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}\partial^\rho A^\sigma
+-\Lambda^\nu{}_{\rho}\Lambda^\mu{}_{\sigma}\partial^\rho A^\sigma\\
+&=\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}
+(\partial^\rho A^\sigma-\partial^\sigma A^\rho)
+=\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}F^{\rho\sigma}(x).
+\end{align}
+故
+\begin{align}
+F'_{\mu\nu}F'^{\mu\nu}
+&=g_{\mu\alpha}g_{\nu\beta}
+\Lambda^\alpha{}_{\rho}\Lambda^\beta{}_{\sigma}
+\Lambda^\mu{}_{\lambda}\Lambda^\nu{}_{\kappa}F^{\rho\sigma}F^{\lambda\kappa}\\
+&=g_{\lambda\rho}g_{\kappa\sigma}F^{\rho\sigma}F^{\lambda\kappa}
+=F_{\lambda\kappa}F^{\lambda\kappa}.
+\end{align}
+所以 $\boxed{\mathcal L'(x')=-\tfrac14F'_{\mu\nu}F'^{\mu\nu}=\mathcal L(x)}$。无穷小地，$\delta F^{\mu\nu}=\omega^\mu{}_{\rho}F^{\rho\nu}+\omega^\nu{}_{\rho}F^{\mu\rho}$，同一结论来自反对称参数与对称收缩的乘积为零。
+
+
+\end{solution}
+
+\exercise{3.3.3}{光子场非等时对易关系}
+
+\begin{question}
+
+给出光子场等时对易关系（式（3.236））的非等时形式。已知
+\begin{equation}
+[A_\mu(t,\bm x),\Pi_\nu(t,\bm x')]
+=\mathrm{i}g_{\mu\nu}\delta^{(3)}(\bm x-\bm x'),
+\end{equation}
+其中 $\Pi_\nu$ 为电磁势的正则共轭动量。
+
+\end{question}
+
+\begin{solution}
+
+采用与题目正则关系相容的 Feynman 规范协变量子化：
+\begin{equation}
+\Box A_\mu=0,\quad\Pi_\mu=-\dot A_\mu,\quad
+[A_\mu,A_\nu]_{\text{等时}}=[\Pi_\mu,\Pi_\nu]_{\text{等时}}=0.
+\end{equation}
+这可由规范固定后、差一个全散度的密度 $\mathcal L=-\tfrac12\partial_\mu A_\nu\partial^\mu A^\nu$ 得到。未规范固定的 Maxwell 密度有约束，不能直接把四个分量当成独立正则坐标。
+设 $G_{\mu\nu}(x,y)=[A_\mu(x),A_\nu(y)]$，令 $s=x^0-y^0$、$\bm r=\bm x-\bm y$，则 $\Box_xG_{\mu\nu}=0$。初始条件为
+\begin{align}
+G_{\mu\nu}(0,\bm r)&=0,\\
+\left.\partial_sG_{\mu\nu}\right|_{s=0}
+&=[\dot A_\mu(t,\bm x),A_\nu(t,\bm y)]
+=-[\Pi_\mu(t,\bm x),A_\nu(t,\bm y)]
+=\ii g_{\mu\nu}\delta^{(3)}(\bm r).
+\end{align}
+作空间傅里叶变换，每个动量模式满足
+\begin{equation}
+\ddot{\widetilde G}_{\mu\nu}+\omega_{\bm k}^2\widetilde G_{\mu\nu}=0,
+\quad \widetilde G_{\mu\nu}(0)=0,\quad\dot{\widetilde G}_{\mu\nu}(0)=\ii g_{\mu\nu},
+\quad\omega_{\bm k}=|\bm k|.
+\end{equation}
+所以 $\widetilde G_{\mu\nu}=\ii g_{\mu\nu}\sin(\omega_{\bm k}s)/\omega_{\bm k}$。定义
+\begin{equation}
+K(s,\bm r)=\int\frac{\dd^3\bm k}{(2\pi)^3}
+\frac{\sin(\omega_{\bm k}s)}{\omega_{\bm k}}\ee^{\ii\bm k\cdot\bm r},
+\end{equation}
+最终得到全部非等时关系
+\begin{equation}
+\boxed{\begin{aligned}
+[A_\mu(x),A_\nu(y)]&=\ii g_{\mu\nu}K(s,\bm r),\\
+[A_\mu(x),\Pi_\nu(y)]&=\ii g_{\mu\nu}\partial_sK(s,\bm r),\\
+[\Pi_\mu(x),\Pi_\nu(y)]&=-\ii g_{\mu\nu}\partial_s^2K(s,\bm r).
+\end{aligned}}
+\end{equation}
+后两式由 $\Pi=-\dot A$ 求导得到。$K(0,\bm r)=0$、$\partial_sK(0,\bm r)=\delta^{(3)}(\bm r)$，故恢复等时关系。与练习 3.1.4 的约定对照，$K=-\Delta_0$，其中下标 $0$ 表示质量为零；因此也可写 $[A_\mu(x),A_\nu(y)]=-\ii g_{\mu\nu}\Delta_0(x-y)$。
+
+
+\end{solution}
+
+\exercise{3.3.4}{光子模式对易子}
+
+\begin{question}
+
+推导光子产生、湮灭算符的对易关系（式（3.253））：
+\begin{equation}
+[a_{(\sigma)}(k),a_{(\rho)}^\dag(k')]
+=-g_{\sigma\rho}\delta^{(3)}(\bm k-\bm k'),
+\end{equation}
+两个产生算符之间及两个湮灭算符之间的对易子均为零。
+
+\end{question}
+
+\begin{solution}
+
+先使用四维分量的模式算符 $b_\mu$：
+\begin{equation}
+A_\mu(x)=\int\frac{\dd^3\bm k}{\sqrt{(2\pi)^3\,2\omega_{\bm k}}}
+[b_\mu(\bm k)\ee^{-\ii k\cdot x}+b_\mu^\dag(\bm k)\ee^{\ii k\cdot x}],
+\quad\omega_{\bm k}=|\bm k|.
+\end{equation}
+在 $t=0$ 反解：
+\begin{equation}
+b_\mu(\bm k)=\frac1{\sqrt{(2\pi)^3\,2\omega_{\bm k}}}
+\int\dd^3\bm x\,\ee^{-\ii\bm k\cdot\bm x}
+[\omega_{\bm k}A_\mu(\bm x)+\ii\dot A_\mu(\bm x)].
+\end{equation}
+由 $\Pi_\nu=-\dot A_\nu$，有 $[A_\mu(\bm x),\dot A_\nu(\bm y)]=-\ii g_{\mu\nu}\delta^{(3)}(\bm x-\bm y)$。于是
+\begin{align}
+&[\omega_{\bm k}A_\mu+\ii\dot A_\mu,\omega_{\bm k'}A_\nu-\ii\dot A_\nu]\nonumber\\
+&\quad=-\ii\omega_{\bm k}[A_\mu,\dot A_\nu]+\ii\omega_{\bm k'}[\dot A_\mu,A_\nu]
+=-(\omega_{\bm k}+\omega_{\bm k'})g_{\mu\nu}\delta^{(3)}(\bm x-\bm y).
+\end{align}
+空间积分后
+\begin{equation}
+[b_\mu(\bm k),b_\nu^\dag(\bm k')]
+=-g_{\mu\nu}\frac{\omega_{\bm k}+\omega_{\bm k'}}{2\sqrt{\omega_{\bm k}\omega_{\bm k'}}}
+\delta^{(3)}(\bm k-\bm k')
+=-g_{\mu\nu}\delta^{(3)}(\bm k-\bm k').
+\end{equation}
+取实的四维正交极化基 $\epsilon_{(\sigma)}^\mu$，满足 $g_{\mu\nu}\epsilon_{(\sigma)}^\mu\epsilon_{(\rho)}^\nu=g_{\sigma\rho}$。若 $b_\mu=\sum_\sigma\epsilon_{(\sigma)\mu}a_{(\sigma)}$，则
+\begin{equation}
+a_{(\sigma)}=g_{\sigma\sigma}\epsilon_{(\sigma)}^\mu b_\mu
+\quad(\sigma\text{ 不求和}).
+\end{equation}
+投影上式的对易子，利用 delta 函数使两个极化基的动量相同，得到
+\begin{equation}
+\boxed{[a_{(\sigma)}(\bm k),a_{(\rho)}^\dag(\bm k')]
+=-g_{\sigma\rho}\delta^{(3)}(\bm k-\bm k').}
+\end{equation}
+两个湮灭算符的计算给 $(\omega_{\bm k}-\omega_{\bm k'})\delta^{(3)}(\bm k+\bm k')$，在 delta 函数支撑上为零。取厄米共轭，同得两个产生算符的对易子为零。时间样极化的负号来自协变量子化的非正定内积；物理态条件用来去除非物理自由度。
+
+
+\end{solution}
+
+\exercise{3.4.1}{三个双线性量的 CPT 变换}
+
+\begin{question}
+
+给出以下三个量在 $\mathrm{CPT}$ 变换下的形式：
+\begin{equation}
+\bar\psi\,\mathrm{i}\gamma_5\psi,\qquad
+\bar\psi\gamma^\mu\psi,\qquad
+\bar\psi\,\mathrm{i}\sigma_{\mu\nu}\psi\,F^{\mu\nu}.
+\end{equation}
+其中 $\sigma_{\mu\nu}=\tfrac{\mathrm{i}}2[\gamma_\mu,\gamma_\nu]$。
+
+\end{question}
+
+\begin{solution}
+
+记 $\Theta=\widehat C\widehat P\widehat T$。最终三个符号依次为正、负、负，且所有场的自变量变为 $-x$。以下说明来源。
+\step{C 变换与费米双线性量}电荷共轭矩阵 $C$ 满足
+\begin{equation}
+C(\gamma^\mu)^{\mathsf T}C^{-1}=-\gamma^\mu,\quad C^{\mathsf T}=-C,\quad C^\dag=C^{-1},
+\qquad\psi^c=C\bar\psi^{\mathsf T}.
+\end{equation}
+这里 $C$ 是旋量空间矩阵，$\widehat C$ 是福克空间算符，二者不能混同。从狄拉克共轭的定义，
+\begin{align}
+\overline{\psi^c}
+&=(C\bar\psi^{\mathsf T})^\dag\gamma^0
+=\psi^{\mathsf T}(\gamma^0)^{\mathsf T}C^{-1}\gamma^0\\
+&=-\psi^{\mathsf T}C^{-1}\gamma^0\gamma^0=-\psi^{\mathsf T}C^{-1}.
+\end{align}
+使用了 $(\gamma^0)^{\mathsf T}C^{-1}=-C^{-1}\gamma^0$。因此
+\begin{align}
+\bar\psi^c\Gamma\psi^c
+&=-\psi^{\mathsf T}(C^{-1}\Gamma C)\bar\psi^{\mathsf T}\\
+&=\bar\psi(C^{-1}\Gamma C)^{\mathsf T}\psi
+=\bar\psi(C\Gamma^{\mathsf T}C^{-1})\psi.
+\end{align}
+第二行的负号抵消来自交换费米场：$-\psi_\alpha M_{\alpha\beta}\bar\psi_\beta=\bar\psi_\beta M_{\alpha\beta}\psi_\alpha$，重命名指标即给 $M^{\mathsf T}$。量子场局域乘积按正规序理解。
+由 $\gamma_5=\ii\gamma^0\gamma^1\gamma^2\gamma^3$，转置倒置四个矩阵的次序，共六次交换，故
+\begin{equation}
+C\gamma_5^{\mathsf T}C^{-1}
+=\ii(-\gamma^3)(-\gamma^2)(-\gamma^1)(-\gamma^0)=\gamma_5.
+\end{equation}
+对张量，转置交换对易子内的次序，
+\begin{equation}
+C\sigma_{\mu\nu}^{\mathsf T}C^{-1}
+=-\frac\ii2[-\gamma_\mu,-\gamma_\nu]=-\sigma_{\mu\nu}.
+\end{equation}
+所以 $\bar\psi\ii\gamma_5\psi$ 为 C 偶，$\bar\psi\gamma^\mu\psi$、$\bar\psi\sigma_{\mu\nu}\psi$ 为 C 奇。又 $A^\mu\xrightarrow{\mathrm C}-A^\mu$，故 $F^{\mu\nu}\xrightarrow{\mathrm C}-F^{\mu\nu}$。
+\step{P 变换}记 $x_P=(t,-\bm x)$，$\eta_0=1,\eta_i=-1$，以下单个分量的 $\eta_\mu$ 不求和。取整体相位为一，
+\begin{equation}
+\psi(x)\xrightarrow{\mathrm P}\gamma^0\psi(x_P),\qquad
+\bar\psi(x)\xrightarrow{\mathrm P}\bar\psi(x_P)\gamma^0.
+\end{equation}
+这使狄拉克方程保持形式：空间导数反号，恰与 $\gamma^0\gamma^i\gamma^0=-\gamma^i$ 抵消。共轭场的变换由 $\bar\psi_P=(\gamma^0\psi(x_P))^\dag\gamma^0$ 得到。
+对双线性量只需计算
+\begin{equation}
+\gamma^0(\ii\gamma_5)\gamma^0=-\ii\gamma_5,\quad
+\gamma^0\gamma^\mu\gamma^0=\eta_\mu\gamma^\mu,\quad
+\gamma^0\sigma_{\mu\nu}\gamma^0=\eta_\mu\eta_\nu\sigma_{\mu\nu}.
+\end{equation}
+电磁势为四矢量，$A_P^\mu(x)=\eta_\mu A^\mu(x_P)$。令 $y=x_P$，链式法则为 $\partial_x^\mu f(y)=\eta_\mu\partial_y^\mu f(y)$，因此
+\begin{equation}
+F_P^{\mu\nu}(x)=\partial_x^\mu A_P^\nu-\partial_x^\nu A_P^\mu
+=\eta_\mu\eta_\nu(\partial_y^\mu A^\nu-\partial_y^\nu A^\mu)
+=\eta_\mu\eta_\nu F^{\mu\nu}(x_P).
+\end{equation}
+\step{T 变换及反幺正性}记 $x_T=(-t,\bm x)$。反幺正性要求 $\widehat T\ii\widehat T^{-1}=-\ii$。为具体计算选狄拉克表象，取 $B=\ii\gamma^1\gamma^3$，则
+\begin{equation}
+\widehat T\psi(x)\widehat T^{-1}=B\psi(x_T),\qquad
+\bar\psi\Gamma\psi\xrightarrow{\mathrm T}\bar\psi(x_T)B^{-1}\Gamma^*B\psi(x_T).
+\end{equation}
+$B$ 与 $\gamma^0,\gamma^2$ 对易、与 $\gamma^1,\gamma^3$ 反对易；只有 $\gamma^2$ 为纯虚矩阵，故
+\begin{equation}
+B^{-1}(\gamma^\mu)^*B=\eta_\mu\gamma^\mu.
+\end{equation}
+进一步
+\begin{align}
+B^{-1}\gamma_5^*B&=-\ii\gamma^0(-\gamma^1)(-\gamma^2)(-\gamma^3)=\gamma_5,\\
+B^{-1}(\ii\gamma_5)^*B&=-\ii\gamma_5,\\
+B^{-1}\sigma_{\mu\nu}^*B&=-\frac\ii2[\eta_\mu\gamma_\mu,\eta_\nu\gamma_\nu]
+=-\eta_\mu\eta_\nu\sigma_{\mu\nu}.
+\end{align}
+时间反演下电场不变而磁场反号，等价地 $A_T^\mu(x)=\eta_\mu A^\mu(x_T)$，但导数满足 $\partial_x^\mu f(x_T)=-\eta_\mu\partial_{x_T}^\mu f(x_T)$，所以
+\begin{equation}
+F^{\mu\nu}(x)\xrightarrow{\mathrm T}-\eta_\mu\eta_\nu F^{\mu\nu}(x_T).
+\end{equation}
+\step{合并三个变换}下面只列符号因子，坐标变化另行处理：
+\begin{center}
+\begin{tabular}{lcccc}\toprule
+量 & C & P & T & CPT\\\midrule
+$\bar\psi\ii\gamma_5\psi$ & $+$ & $-$ & $-$ & $+$\\
+$\bar\psi\gamma^\mu\psi$ & $-$ & $\eta_\mu$ & $\eta_\mu$ & $-$\\
+$\bar\psi\sigma_{\mu\nu}\psi$ & $-$ & $\eta_\mu\eta_\nu$ & $-\eta_\mu\eta_\nu$ & $+$\\
+$F^{\mu\nu}$ & $-$ & $\eta_\mu\eta_\nu$ & $-\eta_\mu\eta_\nu$ & $+$\\\bottomrule
+\end{tabular}
+\end{center}
+C 不改变坐标，PT 使 $x\mapsto-x$。因此
+\begin{align}
+\Theta[\bar\psi(x)\ii\gamma_5\psi(x)]\Theta^{-1}
+&=\bar\psi(-x)\ii\gamma_5\psi(-x),\\
+\Theta[\bar\psi(x)\gamma^\mu\psi(x)]\Theta^{-1}
+&=-\bar\psi(-x)\gamma^\mu\psi(-x),\\
+\Theta[\bar\psi(x)\ii\sigma_{\mu\nu}\psi(x)F^{\mu\nu}(x)]\Theta^{-1}
+&=-\bar\psi(-x)\ii\sigma_{\mu\nu}\psi(-x)F^{\mu\nu}(-x).
+\end{align}
+最后一式中，两个张量因子均为 CPT 偶，但显式的额外 $\ii$ 被反幺正变换复共轭，产生负号。第一行的 $\ii$ 已包含在赝标量的 T 变换计算内，不能重复计入。
+
+
+\end{solution}
+
+\end{document}

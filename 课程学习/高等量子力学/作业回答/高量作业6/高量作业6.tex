@@ -1,0 +1,182 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+\usepackage[inline]{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ============================================================
+% 基本信息
+% ============================================================
+\newcommand{\coursename}{高等量子力学}
+\newcommand{\assignmentnumber}{第 6 次作业}
+\newcommand{\teachername}{\underline{\makebox[2.8cm][c]{金彪}}}
+\newcommand{\studentname}{\underline{\makebox[2.8cm][c]{林照翔}}}
+\newcommand{\studentid}{\underline{\makebox[3.0cm][c]{202628001207046}}}
+
+% ============================================================
+% 页面样式
+% ============================================================
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{\assignmentnumber}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+% 列表参数
+% ============================================================
+\setlist[enumerate,1]{
+  label=(\alph*),
+  leftmargin=3.2em,
+  itemsep=0.55em,
+  topsep=0.45em
+}
+
+\newlist{inlineenum}{enumerate*}{1}
+\setlist[inlineenum,1]{
+  label=(\alph*),
+  labelsep=0.5em,
+  itemjoin={；\quad},
+  itemjoin*={；\quad}
+}
+
+% ============================================================
+% 题目与回答空间
+% ============================================================
+\newcounter{problem}
+\newenvironment{problem}
+  {\refstepcounter{problem}%
+   \par\medskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 题目\chinese{problem}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{4pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 回答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\smallskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\newcommand{\answerspace}[1]{\par\vspace*{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \coursename\quad \assignmentnumber}\par
+  \vspace{0.7em}
+  \small
+  教师：\teachername\qquad
+  姓名：\studentname\qquad
+  学号：\studentid
+\end{center}
+\vspace{0.4em}
+
+% 沿用原题连续编号；本份从第 32 题开始。
+\setcounter{problem}{31}
+
+\begin{problem}
+\begin{enumerate}
+\item 求
+\begin{equation}
+\hat R\left(\alpha=0,\beta=\frac\pi2,\gamma=0\right)\Ket{j=1,m=0}_z
+\end{equation}
+的展开式。
+\item 利用 $d^{\left(j=3/2\right)}\left(\beta\right)$ 的通式，求
+$D^{\left(j=3/2\right)}\left(\alpha,\beta,\gamma\right)$ 的所有矩阵元。
+\end{enumerate}
+\end{problem}
+
+\begin{answer}
+  \answerspace{\fill}
+\end{answer}
+\clearpage
+
+\begin{problem}
+已知
+\begin{equation}
+\hat R\left(\alpha,\beta,\gamma\right)\Ket{j=1,m=-1}_y
+=\Ket{j=1,m=-1}_z,
+\end{equation}
+其中，$\Ket{j=1,m=-1}_y$ 为算符 $\hat J_y$ 的本征值为 $-\hbar$ 的本征矢。求 $\alpha,\beta,\gamma$。
+\end{problem}
+
+\begin{answer}
+  \answerspace{\fill}
+\end{answer}
+\clearpage
+
+\begin{problem}
+试用课堂中采用的证明方法（对于坐标算符 $\hat{\bm r}$），证明动量算符 $\hat{\bm p}$ 和角动量算符
+$\hat{\bm L}=\hat{\bm r}\times\hat{\bm p}$ 满足矢量算符的转动变换关系。
+\end{problem}
+
+\begin{answer}
+  \answerspace{\fill}
+\end{answer}
+\clearpage
+
+\begin{problem}
+证明：算符组合
+\begin{equation}
+\left\{-\frac1{\sqrt2}\left(\hat x+\mathrm{i}\hat y\right),\quad
+\hat z,\quad\frac1{\sqrt2}\left(\hat x-\mathrm{i}\hat y\right)\right\}
+\end{equation}
+构成一阶不可约张量算符的三个分量。
+\end{problem}
+
+\begin{answer}
+  \answerspace{\fill}
+\end{answer}
+\clearpage
+
+\begin{problem}
+定义
+\begin{equation}
+\Ket{J,M}_{\lambda j}\equiv\sum_{\mu,m}
+\Braket{\lambda,\mu;j,m|\lambda,j;J,M}\hat T_{\lambda\mu}\Ket{j,m}.
+\end{equation}
+证明：
+\begin{enumerate}
+\item $\hat J_z\Ket{J,M}_{\lambda j}=M\hbar\Ket{J,M}_{\lambda j}$；
+\item $\hat J_+\Ket{J,M}_{\lambda j}
+=\hbar\sqrt{\left(J-M\right)\left(J+M+1\right)}\Ket{J,M+1}_{\lambda j}$。
+\end{enumerate}
+\end{problem}
+
+\begin{answer}
+  \answerspace{\fill}
+\end{answer}
+\clearpage
+
+\begin{problem}
+已知 Wigner--Eckart 定理：
+\begin{equation}
+\begin{aligned}
+\Braket{n',j',m'|\hat T_{\lambda\mu}|n,j,m}
+={}&\Braket{\lambda,\mu;j,m|\lambda,j;j',m'}\\
+&\times\Braket{n',j'||\hat T_\lambda||n,j}.
+\end{aligned}
+\end{equation}
+设 $j=1/2,\lambda=1$，写出所有不恒等于零的矩阵元。
+\end{problem}
+
+\begin{answer}
+  \answerspace{\fill}
+\end{answer}
+
+\end{document}

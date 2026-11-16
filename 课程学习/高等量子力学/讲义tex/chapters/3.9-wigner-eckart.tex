@@ -1,0 +1,132 @@
+% 来源：1103-16.pdf，第 23--37 页；1105-17.pdf，第 1--17 页。
+\section{Wigner--Eckart 定理及其应用}
+
+\subsection{定理与选择定则}
+以 $n$ 标记同一角动量表示的其他量子数。对秩 $\lambda$ 的球张量 $\hat T_{\lambda\mu}$，
+\begin{equation}
+\Braket{n'j'm'|\hat T_{\lambda\mu}|njm}
+=C_{jm,\lambda\mu}^{j'm'}\Braket{n'j'\|\hat T_\lambda\|nj}.
+\label{eq:wigner-eckart}
+\end{equation}
+右侧第二项称为约化矩阵元，独立于 $m,m',\mu$。本式将全部归一化因子吸收到约化矩阵元中。
+因此非零矩阵元须满足
+\begin{equation}
+m'=m+\mu,\qquad \left|j-\lambda\right|\le j'\le j+\lambda,\qquad
+j+\lambda-j'\ \text{为整数}.
+\end{equation}
+例如标量只连接同一 $j,m$，矩阵元与 $m$ 无关，但可以连接不同的 $n$。
+用 $\left[\hat J_z,\hat T_{00}\right]=0$ 得 $m'=m$，用
+$\left[\hat{\bm J}^{\,2},\hat T_{00}\right]=0$ 得 $j'=j$；再由 $\hat T_{00}$ 与降阶算符对易，
+相邻 $m$ 的矩阵元相等。矢量可连接 $j'=j,j\pm1$ 中满足三角条件的态，其中 $j=j'=0$ 禁戒。
+秩二张量在 $j=0$ 或 $1/2$ 内的矩阵元为零，在 $j=1$ 的同一 $m$ 上允许 $\mu=0$。
+
+\subsection{对易关系与证明}
+记 $M_{m'm\mu}=\Braket{n'j'm'|\hat T_{\lambda\mu}|njm}$，固定其余指标。
+由 $\left[\hat J_z,\hat T_{\lambda\mu}\right]$ 得
+$\left(m'-m-\mu\right)M_{m'm\mu}=0$。对升阶对易关系取矩阵元，得
+\begin{align}
+&\sqrt{\left(j'+m'\right)\left(j'-m'+1\right)}M_{m'-1,m,\mu}\notag\\
+&\quad-\sqrt{\left(j-m\right)\left(j+m+1\right)}M_{m',m+1,\mu}
+ =\sqrt{\left(\lambda-\mu\right)\left(\lambda+\mu+1\right)}M_{m',m,\mu+1}.
+\end{align}
+降阶同理。为证明矩阵元与 C--G 系数成正比，将
+$\Ket{j,m}\otimes\Ket{\lambda,\mu}$ 线性映到 $\hat T_{\lambda\mu}\Ket{njm}$。
+式 \eqref{eq:tensor-wigner} 表明转动后再映射，等于先映射再转动。具体地，构造
+\begin{equation}
+\Ket{n;JM}_{j\lambda}
+=\sum_{m,\mu} C_{jm,\lambda\mu}^{JM}\hat T_{\lambda\mu}\Ket{njm}.
+\end{equation}
+这些矢量按角动量 $J$ 变换，允许为零。把它们投影到 $n',j'$ 的不可约表示，
+由 Schur 引理，$j'\ne J$ 时投影为零，$j'=J$ 时映射是与 $M$ 无关的标量乘法。
+对耦合变换求逆就得到式 \eqref{eq:wigner-eckart}。用 C--G 正交归一关系还可抽取约化矩阵元：
+\begin{equation}
+\Braket{n'j'\|\hat T_\lambda\|nj}
+=\frac{1}{2j'+1}\sum_{m',m,\mu}
+ \left(C_{jm,\lambda\mu}^{j'm'}\right)^*
+ \Braket{n'j'm'|\hat T_{\lambda\mu}|njm}.
+\end{equation}
+也可固定一个 $m'$，只对 $m,\mu$ 求和，此时不需要 $1/\left(2j'+1\right)$。
+
+\subsection{角动量算符、投影定理与 Landé 因子}
+角动量 $\hat{\bm J}$ 本身是矢量算符。$\hat J_0=\hat J_z$，
+对 $j>0$，由最高权态的 C--G 系数公式，$C_{j\,j,1\,0}^{j\,j}=\sqrt{j/\left(j+1\right)}$。
+将其与 $\Braket{njj|\hat J_z|njj}=j$ 比较，得
+\begin{equation}
+\Braket{n'j'\|\hat J\|nj}=
+ \delta_{n'n}\delta_{j'j}\sqrt{j\left(j+1\right)}.
+\end{equation}
+$j=0$ 时角动量各分量皆为零，上式仍成立。
+
+对于任意矢量算符 $\hat{\bm V}$，固定 $j>0$。
+式 \eqref{eq:wigner-eckart} 表明在每对 $n',n$ 对应的同 $j$ 矩阵块内，$\hat{\bm V}$
+的矩阵元与 $\hat{\bm J}$ 在自旋 $j$ 表示中的矩阵元成正比。
+为求比例系数，令 $\hat P_{nj}=\sum_m\Ket{njm}\Bra{njm}$，
+并把角动量矩阵识别为 $n$ 与 $n'$ 两个表示中相同的一组矩阵。
+用 $\hat J_i$ 乘相应的 $\hat V_i$ 再求和，得到投影定理
+\begin{equation}
+\Braket{n'jm'|\hat V_i|njm}
+=\frac{\Braket{n'jm|\hat{\bm J}\cdot\hat{\bm V}|njm}}{j\left(j+1\right)}
+ \Braket{njm'|\hat J_i|njm}.
+\label{eq:vector-projection}
+\end{equation}
+这里 $\hat J_i$ 保持各个 $\hat P_{nj}$ 所投影的子空间，故点积只涉及该矩阵块。
+点积是标量，其矩阵元与 $m$ 无关。对 $j=0$，同一 $j$ 内的矢量矩阵元由选择定则全部为零。
+
+对电子，令 $\hat{\bm J}=\hat{\bm L}+\hat{\bm S}$，
+其中 $\hat{\bm L},\hat{\bm S}$ 都以 $\hbar$ 为单位。磁矩算符写作
+$\hat{\bm\mu}=-\mu_{\mathrm B}\left(g_l\hat{\bm L}+g_s\hat{\bm S}\right)$，
+取 $g_l=1$、$g_s=2$。在 SI 制下 $\mu_{\mathrm B}=e\hbar/\left(2m_e\right)$，照片所用的 Gaussian 制则为 $\mu_{\mathrm B}=e\hbar/\left(2m_e c\right)$，其中 $e$ 为元电荷，$c$ 为光速。
+由 $\hat{\bm J}\cdot\hat{\bm L}=
+\left(\hat{\bm J}^{\,2}+\hat{\bm L}^{\,2}-\hat{\bm S}^{\,2}\right)/2$ 及
+$\hat{\bm J}\cdot\hat{\bm S}=
+\left(\hat{\bm J}^{\,2}+\hat{\bm S}^{\,2}-\hat{\bm L}^{\,2}\right)/2$，
+在固定 $l,s,j>0$ 的空间内，磁矩的投影为 $-\mu_{\mathrm B}g_j\hat{\bm J}$，其中
+\begin{align}
+g_j
+&=g_l\frac{j\left(j+1\right)+l\left(l+1\right)-s\left(s+1\right)}{2j\left(j+1\right)}
+ \notag\\
+&\quad+g_s\frac{j\left(j+1\right)+s\left(s+1\right)-l\left(l+1\right)}{2j\left(j+1\right)}\\
+&=1+\frac{j\left(j+1\right)+s\left(s+1\right)-l\left(l+1\right)}{2j\left(j+1\right)}.
+\end{align}
+因此在给定 $j$ 多重态内，沿 $z$ 的弱磁场给出一阶能量移动 $\mu_{\mathrm B}g_j m B_z$。
+
+\subsection{角动量相干态}
+固定 $j$，把最高权态 $\Ket{j,j}$ 转到方向 $\bm n$，得到角动量相干态。
+写 $\mu=\mathrm{e}^{\mathrm{i}\phi}\tan\left(\theta/2\right)$，并取使最高权系数非负的相位。对 $0\le\theta<\pi$，有分解
+\begin{align}
+&\mathrm{e}^{-\mathrm{i}\phi\hat J_z}\mathrm{e}^{-\mathrm{i}\theta\hat J_y}
+ \mathrm{e}^{\mathrm{i}\phi\hat J_z}\notag\\
+&\quad=\mathrm{e}^{\mu\hat J_-}
+ \mathrm{e}^{-\ln\left(1+\left|\mu\right|^2\right)\hat J_z}
+ \mathrm{e}^{-\mu^*\hat J_+}.
+\end{align}
+等式可在自旋 $1/2$ 表示中由三个三角矩阵相乘验证；对等式两边分别取 $2j$ 重张量积，再限制到全对称子空间，即得自旋 $j$ 的公式。作用到最高权态并展开降阶指数，
+\begin{align}
+\Ket{\mu}
+&=\frac{\mathrm{e}^{\mu\hat J_-}}{\left(1+\left|\mu\right|^2\right)^j}\Ket{j,j}
+ =\frac{1}{\left(1+\left|\mu\right|^2\right)^j}
+ \sum_{k=0}^{2j}\sqrt{\binom{2j}{k}}\,\mu^k\Ket{j,j-k},\\
+\Braket{\nu|\mu}
+&=\frac{\left(1+\nu^*\mu\right)^{2j}}
+ {\left(1+\left|\nu\right|^2\right)^j\left(1+\left|\mu\right|^2\right)^j}.
+\end{align}
+南极方向按 $\theta\to\pi$ 取极限，对应 $\Ket{j,-j}$ 的射线。由内积公式，相干态通常不正交，
+$j>0$ 时反向的两个方向恰好正交。以 $\mathrm{d}\Omega=\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\phi$ 记立体角，有
+\begin{equation}
+\frac{2j+1}{4\pi}\int \Ket{\mu}\Bra{\mu}\,\mathrm{d}\Omega=\hat I_j.
+\end{equation}
+积分算符在所有转动下不变，在固定 $j$ 的不可约表示内正比于 $\hat I_j$；取迹即得系数。
+也可用 $\mathrm{d}\Omega=4\,\mathrm{d}\operatorname{Re}\mu\,\mathrm{d}\operatorname{Im}\mu/\left(1+\left|\mu\right|^2\right)^2$ 直接积分。
+
+在最高权态中，$\hat J_z$ 无涨落，两个横向分量的方差均为 $j/2$，交叉的对称协方差为零。
+将这些量转到 $\bm n$，记 $\delta\hat J_i=\hat J_i-\Braket{\mu|\hat J_i|\mu}$，得到
+\begin{align}
+\Braket{\mu|\hat{\bm J}|\mu}&=j\bm n,\\
+\frac{1}{2}\Braket{\mu|\left\{\delta\hat J_i,\delta\hat J_k\right\}|\mu}
+ &=\frac{j}{2}\left(\delta_{ik}-n_i n_k\right),\\
+\left(\Delta J_x\right)^2\left(\Delta J_y\right)^2
+ &=\frac{j^2}{4}\left(\cos^2\theta+\frac{\sin^4\theta\,\sin^2 2\phi}{4}\right).
+\end{align}
+乘积中的第一项是 Robertson 不确定性下界 $\left|\Braket{\mu|\hat J_z|\mu}\right|^2/4$，
+第二项为对称协方差的平方。故在 $n_x n_y=0$ 时达到 Robertson 下界，
+计入协方差的 Schrödinger--Robertson 关系对任意方向均取等号。

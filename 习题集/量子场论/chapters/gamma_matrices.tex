@@ -1,0 +1,100 @@
+\chapter{\texorpdfstring{$\gamma$}{gamma} 矩阵}
+\section{知识点}
+\subsection{知识要点}
+依据原书第3章。四维Clifford代数及常用定义为
+\begin{equation}
+  \{\gamma^\mu,\gamma^\nu\}=2g^{\mu\nu}I_4,\quad
+  \gamma^5=\mathrm{i}\gamma^0\gamma^1\gamma^2\gamma^3,\quad
+  \sigma^{\mu\nu}=\frac{\mathrm{i}}2[\gamma^\mu,\gamma^\nu],\quad
+  \not\!p=\gamma^\mu p_\mu.
+\end{equation}
+$\gamma^5$ 是名称，不按普通四矢量第五分量升降指标。Dirac表象为
+\begin{equation}
+  \gamma^0=\begin{pmatrix}I_2&0\\0&-I_2\end{pmatrix},\qquad
+  \gamma^i=\begin{pmatrix}0&\sigma^i\\-\sigma^i&0\end{pmatrix},\qquad
+  \gamma^5=\begin{pmatrix}0&I_2\\I_2&0\end{pmatrix},
+\end{equation}
+其中 $\sigma^i$ 为Pauli矩阵。$\bar\psi=\psi^\dag\gamma^0$ 是Dirac共轭；它不等于单纯Hermitian共轭。常用关系为
+\begin{gather}
+  (\gamma^\mu)^\dag=\gamma^0\gamma^\mu\gamma^0,\quad
+  (\gamma^5)^\dag=\gamma^5,\quad (\gamma^5)^2=I_4,\quad\{\gamma^5,\gamma^\mu\}=0,\\
+  (\not\!p)^2=p^2I_4,\qquad
+  \gamma_\mu\gamma^\mu=4I_4,\quad
+  \gamma_\mu\gamma^\nu\gamma^\mu=-2\gamma^\nu,\\
+  \mathrm{Tr}(\gamma^\mu\gamma^\nu)=4g^{\mu\nu},\qquad
+  \mathrm{Tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)
+  =4(g^{\mu\nu}g^{\rho\sigma}-g^{\mu\rho}g^{\nu\sigma}+g^{\mu\sigma}g^{\nu\rho}).
+\end{gather}
+不含 $\gamma^5$ 的奇数个 $\gamma$ 矩阵乘积迹为零。化简应优先用反对易关系和迹的循环性，避免直接乘四阶矩阵。手征投影 $P_{R,L}=(I_4\pm\gamma^5)/2$ 满足幂等、正交且和为单位阵；有质量时手征不等同于螺旋度。
+\section{习题}
+\begin{problem}[A；原书3.2(a)、(c)、3.3、3.4]
+  证明 $\gamma^5$ 的Hermitian性、平方为单位阵、与 $\gamma^\mu$ 反对易及与 $\sigma^{\mu\nu}$ 对易；证明 $(\not\!a)^2=a^2I_4$。
+\end{problem}
+
+\begin{solution}
+  记 $G=\gamma^0\gamma^1\gamma^2\gamma^3$。不同指标的矩阵反对易，故反转四个因子的次序需要六次交换；再用 $(\gamma^0)^\dag=\gamma^0$、$(\gamma^i)^\dag=-\gamma^i$，得
+  \begin{equation}
+    (\gamma^5)^\dag=-\mathrm{i}(-1)^3\gamma^3\gamma^2\gamma^1\gamma^0=\mathrm{i}G=\gamma^5,\qquad
+    G^2=(-1)^6(1)(-1)^3=-I_4.
+  \end{equation}
+  所以 $(\gamma^5)^2=I_4$。将任一个 $\gamma^\mu$ 穿过另外三个不同指标的因子产生 $(-1)^3$，即 $\gamma^5\gamma^\mu=-\gamma^\mu\gamma^5$。因此穿过两个因子时符号相消，$[\gamma^5,\sigma^{\mu\nu}]=0$。
+  最后 $a_\mu a_\nu$ 对称，反对称的对易子部分不贡献：
+  \begin{equation}
+    (\not\!a)^2=\tfrac12a_\mu a_\nu\{\gamma^\mu,\gamma^\nu\}=a_\mu a^\mu I_4.
+  \end{equation}
+\end{solution}
+
+\begin{problem}[A；原书3.5(a)--(d)、3.6(a)--(c)、(g)]
+  推导含二、三、四、五个 $\gamma$ 矩阵的首尾缩并恒等式，并证明二矩阵、四矩阵的迹公式及奇数个矩阵乘积的迹为零。
+\end{problem}
+
+\begin{solution}
+  以下在四维中计算，单位矩阵因子在标量结果中略去。直接缩并Clifford代数得 $\gamma_\mu\gamma^\mu=4$。逐次把首个自由指标矩阵向左移，有
+  \begin{align}
+    \gamma_\mu\gamma^\alpha\gamma^\mu&=2\gamma^\alpha-4\gamma^\alpha=-2\gamma^\alpha,\\
+    \gamma_\mu\gamma^\alpha\gamma^\beta\gamma^\mu
+    &=2\gamma^\beta\gamma^\alpha+2\gamma^\alpha\gamma^\beta=4g^{\alpha\beta},\\
+    \gamma_\mu\gamma^\alpha\gamma^\beta\gamma^\gamma\gamma^\mu
+    &=2\gamma^\beta\gamma^\gamma\gamma^\alpha-4g^{\beta\gamma}\gamma^\alpha
+    =-2\gamma^\gamma\gamma^\beta\gamma^\alpha.
+  \end{align}
+  这些依次就是二至五矩阵的首尾缩并式。由迹循环性，二矩阵迹为
+  $\mathrm{Tr}(\gamma^\mu\gamma^\nu)=\frac12\mathrm{Tr}\{\gamma^\mu,\gamma^\nu\}=4g^{\mu\nu}$。
+  记四矩阵迹为 $T^{\mu\nu\rho\sigma}$，把第一个矩阵依次穿过后三个矩阵，再用循环性识别最后的迹，得到
+  \begin{equation}
+    T^{\mu\nu\rho\sigma}=8g^{\mu\nu}g^{\rho\sigma}-8g^{\mu\rho}g^{\nu\sigma}
+    +8g^{\mu\sigma}g^{\nu\rho}-T^{\mu\nu\rho\sigma}.
+  \end{equation}
+  移项除以二即得题给四矩阵迹公式。若 $X$ 是 $2n+1$ 个矩阵之积，则
+  $\mathrm{Tr}X=\mathrm{Tr}(\gamma^5X\gamma^5)=(-1)^{2n+1}\mathrm{Tr}X$，故奇数矩阵迹为零，包括 $\mathrm{Tr}\gamma^\mu=0$。
+\end{solution}
+
+\begin{problem}[B；原书3.8]
+  计算 $\mathrm{Tr}[(\not\!p-m)\gamma_\mu(1-\gamma^5)(\not\!q+m)\gamma_\nu]$。如使用Levi--Civita张量，先声明其符号约定。
+\end{problem}
+
+\begin{solution}
+  采用 $\epsilon^{0123}=1$、$\epsilon_{0123}=-1$ 及 $\gamma^5=\mathrm{i}\gamma^0\gamma^1\gamma^2\gamma^3$。由直接取 $(0,1,2,3)$ 分量及完全反对称性可得
+  \begin{equation}
+    \mathrm{Tr}(\gamma^5\gamma^\alpha\gamma^\beta\gamma^\rho\gamma^\sigma)
+    =-4\mathrm{i}\epsilon^{\alpha\beta\rho\sigma}.
+  \end{equation}
+  其中 $\mathrm{Tr}[\gamma^5\gamma^0\gamma^1\gamma^2\gamma^3]=-4\mathrm{i}$ 固定符号；重复指标时利用Clifford代数归约到少于四个矩阵，迹为零。
+  展开题式，含一次 $m$ 的项为奇矩阵迹，或含 $\gamma^5$ 且少于四个普通矩阵，均为零。偶宇称部分为
+  \begin{equation}
+    \mathrm{Tr}(\not\!p\gamma_\mu\not\!q\gamma_\nu)-m^2\mathrm{Tr}(\gamma_\mu\gamma_\nu)
+    =4[p_\mu q_\nu+p_\nu q_\mu-(p\cdot q+m^2)g_{\mu\nu}].
+  \end{equation}
+  剩余项保持指标顺序可写为
+  \begin{equation}
+    -\mathrm{Tr}(\not\!p\gamma_\mu\gamma^5\not\!q\gamma_\nu)
+    =4\mathrm{i}\epsilon^{\alpha\beta\rho\sigma}p_\alpha g_{\beta\mu}q_\rho g_{\sigma\nu}.
+  \end{equation}
+  因此总结果为
+  \begin{equation}
+    \boxed{4[p_\mu q_\nu+p_\nu q_\mu-(p\cdot q+m^2)g_{\mu\nu}
+    -\mathrm{i}\epsilon_{\mu\nu\alpha\beta}p^\alpha q^\beta]}.
+  \end{equation}
+  最后一步将排列 $(\alpha,\mu,\beta,\nu)$ 改成 $(\mu,\nu,\alpha,\beta)$，需要奇数次交换。
+\end{solution}
+

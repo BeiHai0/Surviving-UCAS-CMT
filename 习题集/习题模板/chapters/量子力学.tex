@@ -1,0 +1,47 @@
+\chapter{量子力学}
+
+\section{量子态的归一化}
+
+\begin{problem}[二能级系统]
+设 $\Ket{0}$ 和 $\Ket{1}$ 构成一组正交归一基。
+取实数 $N>0$，使
+\begin{equation}
+    \Ket{\psi}=N\bigl(\Ket{0}+\mathrm{i}\Ket{1}\bigr)
+\end{equation}
+归一化，求 $N$。
+\end{problem}
+
+\begin{solution}
+取厄米共轭得到
+\begin{equation}
+    \Bra{\psi}=N\bigl(\Bra{0}-\mathrm{i}\Bra{1}\bigr).
+\end{equation}
+利用基矢的正交归一性，交叉项为零，故
+\begin{equation}
+    \Braket{\psi|\psi}
+    =N^2\bigl(\Braket{0|0}+\Braket{1|1}\bigr)
+    =2N^2=1.
+\end{equation}
+结合 $N>0$，得到 $N=1/\sqrt{2}$。
+\end{solution}
+
+\section{算符的期望值}
+
+\begin{problem}[对角算符]
+在上一题的基底中，定义厄米算符
+$A=\Ket{0}\Bra{0}-\Ket{1}\Bra{1}$。
+求归一化态 $\Ket{\psi}$ 中的期望值 $\Braket{\psi|A|\psi}$。
+\end{problem}
+
+\begin{solution}
+由 $A\Ket{0}=\Ket{0}$、$A\Ket{1}=-\Ket{1}$，可得
+\begin{equation}
+    A\Ket{\psi}=\frac{1}{\sqrt{2}}
+    \bigl(\Ket{0}-\mathrm{i}\Ket{1}\bigr).
+\end{equation}
+再次利用正交归一性，得到
+\begin{equation}
+    \Braket{\psi|A|\psi}=\frac{1}{2}(1-1)=0.
+\end{equation}
+两个本征值 $+1$ 和 $-1$ 的测量概率均为 $1/2$，因此平均值为零。
+\end{solution}

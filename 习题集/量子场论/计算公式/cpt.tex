@@ -1,0 +1,116 @@
+  \chapter{C、P、T 与 CPT：考试速查}
+  \section{定义、坐标与反幺正性}
+  统一写 $\mathsf U O(x)\mathsf U^{-1}$。$\mathsf P,\mathsf C$ 幺正；$\mathsf T$ 和 $\Theta\equiv\mathsf C\mathsf P\mathsf T$ 反幺正。
+  \begin{gather*}
+    x_P=(t,-\bm x),\qquad x_T=(-t,\bm x),\qquad x_{CPT}=-x,\\
+    \mathsf T(cO)\mathsf T^{-1}=c^*\mathsf T O\mathsf T^{-1},\quad
+    \mathsf T\mathrm{i}\mathsf T^{-1}=-\mathrm{i},\quad
+    \mathsf T(AB)\mathsf T^{-1}=(\mathsf T A\mathsf T^{-1})(\mathsf T B\mathsf T^{-1}).
+  \end{gather*}
+  反幺正变换\textbf{不倒转算符乘积顺序}；Hermitian 共轭才倒序。表中符号须与变换后的坐标一起使用。
+  对 $O'(t,\bm x)=sO(-t,\bm x)$，$\partial_t O'=-s(\partial_tO)(-t,\bm x)$；空间反演的空间导数也带负号。
+  对反幺正 $\mathsf U$：$\Braket{\mathsf U\alpha|\mathsf U\beta}=\Braket{\beta|\alpha}$。
+
+  \section{实标量、复标量及其模算符}
+  本节取普通标量的内禀相位为 $+1$；伪标量在 $P$ 下另有负号。
+  \begin{gather*}
+    \mathsf P\phi(x)\mathsf P^{-1}=\phi(x_P),\qquad
+    \mathsf C\phi(x)\mathsf C^{-1}=\phi^\dag(x),\qquad
+    \mathsf T\phi(x)\mathsf T^{-1}=\phi(x_T),\\
+    \Theta\phi(x)\Theta^{-1}=\phi^\dag(-x),\qquad
+    \Theta\phi^\dag(x)\Theta^{-1}=\phi(-x).
+  \end{gather*}
+  实场取 $\phi^\dag=\phi$。同一模展开下：
+  \begin{center}
+    \begin{tabular}{c|ccc}
+      算符 & $\mathsf P$ & $\mathsf C$ & $\mathsf T$\\\hline
+      $a(\bm p)$ & $a(-\bm p)$ & $b(\bm p)$ & $a(-\bm p)$\\
+      $b(\bm p)$ & $b(-\bm p)$ & $a(\bm p)$ & $b(-\bm p)$
+    \end{tabular}
+  \end{center}
+  产生算符取共轭；$CPT$ 给 $a(\bm p)\mapsto b(\bm p)$，总动量方向不变。$T$ 不额外把 $\phi$ 变成 $\phi^\dag$；指数系数由反幺正性复共轭。
+
+  \section{Dirac 场与电荷共轭矩阵}
+  以下显式矩阵采用前文 Dirac 表象；整体内禀相位不影响下一节的双线性表。
+  $\psi^{\dag\top}\equiv(\psi^\dag)^\top$ 表示共轭场列向量。
+  \begin{gather*}
+    \mathcal C=\mathrm{i}\gamma^2\gamma^0,\quad
+    \mathcal C^\top=-\mathcal C,\quad\mathcal C^\dag=\mathcal C^{-1},\quad
+    \mathcal C(\gamma^\mu)^\top\mathcal C^{-1}=-\gamma^\mu,\\
+    \psi^c=\mathcal C\bar\psi^\top=\mathrm{i}\gamma^2\psi^{\dag\top},\qquad
+    \overline{\psi^c}=-\psi^\top\mathcal C^{-1},\\
+    \mathsf P\psi(x)\mathsf P^{-1}=\gamma^0\psi(x_P),\quad
+    \mathsf C\psi(x)\mathsf C^{-1}=\psi^c(x),\quad
+    \mathsf T\psi(x)\mathsf T^{-1}=\mathrm{i}\gamma^1\gamma^3\psi(x_T),\\
+    \Theta\psi(x)\Theta^{-1}=\zeta\gamma^5\psi^{\dag\top}(-x),\qquad |\zeta|=1.
+  \end{gather*}
+  $\zeta$ 由整体场相位约定决定；计算双线性无需固定它。量子场的 $T$ 公式右边没有额外的 $\psi^*$，复共轭来自 $\mathsf T$ 的反幺正性。
+  与此区分：数值波函数的时间反演写作 $\psi_T(x)=\mathrm{i}\gamma^1\gamma^3\psi^*(x_T)$。
+  改换 $\gamma$ 表象时必须同时变换 $\mathcal C$ 和时间反演矩阵。
+
+  \clearpage
+  \section{Dirac 双线性符号总表}
+  下表各量正规序；$P$ 列右边取 $x_P$，$T$ 列取 $x_T$，$CPT$ 列取 $-x$；$C$ 不变坐标。
+  特别选 Hermitian 赝标量 $\mathrm{i}\bar\psi\gamma^5\psi$。
+  \begin{center}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{l|cccc}
+      双线性 & $P$ & $C$ & $T$ & $CPT$\\\hline
+      $\bar\psi\psi$ & $+$ & $+$ & $+$ & $+$\\
+      $\mathrm{i}\bar\psi\gamma^5\psi$ & $-$ & $+$ & $-$ & $+$\\
+      $V^0=\bar\psi\gamma^0\psi$ & $+$ & $-$ & $+$ & $-$\\
+      $V^i=\bar\psi\gamma^i\psi$ & $-$ & $-$ & $-$ & $-$\\
+      $A^0=\bar\psi\gamma^0\gamma^5\psi$ & $-$ & $+$ & $+$ & $-$\\
+      $A^i=\bar\psi\gamma^i\gamma^5\psi$ & $+$ & $+$ & $-$ & $-$\\
+      $B^{0i}=\bar\psi\sigma^{0i}\psi$ & $-$ & $-$ & $+$ & $+$\\
+      $B^{ij}=\bar\psi\sigma^{ij}\psi$ & $+$ & $-$ & $-$ & $+$
+    \end{tabular}
+  \end{center}
+  若去掉赝标量中的 $\mathrm{i}$，其 $T$ 和 $CPT$ 符号都反转。含导数时还要作链式求导，不能只查场的符号。
+  自检方法：$P$ 用 $\gamma^0\Gamma\gamma^0$；$C$ 用 $\mathcal C\Gamma^\top\mathcal C^{-1}$ 并正确重排 Fermi 场；$T$ 要复共轭 $\Gamma$ 中全部数值系数。
+
+  \section{电磁场、电流与守恒荷}
+  取与 QED 耦合 $-j^\mu A_\mu$ 相容的变换；表中坐标约定同上。
+  \begin{center}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{l|cccc}
+      量 & $P$ & $C$ & $T$ & $CPT$\\\hline
+      $A^0,\ \rho=j^0$ & $+$ & $-$ & $+$ & $-$\\
+      $\bm A,\ \bm j$ & $-$ & $-$ & $-$ & $-$\\
+      $\bm E$ & $-$ & $-$ & $+$ & $+$\\
+      $\bm B$ & $+$ & $-$ & $-$ & $+$\\
+      $H$ & $+$ & $+$ & $+$ & $+$\\
+      $\bm P$ & $-$ & $+$ & $-$ & $+$\\
+      $\bm J$ & $+$ & $+$ & $-$ & $-$\\
+      $Q$（矢量荷） & $+$ & $-$ & $+$ & $-$\\
+      $Q_5$（轴荷） & $-$ & $+$ & $+$ & $-$\\
+      $h=\bm J\cdot\hat{\bm P}$ & $-$ & $+$ & $+$ & $-$
+    \end{tabular}
+  \end{center}
+  对总荷，$T$ 列比较 $Q(t)$ 与 $Q(-t)$；$Q_5$ 仅在无质量自由理论守恒。
+  标量与 Dirac 的矢量电流遵循相同变换。物理电磁场满足
+  $\Theta F^{\mu\nu}(x)\Theta^{-1}=F^{\mu\nu}(-x)$。
+
+  \section{CPT 判断、反粒子与正电子素}
+  局域、Lorentz 协变、Hermitian 的相对论量子场论，在通常自旋统计及谱条件下满足 CPT 对称性；$C,P,T$ 可分别破缺。
+  对由标量、Dirac 场及其共轭构成的 Hermitian 局域 Lorentz 标量 $O$：
+  \begin{gather*}
+    \Theta O(x)\Theta^{-1}=O(-x),\qquad
+    \Theta\mathcal L(x)\Theta^{-1}=\mathcal L(-x),\\
+    \Ket{\bm p,s,q}\ \xrightarrow{CPT}\ \text{相位}\times\Ket{\bm p,-s,-q}_{\mathrm{antiparticle}}.
+  \end{gather*}
+  粒子与反粒子质量相同；$CPT$ 保持动量、反转角动量与电荷。检验含复耦合的项时必须连同 Hermitian 共轭项一起变换。
+  外场若固定不变，未必保持相应离散对称性。
+
+  费米子--反费米子束缚态 $^{2S+1}L_J$，$S=0,1$、$J=|L-S|,\ldots,L+S$：
+  \begin{gather*}
+    P=(-1)^{L+1},\qquad C=(-1)^{L+S},\qquad C_{n\gamma}=(-1)^n,\\
+    {}^1S_0:0^{-+}\to2\gamma,\quad{}^3S_1:1^{--}\to3\gamma,\quad
+    {}^3P_1:1^{++}\not\to2\gamma\ \text{（最低为 }4\gamma\text{）},\\
+    \mathrm{E1}:\quad\Delta S=0,\quad\Delta L=\pm1,\quad
+    \Delta J=0,\pm1\ (0\not\leftrightarrow0),\quad P_f=-P_i,\ C_f=-C_i,\\
+    \mathrm{M1}:\quad\Delta L=0,\quad\Delta S=\pm1\ \text{（正电子素）},\quad
+    \Delta J=0,\pm1\ (0\not\leftrightarrow0),\quad P_f=P_i,\ C_f=-C_i.
+  \end{gather*}
+  E1、M1 为非相对论主导选择定则；径向重叠还可能使允许跃迁振幅为零。
+  孤立有质量束缚态不能湮灭为一个实光子；$J=1$ 态不能衰变为两个实光子（Landau--Yang）。

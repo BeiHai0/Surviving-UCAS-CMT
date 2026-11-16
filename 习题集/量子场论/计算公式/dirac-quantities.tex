@@ -1,0 +1,43 @@
+  \section{局域流、能动张量与角动量}
+  自由场；量子双线性量取正规序。定义 $f\overleftrightarrow{\partial^\mu}g=f\partial^\mu g-(\partial^\mu f)g$。
+  \begin{gather*}
+    \rho=q\psi^\dag\psi,\qquad\bm j=q\psi^\dag\bm\alpha\psi,\qquad
+    \dot\rho+\nabla\cdot\bm j=0,\qquad Q=\int\mathrm{d}^3\bm x\,\rho,\\
+    \rho_5=\psi^\dag\gamma^5\psi,\quad\bm j_5=\psi^\dag\bm\alpha\gamma^5\psi,\quad
+    \dot\rho_5+\nabla\cdot\bm j_5=2\mathrm{i}m\bar\psi\gamma^5\psi,\\
+    \mathcal H_D=\psi^\dag h_D\psi,\quad h_D=-\mathrm{i}\bm\alpha\cdot\nabla+\beta m,\quad
+    \bm P=\int\mathrm{d}^3\bm x\,\psi^\dag(-\mathrm{i}\nabla)\psi,\\
+    \bm J=\int\mathrm{d}^3\bm x\,\psi^\dag\left[\bm x\times(-\mathrm{i}\nabla)+\frac{\bm\Sigma}{2}\right]\psi,
+    \qquad\bm\Sigma=\begin{pmatrix}\bm\sigma&0\\0&\bm\sigma\end{pmatrix}.
+  \end{gather*}
+  $\bm J$ 守恒，轨道与自旋两项一般不分别守恒；自由螺旋度 $\bm\Sigma\cdot\hat{\bm p}/2$ 与 $h_D$ 对易。
+  局域 Hermitian 密度及对称能动张量（在壳）：
+  \begin{gather*}
+    \mathcal H_{\mathrm{sym}}=-\frac{\mathrm{i}}2\psi^\dag\bm\alpha\cdot
+    \overleftrightarrow{\nabla}\psi+m\bar\psi\psi,\qquad
+    \mathcal P_i=-\frac{\mathrm{i}}2\psi^\dag\overleftrightarrow{\partial_i}\psi,\\
+    \Theta_D^{\mu\nu}=\frac{\mathrm{i}}4\bar\psi
+    (\gamma^\mu\overleftrightarrow{\partial^\nu}+\gamma^\nu\overleftrightarrow{\partial^\mu})\psi,
+    \quad\partial_\mu\Theta_D^{\mu\nu}=0,\quad
+    J^{0i}=tP^i-\int\mathrm{d}^3\bm x\,x^i\Theta_D^{00}.
+  \end{gather*}
+  对称与正则密度可差全散度；边界项为零时给出相同 $H,\bm P,\bm J$。
+  外电磁势中 $h_D=\bm\alpha\cdot(-\mathrm{i}\nabla-q\bm A)+\beta m+qA^0$，其中 $D_\mu=\partial_\mu+\mathrm{i}qA_\mu$。
+
+  \section{模反解、Gordon 分解与自旋投影}
+  沿用本章 $\bar u_ru_s=\delta_{rs}$ 的归一化；下式在任意固定 $t$ 成立：
+  \begin{gather*}
+    c_r(\bm p)=\sqrt{\frac mE}\int\frac{\mathrm{d}^3\bm x}{(2\pi)^{3/2}}
+    \mathrm{e}^{\mathrm{i}p\cdot x}u_r^\dag(p)\psi(x),\quad
+    d_r^\dag(\bm p)=\sqrt{\frac mE}\int\frac{\mathrm{d}^3\bm x}{(2\pi)^{3/2}}
+    \mathrm{e}^{-\mathrm{i}p\cdot x}v_r^\dag(p)\psi(x),\\
+    \bar u(p')\gamma^\mu u(p)=\frac1{2m}\bar u(p')
+    [(p'+p)^\mu+\mathrm{i}\sigma^{\mu\nu}(p'-p)_\nu]u(p).
+  \end{gather*}
+  自旋四矢量 $s^2=-1$、$p\cdot s=0$；静止系单位自旋方向 $\bm n$：
+  \begin{gather*}
+    s^\mu=\left(\frac{\bm p\cdot\bm n}{m},\ \bm n+
+    \frac{\bm p(\bm p\cdot\bm n)}{m(E+m)}\right),\qquad
+    u(p,s)\bar u(p,s)=\frac{\slsh p+m}{2m}\frac{1+\gamma^5\slsh s}{2}.
+  \end{gather*}
+  此处 $s$ 对应正能旋量的自旋方向。换成 $U=\sqrt{2m}u$ 时去掉右边的 $1/(2m)$。

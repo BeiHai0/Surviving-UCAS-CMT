@@ -1,0 +1,317 @@
+\section{Majorana 费米子}
+\label{ex:3.4}
+\textbf{题意。} 构造有质量的两分量场，验证协变性与作用量，比较 Majorana 与 Dirac 质量，讨论内部对称性并量子化。
+为缩短式子，本题记 $S=\sigma^2$、$E=\ii\sigma^2$；这里 $E$ 是 $2\times2$ 反对称矩阵，不是能量。它满足
+\begin{equation}
+  E=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad E^*=E,\quad E^\top=-E,\quad E^2=-I_2,
+  \qquad E\bar\sigma^{\mu *}=\sigma^\mu E.
+\end{equation}
+\subsection*{(a) 协变性及 Klein--Gordon 方程}
+\phantomsection\label{ex:3.4a}
+题给方程为
+\begin{equation}
+  \ii\bar\sigma^\mu\partial_\mu\chi-\ii m\sigma^2\chi^*=0,
+  \quad\text{即}\quad \ii\bar\sigma\cdot\partial\chi=mE\chi^*.
+\end{equation}
+左手场变换 $\chi'=M_L\chi$。由 Pauli 共轭恒等式，$EM_L^*E^{-1}=M_R$，故 $E\chi^*$ 是右手旋量。微分算符 $\bar\sigma\cdot\partial$ 也将左手旋量变成右手旋量，左右两边协变一致。等价地，令
+\begin{equation}
+  \Psi_M=\begin{pmatrix}\chi\\E\chi^*\end{pmatrix},
+\end{equation}
+其上下分量分别按 $M_L,M_R$ 变换。
+共轭原方程得 $-\ii\bar\sigma^{\mu *}\partial_\mu\chi^*=mE\chi$。左乘 $E$，利用 $E^2=-I$，得到
+\begin{equation}
+  \ii\sigma\cdot\partial(E\chi^*)=m\chi.
+\end{equation}
+因此两式合在一起正是 $(\ii\slsh\partial-m)\Psi_M=0$，亦直接证明 Lorentz 协变性。对原方程再作用 $\ii\sigma\cdot\partial$：
+\begin{equation}
+  -\sigma^\mu\bar\sigma^\nu\partial_\mu\partial_\nu\chi=m^2\chi.
+\end{equation}
+双导数对称，而 $\sigma^\mu\bar\sigma^\nu+\sigma^\nu\bar\sigma^\mu=2g^{\mu\nu}$，故 $\boxed{(\Box+m^2)\chi=0}$。
+
+\subsection*{(b) Grassmann 作用量、实性与变分}
+\phantomsection\label{ex:3.4b}
+取实数 $m$，
+\begin{equation}
+  \mathcal L_M=\ii\chi^\dag\bar\sigma^\mu\partial_\mu\chi
+  +\frac{\ii m}{2}(\chi^\top S\chi-\chi^\dag S\chi^*).
+\end{equation}
+令 $\chi=(\chi_1,\chi_2)^\top$。由于两分量反对易，
+\begin{equation}
+  \chi^\top S\chi=-2\ii\chi_1\chi_2,\qquad
+  \chi^\dag S\chi^*=-2\ii\chi_1^*\chi_2^*,\qquad
+  \mathcal L_m=m(\chi_1\chi_2-\chi_1^*\chi_2^*).
+\end{equation}
+这些量不会像可交换变量的反对称二次型那样消失。共轭时反转因子次序，
+$(\chi_1\chi_2)^*=\chi_2^*\chi_1^*=-\chi_1^*\chi_2^*$，所以 $\mathcal L_m^*=\mathcal L_m$。
+动能项满足
+\begin{equation}
+  (\ii\chi^\dag\bar\sigma^\mu\partial_\mu\chi)^*
+  =-\ii(\partial_\mu\chi^\dag)\bar\sigma^\mu\chi
+  =\ii\chi^\dag\bar\sigma^\mu\partial_\mu\chi
+  -\ii\partial_\mu(\chi^\dag\bar\sigma^\mu\chi).
+\end{equation}
+故边界项消失时 $S^*=S$。
+对 $\chi^*$ 变分，将 $\delta\chi^\dag$ 统一移到左边。第二个质量双线性有
+\begin{align}
+  \delta(\chi_a^*S_{ab}\chi_b^*)
+  &=\delta\chi_a^*S_{ab}\chi_b^*+\chi_a^*S_{ab}\delta\chi_b^*\\
+  &=\delta\chi_a^*S_{ab}\chi_b^*-\delta\chi_b^*S_{ab}\chi_a^*
+  =2\delta\chi_a^*S_{ab}\chi_b^*.
+\end{align}
+最后一步交换求和指标并用 $S_{ba}=-S_{ab}$。因此
+\begin{equation}
+  \delta_{\chi^*}S=\int\dd^4x\,\delta\chi^\dag
+  [\ii\bar\sigma\cdot\partial\chi-\ii mS\chi^*],
+\end{equation}
+给出原 Majorana 方程。对 $\chi$ 变分并分部积分给出其共轭方程；质量项的 $1/2$ 恰由两次相同贡献抵消。
+
+\subsection*{(c) 用两个左手场重写 Dirac 理论}
+\phantomsection\label{ex:3.4c}
+令 $\psi_L=\chi_1$、$\psi_R=E\chi_2^*$。Weyl 分块形式为
+\begin{equation}
+  \mathcal L_D=\ii\psi_L^\dag\bar\sigma\cdot\partial\psi_L
+  +\ii\psi_R^\dag\sigma\cdot\partial\psi_R
+  -m(\psi_R^\dag\psi_L+\psi_L^\dag\psi_R).
+\end{equation}
+右手动能代入后，用 $E^\dag\sigma^\mu E=(\bar\sigma^\mu)^\top$，逐步得到
+\begin{align}
+  \ii\psi_R^\dag\sigma^\mu\partial_\mu\psi_R
+  &=\ii\chi_2^\top(\bar\sigma^\mu)^\top\partial_\mu\chi_2^*\\
+  &=-\ii(\partial_\mu\chi_2^\dag)\bar\sigma^\mu\chi_2
+  \simeq\ii\chi_2^\dag\bar\sigma^\mu\partial_\mu\chi_2.
+\end{align}
+第二步的负号来自交换两个 Grassmann 奇因子，最后一步分部积分。
+质量项中 $\psi_R^\dag=-\chi_2^\top E$，并且
+$\chi_2^\top E\chi_1=\chi_1^\top E\chi_2$，所以
+\begin{equation}
+  \boxed{\mathcal L_D\simeq\sum_{a=1}^2\ii\chi_a^\dag\bar\sigma\cdot\partial\chi_a
+  +\ii m(\chi_1^\top S\chi_2-\chi_1^\dag S\chi_2^*)}.
+\end{equation}
+Dirac 质量耦合两个不同左手场；Majorana 质量耦合一个左手场与自身。二者都利用了两分量反对称自旋收缩。
+
+\subsection*{(d) 流的散度与内部对称性}
+\phantomsection\label{ex:3.4d}
+单个 Majorana 场满足 $\bar\sigma\cdot\partial\chi=mS\chi^*$，其共轭为
+$(\partial_\mu\chi^\dag)\bar\sigma^\mu=m\chi^\top S$。因此
+\begin{align}
+  \partial_\mu J^\mu
+  &= (\partial_\mu\chi^\dag)\bar\sigma^\mu\chi
+  +\chi^\dag\bar\sigma^\mu\partial_\mu\chi\\
+  &=\boxed{m(\chi^\top S\chi+\chi^\dag S\chi^*)}.
+\end{align}
+质量不为零时一般不守恒：$\chi\to\ee^{\ii\alpha}\chi$ 使质量双线性获得 $\ee^{\pm2\ii\alpha}$，所以连续相位对称性被破坏，仅保留 $\chi\to-\chi$。
+
+Dirac 情形的方程是
+\begin{equation}
+  \bar\sigma\cdot\partial\chi_1=mS\chi_2^*,\qquad
+  \bar\sigma\cdot\partial\chi_2=mS\chi_1^*.
+\end{equation}
+分别求 $J_a^\mu=\chi_a^\dag\bar\sigma^\mu\chi_a$ 的散度：
+\begin{align}
+  \partial_\mu J_1^\mu&=m(\chi_2^\top S\chi_1+\chi_1^\dag S\chi_2^*),\\
+  \partial_\mu J_2^\mu&=m(\chi_1^\top S\chi_2+\chi_2^\dag S\chi_1^*).
+\end{align}
+Grassmann 反对易与 $S$ 的反对称性使右边相等，因此
+\begin{equation}
+  \boxed{\partial_\mu(J_1^\mu-J_2^\mu)=0}.
+\end{equation}
+对应对称性是 $\chi_1\to\ee^{\ii\alpha}\chi_1$、$\chi_2\to\ee^{-\ii\alpha}\chi_2$，即四分量 Dirac 场的共同相位旋转。
+
+对 $N$ 个相同质量的两分量场，取
+\begin{equation}
+  \mathcal L=\sum_{a=1}^N\left[\ii\chi_a^\dag\bar\sigma\cdot\partial\chi_a
+  +\frac{\ii m}{2}(\chi_a^\top S\chi_a-\chi_a^\dag S\chi_a^*)\right].
+\end{equation}
+在 $\chi_a\to R_{ab}\chi_b$、$R$ 为实矩阵且 $R^\top R=I$ 下，每个内部指标收缩均保持，故有 $\mathrm{O}(N)$ 对称性。一般酉矩阵只保证 $U^\dag U=I$，不能同时保证质量项要求的 $U^\top U=I$。
+
+\subsection*{(e) 正则量子化、Hermitian Hamiltonian 与粒子数}
+\phantomsection\label{ex:3.4e}
+由 $\pi_\chi=\ii\chi^\dag$，采用
+\begin{equation}
+  \{\chi_a(t,\bm x),\chi_b^\dag(t,\bm y)\}=\delta_{ab}\delta^{(3)}(\bm x-\bm y),\quad
+  \{\chi_a,\chi_b\}=0.
+\end{equation}
+Legendre 变换后可将 Hamiltonian 写成显式 Hermitian 的积分形式：
+\begin{equation}
+  H=\int\dd^3\bm x\left\{
+  \frac\ii2[\chi^\dag\bm\sigma\cdot\nabla\chi-(\nabla\chi^\dag)\cdot\bm\sigma\chi]
+  -\frac{\ii m}{2}(\chi^\top S\chi-\chi^\dag S\chi^*)\right\}.
+\end{equation}
+它与 $\int[\ii\chi^\dag\bm\sigma\cdot\nabla\chi-\mathcal L_m]$ 只差边界项。
+
+现给出满足场方程与正则关系的模展开。取正交归一基 $\xi_s$，$s=1,2$，并定义
+\begin{equation}
+  x_s(p)=\sqrt{p\cdot\sigma}\,\xi_s,\quad
+  y_s(p)=\sqrt{p\cdot\bar\sigma}\,\xi_s,\quad
+  z_s(p)=-E y_s(p)^*,\qquad p^0=E_{\bm p}>0.
+\end{equation}
+这里矩阵平方根取正定平方根；$(p\cdot\sigma)(p\cdot\bar\sigma)=m^2I$ 给出
+$(p\cdot\bar\sigma)x_s=my_s$、$(p\cdot\sigma)y_s=mx_s$。取
+\begin{equation}
+  \boxed{\chi(x)=\sum_{s=1}^2\intp\frac1{\sqrt{2E_{\bm p}}}
+  [x_s(p)a_s(\bm p)\ee^{-\ii p\cdot x}+z_s(p)a_s^\dag(\bm p)\ee^{\ii p\cdot x}]},
+\end{equation}
+并令 $\{a_s(\bm p),a_r^\dag(\bm q)\}=(2\pi)^3\delta_{sr}\delta^{(3)}(\bm p-\bm q)$，其余反对易子为零。
+正频项的方程要求 $(p\cdot\bar\sigma)x_s=mEz_s^*$，而 $Ez_s^*=y_s$，故成立；负频项则由 $p\cdot\bar\sigma\,E=E(p\cdot\sigma)^*$ 得到。
+
+为检验正则关系，利用完备基 $\sum_s\xi_s\xi_s^\dag=I$，有
+\begin{equation}
+  \sum_sx_s(p)x_s(p)^\dag=p\cdot\sigma,\qquad
+  \sum_sz_s(p)z_s(p)^\dag=p\cdot\sigma.
+\end{equation}
+在负频项中换元 $\bm p\to-\bm p$ 后，两项之和为
+$(E-\bm p\cdot\bm\sigma)+(E+\bm p\cdot\bm\sigma)=2EI$，从而
+\begin{equation}
+  \{\chi_a(t,\bm x),\chi_b^\dag(t,\bm y)\}
+  =\intp\delta_{ab}\ee^{\ii\bm p\cdot(\bm x-\bm y)}
+  =\delta_{ab}\delta^{(3)}(\bm x-\bm y).
+\end{equation}
+取实的标准基 $\xi_s$ 时，另一个反对易子中的自旋和为
+$\sum_s x_s(p)z_s(p)^\top=mE$；交换两端给 $-mE$，两项在等时抵消，故 $\{\chi,\chi\}=0$。
+
+为显式看出 Hamiltonian 对角化，组装四分量模
+\begin{equation}
+  u_s(p)=\begin{pmatrix}x_s(p)\\y_s(p)\end{pmatrix},\qquad
+  v_s(p)=\begin{pmatrix}z_s(p)\\E x_s(p)^*\end{pmatrix},\qquad
+  H=\frac12\int\dd^3\bm x\,\Psi_M^\dag h_D\Psi_M,
+  \quad h_D=-\ii\bm\alpha\cdot\nabla+\beta m.
+\end{equation}
+这里 $\alpha^i=\gamma^0\gamma^i$、$\beta=\gamma^0$；最后一式由两分量 Hamiltonian 分部积分及 Grassmann 重排得到。
+正、负频模的 $h_D$ 本征值分别为 $+E_{\bm p},-E_{\bm p}$，且 $u_s^\dag u_r=v_s^\dag v_r=2E\delta_{sr}$。
+同号频率交叉项的空间积分固定 $\bm q=-\bm p$，对应 $u_s(\bm p)^\dag v_r(-\bm p)$。
+两旋量是同一 Hermitian 矩阵 $h_D(\bm p)$ 的不同本征值本征矢，所以内积为零。
+异号频率项固定 $\bm q=\bm p$，自旋和及归一化 $1/(2E)$ 相消，分别留下 $+E a^\dag a$ 和 $-E aa^\dag$。
+由于正负频共用一套 $a$，保留外面的 $1/2$，结果是
+\begin{equation}
+  H=\frac12\sum_s\intp E_{\bm p}
+  [a_s^\dag(\bm p)a_s(\bm p)-a_s(\bm p)a_s^\dag(\bm p)],\qquad
+  \boxed{:H:=\sum_s\intp E_{\bm p}a_s^\dag a_s}.
+\end{equation}
+也可用 $\mathcal L_M\simeq\frac12\bar\Psi_M(\ii\slsh\partial-m)\Psi_M$ 直接核对这个 $1/2$，避免对相同的粒子/反粒子模计数两次。该理论有两个自旋态的一种中性粒子，没有独立的反粒子物种；有限盒中每个 Fermi 模的真空能为 $-E/2$。
+
+\section{超对称与超势}
+\label{ex:3.5}
+\textbf{题意。} 验证自由手征多重态、质量项及一般超势作用量的超对称不变性，消去辅助场并求三次超势的场方程。
+本题继续记 $S=\sigma^2$。超对称参数 $\epsilon$ 为常数 Grassmann 奇旋量，与所有 $\chi_i$ 反对易；它不带时空依赖。
+\subsection*{(a) 自由理论的逐项抵消}
+\phantomsection\label{ex:3.5a}
+\begin{gather}
+  \mathcal L_0=\partial_\mu\phi^*\partial^\mu\phi
+  +\ii\chi^\dag\bar\sigma^\mu\partial_\mu\chi+F^*F,\\
+  \delta\phi=-\ii\epsilon^\top S\chi,\quad
+  \delta\chi=\epsilon F+\sigma^\mu\partial_\mu\phi\,S\epsilon^*,\quad
+  \delta F=-\ii\epsilon^\dag\bar\sigma^\mu\partial_\mu\chi.
+\end{gather}
+先收集只含 $\epsilon$、不含 $\epsilon^*$ 的变分，记作 $\delta_\epsilon$。共轭变换中对应的部分为
+\begin{equation}
+  \delta_\epsilon\phi^*=0,\quad
+  \delta_\epsilon\chi^\dag=\epsilon^\top S\sigma^\nu\partial_\nu\phi^*,\quad
+  \delta_\epsilon F^*=\ii(\partial_\mu\chi^\dag)\bar\sigma^\mu\epsilon.
+\end{equation}
+于是三个动能/辅助项分别贡献
+\begin{align}
+  \delta_\epsilon\mathcal L_\phi&=-\ii(\partial_\mu\phi^*)\epsilon^\top S\partial^\mu\chi,\\
+  \delta_\epsilon\mathcal L_\chi&=\ii\epsilon^\top S\sigma^\nu\bar\sigma^\mu
+  (\partial_\nu\phi^*)(\partial_\mu\chi)
+  +\ii\chi^\dag\bar\sigma^\mu\epsilon\partial_\mu F,\\
+  \delta_\epsilon\mathcal L_F&=\ii(\partial_\mu\chi^\dag)\bar\sigma^\mu\epsilon F.
+\end{align}
+最后两项合为 $\ii\partial_\mu(\chi^\dag\bar\sigma^\mu\epsilon F)$。剩余项可写成
+\begin{equation}
+  \ii\epsilon^\top S(\sigma^\nu\bar\sigma^\mu-g^{\nu\mu})
+  (\partial_\nu\phi^*)(\partial_\mu\chi).
+\end{equation}
+括号对 $\mu,\nu$ 反对称，因而与 $\partial_\nu\partial_\mu\chi$ 缩并为零；这使上述表达式也成为全散度：
+\begin{equation}
+  \boxed{\delta_\epsilon\mathcal L_0=\partial_\nu K_\epsilon^\nu},\quad
+  K_\epsilon^\nu=\ii\epsilon^\top S(\sigma^\nu\bar\sigma^\mu-g^{\nu\mu})\phi^*\partial_\mu\chi
+  +\ii\chi^\dag\bar\sigma^\nu\epsilon F.
+\end{equation}
+作用量在边界项消失时为实，$\epsilon^*$ 部分是上述作用量变分的共轭，也为零。因此完整 $\delta S_0=0$；此证明未用场方程，即为离壳不变性。辅助场 $F$ 正是使抵消离壳成立的关键。
+
+\subsection*{(b) 质量项、辅助场消去与等质量}
+\phantomsection\label{ex:3.5b}
+先取实 $m$，
+\begin{equation}
+  \Delta\mathcal L=m\phi F+\frac{\ii m}{2}\chi^\top S\chi
+  +m\phi^*F^*-\frac{\ii m}{2}\chi^\dag S\chi^*.
+\end{equation}
+仍考察 $\epsilon$ 部分。利用 $\delta(\chi^\top S\chi)=2(\delta\chi)^\top S\chi$，全纯两项的变分为
+\begin{equation}
+  \delta_\epsilon(m\phi F)=-\ii m\epsilon^\top S\chi F,\qquad
+  \delta_\epsilon\left(\frac{\ii m}{2}\chi^\top S\chi\right)
+  =\ii m\epsilon^\top S\chi F,
+\end{equation}
+相互抵消。反全纯两项借助 $S\sigma^\mu S=(\bar\sigma^\mu)^\top$ 及奇因子交换，给出
+\begin{align}
+  \delta_\epsilon(m\phi^*F^*)&=\ii m\phi^*(\partial_\mu\chi^\dag)\bar\sigma^\mu\epsilon,\\
+  \delta_\epsilon\left(-\frac{\ii m}{2}\chi^\dag S\chi^*\right)
+  &=\ii m(\partial_\mu\phi^*)\chi^\dag\bar\sigma^\mu\epsilon.
+\end{align}
+两者之和为 $\ii m\partial_\mu(\phi^*\chi^\dag\bar\sigma^\mu\epsilon)$，故质量项也保持超对称。
+由辅助场代数方程
+\begin{equation}
+  \frac{\partial\mathcal L}{\partial F^*}=F+m\phi^*=0,\qquad F=-m\phi^*,
+\end{equation}
+可得 $F^*F+m\phi F+m\phi^*F^*=-m^2|\phi|^2$。因此
+\begin{equation}
+  \mathcal L_{\mathrm{on}}=\partial_\mu\phi^*\partial^\mu\phi-m^2|\phi|^2
+  +\ii\chi^\dag\bar\sigma\cdot\partial\chi
+  +\frac{\ii m}{2}(\chi^\top S\chi-\chi^\dag S\chi^*).
+\end{equation}
+标量满足 $(\Box+m^2)\phi=0$；第 3.4 题已经证明该 Majorana 质量使 $\chi$ 也满足 $(\Box+m^2)\chi=0$。故两者质量相同；复 $m$ 的情形质量均为 $|m|$，可通过场重定相消去自由质量的相位。
+
+\subsection*{(c) 一般超势与三次相互作用}
+\phantomsection\label{ex:3.5c}
+令 $W$ 是 $\phi_i$ 的全纯函数，记 $W_i=\partial W/\partial\phi_i$、$W_{ij}=\partial_i\partial_jW$。考虑
+\begin{equation}
+  \mathcal L=\sum_i\mathcal L_{0i}
+  +\left[F_iW_i+\frac\ii2W_{ij}\chi_i^\top S\chi_j+\text{共轭项}\right].
+\end{equation}
+每个自由多重态分别由 (a) 保证不变。对相互作用的 $\epsilon$ 变分，
+\begin{align}
+  \delta_\epsilon(F_iW_i)&=-\ii F_iW_{ij}\epsilon^\top S\chi_j,\\
+  \delta_\epsilon\left(\frac\ii2W_{ij}\chi_i^\top S\chi_j\right)
+  &=\ii W_{ij}F_i\epsilon^\top S\chi_j
+  +\frac12W_{ijk}(\epsilon^\top S\chi_k)(\chi_i^\top S\chi_j).
+\end{align}
+第一项抵消上一行；第二项为零。理由是二维反对称张量满足 Schouten 恒等式
+\begin{equation}
+  S_{ab}S_{cd}+S_{ac}S_{db}+S_{ad}S_{bc}=0.
+\end{equation}
+乘上三个 Grassmann 旋量并将奇因子移到一致次序，可得
+\begin{equation}
+  (\epsilon^\top S\chi_k)(\chi_i^\top S\chi_j)
+  +(\epsilon^\top S\chi_i)(\chi_j^\top S\chi_k)
+  +(\epsilon^\top S\chi_j)(\chi_k^\top S\chi_i)=0.
+\end{equation}
+由于 $W_{ijk}$ 完全对称，三项收缩后相同，故每项收缩均为零。反全纯项的变分为
+\begin{align}
+  \delta_\epsilon(W_i^*F_i^*)&=\ii W_i^*(\partial_\mu\chi_i^\dag)\bar\sigma^\mu\epsilon,\\
+  \delta_\epsilon\left(-\frac\ii2W_{ij}^*\chi_i^\dag S\chi_j^*\right)
+  &=\ii W_{ij}^*(\partial_\mu\phi_j^*)\chi_i^\dag\bar\sigma^\mu\epsilon.
+\end{align}
+用链式法则 $\partial_\mu W_i^*=W_{ij}^*\partial_\mu\phi_j^*$ 合并为
+\begin{equation}
+  \delta_\epsilon\mathcal L_{\mathrm{int}}
+  =\ii\partial_\mu(W_i^*\chi_i^\dag\bar\sigma^\mu\epsilon).
+\end{equation}
+再加共轭作用量变分，得到完整超对称不变性。
+辅助场方程为 $F_i=-W_i^*$，所以
+\begin{equation}
+  \mathcal L_{\mathrm{on}}=\partial_\mu\phi_i^*\partial^\mu\phi_i
+  +\ii\chi_i^\dag\bar\sigma\cdot\partial\chi_i
+  -\sum_i|W_i|^2+\frac\ii2W_{ij}\chi_i^\top S\chi_j
+  -\frac\ii2W_{ij}^*\chi_i^\dag S\chi_j^*.
+\end{equation}
+对 $n=1$、$W=g\phi^3/3$，有 $W'=g\phi^2$、$W''=2g\phi$，故
+\begin{equation}
+  \mathcal L_{\mathrm{on}}=|\partial\phi|^2+\ii\chi^\dag\bar\sigma\cdot\partial\chi
+  -|g|^2|\phi|^4+\ii g\phi\chi^\top S\chi-\ii g^*\phi^*\chi^\dag S\chi^*.
+\end{equation}
+对 $\phi^*$ 及 $\chi^\dag$ 独立变分，分别得到
+\begin{gather}
+  \boxed{\Box\phi+2|g|^2|\phi|^2\phi+\ii g^*\chi^\dag S\chi^*=0},\\
+  \boxed{\ii\bar\sigma\cdot\partial\chi-2\ii g^*\phi^*S\chi^*=0},
+\end{gather}
+并有它们的共轭方程。标量势 $V=|g|^2|\phi|^4\ge0$；Yukawa 耦合与标量自耦合由同一个 $g$ 决定，不能独立任意选择。
