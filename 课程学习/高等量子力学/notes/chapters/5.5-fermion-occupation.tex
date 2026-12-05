@@ -1,0 +1,97 @@
+% 来源：高量讲义完整版.pdf，第 817--836 页。
+\section{费米子的粒子数表象}
+
+\subsection{单模式和多模式反对易关系}
+一个费米模式有 $\hat c,\hat c^\dag$，满足
+$\left\{\hat c,\hat c^\dag\right\}=\hat I$、
+$\left\{\hat c,\hat c\right\}=\left\{\hat c^\dag,\hat c^\dag\right\}=0$。
+这里 $\left\{\hat A,\hat B\right\}=\hat A\hat B+\hat B\hat A$。
+于是 $\hat c^2=\left(\hat c^\dag\right)^2=0$，且数算符 $\hat N=\hat c^\dag\hat c$ 满足
+\begin{align}
+\left[\hat N,\hat c\right]&=-\hat c\hat c^\dag\hat c
+=-\left(\hat I-\hat c^\dag\hat c\right)\hat c=-\hat c,\\
+\left[\hat N,\hat c^\dag\right]&=\hat c^\dag,\qquad
+\hat N^2=\hat c^\dag\left(\hat I-\hat c^\dag\hat c\right)\hat c=\hat N.
+\end{align}
+第二个对易式由第一个取伴随得到。
+若 $\hat N\Ket{n}=n\Ket{n}$，则 $\hat c\Ket{n}$ 与 $\hat c^\dag\Ket{n}$ 非零时分别具有本征值 $n-1$ 与 $n+1$。
+同时 $n=\left\|\hat c\Ket{n}\right\|^2\ge0$，由 $\hat N^2=\hat N$ 知道 $n=0,1$。
+取归一化真空 $\Ket{0}$，则 $\hat c\Ket{0}=0$，$\Ket{1}=\hat c^\dag\Ket{0}$ 的范数为一，
+并有 $\hat c\Ket{1}=\Ket{0}$、$\hat c^\dag\Ket{1}=0$。
+两态因本征值不同而正交，在单模式 Fock 空间中满足
+$\Ket{0}\Bra{0}+\Ket{1}\Bra{1}=\hat I$。
+
+对多个模式，约定
+\begin{equation}
+\left\{\hat c_a,\hat c_b^\dag\right\}=\delta_{ab}\hat I,\qquad
+\left\{\hat c_a,\hat c_b\right\}=\left\{\hat c_a^\dag,\hat c_b^\dag\right\}=0 .
+\end{equation}
+$a\ne b$ 时，任何两个来自不同模式的产生或湮灭算符交换都会引入负号。
+$\hat N_a=\hat c_a^\dag\hat c_a$ 与 $\hat N_b$ 对易，因为把一个双因子越过另一个双因子要交换四次。
+产生算符的一般对易子为
+$\left[\hat c_a^\dag,\hat c_b^\dag\right]=2\hat c_a^\dag\hat c_b^\dag$，$a\ne b$ 时通常非零。
+第 823 页的插入计算给出另一个常用关系。利用
+$\left[\hat A,\hat B\hat C\right]=\left\{\hat A,\hat B\right\}\hat C-\hat B\left\{\hat A,\hat C\right\}$，有
+\begin{align}
+\left[\hat c_a^\dag,\hat c_c^\dag\hat c_d\right]&=-\delta_{ad}\hat c_c^\dag,&
+\left[\hat c_b,\hat c_c^\dag\hat c_d\right]&=\delta_{bc}\hat c_d,\\
+\left[\hat c_a^\dag\hat c_b,\hat c_c^\dag\hat c_d\right]
+&=\delta_{bc}\hat c_a^\dag\hat c_d-\delta_{ad}\hat c_c^\dag\hat c_b.
+\end{align}
+最后一式对第一个乘积使用普通对易子的乘积法则。与系数 $F_{ab;cd}$ 相乘后求和，可得相应加权对易子。
+
+\subsection{有序粒子数基与符号}
+约定依模式编号从小到大排列产生算符，
+\begin{equation}
+\Ket{\bm n}=\left(\hat c_1^\dag\right)^{n_1}\left(\hat c_2^\dag\right)^{n_2}
+\cdots\Ket{0},\qquad n_a\in\left\{0,1\right\}.
+\end{equation}
+$\Ket{0}$ 由所有 $\hat c_a$ 湮灭。与 Slater 行列式的列次序保持一致，就建立了坐标基与粒子数基的对应。
+定义 $p_a\left(\bm n\right)=\sum_{b<a}n_b$。作用 $\hat c_a^\dag$ 时先将它跨过排在轨道 $a$ 前的所有产生算符，
+得到 $\left(-1\right)^{p_a(\bm n)}$；若该轨道已占据，余下的 $\left(\hat c_a^\dag\right)^2$ 使结果为零。
+湮灭时也先跨过相同数目的算符；在已占据轨道上使用
+$\hat c_a\hat c_a^\dag=\hat I-\hat c_a^\dag\hat c_a$，第二项最终湮灭真空。故
+\begin{align}
+\hat c_a^\dag\Ket{\bm n}&=\left(-1\right)^{p_a\left(\bm n\right)}\Ket{\bm n+\bm e_a}
+&&\text{当 }n_a=0,\\
+\hat c_a\Ket{\bm n}&=\left(-1\right)^{p_a\left(\bm n\right)}\Ket{\bm n-\bm e_a}
+&&\text{当 }n_a=1.
+\end{align}
+其余情况为零。先湮灭再在同一轨道产生时两个符号相消，故 $\hat N_a\Ket{\bm n}=n_a\Ket{\bm n}$。
+不同占据态正交，反对易关系及归一真空保证同一占据态范数为一。
+在给定 $N$ 扇区，把所有允许的 $\Ket{\bm n}\Bra{\bm n}$ 相加即可得到恒等算符。
+
+例如占据轨道 $1,2,4$ 的三粒子行列式对应
+$\hat c_1^\dag\hat c_2^\dag\hat c_4^\dag\Ket{0}=-\hat c_4^\dag\hat c_2^\dag\hat c_1^\dag\Ket{0}$，
+总能量为 $\epsilon_1+\epsilon_2+\epsilon_4$。
+
+\subsection{一体与二体算符}
+对 $\hat F^{(1)}=\sum_j\hat f\left(q_j\right)$，交换积分变量时初末波函数各得同一个负号，乘积不变，
+所以矩阵元是 $N$ 倍的第一坐标矩阵元。
+对 Slater 行列式按第一行展开，删去第 $r$ 列（在有序占据表中排第 $r$ 的轨道）得到
+$\left(-1\right)^{r-1}/\sqrt N$ 乘以归一化的剩余行列式。
+在 bra 和 ket 中各展开一次，剩余轨道只有完全相同时才给出非零重叠。
+对角元因此为 $\sum_a n_a f_{aa}$。
+非对角元至多移动一个粒子。若从已占据的 $b$ 移到空轨道 $a$，两个余子式符号相乘，
+留下 $\left(-1\right)^s f_{ab}$，其中 $s$ 是严格夹在 $a,b$ 之间的已占据轨道数。
+由上面的 $\hat c_b$ 与 $\hat c_a^\dag$ 的作用规则，粒子数表象自动产生同一个符号，故
+\begin{equation}
+\hat F^{(1)}=\sum_{a,b} f_{ab}\hat c_a^\dag\hat c_b .
+\end{equation}
+
+讲义例题中，四个费米子的初态占据 $\left(2,3,4,6\right)$，末态占据 $\left(1,2,3,4\right)$，
+括号列的是已占据轨道的编号。只允许 $6\to1$。
+$\hat c_6$ 要跨过 $\hat c_2^\dag,\hat c_3^\dag,\hat c_4^\dag$ 三次，
+再由 $\hat c_6\hat c_6^\dag\Ket{0}=\Ket{0}$ 完成湮灭。
+$\hat c_1^\dag$ 直接加到左端，因此非对角元为 $-f_{16}$。
+末态本身的一体对角元则为 $f_{11}+f_{22}+f_{33}+f_{44}$。
+
+二体算符的坐标矩阵元同样利用双方的交换符号相消，化成对第一、第二坐标作用并乘以 $N\left(N-1\right)/2$。
+对初末两态各删去两列，余子式符号与依次湮灭相同轨道所得的符号一致，
+剩余行列式的正交性要求剩余占据相同。用玻色子一节中相同的直积矩阵元 $u_{ab;cd}$，可得
+\begin{equation}
+\hat F^{(2)}=\frac12\sum_{a,b,c,d}u_{ab;cd}\hat c_a^\dag\hat c_b^\dag\hat c_d\hat c_c .
+\end{equation}
+二体顶点联系两个入射和两个出射轨道。可非零的矩阵元包括对角元，以及相差一个或两个占据轨道的情况。
+若把 $c,d$ 的顺序颠倒，必须同时颠倒湮灭算符的次序以保存交换符号。
+当 $\hat F$ 只含一体与二体贡献时，完整表达式为两项之和。

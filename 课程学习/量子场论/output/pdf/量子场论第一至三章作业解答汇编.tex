@@ -124,11 +124,15 @@ M(T)=\sigma T^4,\qquad \sigma=\frac14a_{\mathrm B}c.
         &=\frac{k_{\mathrm{B}}^4 T^4 }{\pi^2 c^3 \hbar^3 } \int_{0}^{+\infty} \frac{x^3 }{\mathrm{e}^{x}-1 }\mathrm{d}x.
       \end{aligned}
     \end{equation}
-    利用积分公式
-    \begin{equation}
-      \int_{0}^{+\infty} \frac{x^3 }{\mathrm{e}^{x}-1 }\mathrm{d}x
-      =\frac{\pi^4 }{15 }, 
-    \end{equation}
+    对 $x>0$ 展开 $(\ee^x-1)^{-1}=\sum_{n=1}^\infty\ee^{-nx}$。各项非负，可以逐项积分。令 $u=nx$，并对 $\int_0^\infty u^3\ee^{-u}\dd u$ 逐次分部积分，
+    \begin{align}
+      \int_0^\infty x^3\ee^{-nx}\dd x
+      &=n^{-4}\int_0^\infty u^3\ee^{-u}\dd u
+      =n^{-4}(3\cdot2\cdot1)\int_0^\infty\ee^{-u}\dd u=\frac{6}{n^4},\\
+      \int_0^\infty\frac{x^3}{\ee^x-1}\dd x
+      &=6\sum_{n=1}^\infty\frac{1}{n^4}=6\zeta(4)=\frac{\pi^4}{15}.
+    \end{align}
+    最后一步用了已知值 $\zeta(4)=\pi^4/90$。
     可得黑体腔内电磁能量密度：
     \begin{equation}
       \begin{aligned}
@@ -150,7 +154,14 @@ M(T)=\sigma T^4,\qquad \sigma=\frac14a_{\mathrm B}c.
         &=\frac{c\Delta A\Delta t E(T)}{4 }.
       \end{aligned}
     \end{equation}
-    于是：
+    角度积分分别为
+    \begin{equation}
+    \int_0^\pi\sin^2\theta\,\dd\theta
+    =\left[\frac{\theta}{2}-\frac{\sin2\theta}{4}\right]_0^\pi
+    =\frac{\pi}{2},\qquad
+    \int_0^\pi\sin\phi\,\dd\phi=[-\cos\phi]_0^\pi=2 .
+    \end{equation}
+    除以 $\Delta t\Delta A$，得
     \begin{equation}
       \begin{aligned}
         M(T)
@@ -321,7 +332,13 @@ M(T)=\sigma T^4,\qquad \sigma=\frac14a_{\mathrm B}c.
       =\int \frac{\mathrm{d}^3\bm{k} }{2\omega_{\bm{k}} } F\left[\Lambda\left(\omega_{\bm{k}},\bm{k} \right) \right],\qquad
       k'=\Lambda k.
     \end{equation}
-    由 $F(k) $ 的任意性，就有
+    将右侧换成积分变量 $\bm k'$。记正能壳上映射 $\bm k\mapsto\bm k'$ 的逆 Jacobian 为 $J^{-1}(\bm k')=\left|\det(\partial\bm k/\partial\bm k')\right|$，则
+    \begin{equation}
+      \int\dd^3\bm k'\,F(\omega_{\bm k'},\bm k')
+      \left[\frac{1}{2\omega_{\bm k'}}-
+      \frac{J^{-1}(\bm k')}{2\omega_{\bm k(\bm k')}}\right]=0.
+    \end{equation}
+    $F$ 在壳上的限制可以任选为光滑紧支撑测试函数，故方括号内的两个测度密度相等。这里不要求 $F(k')=F(k)$。因此
     \begin{equation}
       \frac{\mathrm{d}^3\bm{k}'}{2\omega_{\bm{k}'}}
       =\frac{\mathrm{d}^3\bm{k}}{2\omega_{\bm{k}}}.
@@ -599,7 +616,16 @@ x'^\mu=\Lambda^\mu{}_{\nu}x^\nu+a^\mu,\qquad \Lambda^{\mathsf T}g\Lambda=g.
 \begin{equation}
 T^{\mu\nu}=\frac{\partial\mathcal L}{\partial(\partial_\mu\phi_a)}\partial^\nu\phi_a-g^{\mu\nu}\mathcal L.
 \end{equation}
-利用场方程展开 $\partial_\mu T^{\mu\nu}$ 后，场方程项和链式法则项抵消，故 $\partial_\mu T^{\mu\nu}=0$。若无穷远通量为零，则
+记 $P_a^\mu=\partial\mathcal L/\partial(\partial_\mu\phi_a)$。用乘积法则及 $\mathcal L$ 的链式法则，
+\begin{align}
+\partial_\mu T^{\mu\nu}
+&=(\partial_\mu P_a^\mu)\partial^\nu\phi_a
+ +P_a^\mu\partial_\mu\partial^\nu\phi_a-\partial^\nu\mathcal L\\
+&=\left(\partial_\mu P_a^\mu-\frac{\partial\mathcal L}{\partial\phi_a}\right)
+\partial^\nu\phi_a
+ +P_a^\mu(\partial_\mu\partial^\nu-\partial^\nu\partial_\mu)\phi_a=0 .
+\end{align}
+最后一步分别用了场方程和偏导数可交换。若无穷远通量为零，则
 \begin{equation}
 P^\nu=\int\dd^3\bm x\,T^{0\nu},\qquad
 \dot P^\nu=-\int\dd^3\bm x\,\partial_iT^{i\nu}=0.
@@ -610,7 +636,14 @@ P^\nu=\int\dd^3\bm x\,T^{0\nu},\qquad
 M^{\lambda\mu\nu}=x^\mu T^{\lambda\nu}-x^\nu T^{\lambda\mu}+S^{\lambda\mu\nu},
 \qquad \partial_\lambda M^{\lambda\mu\nu}=0.
 \end{equation}
-$S^{\lambda\mu\nu}$ 是场分量自身的自旋流；标量场中该项为零。相应守恒荷
+$S^{\lambda\mu\nu}$ 是场分量自身的自旋流。展开轨道部分的散度可见
+\begin{align}
+\partial_\lambda(x^\mu T^{\lambda\nu}-x^\nu T^{\lambda\mu})
+&=T^{\mu\nu}-T^{\nu\mu}
+ +x^\mu\partial_\lambda T^{\lambda\nu}-x^\nu\partial_\lambda T^{\lambda\mu}\\
+&=T^{\mu\nu}-T^{\nu\mu}.
+\end{align}
+因此诺特流守恒等价于 $\partial_\lambda S^{\lambda\mu\nu}=T^{\nu\mu}-T^{\mu\nu}$。标量场的自旋流为零，其能动张量对称。相应守恒荷
 \begin{equation}
 J^{\mu\nu}=\int\dd^3\bm x\,M^{0\mu\nu}
 \end{equation}
@@ -664,7 +697,15 @@ L=\int\dd^3\bm x\,\mathcal L,
 \left(\frac{\partial\mathcal L}{\partial\phi_a}-\partial_i\frac{\partial\mathcal L}{\partial(\partial_i\phi_a)}\right)\delta\phi_a\right]\\
 &=\int\dd^3\bm x\,(\dot\phi_a\delta\pi_a-\dot\pi_a\delta\phi_a).
 \end{align}
-另一方面，若 $H=\int\dd^3\bm x\,\mathcal H(\phi_a,\pi_a,\nabla\phi_a,\nabla\pi_a)$，则分部积分后
+另一方面，若 $H=\int\dd^3\bm x\,\mathcal H(\phi_a,\pi_a,\nabla\phi_a,\nabla\pi_a)$，直接按四组变量变分，
+\begin{align}
+\delta H=\int \dd^3\bm x\,\bigg[
+&\frac{\partial\mathcal H}{\partial\phi_a}\delta\phi_a
+ +\frac{\partial\mathcal H}{\partial\pi_a}\delta\pi_a\nonumber\\
+&+\frac{\partial\mathcal H}{\partial(\partial_i\phi_a)}\partial_i\delta\phi_a
+ +\frac{\partial\mathcal H}{\partial(\partial_i\pi_a)}\partial_i\delta\pi_a\bigg].
+\end{align}
+两个空间梯度项均使用 $\int\dd^3\bm x\,f_i\partial_i\delta u=-\int\dd^3\bm x\,(\partial_i f_i)\delta u$，边界项由假设消失。分部积分后
 \begin{align}
 \delta H=\int\dd^3\bm x\,\bigg[&
 \left(\frac{\partial\mathcal H}{\partial\phi_a}-\partial_i\frac{\partial\mathcal H}{\partial(\partial_i\phi_a)}\right)\delta\phi_a\\
@@ -709,7 +750,14 @@ L=\int\dd^3\bm x\,\mathcal L,
 
 \begin{solution}
 
-在 $t=0$，由场展开及其时间导数反解出
+在 $t=0$，先用 $\pi=\dot\phi$ 对展开求导，再计算空间 Fourier 积分。令 $D_{\bm p}=\sqrt{(2\pi)^3/(2E_{\bm p})}$，则
+\begin{align}
+\int\dd^3\bm x\,\ee^{-\ii\bm p\cdot\bm x}\phi(\bm x)
+ &=D_{\bm p}(a_{\bm p}+a_{-\bm p}^\dag),\\
+\int\dd^3\bm x\,\ee^{-\ii\bm p\cdot\bm x}\pi(\bm x)
+ &=-\ii E_{\bm p}D_{\bm p}(a_{\bm p}-a_{-\bm p}^\dag).
+\end{align}
+第一式乘以 $E_{\bm p}$，第二式乘以 $\ii$，相加消去 $a_{-\bm p}^\dag$。除以 $2E_{\bm p}D_{\bm p}$，再取厄米共轭得到
 \begin{align}
 a_{\bm p}&=\frac{1}{\sqrt{(2\pi)^3\,2E_{\bm p}}}\int\dd^3\bm x\,\ee^{-\ii\bm p\cdot\bm x}
 [E_{\bm p}\phi(\bm x)+\ii\pi(\bm x)],\\
@@ -767,7 +815,17 @@ T^{\mu\nu}=\partial^\mu\phi\partial^\nu\phi-g^{\mu\nu}\mathcal L,
 \nabla\phi(\bm x)&=\ii\int\frac{\dd^3\bm q}{\sqrt{(2\pi)^3\,2E_{\bm q}}}\bm q
 (a_{\bm q}\ee^{\ii\bm q\cdot\bm x}-a_{\bm q}^\dag\ee^{-\ii\bm q\cdot\bm x}).
 \end{align}
-代入并作空间积分，对角项给 $\delta^{(3)}(\bm p-\bm q)$，两个湮灭或两个产生算符项给 $\delta^{(3)}(\bm p+\bm q)$，结果为
+代入 $\bm P=-\int\dd^3\bm x\,\pi\nabla\phi$，逐项对平面波积分得
+\begin{align}
+\bm P={}-\frac12\int\dd^3\bm p\,\dd^3\bm q\,
+\sqrt{\frac{E_{\bm p}}{E_{\bm q}}}\bm q
+\Big[&
+(a_{\bm p}a_{\bm q}+a_{\bm p}^\dag a_{\bm q}^\dag)
+\delta^{(3)}(\bm p+\bm q)\nonumber\\
+&-(a_{\bm p}a_{\bm q}^\dag+a_{\bm p}^\dag a_{\bm q})
+\delta^{(3)}(\bm p-\bm q)\Big].
+\end{align}
+在第一项取 $\bm q=-\bm p$，第二项取 $\bm q=\bm p$。两处能量比均为一，故
 \begin{equation}
 \bm P=\frac12\int\dd^3\bm p\,\bm p
 (a_{\bm p}a_{\bm p}^\dag+a_{\bm p}^\dag a_{\bm p}
@@ -807,7 +865,13 @@ N\Ket{n_{\bm p_1},\ldots,n_{\bm p_m}}
 [N_j,a_k^\dag]=\delta_{jk}a_k^\dag,
 \qquad [N_j,(a_k^\dag)^n]=n\delta_{jk}(a_k^\dag)^n.
 \end{equation}
-第二式来自将对易子逐项作用到 $n$ 个产生算符上，每项相同。归一化占据数态为
+第二式逐项展开为
+\begin{equation}
+[N_j,(a_k^\dag)^n]=\sum_{\ell=0}^{n-1}
+(a_k^\dag)^\ell[N_j,a_k^\dag](a_k^\dag)^{n-1-\ell}
+=n\delta_{jk}(a_k^\dag)^n .
+\end{equation}
+归一化占据数态为
 \begin{equation}
 \Ket{n_1,\ldots,n_m}=\prod_{k=1}^{m}\frac{(a_k^\dag)^{n_k}}{\sqrt{n_k!}}\Ket0.
 \end{equation}
@@ -883,7 +947,16 @@ N_j\Ket{n_1,\ldots,n_m}=n_j\Ket{n_1,\ldots,n_m}.
 \phi^\dag(x)&=\int\frac{\dd^3\bm p}{\sqrt{(2\pi)^3\,2E_{\bm p}}}
 (a_{\bm p}^\dag\ee^{\ii p\cdot x}+b_{\bm p}\ee^{-\ii p\cdot x}).
 \end{align}
-$a,b$ 各自满足玻色对易关系，两组之间全部对易。在 $t=0$ 分别计算两项，空间积分后得到
+$a,b$ 各自满足玻色对易关系，两组之间全部对易。在 $t=0$，记 $f_{\bm p}(\bm x)=\ee^{\ii\bm p\cdot\bm x}$ 及 $D_{\bm p}=[(2\pi)^3\,2E_{\bm p}]^{-1/2}$。第一项所需的两个因子为
+\begin{align}
+\dot\phi^\dag(\bm x)
+ &=\ii\int\dd^3\bm p\, D_{\bm p}E_{\bm p}
+(a_{\bm p}^\dag f_{-\bm p}-b_{\bm p}f_{\bm p}),\\
+\nabla\phi(\bm x)
+ &=\ii\int\dd^3\bm q\,D_{\bm q}\bm q
+(a_{\bm q}f_{\bm q}-b_{\bm q}^\dag f_{-\bm q}).
+\end{align}
+两者相乘再乘以动量定义中的负号，净系数为 $+D_{\bm p}D_{\bm q}E_{\bm p}\bm q$。$a^\dag a$ 与 $bb^\dag$ 项的相位是 $f_{\pm(\bm p-\bm q)}$，积分后取 $\bm q=\bm p$。$a^\dag b^\dag$ 与 $ba$ 项的相位是 $f_{\pm(\bm p+\bm q)}$，积分后取 $\bm q=-\bm p$，其乘积展开的负号与 $\bm q=-\bm p$ 的负号抵消。空间积分给出的 $(2\pi)^3$ 与 $D_{\bm p}D_{\bm q}$ 中的对应因子约去，两种情形都有 $(2\pi)^3D_{\bm p}D_{\bm q}E_{\bm p}=1/2$。第二项可在第一项中交换 $a,b$ 求得，因为互换这两组算符恰使 $\phi\leftrightarrow\phi^\dag$。因此
 \begin{align}
 -\int\dd^3\bm x\,\dot\phi^\dag\nabla\phi
 &=\frac12\int\dd^3\bm p\,\bm p
@@ -892,10 +965,16 @@ $a,b$ 各自满足玻色对易关系，两组之间全部对易。在 $t=0$ 分�
 &=\frac12\int\dd^3\bm p\,\bm p
 (a_{\bm p}a_{\bm p}^\dag+b_{\bm p}^\dag b_{\bm p}+a_{\bm p}b_{-\bm p}+b_{\bm p}^\dag a_{-\bm p}^\dag).
 \end{align}
-混合项在 $\bm p\mapsto-\bm p$ 后两两抵消，例如
+混合项在 $\bm p\mapsto-\bm p$ 后两两抵消。分别对湮灭项和产生项换元，
 \begin{equation}
+\begin{aligned}
 \int\dd^3\bm p\,\bm p\,b_{\bm p}a_{-\bm p}
-=-\int\dd^3\bm p\,\bm p\,a_{\bm p}b_{-\bm p}.
+&=-\int\dd^3\bm p\,\bm p\,b_{-\bm p}a_{\bm p}
+=-\int\dd^3\bm p\,\bm p\,a_{\bm p}b_{-\bm p},\\
+\int\dd^3\bm p\,\bm p\,a_{\bm p}^\dag b_{-\bm p}^\dag
+&=-\int\dd^3\bm p\,\bm p\,a_{-\bm p}^\dag b_{\bm p}^\dag
+=-\int\dd^3\bm p\,\bm p\,b_{\bm p}^\dag a_{-\bm p}^\dag .
+\end{aligned}
 \end{equation}
 余下的对角项经正规序得到
 \begin{equation}
@@ -926,7 +1005,23 @@ $Q=q\int\mathrm{d}^3\bm p\,(N_a-N_b)$，$q$ 是粒子电荷。
 [Q,b_{\bm k}]&=qb_{\bm k},&[Q,b_{\bm k}^\dag]&=-qb_{\bm k}^\dag.
 \end{aligned}
 \end{equation}
-代入上一题的场展开，$\phi$ 中的 $a$ 和 $b^\dag$ 都给出 $-q$，而 $\phi^\dag$ 中的 $a^\dag,b$ 都给出 $+q$，因此
+例如，第一个对易子用 $\delta$ 函数积分得到
+\begin{align}
+[Q,a_{\bm k}]&=q\int\dd^3\bm p\,
+[a_{\bm p}^\dag a_{\bm p},a_{\bm k}]
+=-q\int\dd^3\bm p\,\delta^{(3)}(\bm p-\bm k)a_{\bm p}
+=-qa_{\bm k}.
+\end{align}
+令 $\dd\mu_{\bm p}=\dd^3\bm p/\sqrt{(2\pi)^3\,2E_{\bm p}}$，代入上一题的场展开，
+\begin{align}
+[Q,\phi(x)]
+ &=\int\dd\mu_{\bm p}\left(-qa_{\bm p}\ee^{-\ii p\cdot x}
+-qb_{\bm p}^\dag\ee^{\ii p\cdot x}\right)=-q\phi(x),\\
+[Q,\phi^\dag(x)]
+ &=\int\dd\mu_{\bm p}\left(qa_{\bm p}^\dag\ee^{\ii p\cdot x}
++qb_{\bm p}\ee^{-\ii p\cdot x}\right)=q\phi^\dag(x).
+\end{align}
+因此
 \begin{equation}
 \boxed{[Q,\phi(x)]=-q\phi(x),\qquad[Q,\phi^\dag(x)]=q\phi^\dag(x).}
 \end{equation}
@@ -965,7 +1060,13 @@ $Q=q\int\mathrm{d}^3\bm p\,(N_a-N_b)$，$q$ 是粒子电荷。
 I(t)=\lim_{\epsilon\to0^+}\int_{-\infty}^{\infty}\frac{\dd p^0}{2\pi}
 \frac{\ee^{-\ii p^0t}}{(p^0)^2-E_{\bm p}^2+\ii\epsilon}.
 \end{equation}
-极点位于 $p^0\simeq E_{\bm p}-\ii\epsilon/(2E_{\bm p})$ 和 $p^0\simeq-E_{\bm p}+\ii\epsilon/(2E_{\bm p})$。令 $p^0=u+\ii v$，则 $|\ee^{-\ii p^0t}|=\ee^{vt}$。
+令 $z_\epsilon=\sqrt{E_{\bm p}^2-\ii\epsilon}$，取实部为正的根。分母分解为 $(p^0-z_\epsilon)(p^0+z_\epsilon)$，两个极点分别位于下、上半平面。对 $p^0=\pm z_\epsilon$ 计算留数，
+\begin{equation}
+\operatorname*{Res}_{p^0=\pm z_\epsilon}
+\frac{\ee^{-\ii p^0t}}{(p^0-z_\epsilon)(p^0+z_\epsilon)}
+=\frac{\ee^{\mp\ii z_\epsilon t}}{\pm 2z_\epsilon}.
+\end{equation}
+令 $p^0=u+\ii v$，则 $|\ee^{-\ii p^0t}|=\ee^{vt}$。在下述半圆上该指数的模不大于一，分母的倒数按半径的平方衰减，而弧长只随半径线性增长，故半圆积分趋于零。
 \begin{enumerate}
 \item $t>0$：在下半平面闭合，顺时针，只包围正能极点，故
 \begin{equation}
@@ -1245,7 +1346,18 @@ v_r^\dag(p)u_s(\tilde p)
 \ii\partial_t\Psi=\int\frac{\dd^3\bm p}{(2\pi)^{3/2}}\sqrt{\frac m{E_{\bm p}}}
 \sum_sE_{\bm p}[c_su_s\ee^{-\ii p\cdot x}-d_s^\dag v_s\ee^{\ii p\cdot x}].
 \end{equation}
-代入 $H$，$c^\dag c$ 和 $dd^\dag$ 项的空间积分给 $\bm q=\bm p$；$c^\dag d^\dag$ 和 $dc$ 项给 $\bm q=-\bm p$，由练习 3.2.5 消失。
+将两份场展开代入 $H$。用 $H$ 守恒，可在 $t=0$ 计算。记 $E_p=E_{\bm p}$、$E_q=E_{\bm q}$，在指数积分后四项分别为
+\begin{align}
+H=\int\dd^3\bm p\,\dd^3\bm q\,\frac{m E_q}{\sqrt{E_pE_q}}\sum_{r,s}
+\Big\{&
+\delta^{(3)}(\bm p-\bm q)
+\big[c_r^\dag(\bm p)c_s(\bm q)u_r^\dag(p)u_s(q)\nonumber\\
+&\qquad-d_r(\bm p)d_s^\dag(\bm q)v_r^\dag(p)v_s(q)\big]\nonumber\\
+&+\delta^{(3)}(\bm p+\bm q)
+\big[d_r(\bm p)c_s(\bm q)v_r^\dag(p)u_s(q)\nonumber\\
+&\qquad-c_r^\dag(\bm p)d_s^\dag(\bm q)u_r^\dag(p)v_s(q)\big]\Big\}.
+\end{align}
+第二组的 $\delta$ 函数使 $q=\tilde p$，两种内积都由练习 3.2.5 得零。第一组取 $q=p$，系数化为 $m$。
 又由显式旋量，
 \begin{equation}
 u_r^\dag u_s=v_r^\dag v_s=\frac{E_{\bm p}}m\delta_{rs},\qquad
@@ -1286,7 +1398,24 @@ $\not\partial_x=\gamma^\mu\partial/\partial x^\mu$。
 ={}&\theta(t)\Braket{0|\Psi_\alpha(x)\bar\Psi_\beta(y)|0}\nonumber\\
 &-\theta(-t)\Braket{0|\bar\Psi_\beta(y)\Psi_\alpha(x)|0}.
 \end{align}
-由场展开，第一项只有 $cc^\dag$ 的真空收缩，第二项只有 $dd^\dag$ 的收缩。用自旋求和公式可得
+从练习 3.2.7 的场展开取狄拉克共轭，得
+\begin{equation}
+\bar\Psi(y)=\int\frac{\dd^3\bm q}{(2\pi)^{3/2}}\sqrt{\frac{m}{E_{\bm q}}}
+\sum_r[c_r^\dag(\bm q)\bar u_r(q)\ee^{\ii q\cdot y}
++d_r(\bm q)\bar v_r(q)\ee^{-\ii q\cdot y}].
+\end{equation}
+真空被 $c,d$ 湮灭。例如 $\Braket{0|c_s(\bm p)c_r^\dag(\bm q)|0}$
+等于反对易子的真空期望值 $\delta_{sr}\delta^{(3)}(\bm p-\bm q)$，因为交换后的 $c_s$ 位于真空右侧相邻位置。令 $W^+_{\alpha\beta}=\Braket{0|\Psi_\alpha(x)\bar\Psi_\beta(y)|0}$、
+$W^-_{\alpha\beta}=\Braket{0|\bar\Psi_\beta(y)\Psi_\alpha(x)|0}$，代入两份展开，
+\begin{align}
+W^+_{\alpha\beta}
+ &=\int\frac{\dd^3\bm p}{(2\pi)^3}\frac{m}{E_{\bm p}}
+\sum_s u_{s,\alpha}(p)\bar u_{s,\beta}(p)\ee^{-\ii p\cdot z},\\
+W^-_{\alpha\beta}
+ &=\int\frac{\dd^3\bm p}{(2\pi)^3}\frac{m}{E_{\bm p}}
+\sum_s v_{s,\alpha}(p)\bar v_{s,\beta}(p)\ee^{\ii p\cdot z}.
+\end{align}
+第二式使用 $\Braket{0|d_r(\bm q)d_s^\dag(\bm p)|0}=\delta_{rs}\delta^{(3)}(\bm p-\bm q)$。用自旋求和公式可得
 \begin{align}
 \Braket{0|\Psi_\alpha(x)\bar\Psi_\beta(y)|0}
 &=\int\frac{\dd^3\bm p}{(2\pi)^3\,2E_{\bm p}}(\not p+m)_{\alpha\beta}\ee^{-\ii p\cdot z},\\
@@ -1381,7 +1510,13 @@ x'^\mu=\Lambda^\mu{}_{\nu}x^\nu,\quad
 A'^\mu(x')=\Lambda^\mu{}_{\nu}A^\nu(x),\quad
 g_{\mu\nu}\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}=g_{\rho\sigma}.
 \end{equation}
-链式法则给 $\partial'_\mu=(\Lambda^{-1})^\rho{}_{\mu}\partial_\rho$，结合保持度规的关系，升指标后为 $\partial'^\mu=\Lambda^\mu{}_{\rho}\partial^\rho$。因此
+链式法则给 $\partial'_\mu=(\Lambda^{-1})^\rho{}_{\mu}\partial_\rho$。由 $\Lambda^{\mathsf T}g\Lambda=g$ 得 $(\Lambda^{-1})^{\mathsf T}=g\Lambda g^{-1}$，于是
+\begin{equation}
+\partial'^\mu=g^{\mu\alpha}(\Lambda^{-1})^\rho{}_\alpha\partial_\rho
+=g^{\mu\alpha}g_{\alpha\beta}\Lambda^\beta{}_\lambda g^{\lambda\rho}\partial_\rho
+=\Lambda^\mu{}_\lambda\partial^\lambda .
+\end{equation}
+因此
 \begin{align}
 F'^{\mu\nu}(x')
 &=\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}\partial^\rho A^\sigma
@@ -1399,7 +1534,19 @@ F'_{\mu\nu}F'^{\mu\nu}
 &=g_{\lambda\rho}g_{\kappa\sigma}F^{\rho\sigma}F^{\lambda\kappa}
 =F_{\lambda\kappa}F^{\lambda\kappa}.
 \end{align}
-所以 $\boxed{\mathcal L'(x')=-\tfrac14F'_{\mu\nu}F'^{\mu\nu}=\mathcal L(x)}$。无穷小地，$\delta F^{\mu\nu}=\omega^\mu{}_{\rho}F^{\rho\nu}+\omega^\nu{}_{\rho}F^{\mu\rho}$，同一结论来自反对称参数与对称收缩的乘积为零。
+所以 $\boxed{\mathcal L'(x')=-\tfrac14F'_{\mu\nu}F'^{\mu\nu}=\mathcal L(x)}$。在对应坐标点直接保留一阶项，$\Lambda^\mu{}_\rho=\delta^\mu{}_\rho+\omega^\mu{}_\rho$ 给出
+\begin{align}
+\delta F^{\mu\nu}
+ &=\omega^\mu{}_\rho F^{\rho\nu}+\omega^\nu{}_\rho F^{\mu\rho},\\
+\delta\mathcal L
+ &=-\tfrac12F_{\mu\nu}\delta F^{\mu\nu}
+ =-F_{\mu\nu}\omega^\mu{}_\rho F^{\rho\nu}.
+\end{align}
+最后一步在第二项交换 $\mu,\nu$，用两次 $F$ 的反对称性合并。令 $X^{\lambda\rho}=F^\lambda{}_\nu F^{\rho\nu}$。因为 $X^{\lambda\rho}=g_{\nu\kappa}F^{\lambda\kappa}F^{\rho\nu}=X^{\rho\lambda}$，
+\begin{equation}
+\delta\mathcal L=-\omega_{\lambda\rho}X^{\lambda\rho}
+=-\tfrac12(\omega_{\lambda\rho}+\omega_{\rho\lambda})X^{\lambda\rho}=0 .
+\end{equation}
 
 
 \end{solution}
@@ -1452,7 +1599,14 @@ K(s,\bm r)=\int\frac{\dd^3\bm k}{(2\pi)^3}
 [\Pi_\mu(x),\Pi_\nu(y)]&=-\ii g_{\mu\nu}\partial_s^2K(s,\bm r).
 \end{aligned}}
 \end{equation}
-后两式由 $\Pi=-\dot A$ 求导得到。$K(0,\bm r)=0$、$\partial_sK(0,\bm r)=\delta^{(3)}(\bm r)$，故恢复等时关系。与练习 3.1.4 的约定对照，$K=-\Delta_0$，其中下标 $0$ 表示质量为零；因此也可写 $[A_\mu(x),A_\nu(y)]=-\ii g_{\mu\nu}\Delta_0(x-y)$。
+后两式的符号可直接由 $s=x^0-y^0$ 核对，
+\begin{align}
+[A_\mu(x),\Pi_\nu(y)]&=-\partial_{y^0}G_{\mu\nu}
+=+\partial_sG_{\mu\nu},\\
+[\Pi_\mu(x),\Pi_\nu(y)]&=\partial_{x^0}\partial_{y^0}G_{\mu\nu}
+=-\partial_s^2G_{\mu\nu}.
+\end{align}
+$K(0,\bm r)=0$、$\partial_sK(0,\bm r)=\int \dd^3\bm k\,\ee^{\ii\bm k\cdot\bm r}/(2\pi)^3=\delta^{(3)}(\bm r)$，故恢复等时关系。与练习 3.1.4 的约定对照，$K=-\Delta_0$，其中下标 $0$ 表示质量为零。因此也可写 $[A_\mu(x),A_\nu(y)]=-\ii g_{\mu\nu}\Delta_0(x-y)$。
 
 
 \end{solution}
@@ -1507,7 +1661,12 @@ a_{(\sigma)}=g_{\sigma\sigma}\epsilon_{(\sigma)}^\mu b_\mu
 \boxed{[a_{(\sigma)}(\bm k),a_{(\rho)}^\dag(\bm k')]
 =-g_{\sigma\rho}\delta^{(3)}(\bm k-\bm k').}
 \end{equation}
-两个湮灭算符的计算给 $(\omega_{\bm k}-\omega_{\bm k'})\delta^{(3)}(\bm k+\bm k')$，在 delta 函数支撑上为零。取厄米共轭，同得两个产生算符的对易子为零。时间样极化的负号来自协变量子化的非正定内积；物理态条件用来去除非物理自由度。
+计算两个湮灭算符时，两个 Fourier 指数都取负号，且第二个括号内 $\dot A_\nu$ 的系数改为 $+\ii$。积分前的交叉项为
+\begin{align}
+\ii\omega_{\bm k}[A_\mu,\dot A_\nu]+\ii\omega_{\bm k'}[\dot A_\mu,A_\nu]
+=(\omega_{\bm k}-\omega_{\bm k'})g_{\mu\nu}\delta^{(3)}(\bm x-\bm y).
+\end{align}
+积分后与 $\delta^{(3)}(\bm k+\bm k')$ 相乘。其支撑上 $\bm k'=-\bm k$，从而 $\omega_{\bm k'}=\omega_{\bm k}$，故 $[b_\mu(\bm k),b_\nu(\bm k')]=0$。取厄米共轭得到 $[b_\mu^\dag(\bm k),b_\nu^\dag(\bm k')]=0$，再投影到极化基即可。时间样极化的负号来自协变量子化的非正定内积。物理态条件用来去除非物理自由度。
 
 
 \end{solution}
@@ -1565,7 +1724,18 @@ C\sigma_{\mu\nu}^{\mathsf T}C^{-1}
 \psi(x)\xrightarrow{\mathrm P}\gamma^0\psi(x_P),\qquad
 \bar\psi(x)\xrightarrow{\mathrm P}\bar\psi(x_P)\gamma^0.
 \end{equation}
-这使狄拉克方程保持形式：空间导数反号，恰与 $\gamma^0\gamma^i\gamma^0=-\gamma^i$ 抵消。共轭场的变换由 $\bar\psi_P=(\gamma^0\psi(x_P))^\dag\gamma^0$ 得到。
+令 $y=x_P$。链式法则给 $\partial_{x^0}\psi(y)=\partial_{y^0}\psi(y)$、$\partial_{x^i}\psi(y)=-\partial_{y^i}\psi(y)$。候选旋量矩阵 $\gamma^0$ 使
+\begin{align}
+(\ii\gamma^\mu\partial_{x^\mu}-m)\gamma^0\psi(y)
+&=(\ii\gamma^0\gamma^0\partial_{y^0}
+-\ii\gamma^i\gamma^0\partial_{y^i}-m\gamma^0)\psi(y)\\
+&=\gamma^0(\ii\gamma^\mu\partial_{y^\mu}-m)\psi(y)=0.
+\end{align}
+共轭场的变换逐步为
+\begin{equation}
+\bar\psi_P(x)=(\gamma^0\psi(y))^\dag\gamma^0
+=\psi^\dag(y)\gamma^0\gamma^0=\bar\psi(y)\gamma^0 .
+\end{equation}
 对双线性量只需计算
 \begin{equation}
 \gamma^0(\ii\gamma_5)\gamma^0=-\ii\gamma_5,\quad
@@ -1583,7 +1753,14 @@ F_P^{\mu\nu}(x)=\partial_x^\mu A_P^\nu-\partial_x^\nu A_P^\mu
 \widehat T\psi(x)\widehat T^{-1}=B\psi(x_T),\qquad
 \bar\psi\Gamma\psi\xrightarrow{\mathrm T}\bar\psi(x_T)B^{-1}\Gamma^*B\psi(x_T).
 \end{equation}
-$B$ 与 $\gamma^0,\gamma^2$ 对易、与 $\gamma^1,\gamma^3$ 反对易；只有 $\gamma^2$ 为纯虚矩阵，故
+在该表象中 $(\gamma^0)^*=\gamma^0$，且 $B^{-1}\gamma^0=\gamma^0B^\dag$。因此
+\begin{align}
+\widehat T\bar\psi(x)\widehat T^{-1}
+&=(B\psi(x_T))^\dag(\gamma^0)^*
+=\psi^\dag(x_T)B^\dag\gamma^0
+=\bar\psi(x_T)B^{-1}.
+\end{align}
+夹在两场之间的数值矩阵 $\Gamma$ 因反幺正性变成 $\Gamma^*$。$B$ 与 $\gamma^0,\gamma^2$ 对易，与 $\gamma^1,\gamma^3$ 反对易，而四个伽马矩阵中只有 $\gamma^2$ 为纯虚矩阵，故
 \begin{equation}
 B^{-1}(\gamma^\mu)^*B=\eta_\mu\gamma^\mu.
 \end{equation}

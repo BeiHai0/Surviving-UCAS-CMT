@@ -3,15 +3,25 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{style}[2026/09/19 v1.0 Chinese math and physics handout]
 
-\RequirePackage[margin=2.5cm]{geometry} % 设置纸张页边距。
-\RequirePackage{amsmath}              % 提供 align、cases 等数学公式环境。
+\RequirePackage[margin=2.5cm]{geometry}
+% 目录使用 12 pt 字号。
+\AddToHook{cmd/tableofcontents/before}{%
+  \begingroup\fontsize{12pt}{14.5pt}\selectfont
+}
+\AddToHook{cmd/tableofcontents/after}{%
+  \clearpage\endgroup
+}
+
+\RequirePackage{mathtools}            % 加载 amsmath 并提供 \coloneqq 等扩展。
 \RequirePackage{amssymb}              % 提供额外数学符号及黑板粗体字母。
-\RequirePackage{mathtools}            % 扩展 amsmath，提供 \coloneqq 等命令。
 \RequirePackage{amsthm}               % 定义定理类环境及 proof 证明环境。
 \RequirePackage{braket}               % 提供 \Bra、\Ket、\Braket 等 Dirac 记号。
 \RequirePackage{bm}                   % 用 \bm 排版粗体数学向量和希腊字母。
+\RequirePackage{mathrsfs}             % 提供 \mathscr 花体字母。
+\RequirePackage{cancel}               % 提供公式消去线，如 \cancel{x}。
 \RequirePackage{graphicx}             % 用 \includegraphics 插入图片。
 \RequirePackage{booktabs}             % 提供三线表的横线命令。
+\RequirePackage{fancyhdr}             % 设置带分隔线的页眉。
 \RequirePackage{xcolor}               % 定义颜色，供超链接等使用。
 \RequirePackage{hyperref}             % 生成可点击的目录、交叉引用及 PDF 书签。
 \RequirePackage{bookmark}             % 改善 PDF 书签的组织与生成。
@@ -31,7 +41,23 @@
 % 定理等共享计数器；书籍按章编号，文章按节编号。
 \theoremstyle{plain}
 \ifcsname c@chapter\endcsname
+  \setlength{\headheight}{16pt}
+  \fancypagestyle{lectureheadings}{%
+    \fancyhf{}%
+    \if@twoside
+      \fancyhead[LE,RO]{\small\thepage}%
+      \fancyhead[RE]{\small\nouppercase{\leftmark}}%
+      \fancyhead[LO]{\small\nouppercase{\rightmark}}%
+    \else
+      \fancyhead[L]{\small\nouppercase{\leftmark}}%
+      \fancyhead[R]{\small\thepage}%
+    \fi
+    \renewcommand{\headrulewidth}{0.4pt}%
+  }
+  \pagestyle{lectureheadings}
   \newtheorem{theorem}{定理}[chapter]
+  % 目录章标题采用“1. 标题”的形式。
+  \ctexset{chapter/tocline={\CTEXifname{\arabic{chapter}.\space}{}#2}}
 \else
   \newtheorem{theorem}{定理}[section]
 \fi

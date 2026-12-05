@@ -1,0 +1,123 @@
+% 来源：高量讲义完整版.pdf，第 915--932 页。
+\section{Hubbard 模型}
+
+\subsection{从 Bloch 态到 Wannier 态}
+考虑含 $N_{\mathrm c}$ 个原胞的简单 Bravais 晶格，晶格矢量为 $\bm R_i$，
+原胞体积为 $\Omega_{\mathrm c}$，总体积 $\mathcal V=N_{\mathrm c}\Omega_{\mathrm c}$，电子数为 $N_{\mathrm e}$。
+连续模型的一体算符为
+$\hat h=-\hbar^2\nabla^2/\left(2m_{\mathrm e}\right)+V_{\mathrm{lat}}\left(\bm r\right)$，
+其中 $V_{\mathrm{lat}}\left(\bm r+\bm R_i\right)=V_{\mathrm{lat}}\left(\bm r\right)$。
+二体项是 $\frac12\sum_{i\ne j}u\left(\bm r_i-\bm r_j\right)$，此处求和跑过电子对。
+
+由 Bloch 定理，$\hat h$ 的本征态可取
+\begin{equation}
+\phi_{\bm k}\left(\bm r\right)
+=\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}u_{\bm k}\left(\bm r\right),
+\qquad
+\phi_{\bm k}\left(\bm r+\bm R_i\right)
+=\mathrm{e}^{\mathrm{i}\bm k\cdot\bm R_i}\phi_{\bm k}\left(\bm r\right),
+\end{equation}
+其中 $u_{\bm k}$ 按晶格周期，$\bm k$ 在第一 Brillouin 区。暂只保留一个能带并略去带标，
+把空间轨道和自旋波函数相乘作为费米模式基。
+Bloch 态在该带内正交归一且完备。在空间坐标上，单带完备核为
+\begin{equation}
+P_{\mathrm{band}}\left(\bm r,\bm r'\right)
+=\sum_{\bm k}\phi_{\bm k}\left(\bm r\right)\phi_{\bm k}^*\left(\bm r'\right).
+\end{equation}
+对投影场，产生与湮灭场的混合反对易子为 $P_{\mathrm{band}}\left(\bm r,\bm r'\right)\delta_{ss'}\hat I$；
+同为产生或同为湮灭的反对易子为零。将所有能带都保留时，才恢复全空间的 delta 核。
+
+对单带作晶格 Fourier 变换，定义 Wannier 轨道 $w_i$：
+\begin{align}
+w_i\left(\bm r\right)&=\frac1{\sqrt{N_{\mathrm c}}}\sum_{\bm k}
+\mathrm{e}^{-\mathrm{i}\bm k\cdot\bm R_i}\phi_{\bm k}\left(\bm r\right)
+=w_0\left(\bm r-\bm R_i\right),\\
+\phi_{\bm k}\left(\bm r\right)&=\frac1{\sqrt{N_{\mathrm c}}}\sum_i
+\mathrm{e}^{\mathrm{i}\bm k\cdot\bm R_i}w_i\left(\bm r\right).
+\end{align}
+平移关系来自 Bloch 函数的晶格平移相位。晶格 Fourier 矩阵幺正，故 Wannier 基同样正交，完备核仍为 $P_{\mathrm{band}}$。
+下面假定所选带可取足够局域的 Wannier 轨道，以便截断晶格积分。
+由同一个场算符的两种模式展开，得到
+\begin{align}
+\hat c_{i\sigma}&=\frac1{\sqrt{N_{\mathrm c}}}\sum_{\bm k}
+\mathrm{e}^{\mathrm{i}\bm k\cdot\bm R_i}\hat c_{\bm k\sigma},&
+\hat c_{\bm k\sigma}&=\frac1{\sqrt{N_{\mathrm c}}}\sum_i
+\mathrm{e}^{-\mathrm{i}\bm k\cdot\bm R_i}\hat c_{i\sigma}.
+\end{align}
+产生算符的相位由取伴随得到。Wannier 模的混合反对易子为 $\delta_{ij}\delta_{\sigma\sigma'}\hat I$。
+单带场在 Wannier 表象写为
+$\hat\psi\left(\bm r,s\right)=\sum_{i,\sigma}w_i\left(\bm r\right)\chi_\sigma\left(s\right)\hat c_{i\sigma}$，
+其中 $\hat c_{i\sigma}$ 只带格点与自旋标签。
+在 Bloch 表象，一体项为 $\sum_{\bm k,\sigma}E_{\bm k}\hat c_{\bm k\sigma}^\dag\hat c_{\bm k\sigma}$；
+相应的二体项由第 5.6 节的场式导出，自旋求和把每条线的出射与入射自旋配成相同指标，
+空间轨道积分则用 Bloch 函数替换下式的 Wannier 函数。
+
+\subsection{最近邻跃迁与同位排斥}
+在 Wannier 表象，矩阵元为
+\begin{align}
+J_{ij}&=\int w_i^*\left(\bm r\right)\hat h\,w_j\left(\bm r\right)\,\mathrm{d}^3r,\\
+u_{ij;lm}&=\int w_i^*\left(\bm r\right)w_j^*\left(\bm r'\right)
+u\left(\bm r-\bm r'\right)w_l\left(\bm r\right)w_m\left(\bm r'\right)
+\,\mathrm{d}^3r\,\mathrm{d}^3r'.
+\end{align}
+一体项乘上 $\hat c_{i\sigma}^\dag\hat c_{j\sigma}$ 再求和。
+二体项为
+\begin{equation}
+\hat V=\frac12\sum_{i,j,l,m}\sum_{\sigma,\sigma'}
+u_{ij;lm}\hat c_{i\sigma}^\dag\hat c_{j\sigma'}^\dag\hat c_{m\sigma'}\hat c_{l\sigma}.
+\end{equation}
+随 $i,j,l,m$ 的相同或不同，二体积分有单中心、双中心、三中心和四中心贡献。
+讲义取紧束缚近似，每个格点仅保留一个类似 $s$ 轨道的模式，
+其上最多容纳两个自旋相反的电子。一体项保留同位 $T_0$ 和最近邻跃迁 $-t$，取 $t>0$。
+二体项只保留同位排斥 $U=u_{ii;ii}>0$。
+在同位项中，$\sigma=\sigma'$ 的两项因 $\left(\hat c_{i\sigma}^\dag\right)^2=0$ 消失。
+两种相反自旋排列各给出 $\hat n_{i\uparrow}\hat n_{i\downarrow}$，与前面的 $1/2$ 相消，其中
+$\hat n_{i\sigma}=\hat c_{i\sigma}^\dag\hat c_{i\sigma}$。
+因此 Hubbard Hamilton 算符为
+\begin{equation}
+\hat H=T_0\sum_{i,\sigma}\hat n_{i\sigma}
+-t\sum_{\left\langle i,j\right\rangle,\sigma}\left(
+\hat c_{i\sigma}^\dag\hat c_{j\sigma}+\hat c_{j\sigma}^\dag\hat c_{i\sigma}\right)
++U\sum_i\hat n_{i\uparrow}\hat n_{i\downarrow}.
+\end{equation}
+这里 $\left\langle i,j\right\rangle$ 表示每条无向最近邻键计一次。
+等价地，若用从每格点出发的全部最近邻位移 $\bm\rho$ 求和，
+跃迁项直接写为 $-t\sum_{i,\bm\rho,\sigma}\hat c_{i\sigma}^\dag\hat c_{i+\bm\rho,\sigma}$。
+$U$ 远大于跃迁或带宽尺度时，同一格点双占据具有较大的能量代价。
+
+将 Wannier 算符的逆变换代入一体项，利用
+\begin{equation}
+\sum_i\mathrm{e}^{\mathrm{i}\left(\bm k'-\bm k\right)\cdot\bm R_i}
+=N_{\mathrm c}\delta_{\bm k'\bm k},
+\end{equation}
+同位项化为 $T_0\sum_{\bm k,\sigma}\hat n_{\bm k\sigma}$。最近邻项还带有位移的相位。于是
+\begin{equation}
+\widetilde E_{\bm k}=T_0-t\sum_{\bm\rho}\mathrm{e}^{\mathrm{i}\bm k\cdot\bm\rho},\qquad
+\hat H=\sum_{\bm k,\sigma}\widetilde E_{\bm k}\hat n_{\bm k\sigma}
++U\sum_i\hat n_{i\uparrow}\hat n_{i\downarrow}.
+\end{equation}
+位移集合成对含 $\pm\bm\rho$，故相位的正负约定给出相同色散。
+对于间距 $a$ 的 $d$ 维超立方晶格，
+$\widetilde E_{\bm k}=T_0-2t\sum_{\alpha=1}^d\cos\left(k_\alpha a\right)$，
+带宽为 $4dt=2zt$，其中 $z=2d$ 是最近邻配位数。
+讲义的单能带图以 $2zt$ 为带宽，态密度 $\rho\left(\omega\right)$ 的具体形状随晶格而变。
+
+\subsection{半填充、掺杂与超交换}
+$U=0$ 时，一个自旋简并的带可容纳 $2N_{\mathrm c}$ 个电子。
+若 $N_{\mathrm e}=N_{\mathrm c}$，带半满，讲义示意的是费米能级处有可用低能态的金属性情况。
+在强排斥、半填充时，原子极限的低能子空间由每格单占据的自旋构型组成。
+增减粒子的谱权可形成相距约 $U$ 的上下 Hubbard 带，讲义用下带已占、上带空的态密度示意 Mott 绝缘态。
+能带示意中的能量中心约为 $T_0$ 和 $T_0+U$，跃迁会展宽这些谱峰。
+改变粒子数或改变相对于 $U$ 的带宽，可改变电荷是否具有低能传播通道。
+
+在 $N_{\mathrm e}<N_{\mathrm c}$ 时存在空格点，近邻电子可通过跃迁移动空位。
+在 $N_{\mathrm e}>N_{\mathrm c}$ 时存在双占据，跃迁可在格点间移动双占据。
+半填充且每格只有一粒时，一次非零跃迁必须形成一对双占据与空位，需要能量 $U$。
+在二阶中，一次跃迁产生虚的双占据，另一次使体系回到单占据空间，能量修正尺度为 $-t^2/U$。
+
+具体到一条键，自旋三重态与同位双占据的单重态没有跃迁矩阵元。自旋单重态则可跃迁到任一端双占据，
+每个通道的矩阵元模为 $\sqrt2\,t$。两端的二阶能量分母均为 $-U$，
+故单重态降低 $4t^2/U$，三重态在这一阶不变。
+相应的有效作用为 $J\left(\hat{\bm s}_i\cdot\hat{\bm s}_j-\tfrac14\right)$，
+其中 $\hat{\bm s}_i$ 是以 $\hbar$ 为单位的自旋算符，$J=4t^2/U>0$。
+这是讲义所说的反铁磁超交换。手稿以高温超导作为这类强关联模型的应用背景。

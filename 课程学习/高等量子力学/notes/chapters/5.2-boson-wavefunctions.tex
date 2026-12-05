@@ -1,0 +1,77 @@
+% 来源：高量讲义完整版.pdf，第 760--772 页。
+\section{全同玻色子系统的波函数}
+
+\subsection{无相互作用的两个例子}
+设单粒子 $\hat h$ 具有离散的正交完备本征基，波函数记为 $\phi_a\left(q\right)$，
+满足 $\hat h\phi_a=\epsilon_a\phi_a$、
+$\int\phi_a^*\left(q\right)\phi_b\left(q\right)\,\mathrm{d}q=\delta_{ab}$，
+以及 $\sum_a\phi_a\left(q\right)\phi_a^*\left(q'\right)=\delta\left(q,q'\right)$。
+最后一个 delta 包含位置 delta 函数和自旋 Kronecker delta。
+在 $\hat V=0$ 时，多体 Hamilton 算符为 $\hat H_0$，各粒子的 $\hat h$ 只作用于自己的坐标，
+故直积本征态的总能量为各单粒子能量之和。
+
+第一例取 $N=2$，分别占据轨道 $1$ 与 $3$。带标签的两个乘积解为
+$\Psi_1=\phi_1\left(q_1\right)\phi_3\left(q_2\right)$ 与
+$\Psi_2=\phi_3\left(q_1\right)\phi_1\left(q_2\right)$。
+例如
+\begin{align}
+\hat H_0\Psi_1
+&=\left[\hat h\left(q_1\right)\phi_1\left(q_1\right)\right]\phi_3\left(q_2\right)
++\phi_1\left(q_1\right)\left[\hat h\left(q_2\right)\phi_3\left(q_2\right)\right]\\
+&=\left(\epsilon_1+\epsilon_3\right)\Psi_1 .
+\end{align}
+交换将 $\Psi_1$ 变成 $\Psi_2$，也将 $\Psi_2$ 变回 $\Psi_1$。
+它们同能且各自归一。交叉内积因子化为
+$\Braket{\phi_1|\phi_3}\Braket{\phi_3|\phi_1}=0$，所以归一化的玻色态为
+\begin{equation}
+\Psi_{\mathrm S}=\frac{1}{\sqrt{2}}\left[
+\phi_1\left(q_1\right)\phi_3\left(q_2\right)+\phi_3\left(q_1\right)\phi_1\left(q_2\right)
+\right].
+\end{equation}
+由两项同能，$\Psi_{\mathrm S}$ 仍是 $\hat H_0$ 的本征函数。交换只互换括号内两项，故本征值为 $+1$。
+
+第二例取 $N=3$，分别占据轨道 $1,2,4$。带标签的六个配置彼此正交且同能，
+其玻色态为
+\begin{equation}
+\Psi_{\mathrm S}\left(q_1,q_2,q_3\right)=\frac{1}{\sqrt{3!}}\left[\begin{aligned}
+&
+\phi_1\left(q_1\right)\phi_2\left(q_2\right)\phi_4\left(q_3\right)
++\phi_1\left(q_1\right)\phi_2\left(q_3\right)\phi_4\left(q_2\right)\\
+&+\phi_1\left(q_2\right)\phi_2\left(q_1\right)\phi_4\left(q_3\right)
++\phi_1\left(q_2\right)\phi_2\left(q_3\right)\phi_4\left(q_1\right)\\
+&+\phi_1\left(q_3\right)\phi_2\left(q_1\right)\phi_4\left(q_2\right)
++\phi_1\left(q_3\right)\phi_2\left(q_2\right)\phi_4\left(q_1\right)
+\end{aligned}\right].
+\end{equation}
+每个单粒子轨道恰出现一次，能量为 $\epsilon_1+\epsilon_2+\epsilon_4$。
+
+\subsection{一般占据数与相互作用}
+给定单粒子轨道的占据数 $n_a$，要求 $\sum_a n_a=N$。
+任选一个有 $n_a$ 个标签等于 $a$ 的有序列表 $\left(a_1,\ldots,a_N\right)$。
+它给出直积波函数 $\prod_{i=1}^N\phi_{a_i}\left(q_i\right)$，能量是 $E^{(0)}=\sum_a n_a\epsilon_a$。
+对列表元素作全排列，同一轨道的 $n_a!$ 种内部排列不改变配置，所以互不相同的配置数为
+$N!/\prod_a n_a!$。两个不同配置至少有一个坐标占据不同轨道，该处的单粒子内积为零，
+因此所有不同配置的直积波函数正交。
+对不同列表取等权和可得归一化的玻色态
+\begin{equation}
+\Psi_{\mathrm S;\{n_a\}}^{(0)}\left(q_1,\ldots,q_N\right)
+=\sqrt{\frac{\prod_a n_a!}{N!}}
+\sum_{\left(b_1,\ldots,b_N\right)\in\mathcal C_{\{n_a\}}}
+\prod_{i=1}^N\phi_{b_i}\left(q_i\right),
+\end{equation}
+其中 $\mathcal C_{\{n_a\}}$ 表示恰含这些占据数的不同列表的集合。
+任意坐标交换只重新排列求和项，故这是交换对称、能量为 $E^{(0)}$ 的共同本征态。
+例如讲义的十粒子配置为 $\left(n_1,n_2,n_3,n_4\right)=\left(4,3,2,1\right)$，
+其坐标表达式有 $10!/\left(4!3!2!1!\right)$ 项，每项都是十个单粒子波函数的乘积。
+
+不同占据的对称态正交，因为它们包含的乘积基分量互不重叠。
+将张量积空间的完备乘积基投影到对称子空间，每个非零投影都正比于相应占据态，
+所以这些占据态在物理的玻色子子空间中完备。
+若出现不同占据配置间的偶然能量简并，仍可使用这个正交基。
+存在相互作用时，任意归一玻色态仍能展开为
+\begin{equation}
+\Psi_{\mathrm S}=\sum_{\left\{n_a\right\}:\,\sum_a n_a=N}
+C_{\{n_a\}}\,\Psi_{\mathrm S;\{n_a\}}^{(0)},
+\qquad \sum_{\left\{n_a\right\}:\,\sum_a n_a=N}\left|C_{\{n_a\}}\right|^2=1 .
+\end{equation}
+弱相互作用时还可用这个基做微扰；若无扰能量简并，应先在相应子空间处理扰动矩阵。

@@ -1,0 +1,92 @@
+% 来源：高量讲义完整版.pdf，第 698--713 页。
+\section{全同粒子的散射}
+
+\subsection{交换对称性}
+设两个全同粒子的自旋均为 $s$。交换两个粒子的坐标和自旋，完整波函数应满足
+\begin{equation}
+\Psi\left(\bm r_2,\bm r_1;\sigma_2,\sigma_1\right)
+=\left(-1\right)^{2s}\Psi\left(\bm r_1,\bm r_2;\sigma_1,\sigma_2\right).
+\end{equation}
+整数自旋对应玻色子，半整数自旋对应费米子。对给定的耦合自旋通道，可将态写成轨道部分与自旋部分的乘积。
+交换的两个本征值相乘必须等于 $\left(-1\right)^{2s}$。
+
+总自旋 $\hat{\bm S}=\hat{\bm S}_1+\hat{\bm S}_2$ 的量子数为 $S=0,1,\ldots,2s$，
+每个 $S$ 有 $2S+1$ 个 $M$ 值，总共有 $\left(2s+1\right)^2$ 个耦合基矢。
+用 $\hat P_{\mathrm{spin}}$ 表示交换两个自旋因子的算符。在直积基中它将
+$\Ket{s,m_1}\otimes\Ket{s,m_2}$ 变成 $\Ket{s,m_2}\otimes\Ket{s,m_1}$。
+把 $\Ket{S,M}$ 作 Clebsch--Gordan 展开，交换后再重命名求和指标，可得
+\begin{align}
+\hat P_{\mathrm{spin}}\Ket{S,M}
+&=\sum_{m_1,m_2}\Ket{s,m_1}\otimes\Ket{s,m_2}
+\,\Braket{s,m_2;s,m_1|S,M}\\
+&=\left(-1\right)^{2s-S}\Ket{S,M}.
+\end{align}
+第二行使用 Clebsch--Gordan 系数的交换相位 $\left(-1\right)^{s+s-S}$。
+玻色子的自旋态在偶 $S$ 时对称、奇 $S$ 时反对称。费米子的自旋态具有相反的对应关系。
+总交换本征值除以自旋交换本征值后，两种粒子在偶 $S$ 通道的轨道波函数均为对称，在奇 $S$ 通道均为反对称。
+
+\subsection{直接与交换振幅}
+设相互作用在 $\bm r\mapsto-\bm r$ 下不变。交换空间坐标使 $\bm r=\bm r_1-\bm r_2$ 反号，
+即 $\left(\theta,\varphi\right)\mapsto\left(\pi-\theta,\varphi+\pi\right)$（方位角模 $2\pi$）。
+用可区分粒子的散射解 $\psi_{\bm k}$ 构造
+$\psi_{\bm k}^{(\pm)}\left(\bm r\right)\propto
+\psi_{\bm k}\left(\bm r\right)\pm\psi_{\bm k}\left(-\bm r\right)$。
+把远场形式代入，两者的入射部分正比于 $\mathrm{e}^{\mathrm{i}kz}\pm\mathrm{e}^{-\mathrm{i}kz}$，
+出射部分为同一比例常数乘以
+$\left[f\left(\theta,\varphi\right)\pm f\left(\pi-\theta,\varphi+\pi\right)\right]\mathrm{e}^{\mathrm{i}kr}/r$。
+对归一化的无序入、出射双粒子态，未加标签的两种粒子分配通向同一个探测事件。
+等价地，将入射与出射的两组矢量各以 $1/\sqrt{2}$ 归一化，四个矩阵元由交换对称性合为两对，
+得直接与交换项的相干和或差。记 $f_{\mathrm d}=f\left(\theta,\varphi\right)$、
+$f_{\mathrm x}=f\left(\pi-\theta,\varphi+\pi\right)$，于是
+\begin{equation}
+\sigma^{(\pm)}\left(\theta,\varphi\right)=\left|f_{\mathrm d}\pm f_{\mathrm x}\right|^2
+=\left|f_{\mathrm d}\right|^2+\left|f_{\mathrm x}\right|^2
+\pm2\operatorname{Re}\left(f_{\mathrm d}^*f_{\mathrm x}\right).
+\end{equation}
+正负号分别用于空间对称和反对称通道。最后一项是两种分配的干涉。
+总事件截面应在恰好选取每对相反方向之一的半球上积分，等价于全立体角积分后除以二。
+
+\subsection{汤川势与分波的例子}
+对相同质量 $m$ 的粒子，$\mu=m/2$。若两粒子通过强度为 $g$、长度为 $r_0$ 的汤川势散射，
+第 4.3 节的 Born 结果给出
+\begin{align}
+f_{\mathrm d}&=-\frac{2\mu g r_0^2}{\hbar^2}
+\frac{1}{1+4k^2r_0^2\sin^2\left(\theta/2\right)},\\
+f_{\mathrm x}&=-\frac{2\mu g r_0^2}{\hbar^2}
+\frac{1}{1+4k^2r_0^2\cos^2\left(\theta/2\right)} .
+\end{align}
+对于两个自旋零的玻色子，只有 $S=0$，故截面为 $\left|f_{\mathrm d}+f_{\mathrm x}\right|^2$。
+对于两个自旋 $1/2$ 的费米子，单重态 $S=0$ 同样取和，三重态 $S=1$ 取差。
+在 $\theta=\pi/2$ 处，两振幅相等，反对称通道的截面为零。
+在 $kr_0\ll1$ 时，两振幅在各角度上接近同一常数，故对称通道保留有限截面、反对称通道受抑制。
+
+对一般中心势，用 $P_\ell\left(-x\right)=\left(-1\right)^\ell P_\ell\left(x\right)$ 得到
+\begin{equation}
+f\left(\theta\right)\pm f\left(\pi-\theta\right)
+=\frac1k\sum_{\ell=0}^\infty\left[1\pm\left(-1\right)^\ell\right]
+\left(2\ell+1\right)\mathrm{e}^{\mathrm{i}\delta_\ell}\sin\delta_\ell
+P_\ell\left(\cos\theta\right).
+\end{equation}
+对称通道仅含偶 $\ell$，反对称通道仅含奇 $\ell$，最低允许分波分别为 $s$ 波和 $p$ 波。
+在 $\theta=\pi/2$ 处，所有奇 $\ell$ 的 $P_\ell\left(0\right)$ 均为零。
+
+\subsection{非极化散射}
+设两粒子自旋各自非极化，且初态没有自旋关联。记 $d=2s+1$，自旋密度算符为
+\begin{equation}
+\hat\rho_{\mathrm{spin}}=\frac1{d^2}\sum_{S=0}^{2s}\sum_{M=-S}^{S}\Ket{S,M}\Bra{S,M}.
+\end{equation}
+当相互作用与自旋无关且末态自旋未分辨时，各通道按初态的经典概率平均。
+例如 $s=1$ 时，偶 $S=0,2$ 有 $1+5=6$ 个态，奇 $S=1$ 有 $3$ 个态，
+故 $\sigma_{\mathrm{unpol}}=\left(6\sigma^{(+)}+3\sigma^{(-)}\right)/9$。
+$s=1/2$ 时有一个单重态和三个三重态，给出
+$\sigma_{\mathrm{unpol}}=\left(\sigma^{(+)}+3\sigma^{(-)}\right)/4$。
+
+在自旋直积空间，$d$ 个相同标签组合皆为对称，每对不同标签各贡献一个对称态和一个反对称态。
+因此对称与反对称子空间的维数分别为 $d\left(d+1\right)/2$ 和 $d\left(d-1\right)/2$。
+玻色子完整态对称，故轨道对称与反对称的权重分别为 $\left(s+1\right)/\left(2s+1\right)$ 与 $s/\left(2s+1\right)$。
+费米子完整态反对称，两权重互换。合并两式可写为
+\begin{equation}
+\sigma_{\mathrm{unpol}}=\left|f_{\mathrm d}\right|^2+\left|f_{\mathrm x}\right|^2
++\frac{2\left(-1\right)^{2s}}{2s+1}\operatorname{Re}\left(f_{\mathrm d}^*f_{\mathrm x}\right).
+\end{equation}
+自旋平均削弱了交换干涉，系数的符号由统计类型决定。

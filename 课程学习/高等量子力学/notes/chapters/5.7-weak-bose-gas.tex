@@ -1,0 +1,83 @@
+% 来源：高量讲义完整版.pdf，第 867--881 页。
+\section{弱相互作用玻色气体}
+
+\subsection{周期盒与接触相互作用}
+考虑 $N$ 个质量为 $m$、自旋为零的玻色子，放在体积 $\mathcal V=L^3$ 的周期立方盒中。
+坐标 Hamilton 算符为
+\begin{equation}
+\hat H=\sum_{i=1}^N\frac{-\hbar^2\nabla_i^2}{2m}
++\frac12\sum_{i\ne j}u\left(\bm r_i-\bm r_j\right).
+\end{equation}
+沿每个坐标轴，盒的两对面取相同边界值，如
+$\phi\left(L/2,y,z\right)=\phi\left(-L/2,y,z\right)$。于是单粒子正交完备基为
+\begin{equation}
+\phi_{\bm k}\left(\bm r\right)=\frac{\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}}{\sqrt{\mathcal V}},
+\qquad
+\bm k=\frac{2\pi}{L}\left(n_x,n_y,n_z\right),\qquad
+\epsilon_{\bm k}=\frac{\hbar^2k^2}{2m},
+\end{equation}
+其中 $n_x,n_y,n_z$ 为整数。对一个周期盒积分给出 Kronecker 正交关系，平面波求和给出周期 delta 函数。
+湮灭场为 $\hat\psi\left(\bm r\right)=\sum_{\bm k}\hat a_{\bm k}\phi_{\bm k}\left(\bm r\right)$，产生场为其伴随。
+在动能中，$\nabla^2$ 作用于右侧平面波得到 $-k^2$，然后由正交积分消去不同波矢的项，所以
+\begin{equation}
+\hat H_0=\int_{\mathcal V}\hat\psi^\dag\left(\bm r\right)
+\frac{-\hbar^2\nabla^2}{2m}\hat\psi\left(\bm r\right)\,\mathrm{d}^3r
+=\sum_{\bm k}\epsilon_{\bm k}\hat N_{\bm k}.
+\end{equation}
+
+讲义取排斥的接触作用 $u\left(\bm r-\bm r'\right)=g\,\delta^{\left(3\right)}_{\mathcal V}\left(\bm r-\bm r'\right)$，
+其中 $g>0$，$\delta_{\mathcal V}^{\left(3\right)}$ 为周期 delta，$g$ 的量纲为能量乘体积。
+以下用它作为一阶有效相互作用。
+在场表达式中积分一个坐标，得到 $\hat V=\left(g/2\right)
+\int_{\mathcal V}\hat\psi^\dag\hat\psi^\dag\hat\psi\hat\psi\,\mathrm{d}^3r$，四场取同一位置。
+将四个模展开相乘，平面波的系数为 $\mathcal V^{-2}$，
+盒积分则为 $\mathcal V\delta_{\bm k_1+\bm k_2,\bm k_3+\bm k_4}$，故
+\begin{equation}
+\hat V=\frac{g}{2\mathcal V}
+\sum_{\bm k_1,\bm k_2,\bm k_3,\bm k_4}
+\delta_{\bm k_1+\bm k_2,\bm k_3+\bm k_4}
+\hat a_{\bm k_1}^\dag\hat a_{\bm k_2}^\dag\hat a_{\bm k_3}\hat a_{\bm k_4}.
+\end{equation}
+顶点把波矢 $\bm k_3,\bm k_4$ 的两个粒子变成 $\bm k_1,\bm k_2$，其中 delta 保证总动量守恒。
+
+\subsection{能量的一阶对角修正}
+自由态是各 $\hat N_{\bm k}$ 的共同本征态，其自由能量为 $E^{(0)}=\sum_{\bm k}\epsilon_{\bm k}n_{\bm k}$。
+自由基态的 $N$ 个粒子都在 $\bm k=\bm0$，所以 $E_{\mathrm g}^{(0)}=0$。
+在一个固定占据态中，只有产生与湮灭的两组波矢作为无序多重集相同时，$\hat V$ 的对角矩阵元才非零。
+四个波矢全相等时，算符为
+$\left(\hat a_{\bm k}^\dag\right)^2\hat a_{\bm k}^2=\hat N_{\bm k}\left(\hat N_{\bm k}-1\right)$。
+两种波矢相异时，既可直接配对，也可交换配对；每一种都给出 $n_{\bm k}n_{\bm p}$。
+两个相异波矢的求和按有序对计。于是用 $\sum_{\bm k}n_{\bm k}=N$ 化简为
+\begin{align}
+\Braket{\bm n|\hat V|\bm n}
+&=\frac{g}{2\mathcal V}
+\left[\sum_{\bm k}n_{\bm k}\left(n_{\bm k}-1\right)
++2\sum_{\bm k\ne\bm p}n_{\bm k}n_{\bm p}\right]\\
+&=\frac{g}{2\mathcal V}\left[2N^2-N-\sum_{\bm k}n_{\bm k}^2\right].
+\end{align}
+若无扰能级非简并，这就是一阶能量 $E^{(1)}$；对简并能级，它是扰动矩阵的对角元，
+须先在该能级的允许子空间对角化。
+讲义的四粒子图按占据分拆给出
+\begin{equation}
+\begin{array}{c|ccccc}
+\text{非零占据数}&1,1,1,1&2,1,1&2,2&3,1&4\\
+\hline
+\sum_{\bm k}n_{\bm k}^2&4&6&8&10&16
+\end{array}
+\end{equation}
+交换各占据数字所属的波矢不改变这项对角修正，但一般会改变动能。
+自由基态的 $\sum_{\bm k}n_{\bm k}^2=N^2$，故到一阶有 $E_{\mathrm g}\simeq gN\left(N-1\right)/\left(2\mathcal V\right)$。
+
+在以零波矢为主要占据的配置中，设 $N_0=n_{\bm 0}$，
+并近似忽略 $\sum_{\bm k\ne0}n_{\bm k}^2$，则对角相互作用能约为
+$g\left(2N^2-N-N_0^2\right)/\left(2\mathcal V\right)$。
+把一粒从零波矢移走，在该近似下相互作用能增加
+\begin{equation}
+\Delta E^{(1)}\simeq
+\frac{g}{2\mathcal V}\left[N_0^2-\left(N_0-1\right)^2\right]
+=\frac{g}{\mathcal V}\left(N_0-\frac12\right)\simeq g n_0,\qquad
+n_0=\frac{N_0}{\mathcal V}.
+\end{equation}
+若保留目标模式 $\bm p$ 的占据变化，同一对角公式给出
+$\Delta E^{(1)}=g\left(N_0-n_{\bm p}-1\right)/\mathcal V$，动能另加 $\epsilon_{\bm p}$。
+因此 $gn_0$ 表示在上述占据近似下分散凝聚粒子的相互作用能尺度。

@@ -1,0 +1,153 @@
+% 来源：高量讲义完整版.pdf，第 882--914 页。
+\section{相互作用电子气与凝胶模型}
+
+\subsection{均匀正背景与零波矢分量}
+金属中的电子和离子数密度通常在 $10^{22}\,\mathrm{cm}^{-3}$ 量级，具体值取决于材料。
+先冻结离子运动；若每个正离子取电荷 $+e$，则 $N$ 个离子、$N$ 个电子的数密度分别为
+$n_{\mathrm b}\left(\bm x\right)=\sum_\alpha\delta^{\left(3\right)}\left(\bm x-\bm R_\alpha\right)$
+和 $n_{\mathrm e}\left(\bm r\right)=\sum_i\delta^{\left(3\right)}\left(\bm r-\bm r_i\right)$。
+电子项包括动能和电子间排斥，其他两项分别是离子间排斥和电子与离子的吸引。
+离散点电荷的相互作用求和需排除自身。凝胶模型把离子密度改成均匀值 $N/\mathcal V$，
+保留正背景的电荷总量。热力学极限取 $N,\mathcal V\to\infty$ 且 $n=N/\mathcal V$ 固定。
+
+在周期盒中先以屏蔽核正则化。令 $u_\lambda$ 为 $e^2\mathrm{e}^{-\lambda r}/r$ 的周期延拓，即对周期像求和。
+一个周期盒内的 Fourier 系数也可用原核在全空间 Fourier 变换求得。对 $q>0$，角积分给出
+\begin{align}
+\widetilde u_\lambda\left(\bm q\right)
+&=\frac{4\pi e^2}{q}\int_0^\infty\mathrm{e}^{-\lambda r}\sin\left(qr\right)\,\mathrm{d}r
+=\frac{4\pi e^2}{q^2+\lambda^2},\\
+u_\lambda\left(\bm r\right)&=\frac1{\mathcal V}\sum_{\bm q}
+\widetilde u_\lambda\left(\bm q\right)\mathrm{e}^{\mathrm{i}\bm q\cdot\bm r}.
+\end{align}
+$q=0$ 的系数由连续极限给出。对背景密度积分，均匀性使各含背景的项只取 $\bm q=0$。
+写 $u_0=\widetilde u_\lambda\left(\bm0\right)$，背景间、电子与背景、电子间的零模能量依次是
+\begin{equation}
+E_{\mathrm{bb},0}=\frac{u_0N^2}{2\mathcal V},\qquad
+E_{\mathrm{eb},0}=-\frac{u_0N^2}{\mathcal V},\qquad
+E_{\mathrm{ee},0}=\frac{u_0N\left(N-1\right)}{2\mathcal V}.
+\end{equation}
+前两式可由 $\int_{\mathcal V}\mathrm{e}^{\mathrm{i}\bm q\cdot\bm x}\mathrm{d}^3x
+=\mathcal V\delta_{\bm q,\bm0}$ 直接得到，第三式的 $N-1$ 来自去除电子自作用。
+中性的总电荷使静电能中的 $N^2$ 零模相消，排除自作用后剩下的
+$-u_0N/\left(2\mathcal V\right)$ 在固定 $N$ 时为常数。
+采用周期库仑核的零平均值约定，从一开始令 $\bm q=0$ 分量为零，
+即可一致地固定这个能量参考，避免在去屏蔽前把 $N\left(N-1\right)$ 近似成 $N^2$。
+剩下的坐标表象是动能加
+\begin{equation}
+\frac{1}{2\mathcal V}\sum_{i\ne j}\sum_{\bm q\ne\bm0}
+\frac{4\pi e^2}{q^2}\mathrm{e}^{\mathrm{i}\bm q\cdot\left(\bm r_i-\bm r_j\right)} .
+\end{equation}
+
+\subsection{平面波与自旋表象}
+用 $\Ket{\sigma}$（$\sigma=\uparrow,\downarrow$）表示选定的自旋基，用 $s$ 表示自旋坐标。
+自旋波函数 $\chi_\sigma\left(s\right)=\Braket{s|\sigma}$ 满足
+$\sum_s\chi_\sigma^*\left(s\right)\chi_{\sigma'}\left(s\right)=\delta_{\sigma\sigma'}$
+和 $\sum_\sigma\chi_\sigma\left(s\right)\chi_\sigma^*\left(s'\right)=\delta_{ss'}$。
+第一式来自在自旋内积插入 $s$ 的完备基，第二式来自取 $\sigma$ 完备关系的坐标矩阵元。
+若两个基取同一套 Pauli 自旋基，$\chi_\sigma\left(s\right)=\delta_{\sigma s}$，两式也可直接求和验证。
+与周期盒的平面波相乘，得到单粒子轨道
+\begin{equation}
+\phi_{\bm k\sigma}\left(\bm r,s\right)=\frac{\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}}{\sqrt{\mathcal V}}
+\chi_\sigma\left(s\right),\qquad
+\epsilon_{\bm k}=\frac{\hbar^2 k^2}{2m_{\mathrm e}}.
+\end{equation}
+其内积为 $\delta_{\bm k\bm k'}\delta_{\sigma\sigma'}$，完备核为周期位置 delta 乘 $\delta_{ss'}$。
+场的模展开为
+\begin{equation}
+\hat\psi\left(\bm r,s\right)
+=\sum_{\bm k,\sigma}\hat c_{\bm k\sigma}\phi_{\bm k\sigma}\left(\bm r,s\right).
+\end{equation}
+模算符的混合反对易子为 $\delta_{\bm k\bm k'}\delta_{\sigma\sigma'}\hat I$，场的混合反对易子为上述完备核乘 $\hat I$。
+对动能矩阵元，Laplacian 给出 $\epsilon_{\bm k'}$，随后两个正交 delta 使动能对角。
+
+在二体场表达式中，设两个入射模式为 $\left(\bm k,\sigma\right),\left(\bm k',\sigma'\right)$。
+对一般无自旋、平移不变的势，代入 Fourier 分量 $\widetilde u\left(\bm q\right)$ 后，
+两次自旋求和各给出自旋指标相等，两次位置积分分别给出出射波矢 $\bm k+\bm q$ 与 $\bm k'-\bm q$。
+每个平面波贡献 $\mathcal V^{-1/2}$，两个位置积分抵消四个平面波的体积因子，留下势 Fourier 级数的 $\mathcal V^{-1}$。
+凝胶模型据此得到
+\begin{align}
+\hat H_0&=\sum_{\bm k,\sigma}\epsilon_{\bm k}\hat c_{\bm k\sigma}^\dag\hat c_{\bm k\sigma},\\
+\hat V&=\frac1{2\mathcal V}\sum_{\bm k,\sigma}\sum_{\bm k',\sigma'}\sum_{\bm q\ne\bm0}
+\frac{4\pi e^2}{q^2}\,
+\hat c_{\bm k+\bm q,\sigma}^\dag\hat c_{\bm k'-\bm q,\sigma'}^\dag
+\hat c_{\bm k',\sigma'}\hat c_{\bm k,\sigma}.
+\end{align}
+相互作用顶点传递 $\hbar\bm q$，两条线所得的波矢转移相反，各自的自旋标签保持不变。
+
+\subsection{自由费米海与交换能}
+自由气体的粒子数态有 $n_{\bm k\sigma}=0,1$，$E^{(0)}=\sum_{\bm k,\sigma}\epsilon_{\bm k}n_{\bm k\sigma}$。
+取非极化的闭壳层基态 $\Ket{\mathrm{FS}}$，其产生算符乘积对每个 $k\le k_{\mathrm F}$ 同时包含两种自旋。
+占据数为 $\theta\left(k_{\mathrm F}-k\right)$，其中 $\theta$ 为阶跃函数，最外层按闭壳层的约定占满。
+一、二、三维中占据的波矢区域分别是区间、圆盘和球。
+三维热力学极限中，用 $\sum_{\bm k}\to\mathcal V\int\mathrm{d}^3k/\left(2\pi\right)^3$，
+并计入两种自旋，得到
+\begin{align}
+N&=\frac{2\mathcal V}{\left(2\pi\right)^3}\,4\pi\frac{k_{\mathrm F}^3}{3},
+& k_{\mathrm F}&=\left(3\pi^2n\right)^{1/3},\\
+E_{\mathrm g}^{(0)}
+&=\frac{2\mathcal V}{\left(2\pi\right)^3}\,4\pi\frac{\hbar^2k_{\mathrm F}^5}{10m_{\mathrm e}}
+=\frac35NE_{\mathrm F},
+& E_{\mathrm F}&=\frac{\hbar^2k_{\mathrm F}^2}{2m_{\mathrm e}} .
+\end{align}
+第一行统计被占据的模式，第二行在同一区域按单粒子能量加权。
+
+一阶能量 $E_{\mathrm x}=\Braket{\mathrm{FS}|\hat V|\mathrm{FS}}$。
+直接配对需要 $\bm q=\bm0$，该项已由背景与能量约定去除。
+交换配对要求 $\bm k'=\bm k+\bm q$ 且 $\sigma'=\sigma$；
+反对易一次后，其算符期望值为 $-n_{\bm k+\bm q,\sigma}n_{\bm k,\sigma}$。
+将 $\bm k+\bm q$ 记成 $\bm p$，并利用两种自旋占据相同，得到
+\begin{equation}
+E_{\mathrm x}=-\frac1{\mathcal V}
+\sum_{\substack{k,p\le k_{\mathrm F}\\\bm k\ne\bm p}}
+\frac{4\pi e^2}{\left|\bm k-\bm p\right|^2}.
+\end{equation}
+在连续极限，令 $\varepsilon_{\mathrm x}\left(k\right)$ 为先对 $\bm p$ 求和得到的系数。
+在 $\bm p$ 空间取 $\bm k$ 方向为极轴，令 $x$ 为夹角的余弦。方位积分后
+\begin{align}
+\varepsilon_{\mathrm x}\left(k\right)
+&=-\frac{e^2}{\pi}\int_0^{k_{\mathrm F}}p^2\,\mathrm{d}p
+\int_{-1}^{1}\frac{\mathrm{d}x}{k^2+p^2-2kpx}\\
+&=-\frac{e^2}{\pi k}\int_0^{k_{\mathrm F}}
+p\ln\left|\frac{k+p}{k-p}\right|\,\mathrm{d}p
+=-\frac{2e^2k_{\mathrm F}}{\pi}S\left(k/k_{\mathrm F}\right).
+\end{align}
+角积分在 $k=p$ 的对数奇性在径向积分中可积。
+将径向积分分部积分，可用原函数
+$kp+\left(p^2-k^2\right)\ln\left|\left(k+p\right)/\left(k-p\right)\right|/2$，
+因此
+\begin{equation}
+S\left(y\right)=\frac12\left[1+\frac{1-y^2}{2y}\ln\left|\frac{1+y}{1-y}\right|\right],
+\qquad y=k/k_{\mathrm F}.
+\end{equation}
+端点按连续极限理解。积分 $\int_0^1y^2S\left(y\right)\,\mathrm{d}y=1/4$。
+具体地，常数项给出 $1/6$，对数项用 $-\left(1-y^2\right)^2/4$ 作 $y\left(1-y^2\right)$ 的原函数，
+分部积分后给出 $\left(1/8\right)\int_0^1\left(1-y^2\right)\mathrm{d}y=1/12$。
+再对 $\bm k$ 的费米球积分、以 $N=\mathcal V k_{\mathrm F}^3/\left(3\pi^2\right)$ 消去体积，有
+\begin{equation}
+E_{\mathrm x}=-\frac{3e^2k_{\mathrm F}}{4\pi}N,\qquad
+E_{\mathrm g}^{\mathrm{HF}}=\frac35NE_{\mathrm F}+E_{\mathrm x}.
+\end{equation}
+
+\subsection{高密度关联与屏蔽}
+在库仑气体的热力学极限，普通逐阶微扰中的某些直接环图有小波矢发散。
+随机相位近似重求和这些长波贡献。定义 $a_0=\hbar^2/\left(m_{\mathrm e}e^2\right)$，
+$r_s a_0$ 为每电子平均体积所对应的半径，即
+$\mathcal V/N=\left(4\pi/3\right)\left(r_s a_0\right)^3$。
+$a_0$ 约为 $0.529\,\text{\AA}$，$r_s\ll1$ 是高密度极限。
+用 $\mathrm{Ry}=e^2/\left(2a_0\right)$ 作单位，动能加交换能是 $2.21/r_s^2-0.916/r_s$。
+Gell-Mann--Brueckner 的高密度展开保留到常数阶给出
+\begin{equation}
+\frac{E_{\mathrm g}}{N\,\mathrm{Ry}}=
+\frac{2.21}{r_s^2}-\frac{0.916}{r_s}
++0.0622\ln r_s-0.096+o\left(1\right).
+\end{equation}
+前两项系数已取近似值。对数项来自小波矢贡献的重求和，
+原论文的常数还包括二阶交换，估计为 $-0.096\pm0.002$。\footnote{M. Gell-Mann and K. A. Brueckner, \textit{Phys. Rev.} \textbf{106}, 364 (1957)，式 (26)--(28)。
+\url{https://doi.org/10.1103/PhysRev.106.364}。}
+讲义将 Hartree--Fock 之外的修正称为关联能。
+
+长波电荷涨落支持等离子振荡，频率在 $q\to0$ 时趋于
+$\omega_{\mathrm p}=\sqrt{4\pi n e^2/m_{\mathrm e}}$。
+电子间相互作用也改变单粒子激发，低能态可用准粒子描述。
+讲义的静态势示意图比较三种情况：裸库仑势按 $1/r$ 衰减，简单屏蔽产生汤川型的指数衰减，
+而尖锐的费米面还可使屏蔽势出现 Friedel 振荡。

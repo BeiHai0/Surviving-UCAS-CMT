@@ -1,0 +1,124 @@
+% 来源：1105-17.pdf，第 18--46 页。
+\section{空间反演与时间反演}
+
+\subsection{空间反演与宇称}
+空间反演将 $\bm r$ 变成 $-\bm r$。取无内禀宇称因子的单粒子位置态，定义
+\begin{align}
+\hat\Pi\Ket{\bm r}&=\Ket{-\bm r},&
+\Braket{\bm r|\hat\Pi|\bm r'}&=\delta^{\left(3\right)}\left(\bm r+\bm r'\right),\\
+\Braket{\bm r|\hat\Pi|\psi}&=\psi\left(-\bm r\right),&
+\hat\Pi\Ket{\bm p}&=\Ket{-\bm p}.
+\end{align}
+插入位置或动量的完备关系，可将同一算符写成
+\begin{equation}
+\hat\Pi=\int \Ket{-\bm r}\Bra{\bm r}\,\mathrm{d}^3r
+=\int \Ket{-\bm p}\Bra{\bm p}\,\mathrm{d}^3p.
+\end{equation}
+动量态关系可由平面波
+$\Braket{\bm r|\bm p}=\mathrm{e}^{\mathrm{i}\bm p\cdot\bm r/\hbar}/\left(2\pi\hbar\right)^{3/2}$
+直接得到。$\hat\Pi$ 保持内积，且 $\hat\Pi^2=\hat I$，故
+$\hat\Pi^{-1}=\hat\Pi^\dag=\hat\Pi$。本征值 $\pi=\pm1$ 称为宇称。
+任意态都可以分解为偶宇称和奇宇称两部分：
+\begin{equation}
+\hat P_\pm=\frac{\hat I\pm\hat\Pi}{2},\qquad
+\psi_\pm\left(\bm r\right)=\frac{\psi\left(\bm r\right)\pm\psi\left(-\bm r\right)}{2}.
+\end{equation}
+两个投影正交且和为 $\hat I$。对轨道波函数 $Y_{\ell m}$，宇称为 $\left(-1\right)^\ell$。
+
+算符也可按反演奇偶性分解：
+\begin{equation}
+\hat A=\hat A_++\hat A_-,\qquad
+\hat A_\pm=\frac{\hat A\pm\hat\Pi\hat A\hat\Pi}{2},\qquad
+\hat\Pi\hat A_\pm\hat\Pi=\pm\hat A_\pm.
+\end{equation}
+若 $\hat\Pi\hat A\hat\Pi=\eta_A\hat A$，在宇称分别为 $\pi_i,\pi_f$ 的态之间插入两次反演，得到
+\begin{equation}
+\Braket{f|\hat A|i}=\eta_A\pi_f\pi_i\Braket{f|\hat A|i}.
+\end{equation}
+偶算符只连接同宇称态，奇算符只连接异宇称态。因此奇算符在定宇称态中的期望值为零。
+位置和动量是极矢量，反演时变号。对轨道角动量，反演同时改变叉积中两个因子的符号，故
+\begin{equation}
+\hat\Pi\hat{\bm L}\hat\Pi^{-1}
+=\left(-\hat{\bm r}\right)\times\left(-\hat{\bm p}\right)=\hat{\bm L}.
+\end{equation}
+在位置与自旋的直积空间中，反演算符为 $\hat\Pi\otimes\hat I_{\mathrm s}$，其中 $\hat I_{\mathrm s}$ 是自旋空间的单位算符。因此自旋也在反演下保持不变，$\hat{\bm L}$、$\hat{\bm S}$ 及 $\hat{\bm J}=\hat{\bm L}+\hat{\bm S}$ 都是轴矢量。两个同类矢量的点积是标量，例如 $\hat{\bm p}^{\,2}$。
+极矢量与轴矢量的点积是赝标量，例如 $\hat{\bm p}\cdot\hat{\bm S}$，反演时变号。
+两极矢量的叉积为轴矢量，两轴矢量的叉积也为轴矢量，一极一轴的叉积为极矢量。
+
+若 $\left[\hat H,\hat\Pi\right]=0$，则 $\hat\Pi\Ket{E}$ 与 $\Ket{E}$ 具有相同能量。
+非简并的能量本征态必有确定宇称；在简并能级内可进一步对角化 $\hat\Pi$，从而选取共同本征基。
+例如自由粒子中，$\Ket{\bm p}$ 和 $\Ket{-\bm p}$ 同能，$\bm p\ne\bm 0$ 时可用
+$\left(\Ket{\bm p}\pm\Ket{-\bm p}\right)/\sqrt{2}$ 构成宇称基。
+由于 $\hat\Pi$ 与时间演化算符对易，两宇称子空间在演化下各自封闭，初态各宇称分量的权重守恒。
+
+\subsection{时间反演与反幺正性}
+时间反演保持位置而反转动量与角动量：
+\begin{equation}
+\hat\Theta\hat{\bm r}\hat\Theta^{-1}=\hat{\bm r},\qquad
+\hat\Theta\hat{\bm p}\hat\Theta^{-1}=-\hat{\bm p},\qquad
+\hat\Theta\hat{\bm J}\hat\Theta^{-1}=-\hat{\bm J}.
+\end{equation}
+前两式把 $\left[\hat r_i,\hat p_j\right]$ 变成其负值，
+故正则对易关系要求 $\hat\Theta\mathrm{i}\hat\Theta^{-1}=-\mathrm{i}$。
+更具体地，在位置表象中选取无自旋位置本征态的相位，使时间反演为复共轭 $K$：
+\begin{equation}
+K\psi\left(\bm r\right)=\psi^*\left(\bm r\right),\qquad
+K\left(-\mathrm{i}\hbar\nabla\right)K^{-1}=\mathrm{i}\hbar\nabla.
+\end{equation}
+时间反演保持跃迁概率，其反线性和内积关系写成
+\begin{align}
+\hat\Theta\left(a\Ket{\psi}+b\Ket{\phi}\right)
+ &=a^*\Ket{\Theta\psi}+b^*\Ket{\Theta\phi},\\
+\Braket{\Theta\phi|\Theta\psi}&=\Braket{\psi|\phi}.
+\end{align}
+此类可逆映射称为反幺正算符。选定基底的复共轭 $K$ 后，
+$\hat\Theta K$ 为线性幺正算符，所以 $\hat\Theta=\hat U K$，其中 $\hat U$ 幺正。
+$\hat\Theta^2=\hat U\hat U^*$ 是线性幺正算符，其具体形式由时间反演所作用的自由度决定。
+幺正变换保留内积，反幺正变换将内积取复共轭，两者都保持内积的模平方。Wigner 定理进一步说明，保持所有跃迁概率的量子态射线双射可以由幺正或反幺正算符实现。
+
+对自旋 $1/2$，在 $\hat S_z$ 基底中
+$K\sigma_x K^{-1}=\sigma_x$、$K\sigma_y K^{-1}=-\sigma_y$、$K\sigma_z K^{-1}=\sigma_z$。
+再绕 $y$ 轴转 $\pi$，即可使三个自旋分量全部反号：
+\begin{equation}
+\Theta=-\mathrm{i}\sigma_y K,\qquad
+\Theta\left(\begin{matrix}a\\b\end{matrix}\right)=\left(\begin{matrix}-b^*\\a^*\end{matrix}\right),
+\qquad
+\Theta^2=-I .
+\end{equation}
+这里 $K$ 对位置表象中的两个自旋分量同时作复共轭。在位置与自旋的直积基底
+$\Ket{\bm r}\otimes\Ket{s}$ 中，一般态用两分量函数 $\psi_s\left(\bm r\right)$ 表示。可分离态是特殊情形，其系数为 $\psi_{\mathrm{orb}}\left(\bm r\right)\chi_s$，其中 $\psi_{\mathrm{orb}}$ 是轨道波函数，$\chi_s$ 是自旋分量。
+令 $U=-\mathrm{i}\sigma_y$。由于 $U$ 幺正，对任意两组自旋波函数 $\phi,\psi$，
+\begin{align}
+\Braket{\Theta\phi|\Theta\psi}
+&=\int\left(U\phi^*\left(\bm r\right)\right)^\dag U\psi^*\left(\bm r\right)\,\mathrm{d}^3r\\
+&=\int\psi^\dag\left(\bm r\right)\phi\left(\bm r\right)\,\mathrm{d}^3r
+=\Braket{\psi|\phi}.
+\end{align}
+更一般地，在单个自旋 $j$ 表示中取
+$\hat\Theta=\mathrm{e}^{-\mathrm{i}\pi\hat J_y}K$，其中 $K$ 对 $\Ket{j,m}$ 基底的展开系数取复共轭。
+利用 $d^j\left(\pi\right)$，
+\begin{equation}
+\hat\Theta\Ket{j,m}=\left(-1\right)^{j-m}\Ket{j,-m},\qquad
+\hat\Theta^2=\left(-1\right)^{2j}\hat I_j.
+\end{equation}
+
+\subsection{时间反演对称性与 Kramers 简并}
+若 $\Ket{\psi\left(t\right)}$ 满足 Schrödinger 方程，则
+$\hat\Theta\Ket{\psi\left(-t\right)}$ 满足 Hamilton 算符为
+$\hat\Theta\hat H\left(-t\right)\hat\Theta^{-1}$ 的方程。求时间导数时出现一个负号，
+对 $\mathrm{i}$ 作反幺正共轭又出现一个负号，两者抵消。
+对于与时间无关的 $\hat H$，时间反演对称性的条件为
+$\hat\Theta\hat H\hat\Theta^{-1}=\hat H$。例如动能及实的静态标量势满足此条件，
+而外加磁场的 Zeeman 项在反演自旋时还须同时反转外场，才得到时间反演后的物理系统。
+
+若 $\hat H$ 具有时间反演对称性，且在所考虑的空间中 $\hat\Theta^2=-\hat I$，
+则任意能量本征态 $\Ket{\psi}$ 与 $\Ket{\Theta\psi}$ 同能，因为能量 $E$ 为实数。
+若两者成比例，写 $\Ket{\Theta\psi}=a\Ket{\psi}$，再作用一次 $\hat\Theta$ 会得到
+$\hat\Theta^2\Ket{\psi}=\left|a\right|^2\Ket{\psi}$，与 $\hat\Theta^2=-\hat I$ 矛盾。
+它们还彼此正交。由反幺正内积关系与 $\hat\Theta^2=-\hat I$，同一矩阵元可写为
+\begin{equation}
+\Braket{\Theta\psi|\Theta^2\psi}=\Braket{\Theta\psi|\psi},
+\qquad
+\Braket{\Theta\psi|\Theta^2\psi}=-\Braket{\Theta\psi|\psi}.
+\end{equation}
+因此每个离散能级至少有两个正交本征态，这就是 Kramers 简并。

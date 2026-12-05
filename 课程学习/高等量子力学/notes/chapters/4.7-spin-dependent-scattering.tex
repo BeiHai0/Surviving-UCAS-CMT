@@ -1,0 +1,86 @@
+% 来源：高量讲义完整版.pdf，第 714--724 页。
+\section{自旋相关的散射}
+
+\subsection{固定初态与末态自旋}
+考虑两个可区分的自旋 $1/2$ 粒子。记 $\hat{\bm S}_j=\hbar\bm\sigma_j/2$，
+其中 $\bm\sigma_j$ 是作用于第 $j$ 个自旋的 Pauli 算符三元组。取相互作用
+\begin{equation}
+\hat V=V_0\left(r\right)\hat I_{\mathrm{spin}}+
+V_s\left(r\right)\bm\sigma_1\cdot\bm\sigma_2 .
+\end{equation}
+入射、出射态为 $\Ket{\bm k_{\mathrm i},\omega_{\mathrm i}}$、
+$\Ket{\bm k_{\mathrm f},\omega_{\mathrm f}}$，即自由波矢态与双粒子自旋态的直积。
+假设渐近自旋态彼此等能，因此两波数的模相同。将式 \eqref{eq:scattering-t-amplitude} 的一阶 Born 矩阵元按轨道与自旋因子拆开，得到
+\begin{align}
+f_{\omega_{\mathrm f},\omega_{\mathrm i}}\left(\theta\right)
+&=-\frac{4\pi^2\mu}{\hbar^2}
+\Braket{\bm k_{\mathrm f},\omega_{\mathrm f}|\hat V|\bm k_{\mathrm i},\omega_{\mathrm i}}\\
+&=f_0\left(\theta\right)\Braket{\omega_{\mathrm f}|\omega_{\mathrm i}}
++f_s\left(\theta\right)\Braket{\omega_{\mathrm f}|\bm\sigma_1\cdot\bm\sigma_2|\omega_{\mathrm i}},
+\end{align}
+其中 $f_\alpha=-4\pi^2\mu\Braket{\bm k_{\mathrm f}|V_\alpha|\bm k_{\mathrm i}}/\hbar^2$，
+$\alpha=0,s$。末态自旋未测量时，对一组完备正交的末自旋态求和，
+$\sigma\left(\theta\right)=\sum_{\omega_{\mathrm f}}\left|f_{\omega_{\mathrm f},\omega_{\mathrm i}}\left(\theta\right)\right|^2$。
+
+\subsection{质子与中子的自旋通道}
+记 $\hat{\bm S}=\hat{\bm S}_{\mathrm p}+\hat{\bm S}_{\mathrm n}$。平方后有
+$\hat{\bm S}_{\mathrm p}\cdot\hat{\bm S}_{\mathrm n}
+=\left(\hat S^2-\hat S_{\mathrm p}^2-\hat S_{\mathrm n}^2\right)/2$，所以
+\begin{equation}
+\bm\sigma_{\mathrm p}\cdot\bm\sigma_{\mathrm n}
+=\frac{2}{\hbar^2}\left(\hat S^2-\frac32\hbar^2\right).
+\end{equation}
+耦合自旋基 $\Ket{S,M}$ 的 $\hat S^2$ 本征值为 $S\left(S+1\right)\hbar^2$，
+故三重态 $S=1$ 对应 $\bm\sigma_{\mathrm p}\cdot\bm\sigma_{\mathrm n}$ 的本征值 $1$，
+单重态 $S=0$ 对应本征值 $-3$。
+记 $\Ket{\uparrow\downarrow}=\Ket{\uparrow}_{\mathrm p}\otimes\Ket{\downarrow}_{\mathrm n}$ 等，
+则 $\Ket{1,1}=\Ket{\uparrow\uparrow}$、$\Ket{1,-1}=\Ket{\downarrow\downarrow}$，
+而 $\Ket{1,0}$ 与 $\Ket{0,0}$ 分别为
+$\left(\Ket{\uparrow\downarrow}+\Ket{\downarrow\uparrow}\right)/\sqrt2$
+和 $\left(\Ket{\uparrow\downarrow}-\Ket{\downarrow\uparrow}\right)/\sqrt2$。
+
+第一例取 $\Ket{\omega_{\mathrm i}}=a\Ket{\uparrow\uparrow}+b\Ket{\uparrow\downarrow}$，
+$\left|a\right|^2+\left|b\right|^2=1$。它在耦合基展开为
+$a\Ket{1,1}+b\left(\Ket{1,0}+\Ket{0,0}\right)/\sqrt2$。
+令 $f_{\mathrm t}=f_0+f_s$、$f_{\mathrm{sing}}=f_0-3f_s$。
+逐个代入自旋矩阵元，末态 $\Ket{1,1},\Ket{1,0},\Ket{1,-1},\Ket{0,0}$ 的振幅依次为
+\begin{equation}
+a f_{\mathrm t},\qquad \frac{b}{\sqrt2}f_{\mathrm t},\qquad 0,\qquad
+\frac{b}{\sqrt2}f_{\mathrm{sing}} .
+\end{equation}
+各通道正交，故未分辨截面为
+\begin{align}
+\sigma\left(\theta\right)
+&=\left(\left|a\right|^2+\frac{\left|b\right|^2}{2}\right)\left|f_{\mathrm t}\right|^2
++\frac{\left|b\right|^2}{2}\left|f_{\mathrm{sing}}\right|^2\\
+&=\left|f_0\right|^2+\left(1+4\left|b\right|^2\right)\left|f_s\right|^2
++2\left(1-2\left|b\right|^2\right)\operatorname{Re}\left(f_0f_s^*\right).
+\end{align}
+
+第二例单独取入射态 $\Ket{\uparrow\downarrow}$，问末态为 $\Ket{\downarrow\uparrow}$ 的条件概率。
+末态自旋分析在直积基中进行。将初、末态分别用 $\Ket{1,0}\pm\Ket{0,0}$ 的组合表示，
+不翻转的振幅为 $\left(f_{\mathrm t}+f_{\mathrm{sing}}\right)/2=f_0-f_s$，
+双翻转振幅为 $\left(f_{\mathrm t}-f_{\mathrm{sing}}\right)/2=2 f_s$。
+其余两态与初态的总自旋磁量子数不同，振幅为零。
+因此对给定散射角、且分母非零时，
+\begin{equation}
+P_{\uparrow\downarrow\to\downarrow\uparrow}\left(\theta\right)
+=\frac{4\left|f_s\right|^2}{\left|f_0-f_s\right|^2+4\left|f_s\right|^2}.
+\end{equation}
+讲义把这一概率写成指定末态的截面与未分辨截面的比值，上式给出该比值的显式结果。
+
+\subsection{混合初态与非极化散射}
+若初态由归一化自旋态 $\Ket{\omega_j}$ 按概率 $p_j$ 制备，
+$\hat\rho_{\mathrm i}=\sum_jp_j\Ket{\omega_j}\Bra{\omega_j}$，其中 $\sum_jp_j=1$。
+定义作用在自旋空间的振幅算符
+$\hat F=f_0\hat I_{\mathrm{spin}}+f_s\bm\sigma_1\cdot\bm\sigma_2$。
+求和末态并平均初态得到
+\begin{equation}
+\sigma\left(\theta\right)=\sum_jp_j\sum_{\omega_{\mathrm f}}
+\left|\Braket{\omega_{\mathrm f}|\hat F|\omega_j}\right|^2
+=\mathrm{Tr}\left(\hat F\hat\rho_{\mathrm i}\hat F^\dag\right).
+\end{equation}
+非极化且无初始自旋关联时，$D$ 维自旋空间内 $\hat\rho_{\mathrm i}=\hat I_{\mathrm{spin}}/D$。
+对本例 $D=4$，可按三个三重态与一个单重态求迹，
+所以 $\sigma_{\mathrm{unpol}}=\left(3\left|f_{\mathrm t}\right|^2+\left|f_{\mathrm{sing}}\right|^2\right)/4
+=\left|f_0\right|^2+3\left|f_s\right|^2$。

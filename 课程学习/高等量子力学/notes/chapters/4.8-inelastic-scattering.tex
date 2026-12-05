@@ -1,0 +1,80 @@
+% 来源：高量讲义完整版.pdf，第 725--730 页。
+\section{非弹性散射}
+
+靶的内部状态可以在散射中改变。设 $\bm r$ 为相对位置，$\xi$ 为靶的内部坐标，Hamilton 算符为
+\begin{equation}
+\hat H=\hat H_0+\hat V,\qquad
+\hat H_0=\frac{\hat{\bm p}^{\,2}}{2\mu}+\hat H_{\mathrm{int}},\qquad
+\hat V=V\left(\bm r,\xi\right).
+\end{equation}
+考虑 $\hat H_{\mathrm{int}}$ 具有一组完备离散本征态 $\Ket{n}$ 的情况。
+记 $\hat H_{\mathrm{int}}\Ket{n}=\varepsilon_n\Ket{n}$、$\chi_n\left(\xi\right)=\Braket{\xi|n}$。
+未扰动的通道基 $\Ket{\bm q,n}=\Ket{\bm q}\otimes\Ket{n}$ 具有总能量
+$E_q+\varepsilon_n$，$E_q=\hbar^2q^2/\left(2\mu\right)$。其正交和完备关系为
+\begin{align}
+\Braket{\bm q',n'|\bm q,n}&=\delta^{\left(3\right)}\left(\bm q'-\bm q\right)\delta_{n'n},\\
+\sum_n\int_{\mathbb R^3}\Ket{\bm q,n}\Bra{\bm q,n}\,\mathrm{d}^3q&=\hat I.
+\end{align}
+对坐标基 $\Ket{\bm r,\xi}$，内积为相对位置和内部坐标的两个 delta 函数之积，
+并用 $\mathrm{d}^3r\,\mathrm{d}\xi$ 积分实现完备。这里 $\mathrm{d}\xi$ 表示相应的内部坐标测度。
+通道波函数为
+\begin{equation}
+\Braket{\bm r,\xi|\bm q,n}
+=\left(2\pi\right)^{-3/2}\mathrm{e}^{\mathrm{i}\bm q\cdot\bm r}\chi_n\left(\xi\right).
+\end{equation}
+
+设入射通道为 $\Ket{\bm k_{\mathrm i},0}$，内部态 $0$ 是基态，守恒的总能量为
+$E_{\mathrm{tot}}=\hbar^2 k_{\mathrm i}^2/\left(2\mu\right)+\varepsilon_0$。
+相互作用后的出射边界态 $\Ket{\Psi^+}$ 满足 $\hat H\Ket{\Psi^+}=E_{\mathrm{tot}}\Ket{\Psi^+}$，
+且 $\Ket{\Psi^+}=\Ket{\bm k_{\mathrm i},0}+\hat G_0^+\left(E_{\mathrm{tot}}\right)\hat V\Ket{\Psi^+}$。
+取位置表象并插入位置完备关系，
+\begin{align}
+\Psi^+\left(\bm r,\xi\right)
+&=\frac{\mathrm{e}^{\mathrm{i}\bm k_{\mathrm i}\cdot\bm r}\chi_0\left(\xi\right)}{\left(2\pi\right)^{3/2}}\\
+&\quad+\int G_0^+\left(\bm r,\xi;\bm r',\xi'\right)
+V\left(\bm r',\xi'\right)\Psi^+\left(\bm r',\xi'\right)
+\,\mathrm{d}^3r'\,\mathrm{d}\xi'.
+\end{align}
+这里 $G_0^+\left(\bm r,\xi;\bm r',\xi'\right)$ 是 $\hat G_0^+\left(E_{\mathrm{tot}}\right)$ 的坐标核。
+在核中插入通道完备关系，能量分母成为 $E_{\mathrm{tot}}-\varepsilon_n-\hbar^2q^2/\left(2\mu\right)+\mathrm{i}0$。
+令
+\begin{equation}
+k_n^2=k_{\mathrm i}^2-\frac{2\mu}{\hbar^2}\left(\varepsilon_n-\varepsilon_0\right).
+\end{equation}
+对开通道取 $k_n>0$，对闭通道取 $k_n=\mathrm{i}\kappa_n$、$\kappa_n>0$。
+各通道的 $\bm q$ 积分就是自由出射 Green 函数的积分，因此
+\begin{equation}
+G_0^+\left(\bm r,\xi;\bm r',\xi'\right)
+=-\frac{\mu}{2\pi\hbar^2}\sum_n\chi_n\left(\xi\right)\chi_n^*\left(\xi'\right)
+\frac{\mathrm{e}^{\mathrm{i}k_n\left|\bm r-\bm r'\right|}}{\left|\bm r-\bm r'\right|}.
+\end{equation}
+
+取势作用区外的远场。对开通道，展开距离得到相位
+$\mathrm{e}^{\mathrm{i}k_nr}\mathrm{e}^{-\mathrm{i}k_n\hat{\bm r}\cdot\bm r'}$，并在分母保留 $r$。
+采用与入射波相同的外部因子 $\left(2\pi\right)^{-3/2}$，领先散射波写成
+\begin{equation}
+\frac{1}{\left(2\pi\right)^{3/2}}\sum_{n\,:\,k_n>0}
+f_{n0}\left(\hat{\bm r}\right)\frac{\mathrm{e}^{\mathrm{i}k_nr}}r\,\chi_n\left(\xi\right).
+\end{equation}
+这里求和表示有非零远场通量的通道，在阈值恰好达到的情形可从开通道侧取极限。
+令 $\bm k_n=k_n\hat{\bm r}$，用通道波函数吸收入射与出射的 Fourier 因子，得到
+\begin{align}
+f_{n0}\left(\hat{\bm r}\right)
+&=-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_n,n|\hat V|\Psi^+},\\
+f_{n0}^{\mathrm B}\left(\hat{\bm r}\right)
+&=-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_n,n|\hat V|\bm k_{\mathrm i},0}.
+\end{align}
+第二式把散射态换成入射通道，即讲义的一阶 Born 结果。
+出射到某一末通道时，对内部坐标积分后，其径向流含速度因子 $\hbar k_n/\mu$，
+入射流则含 $\hbar k_{\mathrm i}/\mu$。不同 $n$ 的交叉项因内部本征态正交而消失。
+因此
+\begin{equation}
+\frac{\mathrm{d}\sigma_{n0}}{\mathrm{d}\Omega}
+=\frac{k_n}{k_{\mathrm i}}\left|f_{n0}\left(\hat{\bm r}\right)\right|^2,\qquad
+\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}
+=\sum_{n\,:\,k_n>0}\frac{\mathrm{d}\sigma_{n0}}{\mathrm{d}\Omega}.
+\end{equation}
+末态可分辨时使用单通道截面，未分辨时求和。对 $n=0$ 的弹性通道，$k_n=k_{\mathrm i}$。
+由基态激发到较高能级且通道开放时，$0<k_n<k_{\mathrm i}$。
+若激发能超过入射动能，出射球面因子变为 $\mathrm{e}^{-\kappa_n r}/r$，不携带远场散射通量。
+入射动能给出可供内部激发的能量上界，具体可达末态还取决于靶的能级与跃迁矩阵元。

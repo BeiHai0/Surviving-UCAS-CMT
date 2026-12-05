@@ -1,0 +1,46 @@
+% 来源：高量讲义完整版.pdf，第 810--816 页。
+\section{全同费米子系统的波函数}
+
+费米子波函数对每个 $\hat P_{ij}$ 的本征值为 $-1$。
+沿用第 5.1 节的一体、二体分解 $\hat H=\hat H_0+\hat V$。
+当 $\hat V=0$ 时，带标签的乘积基依然有能量 $E^{(0)}=\sum_a n_a\epsilon_a$，
+每种给定占据对应 $N!/\prod_a n_a!$ 个不同的带标签排列。
+要构造物理态，须在这些乘积态中作反对称化。
+
+取两个粒子，只考虑两个正交轨道 $\phi_1,\phi_2$，其能量分别为 $\epsilon_1,\epsilon_2$。
+四个带标签的乘积态为 $\phi_1\otimes\phi_1$、$\phi_2\otimes\phi_2$、$\phi_1\otimes\phi_2$、$\phi_2\otimes\phi_1$，
+相应能量为 $2\epsilon_1,2\epsilon_2,\epsilon_1+\epsilon_2,\epsilon_1+\epsilon_2$。
+前两个态交换对称，反对称投影给出零。后两个态在交换下互换，其反对称组合为
+\begin{equation}
+\Psi_{\mathrm A}^{(0)}\left(q_1,q_2\right)
+=\frac1{\sqrt2}\left[\phi_1\left(q_1\right)\phi_2\left(q_2\right)
+-\phi_2\left(q_1\right)\phi_1\left(q_2\right)\right]
+=\frac1{\sqrt2}\det\left(\begin{matrix}
+\phi_1\left(q_1\right)&\phi_2\left(q_1\right)\\
+\phi_1\left(q_2\right)&\phi_2\left(q_2\right)
+\end{matrix}\right).
+\end{equation}
+交换两个坐标就是交换两行，因此行列式变号。
+
+一般取 $N$ 个相异轨道，指定列次序 $a_1<\cdots<a_N$。
+由全部 $N!$ 个排列的乘积构造 Slater 行列式
+\begin{align}
+\Psi_{\mathrm A;\bm n}^{(0)}\left(q_1,\ldots,q_N\right)
+&=\frac{1}{\sqrt{N!}}\sum_{P\in S_N}\operatorname{sgn}\left(P\right)
+\prod_{j=1}^N\phi_{a_{P(j)}}\left(q_j\right)\\
+&=\frac1{\sqrt{N!}}\det\left[\phi_{a_b}\left(q_j\right)\right]_{j,b=1}^{N}.
+\end{align}
+这里 $S_N$ 是 $N$ 个标签的置换群，$\operatorname{sgn}\left(P\right)$ 是置换的奇偶符号。
+每一项都具有相同的自由能量，且正交基保证不同排列的乘积态两两正交，
+故 $1/\sqrt{N!}$ 给出正确的归一化。若有重复轨道，行列式有相同的列并恒为零，这给出 Pauli 不相容原理。
+例如 $N=3$ 时，占据轨道 $1,2,3$ 的态为由这三个轨道作列的 $3\times3$ 行列式除以 $\sqrt{3!}$，
+能量为 $\epsilon_1+\epsilon_2+\epsilon_3$。含双重或三重占据同一轨道的配置均被淘汰。
+
+不同占据的 Slater 行列式正交。将完备乘积基作反对称投影，可知这些非零行列式在费米子子空间中完备。
+因此即使 $\hat V\ne0$，任意归一化的 $N$ 粒子费米态仍能写成
+\begin{equation}
+\Psi_{\mathrm A}=\sum_{\bm n}C_{\mathrm A;\bm n}\Psi_{\mathrm A;\bm n}^{(0)},
+\qquad
+\sum_{\bm n}\left|C_{\mathrm A;\bm n}\right|^2=1 ,
+\end{equation}
+其中只求和 $n_a=0,1$ 且 $\sum_a n_a=N$ 的配置。

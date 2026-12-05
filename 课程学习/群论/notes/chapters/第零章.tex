@@ -1,0 +1,176 @@
+% !TeX root = ../main.tex
+% 来源：马中骐《物理学中的群论习题集》，科学出版社，2023，第 1–20 页。
+\chapter{线性代数复习}
+\label{chap:linear-algebra-review}
+
+\section{矩阵的本征值和本征矢量}
+
+\subsection{本征方程与久期方程}
+
+设 $M$ 为 $n$ 阶复矩阵。若非零坐标列 $\bm v$ 满足 $M\bm v=\lambda\bm v$，则 $\lambda$ 为本征值，$\bm v$ 为相应的本征矢量的坐标列。把方程移项后得到齐次方程组。它有非零解，当且仅当系数矩阵不可逆，因此
+\begin{equation}
+  p_M\left(\lambda\right)
+  \coloneqq \det\left(\lambda I-M\right)=0.
+\end{equation}
+此式称为久期方程。求出根之后，对每个根解 $\left(M-\lambda I\right)\bm v=0$，即可求得本征子空间 $E_\lambda=\ker\left(M-\lambda I\right)$。根在 $p_M$ 中出现的次数称为代数重数，$\dim E_\lambda$ 称为几何重数。
+
+按代数重数列出全部本征值 $\lambda_1,\ldots,\lambda_n$。在行列式展开中，$\lambda^{n-1}$ 项只能通过从 $n-1$ 个对角元取 $\lambda$、从剩下一个对角元取 $-M_{jj}$ 得到。常数项则是 $\det\left(-M\right)$. 将这两项与 $p_M\left(\lambda\right)=\prod_{j=1}^n\left(\lambda-\lambda_j\right)$ 比较，得到
+\begin{align}
+  \mathrm{Tr}\,M&=\sum_{j=1}^n\lambda_j,\\
+  \det M&=\prod_{j=1}^n\lambda_j.
+\end{align}
+这两个等式可用来检查本征值。不同本征值的本征矢量线性无关：若 $M\bm v_j=\lambda_j\bm v_j$ 且 $\sum_j c_j\bm v_j=0$，对等式施加 $\prod_{j\ne k}\left(M-\lambda_j I\right)$，只剩下 $c_k\prod_{j\ne k}\left(\lambda_k-\lambda_j\right)\bm v_k=0$，所以每个 $c_k$ 都为零。
+
+\begin{example}[泡利矩阵]
+  $\sigma_1$ 交换两个分量，因此同号与异号的分量组合分别给出本征值 $+1$ 与 $-1$。对 $\sigma_2$，第一行本征方程为 $-\mathrm{i}v_2=\lambda v_1$，第二行为 $\mathrm{i}v_1=\lambda v_2$，消去一个分量得到 $\lambda^2=1$。两组归一化结果为
+  \begin{align}
+    \sigma_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+    &\bm v^{\left(1\right)}_\pm
+      &=\frac{1}{\sqrt 2}\begin{pmatrix}1\\\pm1\end{pmatrix},\\
+    \sigma_2&=\begin{pmatrix}0&-\mathrm{i}\\\mathrm{i}&0\end{pmatrix},
+    &\bm v^{\left(2\right)}_\pm
+      &=\frac{1}{\sqrt 2}\begin{pmatrix}1\\\pm\mathrm{i}\end{pmatrix}.
+  \end{align}
+  两个下标分别对应本征值 $\pm1$。大矩阵若在适当排序后含有这样的独立块，可先在每个块内解本征方程，再把所得坐标列在其余位置补零。
+\end{example}
+
+\begin{example}[循环置换矩阵]
+  设 $P e_j=e_{j+1}$，其中 $j=0,\ldots,m-1$，并约定 $e_m=e_0$。从 $P^m=I$ 看出，本征值 $\lambda$ 必须满足 $\lambda^m=1$。令 $v=\sum_{j=0}^{m-1}c_j e_j$，则 $Pv=\lambda v$ 逐项给出 $c_{j-1}=\lambda c_j$，指标按模 $m$ 理解。从 $c_0$ 递推可得 $c_j=\lambda^{-j}c_0$，首尾相接的条件正是 $\lambda^m=1$。若原基正交归一，可取
+  \begin{equation}
+    v_\lambda=\frac{1}{\sqrt m}\sum_{j=0}^{m-1}\lambda^{-j}e_j,
+    \qquad \lambda=\mathrm{e}^{2\pi\mathrm{i}k/m},\quad k=0,\ldots,m-1.
+  \end{equation}
+  对每个根都得到一个非零本征矢量，因此这 $m$ 个不同的根就是全部本征值。
+\end{example}
+
+\subsection{内积、幺正矩阵与厄米矩阵}
+
+在正交归一基下，坐标列的内积为 $\bm u^\dag\bm v$，其中 $\dag$ 表示共轭转置。内积为零时两矢量正交，$\lVert\bm v\rVert^2=\bm v^\dag\bm v$ 是模平方。
+
+幺正矩阵 $U$ 满足 $U^\dag U=I$。对方阵，取行列式可知 $U$ 可逆，因而 $U^\dag=U^{-1}$，也有 $UU^\dag=I$。前后两个等式分别说明列与行正交归一。幺正变换保持内积，因为
+\begin{equation}
+  \left(U\bm u\right)^\dag U\bm v
+  =\bm u^\dag U^\dag U\bm v=\bm u^\dag\bm v.
+\end{equation}
+若 $U\bm v=\lambda\bm v$ 且 $\bm v\ne0$，令 $\bm u=\bm v$ 就得到 $\lvert\lambda\rvert=1$。若 $U\bm u=\mu\bm u$，则上式还给出
+\begin{equation}
+  \left(1-\mu^*\lambda\right)\bm u^\dag\bm v=0.
+\end{equation}
+因此 $\mu\ne\lambda$ 时两个本征矢量正交。由本征值乘积公式也知 $\lvert\det U\rvert=1$。实幺正矩阵称为实正交矩阵，满足 $O^{\mathrm T}O=I$，所以 $\det O=\pm1$。对 $O\bm v=\lambda\bm v$ 取复共轭，得到 $O\bm v^*=\lambda^*\bm v^*$，故非实本征值成共轭对出现。
+
+厄米矩阵 $H$ 满足 $H^\dag=H$。若 $H\bm u=\mu\bm u$，$H\bm v=\lambda\bm v$，则
+\begin{equation}
+  \mu^*\bm u^\dag\bm v
+  =\left(H\bm u\right)^\dag\bm v
+  =\bm u^\dag H\bm v
+  =\lambda\bm u^\dag\bm v.
+\end{equation}
+取 $\bm u=\bm v\ne0$ 得 $\lambda$ 为实数，再取 $\mu\ne\lambda$ 得两个本征矢量正交。实厄米矩阵就是实对称矩阵，可以选取实正交归一的本征基。
+
+若厄米矩阵满足 $\bm v^\dag H\bm v>0$ 对一切非零 $\bm v$ 成立，则称为正定矩阵。半正定允许等号，负定与半负定可对 $-H$ 定义。利用后面证明的厄米矩阵谱定理，在本征基中该二次型为 $\sum_j\lambda_j\lvert v_j\rvert^2$，故正定和半正定分别等价于全部本征值为正和全部本征值非负。对任意矩阵 $B$，$B^\dag B$ 与 $BB^\dag$ 都是厄米半正定矩阵，因为对应二次型分别是 $\lVert B\bm v\rVert^2$ 与 $\lVert B^\dag\bm v\rVert^2$。若 $B$ 为可逆方阵，这两个模平方对非零 $\bm v$ 都严格为正。
+
+\begin{example}[二维矩阵的参数]
+  二维厄米矩阵可写成
+  \begin{equation}
+    H=\begin{pmatrix}h_1&c-\mathrm{i}d\\c+\mathrm{i}d&h_2\end{pmatrix},
+    \qquad h_1,h_2,c,d\in\mathbb R,
+  \end{equation}
+  因此有四个实参数。对二维幺正矩阵，先写 $\det U=\mathrm{e}^{\mathrm{i}\eta}$，再提出相位 $\mathrm{e}^{\mathrm{i}\eta/2}$，余下矩阵的行列式为 $1$。若其第一列为 $\left(\alpha,-\beta^*\right)^{\mathrm T}$，与之正交的单位列可取 $\left(\beta,\alpha^*\right)^{\mathrm T}$。行列式为 $1$ 固定了第二列的相位，故
+  \begin{equation}
+    U=\mathrm{e}^{\mathrm{i}\eta/2}
+    \begin{pmatrix}\alpha&\beta\\-\beta^*&\alpha^*\end{pmatrix},
+    \qquad \lvert\alpha\rvert^2+\lvert\beta\rvert^2=1.
+  \end{equation}
+  其中 $\alpha,\beta$ 提供四个实数，一个归一化条件将其减为三个，再加上整体相位，共四个实参数。二维实正交矩阵的第一列可写成 $\left(\cos\theta,\sin\theta\right)^{\mathrm T}$，第二列只能是 $\left(-\sin\theta,\cos\theta\right)^{\mathrm T}$ 或其相反数，分别给出行列式 $+1$ 和 $-1$ 的两个分支。每个分支只有一个连续参数。
+\end{example}
+
+\section{相似变换和矩阵的对角化}
+
+\subsection{从抽象算符到坐标矩阵}
+
+设 $\mathcal B$ 是子空间 $W$ 的有序基，由 $e_1,\ldots,e_m$ 组成。若 $T W\subseteq W$，则 $W$ 是 $T$ 的不变子空间。记 $D=\left[T|_W\right]_{\mathcal B}$，则
+\begin{equation}
+  T e_j=\sum_{i=1}^m e_iD_{ij}.
+\end{equation}
+即 $D$ 的第 $j$ 列是 $T e_j$ 在旧基下的坐标。若把 $W$ 的基扩充为整个矢量空间的一组基，由于这些基矢的像仍在 $W$，整个算符的矩阵具有块上三角形式。若存在另一个不变子空间与 $W$ 构成直和，取两部分的基则得到块对角形式。
+
+令 $\widetilde{\mathcal B}$ 为 $W$ 的另一组基，由 $\tilde e_1,\ldots,\tilde e_m$ 组成，并令 $S$ 的第 $j$ 列为 $\left[\tilde e_j\right]_{\mathcal B}$。对同一个矢量，两组基下的坐标满足
+\begin{equation}
+  \left[v\right]_{\mathcal B}=S\left[v\right]_{\widetilde{\mathcal B}}.
+\end{equation}
+令 $\tilde D=\left[T|_W\right]_{\widetilde{\mathcal B}}$。在等式中把 $v$ 换成 $Tv$，再分别用两组基的矩阵作用于坐标列，便有
+\begin{align}
+  DS\left[v\right]_{\widetilde{\mathcal B}}&=S\tilde D\left[v\right]_{\widetilde{\mathcal B}},\\
+  \tilde D&=S^{-1}DS.
+\end{align}
+因为该等式对所有坐标列成立，所以也可以直接用 $DS=S\tilde D$ 求换基矩阵。按元素写为
+\begin{equation}
+  \sum_k D_{ik}S_{kj}=\sum_k S_{ik}\tilde D_{kj}.
+\end{equation}
+群表示约化时，$D$ 由群元素标记，但同一组新基给出的 $S$ 必须对所有群元素相同，因此可对各个生成元同时写出这样的方程。
+
+\subsection{普通相似对角化}
+
+令 $\bm s_j$ 为 $S$ 的第 $j$ 列。若目标矩阵为 $\Lambda=\operatorname{diag}\left(\lambda_1,\ldots,\lambda_m\right)$，则 $DS=S\Lambda$ 逐列写为
+\begin{equation}
+  D\bm s_j=\lambda_j\bm s_j.
+\end{equation}
+所以可对角化的充要条件是存在 $m$ 个线性无关的本征矢量。实际计算时，先求本征值，再对每个本征值求一组本征空间基，最后把坐标列按目标对角元的顺序填入 $S$。各本征空间之和是直和，这可用上一节证明线性无关时的同一组算符，把每个本征空间的分量分别取出。因此判据也可写成 $\sum_\lambda\dim E_\lambda=m$。
+
+若目标对角矩阵的顺序固定，并且 $S$ 已把 $D$ 化为 $\Lambda$，则 $SX$ 给出同一结果的条件是 $X$ 可逆且 $X\Lambda=\Lambda X$。从 $\left(\lambda_j-\lambda_i\right)X_{ij}=0$ 可见，单根只允许对应的本征矢量重标度，重根则允许在同一本征空间内任意可逆换基。
+
+\subsection{直和、直积与共同本征基}
+
+若两个算符分别作用在两个空间上，它们的直和 $M_1\oplus M_2$ 在两部分基合并后是块对角矩阵，本征值由两个块的本征值合并而成。直积 $M_1\otimes M_2$ 则作用于张量积空间。对两个本征矢量 $M_1v=\lambda v$、$M_2w=\mu w$，由直积的定义有
+\begin{equation}
+  \left(M_1\otimes M_2\right)\left(v\otimes w\right)
+  =M_1v\otimes M_2w
+  =\lambda\mu\left(v\otimes w\right).
+\end{equation}
+这里把矩阵视为作用于各自坐标空间的线性算符。若两个因子分别有完备本征基，所有本征矢量的直积就构成直积空间的一组本征基，相应的对角化矩阵是两个因子的对角化矩阵的直积。
+
+若几个矩阵作用在同一个空间上，要用同一个 $S$ 将它们全部对角化，就要找共同本征基。共同本征基存在时，所有矩阵必两两对易，因为同一组基下的对角矩阵彼此对易。反过来，若这些矩阵各自可对角化且两两对易，则可以先分解第一个矩阵的本征空间。以两个矩阵 $M,B$ 为例，若 $Mv=\lambda v$，则 $M Bv=B Mv=\lambda Bv$，所以 $B$ 保持 $M$ 的每个本征空间。$B$ 限制到这些不变子空间后仍可对角化，因为限制的最小多项式整除 $B$ 的最小多项式，后者没有重根。于是在每个本征空间内继续分解 $B$，便得到共同本征基。对更多矩阵，可依次在已经得到的共同本征空间中继续分解。
+
+\subsection{幺正对角化与正规矩阵}
+
+\begin{theorem}[有限维复空间的谱定理]
+  复方阵 $M$ 可经幺正相似变换对角化，当且仅当它是正规矩阵，即 $M^\dag M=MM^\dag$。
+\end{theorem}
+\begin{proof}
+  若 $U^\dag M U=\Lambda$ 是对角矩阵，则 $U^\dag M^\dag U=\Lambda^\dag$ 也对角。由 $\Lambda^\dag\Lambda=\Lambda\Lambda^\dag$ 得到 $M^\dag M=MM^\dag$。
+
+  反过来，若 $M$ 正规，则 $N=M-\lambda I$ 也正规，这可直接展开 $N^\dag N$ 和 $NN^\dag$ 验证。因而当 $M\bm v=\lambda\bm v$ 时，
+  \begin{equation}
+    \lVert N^\dag\bm v\rVert^2
+    =\bm v^\dag NN^\dag\bm v
+    =\bm v^\dag N^\dag N\bm v
+    =\lVert N\bm v\rVert^2=0.
+  \end{equation}
+  这说明 $M^\dag\bm v=\lambda^*\bm v$。对任意与 $\bm v$ 正交的 $\bm w$，有
+  \begin{equation}
+    \bm v^\dag M\bm w
+    =\left(M^\dag\bm v\right)^\dag\bm w
+    =\lambda\bm v^\dag\bm w=0.
+  \end{equation}
+  用 $M^\dag$ 代替 $M$，并利用 $M\bm v=\lambda\bm v$，也知 $M^\dag$ 保持该正交补。因此把 $M$ 限制到正交补，伴随算符就是 $M^\dag$ 的限制，限制后的算符仍正规。在复数域上选一个归一化本征矢量后，反复对维数少一的正交补作同样处理，就得到一整组正交归一的本征矢量。把它们排成列，所得矩阵 $U$ 幺正，并将 $M$ 对角化。
+\end{proof}
+
+厄米矩阵与幺正矩阵都正规。对实对称矩阵，由于本征值为实数，解本征方程时可选实本征矢量，并在实正交补中重复构造。若一个矩阵同时幺正又厄米，其本征值既是实数又具有单位模，故一般形式为 $U\operatorname{diag}\left(I_p,-I_q\right)U^\dag$，其中 $p+q$ 为矩阵的阶数。
+
+\subsection{不能对角化时的若尔当标准型}
+
+若普通本征矢量不足，需要用广义本征矢量补成基。在复数域上，若 $\lambda$ 是本征值、$n$ 是矩阵的阶数，记 $V_\lambda=\ker\left(M-\lambda I\right)^n$。各个 $V_\lambda$ 都对 $M$ 不变，且全空间是它们的直和。这个分解可由 Cayley--Hamilton 定理和多项式的 Bézout 恒等式得到：把特征多项式分为两两互素的因子 $p_\lambda\left(t\right)=\left(t-\lambda\right)^{a_\lambda}$。令 $q_\lambda=p_M/p_\lambda$，取多项式 $b_\lambda$ 使 $b_\lambda q_\lambda$ 模 $p_\lambda$ 等于 $1$。它模其余因子均为零，因此 $\sum_\lambda b_\lambda q_\lambda$ 模 $p_M$ 等于 $1$。代入 $M$ 后，各项把矢量投到对应的 $\ker p_\lambda\left(M\right)$，且在各自的核空间上为恒等、在其余核空间上为零。这就给出直和。对其中任一块 $V_\lambda$，$N=M-\lambda I$ 的限制为幂零算符，而在其他块上 $M-\lambda I$ 可逆，因此取 $n$ 次幂得到的核与 $\ker p_\lambda\left(M\right)$ 相同。
+
+在 $V_\lambda$ 中，长度为 $s$ 的若尔当链由 $v_1,\ldots,v_s$ 构成，满足 $Nv_1=0$ 与 $Nv_{j+1}=v_j$，其中 $v_1\ne0$。按从 $v_1$ 到 $v_s$ 的次序排基，对应的矩阵块为
+\begin{equation}
+  J_s\left(\lambda\right)=
+  \begin{pmatrix}
+    \lambda&1&&\\
+    &\lambda&\ddots&\\
+    &&\ddots&1\\
+    &&&\lambda
+  \end{pmatrix}.
+\end{equation}
+第一列由 $Mv_1=\lambda v_1$ 给出，其余列由 $Mv_{j+1}=\lambda v_{j+1}+v_j$ 给出。构造链时可从较长的链开始：记 $K_j=\ker N^j$，$K_0=\left\{0\right\}$。$N$ 诱导从 $K_{j+1}/K_j$ 到 $K_j/K_{j-1}$ 的单射，因为 $Nv\in K_{j-1}$ 蕴含 $v\in K_j$。从最大的非零层开始取商空间基并选代表元作为链顶。降到下一层时，将已有链顶的像组成的独立组补为该层的基，补出的代表元作为较短链的链顶。逐层进行后，每层的链矢量都给出对应商空间的基，故所有链矢量合在一起就是 $V_\lambda$ 的一组基。
+
+若记 $d_j=\dim K_j$，第 $j$ 层有 $d_j-d_{j-1}$ 个基矢。每条长度至少为 $j$ 的链在这一层贡献一个矢量，因此这个差就是长度至少为 $j$ 的块数。对角化对应所有链长度都为 $1$。例如，$J_2\left(\lambda\right)$ 的本征值代数重数为 $2$，但本征空间只有一维。取标准基时 $Ne_2=e_1$、$Ne_1=0$，于是 $e_2$ 是广义本征矢量，二者构成长度为 $2$ 的链。

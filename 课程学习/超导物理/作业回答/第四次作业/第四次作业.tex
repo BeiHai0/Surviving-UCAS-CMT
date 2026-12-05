@@ -1,0 +1,239 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm,graphicx}
+\usepackage{xcolor}
+% inline 选项用于启用 enumerate* 行内列表环境。
+\usepackage[inline]{enumitem}
+\usepackage{fancyhdr}
+
+% ============================================================
+% 基本信息：只需修改下面几项
+% ============================================================
+\newcommand{\coursename}{超导物理}
+\newcommand{\assignmentnumber}{第4次作业}
+\newcommand{\teachername}{\underline{郑东宁、刘国东}}
+\newcommand{\studentname}{\underline{林照翔}}
+\newcommand{\studentid}{\underline{202628001207046}}
+
+% ============================================================
+% 数学公式书写规范
+% ============================================================
+% 1. 行内公式使用一对美元符号。
+% 2. 独立成行的公式统一使用 equation 环境，不使用反斜杠方括号形式。
+% 3. 虚数单位 i、自然常数 e 和微分符号 d 均使用直立体 \mathrm。
+%
+
+% 独立公式的推荐写法：
+% \begin{equation}
+%   ...
+% \end{equation}
+%
+
+% ============================================================
+% 页面样式
+% ============================================================
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setlength{\emergencystretch}{2em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{\assignmentnumber}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+% 列表参数
+% ============================================================
+% enumerate 是每个条目 另起一行 的普通编号列表。
+% label 决定编号格式：\alph* 依次产生 a、b、c，外加括号后显示为 (a)、(b)、(c)。
+\setlist[enumerate,1]{
+  label=(\alph*),
+  leftmargin=3.2em,
+  itemsep=0.55em,
+  topsep=0.45em
+}
+
+% inlineenum 是基于 enumerate* 定义的行内编号列表。
+% 所有格式均在此处统一设置，正文中不必为每一道题重复填写参数。
+% label 决定编号格式；labelsep 决定编号与本项正文之间的距离。
+% itemjoin 决定相邻条目之间插入的内容。
+% itemjoin* 决定最后两个条目之间插入的内容，通常与 itemjoin 保持一致。
+% 内容过长时，行内列表仍会自动换行。
+\newlist{inlineenum}{enumerate*}{1}
+\setlist[inlineenum,1]{
+  label=(\alph*),
+  labelsep=0.5em,
+  itemjoin={；\quad},
+  itemjoin*={；\quad}
+}
+
+% 其他常用 label 写法：
+%   label=\arabic*.     -> 1. 2. 3.
+%   label=(\arabic*)   -> (1) (2) (3)
+%   label=\alph*)      -> a) b) c)
+%   label=(\roman*)    -> (i) (ii) (iii)
+%   label=\Alph*.      -> A. B. C.
+
+% ============================================================
+% 题目与回答环境
+% ============================================================
+% problem 使用独立计数器，每次进入环境时自动加一。
+% \chinese{problem} 将题号显示为“一”“二”“三”等中文数字。
+% \refstepcounter 使题目可以配合 \label 和 \ref 进行交叉引用。
+% “题目一”等题目标识使用白底黑字描边框，与黑底白字的“回答”标签相区分。
+\newcounter{problem}
+\newenvironment{problem}
+  {\refstepcounter{problem}%
+   \par\medskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 题目\chinese{problem}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+% answer 环境用于书写答案。
+% “回答”使用黑底白字标签，保证黑白打印时仍有醒目的视觉区分；
+% 答案结束处会自动添加一条黑色细分隔线。
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{4pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 回答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\smallskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \coursename\quad \assignmentnumber}\par
+  \vspace{0.7em}
+  \small
+  教师：\teachername\qquad
+  姓名：\studentname\qquad
+  学号：\studentid
+\end{center}
+\vspace{0.4em}
+
+% 题目来源：《第4次作业.pdf》。
+\begin{problem}
+理想第二类超导体中，平均磁感应强度为 $B$，计算四方和三角两种磁通点阵的点阵常数 $a_\square$ 和 $a_\Delta$，并定性讨论哪一种点阵对应的能量低。
+\end{problem}
+\begin{answer}
+  设孤立单磁通线垂直界面上的磁感应强度分布为 $b(\bm{r}) $，满足：
+  \begin{equation}
+    \Phi_0 = \int_{\mathbb{R}^2} b(\bm{r})\mathrm{d}^2\bm{r}.
+  \end{equation}  
+  对于点阵结构排列的磁通线，总磁场为
+  \begin{equation}
+    B(\bm{r}) = \sum_{\bm{R}} b(\bm{r}-\bm{R}),
+  \end{equation}
+  其中 $\bm{R} $ 对所有点阵矢量求和。设原胞面积为 $C $，一个原胞内的磁通为
+  \begin{equation}
+    \Phi_C
+    =\int_{C} B(\bm{r})\mathrm{d}^2\bm{r}
+    =\sum_{\bm{R}} \int_C b(\bm{r}-\bm{R})\mathrm{d}^2\bm{r}
+    =\sum_{\bm{R}} \int_{C-\bm{R}} b(\bm{r}')\mathrm{d}^2\bm{r}'
+    =\int_{\mathbb{R}^2}b(\bm{r}')\mathrm{d}^2\bm{r}'
+    =\Phi_0.
+  \end{equation}
+  对于四方和三角点阵，其原胞面积分别为
+  \begin{equation}
+    C_\square = a_\square^2,\qquad
+    C_\Delta = \frac{\sqrt{3} }{2 }a_\Delta^2. 
+  \end{equation}
+  由 $B C =\Phi_C $ 可得：
+  \begin{equation}
+    a_\square = \sqrt{\frac{\Phi_0 }{B } },\qquad
+    a_\Delta = \sqrt{\frac{2\Phi_0 }{\sqrt{3}B } }.
+  \end{equation}
+
+同向磁通线之间存在排斥相互作用。给定平均磁感应强度时，单位面积内的磁通线数固定。对所有磁通线之间的相互作用求和，三角点阵具有更低的自由能。
+\end{answer}
+
+\begin{problem}
+在二类超导体混合态，（1）计算与样品表面平行的磁通线与表面的相互作用能。（2）根据结果讨论在不同磁场下，相互作用如何变化。（参考章立源《超导物理学》）
+
+提示：样品表面为 $x=0$，磁通线位于 $x=x_L$。表面处 $b=\mu_0 H$ 且 $(\nabla\times\bm b)_x=0$。总场为迈斯纳场与磁通线及其反向镜像产生的场之和。单位长度吉布斯自由能可写为
+\begin{equation*}
+ G=\frac{\Phi_0}{\mu_0}\left[b_1(x_L)-\tfrac12 b(2x_L)+\mu_0(H_{c1}-H)\right],
+\end{equation*}
+其中 $b_1(x)=\mu_0H\mathrm{e}^{-x/\lambda_L}$，$b(r)$ 为单根磁通线的场。求出其具体形式和近表面近似。
+\end{problem}
+\begin{answer}
+设样品占据 $x>0$，外场与直磁通线均沿 $+z$。距孤立磁通线 $r$ 处的磁感应强度为
+\begin{equation}
+ b(r)=\frac{\Phi_0}{2\pi\lambda_L^2}K_0(r/\lambda_L),
+\end{equation}
+其中 $K_\nu$ 为第二类修正贝塞尔函数。考虑 $x_L\to+\infty $，此时表面与磁通线相互作用趋于零，并且有
+\begin{equation}
+  b_1(+\infty)=0,\qquad
+  b(+\infty)=0,
+\end{equation}
+此时单位长度吉布斯自由能为
+\begin{equation}
+  G(+\infty)
+  =\frac{\Phi_0 }{\mu_0 } \mu_0\left(H_{c1}-H \right)
+  =\Phi_0\left(H_{c1}-H \right).
+\end{equation}
+位于 $x_L $ 处的磁通线与表面相互作用能为
+\begin{equation}
+  U(x_L) = G(x_L)-G(+\infty) = \frac{\Phi_0}{\mu_0}\left[b_1(x_L)-\tfrac12 b(2x_L)\right].
+\end{equation}
+
+
+
+
+
+
+
+
+
+
+
+在 $-x_L$ 放置反向镜像涡线，表面各点到两线等距，故两线在表面的场相消，且表面法向电流为零。真实涡线到镜像的距离为 $2x_L$。记 $C=\Phi_0^2/(4\pi\mu_0\lambda_L^2)$，代入题给自由能得
+\begin{equation}
+ G(x_L)=\Phi_0(H_{c1}-H)+\Phi_0H\mathrm{e}^{-x_L/\lambda_L}
+       - C K_0(2x_L/\lambda_L).
+\end{equation}
+第一项是体内引入单位长度涡线的代价。后两项之和为相对于体内的表面作用能 $G(x_L)-G(\infty)$，其中负的镜像项是表面吸引能。在 $\xi\lesssim x_L\ll\lambda_L$ 区域，利用 $K_0(z)=-\ln(z/2)-\gamma_{\rm E}+o(1)$（$\gamma_{\rm E}$ 为欧拉常数），得到
+\begin{equation}
+ G(x_L)\simeq \Phi_0(H_{c1}-H)+\Phi_0H\mathrm{e}^{-x_L/\lambda_L}
+       -C\big[\ln(\lambda_L/x_L)-\gamma_{\rm E}\big].
+\end{equation}
+题干所用 $\ln[\lambda_L/(2x_L)]$ 与此对数项仅差一个与位置无关的常数，在对数精度下给出相同的力。
+
+取指向样品内部为正，由 $K_0'(z)=-K_1(z)$ 得单位长度涡线受力
+\begin{equation}
+ f_x=-\frac{\mathrm{d}G}{\mathrm{d}x_L}
+ =\frac{\Phi_0H}{\lambda_L}\mathrm{e}^{-x_L/\lambda_L}
+ -\frac{2C}{\lambda_L}K_1(2x_L/\lambda_L).
+\end{equation}
+零外场时只有镜像吸引，涡线趋向表面。增大同向外场时，屏蔽电流产生的向内推力随 $H$ 增大。近表面镜像吸引力约为 $-C/x_L$，远处镜像力衰减更快，两力竞争可使 $G$ 出现极大值，形成入射势垒。$H<H_{c1}$ 时涡线进入体内需付出自由能，$H=H_{c1}$ 时体内代价为零。$H>H_{c1}$ 时进入体内有利，但理想平整表面仍可有 Bean--Livingston 势垒。继续增场，势垒降低并向表面移动，当极大值接近涡芯尺度 $\xi$ 时，入射势垒消失。伦敦近似不能精确确定这一场值。
+\end{answer}
+
+\begin{problem}
+对于直径为 $D$ 的球形非理想第二类超导体，利用临界态模型推导磁滞回线的磁化强度差 $\Delta M$ 与临界电流密度 $J_C$ 的关系 $J_C\simeq3.4\Delta M/D$（国际单位制）。
+\end{problem}
+\begin{answer}
+取外场沿 $z$ 轴，球半径 $R=D/2$。采用常数 $J_C$ 的 Bean 临界态模型，取磁通充分穿透、两支回线的环向屏蔽电流已充分反转的情形。两支上的电流密度分别为 $\bm J=\pm J_C\bm e_\varphi$。柱坐标下，距轴 $s$ 处的电流对轴向磁矩的贡献为 $\mathrm{d}m_z=\tfrac12 s J_\varphi\,\mathrm{d}V$。半径为 $s$ 的圆柱壳在球内的高度为 $2\sqrt{R^2-s^2}$，故单支不可逆磁矩的大小为
+\begin{equation}
+ |m_z|=2\pi J_C\int_0^R s^2\sqrt{R^2-s^2}\,\mathrm{d}s
+       =2\pi J_C R^4\int_0^{\pi/2}\sin^2 u\cos^2 u\,\mathrm{d}u
+       =\frac{\pi^2}{8}J_C R^4,
+\end{equation}
+其中令 $s=R\sin u$。除以球体积 $V=4\pi R^3/3$ 得单支不可逆磁化强度的大小 $|m_z|/V=3\pi J_C R/32$。同一外场下两支的可逆磁化相消，不可逆磁化方向相反，所以回线全宽为
+\begin{equation}
+ \Delta M=\frac{2|m_z|}{V}=\frac{3\pi}{32}J_C D,
+ \qquad \boxed{J_C=\frac{32}{3\pi}\frac{\Delta M}{D}
+ \simeq 3.40\frac{\Delta M}{D}}.
+\end{equation}
+当 $\Delta M$ 用 $\mathrm{A/m}$、$D$ 用 $\mathrm m$ 时，$J_C$ 的单位为 $\mathrm{A/m^2}$。
+\end{answer}
+\end{document}

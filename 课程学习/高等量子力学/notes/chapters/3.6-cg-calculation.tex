@@ -1,0 +1,93 @@
+% 来源：1022-13.pdf，第 12--30 页。
+\section{Clebsch--Gordan 系数的计算}
+
+\subsection{相位约定与 \texorpdfstring{$1\otimes 1/2$}{1 和 1/2 耦合}的例子}
+采用 Condon--Shortley 相位约定。对每个 $j$，在最高权态中取
+$C_{j_1j_1,j_2\,\left(j-j_1\right)}^{jj}>0$，再用正的降阶矩阵元构造其余态。记
+$\Ket{m_1,\pm}_{\mathrm u}=\Ket{1,m_1;1/2,\pm1/2}$。由于最大 $m$ 的无耦合态只有一个，
+$\Ket{3/2,3/2}=\Ket{1,+}_{\mathrm u}$。作用一次 $\hat J_-$ 给出
+\begin{equation}
+\sqrt{3}\Ket{3/2,1/2}
+=\sqrt{2}\Ket{0,+}_{\mathrm u}+\Ket{1,-}_{\mathrm u}.
+\end{equation}
+在 $m=1/2$ 的二维空间中，另一个归一化态与上式正交，且 $\Ket{1,-}_{\mathrm u}$ 的系数为正。
+继续降阶，全部耦合态为
+\begin{align}
+\Ket{3/2,3/2}&=\Ket{1,+}_{\mathrm u},\\
+\Ket{3/2,1/2}&=\sqrt{\frac{2}{3}}\Ket{0,+}_{\mathrm u}
+ +\sqrt{\frac{1}{3}}\Ket{1,-}_{\mathrm u},\\
+\Ket{3/2,-1/2}&=\sqrt{\frac{1}{3}}\Ket{-1,+}_{\mathrm u}
+ +\sqrt{\frac{2}{3}}\Ket{0,-}_{\mathrm u},\\
+\Ket{3/2,-3/2}&=\Ket{-1,-}_{\mathrm u},\\
+\Ket{1/2,1/2}&=\sqrt{\frac{2}{3}}\Ket{1,-}_{\mathrm u}
+ -\sqrt{\frac{1}{3}}\Ket{0,+}_{\mathrm u},\\
+\Ket{1/2,-1/2}&=\sqrt{\frac{1}{3}}\Ket{0,-}_{\mathrm u}
+ -\sqrt{\frac{2}{3}}\Ket{-1,+}_{\mathrm u}.
+\end{align}
+
+\subsection{最高权态与一般公式}
+先令 $m=j$。利用 $\hat J_+\Ket{j,j}=0$，将式 \eqref{eq:cg-ladder} 投影到
+$\Ket{j_1,m_1+1;j_2,m_2}$，得
+\begin{equation}
+C_{m_1,m_2}^{jj}
+=-\sqrt{\frac{\left(j_2+m_2\right)\left(j_2-m_2+1\right)}
+{\left(j_1-m_1\right)\left(j_1+m_1+1\right)}}\,
+ C_{m_1+1,m_2-1}^{jj}.
+\end{equation}
+这里 $m_1+m_2=j$ 且 $m_1<j_1$。写 $q=j_1+j_2-j$、
+$r=j_1-m_1$，则 $m_2=j_2-q+r$，$0\le r\le q$。递推表明
+$C_{m_1,m_2}^{jj}$ 正比于
+\begin{equation}
+\left(-1\right)^r
+\sqrt{\frac{\left(2j_1-r\right)!\left(2j_2-q+r\right)!}{r!\left(q-r\right)!}}.
+\end{equation}
+记 $a=2j_1-q$、$b=2j_2-q$。归一化时用到
+\begin{align}
+\sum_{r=0}^{q}\frac{\left(2j_1-r\right)!\left(2j_2-q+r\right)!}{r!\left(q-r\right)!}
+&=a!\,b!\sum_{r=0}^{q}\binom{a+q-r}{q-r}\binom{b+r}{r}\notag\\
+&=a!\,b!\binom{a+b+q+1}{q}.
+\end{align}
+最后一式可通过比较 $\left(1-x\right)^{-a-1}\left(1-x\right)^{-b-1}$
+中 $x^q$ 的系数得到。结合相位约定，
+\begin{align}
+C_{m_1,m_2}^{jj}
+&=\left(-1\right)^{j_1-m_1}
+ \sqrt{\frac{\left(j_1+m_1\right)!\left(j_2+m_2\right)!}
+ {\left(j_1-m_1\right)!\left(j_2-m_2\right)!}}\notag\\
+&\qquad\times
+ \sqrt{\frac{\left(j_1+j_2-j\right)!\left(2j+1\right)!}
+ {\left(j+j_1-j_2\right)!\left(j+j_2-j_1\right)!\left(j_1+j_2+j+1\right)!}}.
+\end{align}
+
+令 $p=j-m$。由总角动量降阶，
+\begin{equation}
+\Ket{j,m}=\sqrt{\frac{\left(j+m\right)!}{\left(2j\right)!\,p!}}\,
+ \left(\hat J_{1-}+\hat J_{2-}\right)^p\Ket{j,j}.
+\end{equation}
+投影到 $\Bra{j_1,m_1;j_2,m_2}$ 后，将降阶算符转成作用于无耦合态的升阶算符。
+定义升阶 $k$ 次的矩阵元
+\begin{equation}
+L_j\left(m,k\right)=
+\sqrt{\frac{\left(j-m\right)!\left(j+m+k\right)!}
+{\left(j+m\right)!\left(j-m-k\right)!}}.
+\end{equation}
+对两个互相对易的升阶算符作二项展开，即得
+\begin{align}
+C_{m_1,m_2}^{jm}
+&=\sqrt{\frac{\left(j+m\right)!}{\left(2j\right)!\,p!}}\,
+ \sum_{k=0}^p\binom{p}{k}
+ L_{j_1}\left(m_1,k\right)L_{j_2}\left(m_2,p-k\right)
+ C_{m_1+k,m_2+p-k}^{jj}.
+\end{align}
+求和仅保留两个升阶终点均在允许范围内的项，并要求 $m_1+m_2=m$。将最高权系数代入，也可写成显式的阶乘和
+\begin{align}
+C_{m_1,m_2}^{jm}
+&=\left(-1\right)^{j_1-m_1}
+ \sqrt{\frac{\left(2j+1\right)q!\left(j+m\right)!p!}
+ {\left(j+j_1-j_2\right)!\left(j+j_2-j_1\right)!\left(j_1+j_2+j+1\right)!}}\notag\\
+&\quad\times\sqrt{\frac{\left(j_1-m_1\right)!\left(j_2-m_2\right)!}
+ {\left(j_1+m_1\right)!\left(j_2+m_2\right)!}}\notag\\
+&\quad\times\sum_k
+ \frac{\left(-1\right)^k\left(j_1+m_1+k\right)!\left(j_2+m_2+p-k\right)!}
+ {k!\left(p-k\right)!\left(j_1-m_1-k\right)!\left(j_2-m_2-p+k\right)!}.
+\end{align}

@@ -1,0 +1,76 @@
+% 来源：高量讲义完整版.pdf，第 583--590 页。
+\section{散射截面与散射振幅}
+
+\subsection{粒子流与截面}
+考虑非相对论弹性散射。以靶为原点，入射束沿 $+z$ 方向，探测方向用极角 $\theta$ 和方位角 $\varphi$ 标记。
+距原点 $r$ 的球面上，对应立体角元 $\mathrm{d}\Omega=\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi$ 的面积元为
+$\mathrm{d}S=r^2\mathrm{d}\Omega$，法线沿 $\hat{\bm r}=\bm r/r$。
+令 $\mathrm{d}N$ 为单位时间内散射到该立体角元的粒子数，$J_{\mathrm{in}}$ 为通过垂直于入射束的单位面积的入射流强度。
+定义微分散射截面及总散射截面
+\begin{equation}
+\sigma\left(\theta,\varphi\right)\equiv\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}
+=\frac{\mathrm{d}N}{J_{\mathrm{in}}\,\mathrm{d}\Omega},
+\qquad
+\sigma_{\mathrm T}=\int_{4\pi}\sigma\left(\theta,\varphi\right)\,\mathrm{d}\Omega .
+\end{equation}
+立体角无量纲，两种截面均有面积量纲。给定入射流强度后，微分截面决定探测器的角分辨计数率。
+
+若入射粒子与靶粒子的质量分别为 $M_1,M_2$，且相互作用仅依赖相对坐标
+$\bm r=\bm r_1-\bm r_2$，则可以和氢原子问题一样分离质心与相对运动。
+令 $\bm R=\left(M_1\bm r_1+M_2\bm r_2\right)/\left(M_1+M_2\right)$。
+代入两粒子的动能，关于 $\bm R$ 与 $\bm r$ 的混合导数相互抵消，得到自由质心动能与约化质量
+$\mu=M_1M_2/\left(M_1+M_2\right)$ 的相对动能。重靶极限 $M_1\ll M_2$ 下 $\mu\simeq M_1$。
+以下角度与流均在相对运动中定义，取入射平面波振幅为一。质量为 $\mu$ 的概率流密度为
+\begin{equation}
+\bm J\left[\psi\right]=\frac{\mathrm{i}\hbar}{2\mu}
+\left(\psi\nabla\psi^*-\psi^*\nabla\psi\right)
+=\frac{\hbar}{\mu}\operatorname{Im}\left(\psi^*\nabla\psi\right).
+\end{equation}
+对 $\psi_{\mathrm{in}}\left(\bm r\right)=\mathrm{e}^{\mathrm{i}kz}$，
+$\bm J_{\mathrm{in}}=\hbar k\,\hat{\bm z}/\mu$，其中 $k>0$ 为入射波数，$\hat{\bm z}$ 为入射方向的单位矢量。
+
+\subsection{渐近波函数}
+相对运动定态满足
+\begin{equation}
+\left[-\frac{\hbar^2}{2\mu}\nabla^2+V\left(\bm r\right)\right]\psi\left(\bm r\right)
+=\frac{\hbar^2k^2}{2\mu}\psi\left(\bm r\right).
+\end{equation}
+定义 $U\left(\bm r\right)=2\mu V\left(\bm r\right)/\hbar^2$，
+并写 $\psi=\mathrm{e}^{\mathrm{i}kz}+\psi_{\mathrm s}$。入射波满足自由方程，因此
+$\left(\nabla^2+k^2\right)\psi_{\mathrm s}=U\psi$。
+讲义以 $r^\epsilon V\to0$（某个 $\epsilon>1$）描述短程行为。以下远场推导可先取有限程势，或取使后文源项积分及远场展开成立的快速衰减势。
+
+定义无量纲轨道角动量 $\hat{\bm L}=-\mathrm{i}\bm r\times\nabla$，并令 $u_{\mathrm s}=r\psi_{\mathrm s}$。
+利用 $\nabla^2\psi_{\mathrm s}=r^{-1}\partial_r^2u_{\mathrm s}-r^{-2}\hat L^2\psi_{\mathrm s}$，可得
+\begin{equation}
+\left(\partial_r^2+k^2\right)u_{\mathrm s}
+=\frac{\hat L^2}{r^2}u_{\mathrm s}+rU\psi .
+\end{equation}
+在势的支撑之外，右端只剩角向项。对固定角动量分量，该项相对于 $k^2u_{\mathrm s}$ 的系数按 $r^{-2}$ 衰减，
+故径向自由方程给出两种领先行为 $\mathrm{e}^{\pm\mathrm{i}kr}/r$。
+连同时间因子 $\mathrm{e}^{-\mathrm{i}Et/\hbar}$，正号对应出射波，负号对应入射球面波。
+给定一束入射平面波且散射部分只向外传播，得到
+\begin{equation}
+\psi\left(\bm r\right)=\mathrm{e}^{\mathrm{i}kz}
++f\left(\theta,\varphi\right)\frac{\mathrm{e}^{\mathrm{i}kr}}{r}+o\left(r^{-1}\right),
+\qquad r\to\infty .
+\label{eq:scattering-far-field}
+\end{equation}
+$f$ 称为散射振幅。下一节用出射 Green 函数导出同一渐近式，并确定 $f$。
+
+\subsection{由出射流得到截面}
+令 $\psi_{\mathrm s}^{(0)}=f\mathrm{e}^{\mathrm{i}kr}/r$ 为散射波的领先项。
+对它作径向微分得到 $\partial_r\psi_{\mathrm s}^{(0)}
+=\left(\mathrm{i}k-1/r\right)\psi_{\mathrm s}^{(0)}$，其中实系数 $-1/r$ 对流的虚部无贡献。
+角向导数在 $\nabla$ 中多带一个 $1/r$，故领先流为径向，
+\begin{equation}
+\hat{\bm r}\cdot\bm J_{\mathrm s}
+=\frac{\hbar k}{\mu r^2}\left|f\left(\theta,\varphi\right)\right|^2+o\left(r^{-2}\right).
+\end{equation}
+用出射散射分量的流乘以 $r^2\mathrm{d}\Omega$，取远场极限，再除以入射流，得到
+\begin{equation}
+\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}=\left|f\left(\theta,\varphi\right)\right|^2,
+\qquad
+\sigma_{\mathrm T}=\int_{4\pi}\left|f\left(\theta,\varphi\right)\right|^2\,\mathrm{d}\Omega .
+\end{equation}
+入射和出射的速率因子相消来自同一弹性通道的波数相等。

@@ -1,0 +1,107 @@
+% 来源：高量讲义完整版.pdf，第 837--866 页。
+\section{场算符}
+
+\subsection{模展开、对易关系和多体算符}
+在同一单粒子完备基中，玻色场的产生、湮灭算符分别定义为
+\begin{equation}
+\hat\psi^\dag\left(q\right)=\sum_a\phi_a^*\left(q\right)\hat a_a^\dag,\qquad
+\hat\psi\left(q\right)=\sum_a\phi_a\left(q\right)\hat a_a .
+\end{equation}
+费米场定义相同，只需用 $\hat c_a^\dag,\hat c_a$ 替换对应的模算符。
+场是在连续坐标上的算符值分布，以下等式可在对坐标积分或作用于合适波包后理解。
+用 $\phi_b^*$ 乘湮灭场并积分，由单粒子正交性得到反变换
+\begin{equation}
+\hat a_b=\int\phi_b^*\left(q\right)\hat\psi\left(q\right)\,\mathrm{d}q,\qquad
+\hat a_b^\dag=\int\phi_b\left(q\right)\hat\psi^\dag\left(q\right)\,\mathrm{d}q .
+\end{equation}
+对费米模也有同样的两个反变换。
+
+玻色模的对易关系给出
+\begin{align}
+\left[\hat\psi\left(q\right),\hat\psi^\dag\left(q'\right)\right]
+&=\sum_{a,b}\phi_a\left(q\right)\phi_b^*\left(q'\right)\left[\hat a_a,\hat a_b^\dag\right]\\
+&=\sum_a\phi_a\left(q\right)\phi_a^*\left(q'\right)\hat I
+=\delta\left(q,q'\right)\hat I .
+\end{align}
+最后一步由单粒子基的完备性得到。同为产生场或同为湮灭场时，对易子为零。
+对费米场，把上式的对易子换成反对易子，因 $\left\{\hat c_a,\hat c_b^\dag\right\}=\delta_{ab}\hat I$，
+同样得到 $\left\{\hat\psi\left(q\right),\hat\psi^\dag\left(q'\right)\right\}=\delta\left(q,q'\right)\hat I$；
+同为产生场或同为湮灭场的反对易子为零。
+
+将一体矩阵元 $f_{ab}$ 的轨道积分代入粒子数表达式，再将对 $a,b$ 的求和各自并入场的模展开。
+对二体算符，将 $u_{ab;cd}$ 同样展开，并保持四个模算符的相对顺序。玻色、费米两种统计均得到
+\begin{align}
+\hat F^{(1)}&=\int\hat\psi^\dag\left(q\right)\hat f\left(q\right)\hat\psi\left(q\right)\,\mathrm{d}q,\\
+\hat F^{(2)}&=\frac12\int\hat\psi^\dag\left(q\right)\hat\psi^\dag\left(q'\right)
+\hat u\left(q,q'\right)\hat\psi\left(q'\right)\hat\psi\left(q\right)\,\mathrm{d}q\,\mathrm{d}q'.
+\end{align}
+微分算符 $\hat f,\hat u$ 作用于右侧场的坐标依赖。总动能、总动量分别取
+$\hat f=-\hbar^2\nabla^2/\left(2m\right)$、$\hat f=-\mathrm{i}\hbar\nabla$。
+取 $\hat f$ 为 delta 核或恒等算符，分别有
+$\hat n\left(q\right)=\hat\psi^\dag\left(q\right)\hat\psi\left(q\right)$、
+$\hat N=\int\hat n\left(q\right)\,\mathrm{d}q$。
+库仑相互作用用 $u\left(q,q'\right)=e^2/\left|\bm r-\bm r'\right|$ 代入二体式，内部自旋按 $\mathrm{d}q$ 的约定求和。
+
+\subsection{对称化与反对称化的坐标态}
+玻色或费米坐标态的统一定义为
+\begin{equation}
+\Ket{q_1,\ldots,q_N}=\frac1{\sqrt{N!}}
+\hat\psi^\dag\left(q_1\right)\cdots\hat\psi^\dag\left(q_N\right)\Ket{0}.
+\label{eq:field-coordinate-state}
+\end{equation}
+取 $\eta=+1$ 表示玻色，$\eta=-1$ 表示费米。每交换两个产生场，坐标态获得因子 $\eta$。
+把一项湮灭场逐次移过产生场时，和每个位置的场配对都得到一个 delta 函数；无法配对的末项湮灭真空。
+将真空矩阵元里的全部湮灭场依次作此计算，留下 $N!$ 种配对，得到
+\begin{equation}
+\Braket{q'_1,\ldots,q'_N|q_1,\ldots,q_N}
+=\frac1{N!}\sum_{P\in S_N}w_\eta\left(P\right)\prod_{j=1}^N\delta\left(q'_j,q_{P(j)}\right),
+\end{equation}
+其中 $w_+\left(P\right)=1$、$w_-\left(P\right)=\operatorname{sgn}\left(P\right)$。
+费米情形右边也是 delta 矩阵 $\left[\delta\left(q'_j,q_i\right)\right]$ 的行列式除以 $N!$。
+这个内积核是带标签坐标空间上的对称或反对称投影。它作用于具有相应交换性质的波函数时，
+每个置换算出的项都等于原波函数，故在 $N$ 粒子物理扇区有
+\begin{equation}
+\int\Ket{q_1,\ldots,q_N}\Bra{q_1,\ldots,q_N}\prod_{j=1}^N\mathrm{d}q_j=\hat I_N .
+\end{equation}
+以两玻色子为例，内积核为直接、交换两项 delta 乘积之和再除以 $2$。
+用中间坐标卷积两份该核，四项中两项重现直接项、两项重现交换项，故核的平方等于自身。
+
+在式 \eqref{eq:field-coordinate-state} 取与粒子数态的重叠，得到
+\begin{equation}
+\Braket{q_1,\ldots,q_N|\bm n}=\Psi_{\bm n}^{(0)}\left(q_1,\ldots,q_N\right),\qquad
+\Ket{\bm n}=\int\Ket{q_1,\ldots,q_N}
+\Psi_{\bm n}^{(0)}\left(q_1,\ldots,q_N\right)\prod_{j=1}^N\mathrm{d}q_j ,
+\end{equation}
+这里 $\Psi_{\bm n}^{(0)}$ 按统计类型取归一化对称波函数或 Slater 行列式。
+例如五玻色子的 $\Ket{3,2,0,\ldots}$，将其五个模产生算符换成场积分，
+得到坐标 ket 乘以 $\sqrt{5!/\left(3!2!\right)}$ 和一项轨道乘积。
+分别交换 $q_1$ 与 $q_4$ 或 $q_5$，以及作其余置换，都可在坐标 ket 不变的情况下得到不同轨道乘积。
+对 $5!/\left(3!2!\right)$ 种不同占据排列平均后，系数变成 $\sqrt{3!2!/5!}$，正是对称波函数的因子。
+逆向取内积时，核中的每个置换作用在该对称波函数上，均给出同一个函数。
+费米情形中，改换积分标签引入坐标 ket 的置换符号，因而相应求和成为行列式。
+
+\subsection{场算符作用与坐标本征值}
+定义式直接给出 $\hat\psi^\dag\left(q\right)\Ket{q_1,\ldots,q_N}
+=\sqrt{N+1}\Ket{q,q_1,\ldots,q_N}$。
+对湮灭场逐因子使用场的对易或反对易关系，得
+\begin{equation}
+\hat\psi\left(q\right)\Ket{q_1,\ldots,q_N}
+=\frac1{\sqrt{N}}\sum_{j=1}^N\eta^{j-1}\delta\left(q,q_j\right)
+\Ket{q_1,\ldots,q_{j-1},q_{j+1},\ldots,q_N},\qquad N\ge1 .
+\end{equation}
+系数是 $\sqrt{\left(N-1\right)!/N!}$。余下的完全未配对项因 $\hat\psi\left(q\right)\Ket{0}=0$ 消失。
+例如对三个玻色子，产生场给出 $2\Ket{q,q_1,q_2,q_3}$，湮灭场给出
+\begin{equation}
+\frac1{\sqrt3}\left[\delta\left(q,q_1\right)\Ket{q_2,q_3}
++\delta\left(q,q_2\right)\Ket{q_1,q_3}
++\delta\left(q,q_3\right)\Ket{q_1,q_2}\right].
+\end{equation}
+
+再作用产生场时，delta 函数把新坐标限制为刚去掉的 $q_j$。
+把该坐标由最前面放回原来的第 $j$ 位时，获得另一个 $\eta^{j-1}$，所以总符号为正。
+因此密度算符在坐标态上的广义本征值为 $\sum_{j=1}^N\delta\left(q,q_j\right)$。
+两个玻色子时，两项分别来自湮灭场与两个产生场中的一个配对。
+积分密度使每个 delta 贡献一，故 $\hat N\Ket{q_1,\ldots,q_N}=N\Ket{q_1,\ldots,q_N}$。
+将密度乘以空间位置再积分，得到总位置算符
+$\hat{\bm Q}=\int\bm r\,\hat n\left(q\right)\,\mathrm{d}q$，
+其坐标本征值是 $\sum_j\bm r_j$，对于两粒子就是 $\bm r_1+\bm r_2$。
