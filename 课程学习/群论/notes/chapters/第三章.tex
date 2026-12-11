@@ -50,7 +50,7 @@ G/I\cong D\left(G\right).
 \chi\left(g_i\right)=\mathrm{Tr}\,D\left(g_i\right).
 \end{equation}
 若所有表示矩阵都满足 $D^\dagger\left(g_i\right)D\left(g_i\right)=E$，称为\textbf{幺正表示}。
-若所有表示矩阵为实矩阵并满足 $D^{\mathrm{T}}\left(g_i\right)D\left(g_i\right)=E$，称为\textbf{正交表示}。
+若所有表示矩阵为实矩阵并满足 $D^{\top}\left(g_i\right)D\left(g_i\right)=E$，称为\textbf{正交表示}。
 
 \subsection{线性表示的性质}
 恒元的表示矩阵是单位矩阵。由 $D\left(e\right)D\left(g_i\right)=D\left(g_i\right)$，利用 $D\left(g_i\right)$ 可逆可得
@@ -129,7 +129,7 @@ D_1\left(g\left(\theta\right)\right)\equiv D_1\left(\theta\right)=\mathrm{e}^{\m
 \begin{equation}
 D_2\left(\theta\right)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}.
 \end{equation}
-在复数域上，取基矢 $\left(1,-\mathrm{i}\right)^{\mathrm{T}}$、$\left(1,\mathrm{i}\right)^{\mathrm{T}}$，即取
+在复数域上，取基矢 $\left(1,-\mathrm{i}\right)^{\top}$、$\left(1,\mathrm{i}\right)^{\top}$，即取
 \begin{equation}
 X=\begin{bmatrix}1&1\\-\mathrm{i}&\mathrm{i}\end{bmatrix},\qquad
 X^{-1}D_2\left(\theta\right)X=\operatorname{diag}\left(\mathrm{e}^{\mathrm{i}\theta},\mathrm{e}^{-\mathrm{i}\theta}\right),
@@ -155,9 +155,9 @@ D_1\left(a\right)=1,\qquad D_2\left(a\right)=\mathrm{e}^a,\qquad D_3\left(a\righ
 D_5\left(a\right)=\begin{bmatrix}1&a\\0&1\end{bmatrix},\qquad
 D_5\left(a\right)D_5\left(b\right)=D_5\left(a+b\right).
 \end{equation}
-它有不变子空间 $\operatorname{span}\left\{\left(1,0\right)^{\mathrm{T}}\right\}$，但没有不变的补空间。
-若补空间由 $\left(u,v\right)^{\mathrm{T}}$ 张成，其中 $v\ne0$，则
-$\left(u+av,v\right)^{\mathrm{T}}$ 对所有 $a$ 都必须与 $\left(u,v\right)^{\mathrm{T}}$ 成比例。
+它有不变子空间 $\operatorname{span}\left\{\left(1,0\right)^{\top}\right\}$，但没有不变的补空间。
+若补空间由 $\left(u,v\right)^{\top}$ 张成，其中 $v\ne0$，则
+$\left(u+av,v\right)^{\top}$ 对所有 $a$ 都必须与 $\left(u,v\right)^{\top}$ 成比例。
 第二分量迫使比例为 $1$，第一分量却要求 $av=0$ 对所有 $a$ 成立，矛盾。
 因此该表示可约而不完全可约。
 
@@ -183,8 +183,8 @@ $\gcd\left(k,n\right)=1$。下标按模 $n$ 理解，$D_n=D_0$。
 
 原稿的 $n$ 维表示来自坐标循环。记 $S=\bar D_1\left(a\right)$，规定
 \begin{equation}
-S\left(P_1,P_2,\ldots,P_n\right)^{\mathrm{T}}
-=\left(P_n,P_1,\ldots,P_{n-1}\right)^{\mathrm{T}},
+S\left(P_1,P_2,\ldots,P_n\right)^{\top}
+=\left(P_n,P_1,\ldots,P_{n-1}\right)^{\top},
 \end{equation}
 即 $S_{1n}=1$、$S_{j+1,j}=1$（$1\leqslant j<n$），其余矩阵元为零。
 于是 $S^n=E$，并可定义
@@ -417,7 +417,7 @@ $B=\left(n_G/n_u\right)\left(\mathrm{Tr}\,A\right)E$。
 将群元视为\textbf{形式上的线性无关基矢}，它们张成的复线性空间称为群空间。
 记基矢行向量 $v=\left(g_1,\ldots,g_n\right)$，则一般矢量为
 \begin{equation}
-f=x_1g_1+\cdots+x_ng_n=vx,\qquad x=\left(x_1,\ldots,x_n\right)^{\mathrm{T}}.
+f=x_1g_1+\cdots+x_ng_n=vx,\qquad x=\left(x_1,\ldots,x_n\right)^{\top}.
 \end{equation}
 群元即使原本为矩阵，这里的线性组合也按形式基矢理解，不采用原矩阵之间可能存在的线性关系。
 
@@ -458,7 +458,7 @@ g_2f&=x_1g_2g_1+x_2g_2g_2+x_3g_2g_3+x_4g_2g_4\\
 &=x_1g_2+x_2g_1+x_3g_4+x_4g_3\\
 &=x_2g_1+x_1g_2+x_4g_3+x_3g_4.
 \end{align}
-故 $x'=\left(x_2,x_1,x_4,x_3\right)^{\mathrm{T}}=D\left(g_2\right)x$。
+故 $x'=\left(x_2,x_1,x_4,x_3\right)^{\top}=D\left(g_2\right)x$。
 从基矢观点，$\left(g_2,g_1,g_4,g_3\right)=vD\left(g_2\right)$，得到同一个矩阵。
 四个矩阵为
 \begin{align}
@@ -835,7 +835,7 @@ D^{\left(i,j\right)}\left(h_1,h_2\right)=D^{\left(i\right)}_1\left(h_1\right)\ot
 \subsection{限制表示、诱导表示与 Frobenius 互反律}
 设 $H\leq G$。把 $G$ 的表示限制在 $H$ 上，得到 $\operatorname{Res}^G_H D$。反过来，取左陪集代表元 $t_1,\ldots,t_q$，其中 $q=\left[G:H\right]$。若 $d$ 是 $H$ 的表示，且
 \begin{equation}
-g t_j=t_i h_{ij}\left(g\right),qquad h_{ij}\left(g\right)\in H,
+g t_j=t_i h_{ij}\left(g\right),\qquad h_{ij}\left(g\right)\in H,
 \end{equation}
 则诱导表示定义为
 \begin{equation}

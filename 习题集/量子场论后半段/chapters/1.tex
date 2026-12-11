@@ -1,0 +1,188 @@
+\chapter{还没想好}
+
+\begin{problem}[]
+
+已知费曼振幅为
+\begin{equation}
+    i\mathcal{M} = \bar{u}(p,r)\gamma_\mu(1-\gamma_5)u(q,s)\epsilon^\mu(k,\lambda),
+\end{equation}
+求自旋与极化求和：
+\begin{equation}
+    \sum_{\lambda=1}^{2}\sum_{r,s=1}^{2}|\mathcal{M}|^2.
+\end{equation}
+\end{problem}
+
+\begin{knowledge}
+本书采用自然单位制（$\hbar = c = 1$）与度规约定 $g_{\mu\nu} = \operatorname{diag}(1,-1,-1,-1)$，本题用到的核心公式与约定如下：
+\begin{itemize}
+    \item \textbf{狄拉克矩阵的厄米性与 $\gamma_5$ 的性质}：
+    \begin{align*}
+        \gamma_\mu^\dagger &= \gamma^0 \gamma_\mu \gamma^0, & (\gamma^0)^\dagger &= \gamma^0, & (\gamma^0)^2 &= I, \\
+        \gamma_5^\dagger &= \gamma_5, & (\gamma_5)^2 &= I, & \{\gamma_5, \gamma^\mu\} &= 0 \quad (\text{即 } \gamma_5 \gamma^\mu = -\gamma^\mu \gamma_5).
+    \end{align*}
+    \item \textbf{旋量归一化与完备性关系（正能投影算符）}：本书采用 $\bar{u}(p,r)u(p,s) = \delta_{rs}$ 的归一化约定，由此得到正能旋量的自旋求和关系为
+    \begin{equation*}
+        \sum_{r=1}^{2} u_a(p,r)\bar{u}_b(p,r) = \left(\frac{\not{p} + m}{2m}\right)_{ab}.
+    \end{equation*}
+    \item \textbf{$\gamma$ 矩阵的迹恒等式（4 维时空，约定 $\epsilon^{0123} = +1$）}：
+    \begin{itemize}
+        \item 奇数个 $\gamma$ 矩阵的迹为零：$\operatorname{tr}(\gamma_{\mu_1}\cdots\gamma_{\mu_{2n+1}}) = 0$；
+        \item $\gamma_5$ 与奇数个 $\gamma$ 矩阵的迹也为零；
+        \item 4 个 $\gamma$ 矩阵的迹：
+        \begin{equation*}
+            \operatorname{tr}(\gamma_\mu\gamma_\nu\gamma_\rho\gamma_\sigma) = 4\left(g_{\mu\nu}g_{\rho\sigma} - g_{\mu\rho}g_{\nu\sigma} + g_{\mu\sigma}g_{\nu\rho}\right);
+        \end{equation*}
+        \item $\gamma_5$ 与 4 个 $\gamma$ 矩阵的迹：
+        \begin{equation*}
+            \operatorname{tr}(\gamma_5\gamma_\mu\gamma_\nu\gamma_\rho\gamma_\sigma) = -4i\epsilon_{\mu\nu\rho\sigma}.
+        \end{equation*}
+    \end{itemize}
+    \item \textbf{光子横向极化求和规则}：对物理横向极化态求和的完整公式（原书式 (9.E)）为
+    \begin{equation*}
+        \sum_{\lambda=1}^{2} \epsilon^\mu(k,\lambda)\epsilon^{\nu*}(k,\lambda) = -g^{\mu\nu} - \frac{k^\mu k^\nu}{(k\cdot n)^2} + \frac{k^\mu n^\nu + k^\nu n^\mu}{k\cdot n}.
+    \end{equation*}
+    在规范不变过程中，后两项无贡献，可作标准替换 $\sum_{\lambda=1}^{2} \epsilon^\mu(k,\lambda)\epsilon^{\nu*}(k,\lambda) \longrightarrow -g^{\mu\nu}$。
+    \item \textbf{张量缩并基础}：$g^{\mu\nu}g_{\mu\nu} = \delta^\mu_\mu = 4$；对称张量（如 $g^{\mu\nu}$）与反对称张量（如 $\epsilon_{\alpha\nu\beta\mu}$）缩并恒为零。
+\end{itemize}
+\end{knowledge}
+
+\begin{solution}
+\textbf{第一步：计算费曼振幅的复共轭 $(i\mathcal{M})^*$}
+
+由于 $i\mathcal{M}$ 是一个复数，其复共轭等于厄米共轭：
+\begin{equation*}
+    (i\mathcal{M})^* = (i\mathcal{M})^\dagger = \left[\bar{u}(p,r)\gamma_\mu(1-\gamma_5)u(q,s)\right]^\dagger \epsilon^{\mu*}(k,\lambda).
+\end{equation*}
+利用 $(ABC)^\dagger = C^\dagger B^\dagger A^\dagger$ 以及 $\bar{u} = u^\dagger\gamma^0$，展开旋量部分：
+\begin{align*}
+    \left[\bar{u}(p,r)\gamma_\mu(1-\gamma_5)u(q,s)\right]^\dagger
+    &= u^\dagger(q,s)(1-\gamma_5)^\dagger \gamma_\mu^\dagger \left(u^\dagger(p,r)\gamma^0\right)^\dagger \\
+    &= u^\dagger(q,s)(1-\gamma_5)\left(\gamma^0\gamma_\mu\gamma^0\right)\gamma^0 u(p,r) \\
+    &= u^\dagger(q,s)(1-\gamma_5)\gamma^0\gamma_\mu u(p,r).
+\end{align*}
+将 $\gamma^0$ 向左移过 $(1-\gamma_5)$，由于 $\{\gamma_5, \gamma^0\} = 0$，有 $(1-\gamma_5)\gamma^0 = \gamma^0(1+\gamma_5)$，于是
+\begin{equation*}
+    u^\dagger(q,s)\gamma^0(1+\gamma_5)\gamma_\mu u(p,r) = \bar{u}(q,s)(1+\gamma_5)\gamma_\mu u(p,r).
+\end{equation*}
+为避免后续相乘时哑指标冲突，将指标 $\mu$ 改写为 $\nu$，得到
+\begin{equation}
+    (i\mathcal{M})^* = \bar{u}(q,s)(1+\gamma_5)\gamma_\nu u(p,r)\epsilon^{\nu*}(k,\lambda).
+\end{equation}
+
+\textbf{第二步：利用 Casimir 技巧将自旋求和转化为矩阵迹}
+
+注意到 $|\mathcal{M}|^2 = (i\mathcal{M})(i\mathcal{M})^*$。显式写出旋量指标 $a, b, c, d$（重复指标表示求和）：
+\begin{align*}
+    \sum_{\lambda=1}^{2}\sum_{r,s=1}^{2}|\mathcal{M}|^2
+    &= \sum_{\lambda=1}^{2}\sum_{r,s=1}^{2} \bar{u}_a(p,r)\left[\gamma_\mu(1-\gamma_5)\right]_{ab} u_b(q,s) \\
+    &\quad \times \bar{u}_c(q,s)\left[(1+\gamma_5)\gamma_\nu\right]_{cd} u_d(p,r)\,\epsilon^\mu(k,\lambda)\epsilon^{\nu*}(k,\lambda).
+\end{align*}
+将普通复数分量 $u_d(p,r)$ 移至最前端，使相同动量的旋量两两相邻：
+\begin{align*}
+    \sum_{\lambda=1}^{2}\sum_{r,s=1}^{2}|\mathcal{M}|^2
+    &= \left[\sum_{r=1}^{2} u_d(p,r)\bar{u}_a(p,r)\right] \left[\gamma_\mu(1-\gamma_5)\right]_{ab} \\
+    &\quad \times \left[\sum_{s=1}^{2} u_b(q,s)\bar{u}_c(q,s)\right] \left[(1+\gamma_5)\gamma_\nu\right]_{cd} \sum_{\lambda=1}^{2}\epsilon^\mu(k,\lambda)\epsilon^{\nu*}(k,\lambda).
+\end{align*}
+代入正能旋量完备性关系，指标按 $d \to a \to b \to c \to d$ 首尾相连构成矩阵的迹：
+\begin{align*}
+    \sum_{\lambda=1}^{2}\sum_{r,s=1}^{2}|\mathcal{M}|^2
+    &= \left(\frac{\not{p}+m}{2m}\right)_{da} \left[\gamma_\mu(1-\gamma_5)\right]_{ab} \left(\frac{\not{q}+m}{2m}\right)_{bc} \left[(1+\gamma_5)\gamma_\nu\right]_{cd} \sum_{\lambda=1}^{2}\epsilon^\mu(k,\lambda)\epsilon^{\nu*}(k,\lambda) \\
+    &= \frac{1}{4m^2} \operatorname{tr}\left[(\not{p}+m)\gamma_\mu(1-\gamma_5)(\not{q}+m)(1+\gamma_5)\gamma_\nu\right] \sum_{\lambda=1}^{2}\epsilon^\mu(k,\lambda)\epsilon^{\nu*}(k,\lambda).
+\end{align*}
+
+\textbf{第三步：化简迹中的 $\gamma_5$ 因子}
+
+单独处理迹内部的 $(1-\gamma_5)(\not{q}+m)(1+\gamma_5)$。利用 $\not{q}(1+\gamma_5) = (1-\gamma_5)\not{q}$ 以及 $(\gamma_5)^2 = I$：
+\begin{align*}
+    (1-\gamma_5)(\not{q}+m)(1+\gamma_5)
+    &= (1-\gamma_5)^2 \not{q} + m(1-\gamma_5)(1+\gamma_5) \\
+    &= (1 - 2\gamma_5 + \gamma_5^2)\not{q} + m(1 - \gamma_5^2) \\
+    &= 2(1-\gamma_5)\not{q}.
+\end{align*}
+代回上式，系数 $\frac{2}{4m^2}$ 化简为 $\frac{1}{2m^2}$：
+\begin{equation}
+    \sum_{\lambda=1}^{2}\sum_{r,s=1}^{2}|\mathcal{M}|^2 = \frac{1}{2m^2} \operatorname{tr}\left[(\not{p}+m)\gamma_\mu(1-\gamma_5)\not{q}\gamma_\nu\right] \sum_{\lambda=1}^{2}\epsilon^\mu(k,\lambda)\epsilon^{\nu*}(k,\lambda).
+\end{equation}
+
+\textbf{第四步：展开并计算矩阵迹}
+
+将 $(\not{p}+m)$ 展开：
+\begin{equation*}
+    \operatorname{tr}\left[(\not{p}+m)\gamma_\mu(1-\gamma_5)\not{q}\gamma_\nu\right] = \operatorname{tr}\left[\not{p}\gamma_\mu(1-\gamma_5)\not{q}\gamma_\nu\right] + m\operatorname{tr}\left[\gamma_\mu(1-\gamma_5)\not{q}\gamma_\nu\right].
+\end{equation*}
+分别计算各项：
+\begin{enumerate}
+    \item \textbf{含 $m$ 的项}：展开后两项均只含奇数（3）个 $\gamma$ 矩阵，因此迹严格为零。
+    \item \textbf{不含 $\gamma_5$ 的四矩阵项}：
+    \begin{align*}
+        \operatorname{tr}(\not{p}\gamma_\mu\not{q}\gamma_\nu)
+        &= p^\alpha q^\beta \operatorname{tr}(\gamma_\alpha\gamma_\mu\gamma_\beta\gamma_\nu) \\
+        &= 4p^\alpha q^\beta\left(g_{\alpha\mu}g_{\beta\nu} - g_{\alpha\beta}g_{\mu\nu} + g_{\alpha\nu}g_{\mu\beta}\right) \\
+        &= 4\left[p_\mu q_\nu + p_\nu q_\mu - (p\cdot q)g_{\mu\nu}\right].
+    \end{align*}
+    \item \textbf{含 $\gamma_5$ 的四矩阵项}：将 $\gamma_5$ 向左移过 $\gamma_\mu$ 和 $\not{p}$ 共两步，符号变为 $(-1)^2 = +1$：
+    \begin{align*}
+        -\operatorname{tr}(\not{p}\gamma_\mu\gamma_5\not{q}\gamma_\nu)
+        &= -\operatorname{tr}(\gamma_5\not{p}\gamma_\mu\not{q}\gamma_\nu)
+        = -p^\alpha q^\beta \operatorname{tr}(\gamma_5\gamma_\alpha\gamma_\mu\gamma_\beta\gamma_\nu) \\
+        &= -p^\alpha q^\beta (-4i\epsilon_{\alpha\mu\beta\nu})
+        = 4i\epsilon_{\alpha\mu\beta\nu}p^\alpha q^\beta.
+    \end{align*}
+    对哑指标做替换 $\alpha \leftrightarrow \beta$，再对 $\epsilon$ 的下标做两次对换（$\beta \leftrightarrow \alpha$ 及 $\mu \leftrightarrow \nu$），可得 $4i\epsilon_{\alpha\nu\beta\mu}q^\alpha p^\beta$。
+\end{enumerate}
+
+合并上述结果并乘以系数 $\frac{1}{2m^2}$，得到原书式 (10.8)：
+\begin{equation}
+    \sum_{\lambda=1}^{2}\sum_{r,s=1}^{2}|\mathcal{M}|^2 = \frac{2}{m^2}\left[p_\mu q_\nu + p_\nu q_\mu - (p\cdot q)g_{\mu\nu} + i\epsilon_{\alpha\nu\beta\mu}q^\alpha p^\beta\right]\sum_{\lambda=1}^{2}\epsilon^\mu(k,\lambda)\epsilon^{\nu*}(k,\lambda).
+\end{equation}
+
+\textbf{第五步：光子极化求和与最终缩并}
+
+将光子极化求和替换为 $-g^{\mu\nu}$：
+\begin{equation*}
+    \sum_{\lambda=1}^{2}\sum_{r,s=1}^{2}|\mathcal{M}|^2 = -\frac{2}{m^2}g^{\mu\nu}\left[p_\mu q_\nu + p_\nu q_\mu - (p\cdot q)g_{\mu\nu} + i\epsilon_{\alpha\nu\beta\mu}q^\alpha p^\beta\right].
+\end{equation*}
+逐项缩并：
+\begin{itemize}
+    \item $g^{\mu\nu}p_\mu q_\nu = p\cdot q$，$g^{\mu\nu}p_\nu q_\mu = p\cdot q$；
+    \item $-(p\cdot q)g^{\mu\nu}g_{\mu\nu} = -4(p\cdot q)$；
+    \item $i\,g^{\mu\nu}\epsilon_{\alpha\nu\beta\mu}q^\alpha p^\beta = 0$（对称张量与反对称张量缩并为零）。
+\end{itemize}
+代回整理，得到最终结果：
+\begin{equation}
+    \sum_{\lambda=1}^{2}\sum_{r,s=1}^{2}|\mathcal{M}|^2 = -\frac{2}{m^2}\left[p\cdot q + p\cdot q - 4(p\cdot q) + 0\right] = \frac{4\,p\cdot q}{m^2}.
+\end{equation}
+
+\textbf{补充说明：为什么极化求和中的另外两项没有贡献？}
+
+\begin{enumerate}
+    \item \textbf{一般物理过程中的依据：Ward 恒等式}
+
+    对包含单个外部实光子的任意散射振幅 $i\mathcal{M} = \mathcal{M}_\mu \epsilon^\mu(k,\lambda)$，将完整的横向极化求和公式代入 $|\mathcal{M}|^2$：
+    \begin{align*}
+        \sum_{\lambda=1}^{2} |\mathcal{M}|^2
+        &= \mathcal{M}_\mu \mathcal{M}_\nu^* \left(-g^{\mu\nu} - \frac{k^\mu k^\nu}{(k\cdot n)^2} + \frac{k^\mu n^\nu + k^\nu n^\mu}{k\cdot n}\right) \\
+        &= -g^{\mu\nu}\mathcal{M}_\mu \mathcal{M}_\nu^* - \frac{(k^\mu \mathcal{M}_\mu)(k^\nu \mathcal{M}_\nu^*)}{(k\cdot n)^2} + \frac{(k^\mu \mathcal{M}_\mu)(n^\nu \mathcal{M}_\nu^*) + (n^\mu \mathcal{M}_\mu)(k^\nu \mathcal{M}_\nu^*)}{k\cdot n}.
+    \end{align*}
+    后两项的每一项都包含因子 $k^\mu \mathcal{M}_\mu$ 或 $k^\nu \mathcal{M}_\nu^*$。在 QED 等规范不变理论中，规范不变性要求满足 \textbf{Ward 恒等式}：
+    \begin{equation*}
+        k^\mu \mathcal{M}_\mu = 0, \qquad k^\nu \mathcal{M}_\nu^* = 0.
+    \end{equation*}
+    因此，后两项严格为零，极化求和直接简化为 $-g^{\mu\nu}$。
+
+    \item \textbf{针对 10.3 题具体振幅的严格检验}
+
+    对于本题的孤立 $V-A$ 顶角 $\mathcal{M}_\mu = \bar{u}(p,r)\gamma_\mu(1-\gamma_5)u(q,s)$，设 $k = p - q$，利用狄拉克方程 $\bar{u}(p)\not{p} = m\bar{u}(p)$、$\not{q}u(q) = mu(q)$ 以及 $\{\not{q}, \gamma_5\} = 0$，直接计算缩并：
+    \begin{equation*}
+        k^\mu \mathcal{M}_\mu = \bar{u}(p,r)(\not{p} - \not{q})(1-\gamma_5)u(q,s) = -2m\,\bar{u}(p,r)\gamma_5 u(q,s).
+    \end{equation*}
+    当 $m \neq 0$ 时，轴矢流不守恒，故 $k^\mu \mathcal{M}_\mu \neq 0$。进一步对张量 $T_{\mu\nu} = p_\mu q_\nu + p_\nu q_\mu - (p\cdot q)g_{\mu\nu} + i\epsilon_{\alpha\nu\beta\mu}q^\alpha p^\beta$ 直接缩并，利用 $p^2 = q^2 = m^2$ 可得 $k^\mu T_{\mu\nu} = -m^2 k_\nu$，从而：
+    \begin{itemize}
+        \item 第二项：$-\dfrac{k^\mu k^\nu}{(k\cdot n)^2} T_{\mu\nu} = \dfrac{m^2 k^2}{(k\cdot n)^2} = 0$（对在壳实光子 $k^2 = 0$ 成立）；
+        \item 第三项：$\dfrac{k^\mu n^\nu + k^\nu n^\mu}{k\cdot n} T_{\mu\nu} = -2m^2 \neq 0$。
+    \end{itemize}
+    由此可见，作者在 10.3 题中将本题作为纯代数训练题，直接套用了规范不变物理过程的通用极化求和替换规则 $\sum_\lambda \epsilon^\mu\epsilon^{\nu*} \to -g^{\mu\nu}$。
+\end{enumerate}
+\end{solution}
+
+\end{document}

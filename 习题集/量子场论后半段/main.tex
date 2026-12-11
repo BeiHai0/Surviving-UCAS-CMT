@@ -1,0 +1,20 @@
+% 使用 XeLaTeX 排版；正文使用 11pt，字体及其他文档类选项参照讲义。
+\documentclass[UTF8,11pt,a4paper,openany,fontset=fandol]{ctexbook}
+\usepackage{style}
+
+\title{量子场论习题集}
+\author{小昭}
+\date{\today}
+
+\begin{document}
+\frontmatter
+
+\maketitle
+% 目录自动收录下文的章和节标题。
+% 首次排版时通常需要运行两次 XeLaTeX，才能更新目录和页码。
+\tableofcontents
+\mainmatter
+
+\input{chapters/1.tex}
+
+\end{document}

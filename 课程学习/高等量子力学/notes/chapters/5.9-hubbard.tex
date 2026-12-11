@@ -11,29 +11,29 @@ $\hat h=-\hbar^2\nabla^2/\left(2m_{\mathrm e}\right)+V_{\mathrm{lat}}\left(\bm r
 
 由 Bloch 定理，$\hat h$ 的本征态可取
 \begin{equation}
-\phi_{\bm k}\left(\bm r\right)
+\Braket{\bm r|\bm k}
 =\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}u_{\bm k}\left(\bm r\right),
 \qquad
-\phi_{\bm k}\left(\bm r+\bm R_i\right)
-=\mathrm{e}^{\mathrm{i}\bm k\cdot\bm R_i}\phi_{\bm k}\left(\bm r\right),
+\Braket{\bm r+\bm R_i|\bm k}
+=\mathrm{e}^{\mathrm{i}\bm k\cdot\bm R_i}\Braket{\bm r|\bm k},
 \end{equation}
 其中 $u_{\bm k}$ 按晶格周期，$\bm k$ 在第一 Brillouin 区。暂只保留一个能带并略去带标，
-把空间轨道和自旋波函数相乘作为费米模式基。
+以 $\Ket{\bm k,\sigma}=\Ket{\bm k}\otimes\Ket{\sigma}$ 作为费米模式基。
 Bloch 态在该带内正交归一且完备。在空间坐标上，单带完备核为
 \begin{equation}
 P_{\mathrm{band}}\left(\bm r,\bm r'\right)
-=\sum_{\bm k}\phi_{\bm k}\left(\bm r\right)\phi_{\bm k}^*\left(\bm r'\right).
+=\sum_{\bm k}\Braket{\bm r|\bm k}\Braket{\bm k|\bm r'}.
 \end{equation}
 对投影场，产生与湮灭场的混合反对易子为 $P_{\mathrm{band}}\left(\bm r,\bm r'\right)\delta_{ss'}\hat I$；
 同为产生或同为湮灭的反对易子为零。将所有能带都保留时，才恢复全空间的 delta 核。
 
 对单带作晶格 Fourier 变换，定义 Wannier 轨道 $w_i$：
 \begin{align}
-w_i\left(\bm r\right)&=\frac1{\sqrt{N_{\mathrm c}}}\sum_{\bm k}
-\mathrm{e}^{-\mathrm{i}\bm k\cdot\bm R_i}\phi_{\bm k}\left(\bm r\right)
-=w_0\left(\bm r-\bm R_i\right),\\
-\phi_{\bm k}\left(\bm r\right)&=\frac1{\sqrt{N_{\mathrm c}}}\sum_i
-\mathrm{e}^{\mathrm{i}\bm k\cdot\bm R_i}w_i\left(\bm r\right).
+\Braket{\bm r|w_i}&=\frac1{\sqrt{N_{\mathrm c}}}\sum_{\bm k}
+\mathrm{e}^{-\mathrm{i}\bm k\cdot\bm R_i}\Braket{\bm r|\bm k}
+=\Braket{\bm r-\bm R_i|w_0},\\
+\Braket{\bm r|\bm k}&=\frac1{\sqrt{N_{\mathrm c}}}\sum_i
+\mathrm{e}^{\mathrm{i}\bm k\cdot\bm R_i}\Braket{\bm r|w_i}.
 \end{align}
 平移关系来自 Bloch 函数的晶格平移相位。晶格 Fourier 矩阵幺正，故 Wannier 基同样正交，完备核仍为 $P_{\mathrm{band}}$。
 下面假定所选带可取足够局域的 Wannier 轨道，以便截断晶格积分。
@@ -46,7 +46,7 @@ w_i\left(\bm r\right)&=\frac1{\sqrt{N_{\mathrm c}}}\sum_{\bm k}
 \end{align}
 产生算符的相位由取伴随得到。Wannier 模的混合反对易子为 $\delta_{ij}\delta_{\sigma\sigma'}\hat I$。
 单带场在 Wannier 表象写为
-$\hat\psi\left(\bm r,s\right)=\sum_{i,\sigma}w_i\left(\bm r\right)\chi_\sigma\left(s\right)\hat c_{i\sigma}$，
+$\hat\psi\left(\bm r,s\right)=\sum_{i,\sigma}\Braket{\bm r|w_i}\Braket{s|\sigma}\hat c_{i\sigma}$，
 其中 $\hat c_{i\sigma}$ 只带格点与自旋标签。
 在 Bloch 表象，一体项为 $\sum_{\bm k,\sigma}E_{\bm k}\hat c_{\bm k\sigma}^\dag\hat c_{\bm k\sigma}$；
 相应的二体项由第 5.6 节的场式导出，自旋求和把每条线的出射与入射自旋配成相同指标，
@@ -55,11 +55,11 @@ $\hat\psi\left(\bm r,s\right)=\sum_{i,\sigma}w_i\left(\bm r\right)\chi_\sigma\le
 \subsection{最近邻跃迁与同位排斥}
 在 Wannier 表象，矩阵元为
 \begin{align}
-J_{ij}&=\int w_i^*\left(\bm r\right)\hat h\,w_j\left(\bm r\right)\,\mathrm{d}^3r,\\
-u_{ij;lm}&=\int w_i^*\left(\bm r\right)w_j^*\left(\bm r'\right)
-u\left(\bm r-\bm r'\right)w_l\left(\bm r\right)w_m\left(\bm r'\right)
-\,\mathrm{d}^3r\,\mathrm{d}^3r'.
+J_{ij}&=\Braket{w_i|\hat h|w_j},\\
+u_{ij;lm}&=\Braket{w_i,w_j|\hat u|w_l,w_m}.
 \end{align}
+这里 $\Ket{w_i,w_j}$ 是两个 Wannier 轨道的直积态，$\hat u$ 的坐标作用是乘以
+$u\left(\bm r-\bm r'\right)$。在矩阵元中插入位置完备关系即可得到对应的晶格积分。
 一体项乘上 $\hat c_{i\sigma}^\dag\hat c_{j\sigma}$ 再求和。
 二体项为
 \begin{equation}

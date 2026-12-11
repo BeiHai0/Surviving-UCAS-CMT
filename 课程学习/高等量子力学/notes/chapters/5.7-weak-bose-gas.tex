@@ -11,13 +11,13 @@
 沿每个坐标轴，盒的两对面取相同边界值，如
 $\phi\left(L/2,y,z\right)=\phi\left(-L/2,y,z\right)$。于是单粒子正交完备基为
 \begin{equation}
-\phi_{\bm k}\left(\bm r\right)=\frac{\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}}{\sqrt{\mathcal V}},
+\Braket{\bm r|\bm k}=\frac{\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}}{\sqrt{\mathcal V}},
 \qquad
 \bm k=\frac{2\pi}{L}\left(n_x,n_y,n_z\right),\qquad
 \epsilon_{\bm k}=\frac{\hbar^2k^2}{2m},
 \end{equation}
 其中 $n_x,n_y,n_z$ 为整数。对一个周期盒积分给出 Kronecker 正交关系，平面波求和给出周期 delta 函数。
-湮灭场为 $\hat\psi\left(\bm r\right)=\sum_{\bm k}\hat a_{\bm k}\phi_{\bm k}\left(\bm r\right)$，产生场为其伴随。
+湮灭场为 $\hat\psi\left(\bm r\right)=\sum_{\bm k}\hat a_{\bm k}\Braket{\bm r|\bm k}$，产生场为其伴随。
 在动能中，$\nabla^2$ 作用于右侧平面波得到 $-k^2$，然后由正交积分消去不同波矢的项，所以
 \begin{equation}
 \hat H_0=\int_{\mathcal V}\hat\psi^\dag\left(\bm r\right)

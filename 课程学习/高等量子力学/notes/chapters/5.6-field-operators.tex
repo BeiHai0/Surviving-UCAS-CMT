@@ -2,25 +2,27 @@
 \section{场算符}
 
 \subsection{模展开、对易关系和多体算符}
-在同一单粒子完备基中，玻色场的产生、湮灭算符分别定义为
+取正交完备单粒子基 $\Ket{a}$。对任意单粒子 ket $\Ket{v}$ 定义
+$\hat a^\dag\left(v\right)=\sum_a\Braket{a|v}\hat a_a^\dag$，湮灭算符为其伴随。
+在坐标广义基 $\Ket{q}$ 中取 $\Ket{v}=\Ket{q}$，得到场算符
 \begin{equation}
-\hat\psi^\dag\left(q\right)=\sum_a\phi_a^*\left(q\right)\hat a_a^\dag,\qquad
-\hat\psi\left(q\right)=\sum_a\phi_a\left(q\right)\hat a_a .
+\hat\psi^\dag\left(q\right)=\sum_a\Braket{a|q}\hat a_a^\dag,\qquad
+\hat\psi\left(q\right)=\sum_a\Braket{q|a}\hat a_a .
 \end{equation}
 费米场定义相同，只需用 $\hat c_a^\dag,\hat c_a$ 替换对应的模算符。
 场是在连续坐标上的算符值分布，以下等式可在对坐标积分或作用于合适波包后理解。
-用 $\phi_b^*$ 乘湮灭场并积分，由单粒子正交性得到反变换
+对 $\Ket{b}$ 插入坐标完备关系，得到反变换
 \begin{equation}
-\hat a_b=\int\phi_b^*\left(q\right)\hat\psi\left(q\right)\,\mathrm{d}q,\qquad
-\hat a_b^\dag=\int\phi_b\left(q\right)\hat\psi^\dag\left(q\right)\,\mathrm{d}q .
+\hat a_b=\int\Braket{b|q}\hat\psi\left(q\right)\,\mathrm{d}q,\qquad
+\hat a_b^\dag=\int\Braket{q|b}\hat\psi^\dag\left(q\right)\,\mathrm{d}q .
 \end{equation}
 对费米模也有同样的两个反变换。
 
 玻色模的对易关系给出
 \begin{align}
 \left[\hat\psi\left(q\right),\hat\psi^\dag\left(q'\right)\right]
-&=\sum_{a,b}\phi_a\left(q\right)\phi_b^*\left(q'\right)\left[\hat a_a,\hat a_b^\dag\right]\\
-&=\sum_a\phi_a\left(q\right)\phi_a^*\left(q'\right)\hat I
+&=\sum_{a,b}\Braket{q|a}\Braket{b|q'}\left[\hat a_a,\hat a_b^\dag\right]\\
+&=\sum_a\Braket{q|a}\Braket{a|q'}\hat I
 =\delta\left(q,q'\right)\hat I .
 \end{align}
 最后一步由单粒子基的完备性得到。同为产生场或同为湮灭场时，对易子为零。
@@ -42,6 +44,19 @@ $\hat n\left(q\right)=\hat\psi^\dag\left(q\right)\hat\psi\left(q\right)$、
 $\hat N=\int\hat n\left(q\right)\,\mathrm{d}q$。
 库仑相互作用用 $u\left(q,q'\right)=e^2/\left|\bm r-\bm r'\right|$ 代入二体式，内部自旋按 $\mathrm{d}q$ 的约定求和。
 
+第 25 次课还取周期盒中的接触势，展示从坐标核到动量模式的变换。
+记 $\mathcal V$ 为盒体积，$g$ 为耦合常数，$\Ket{\bm k}$ 为周期盒中归一化的平面波 ket。
+由接触势的坐标核把两个位置标签合并为同一个 $\bm r$，再插入动量 ket，有
+\begin{align}
+\Braket{\bm k_1,\bm k_2|\hat u|\bm k_3,\bm k_4}
+&=g\int_{\mathcal V}\mathrm{d}^3r\,
+\Braket{\bm k_1|\bm r}\Braket{\bm k_2|\bm r}
+\Braket{\bm r|\bm k_3}\Braket{\bm r|\bm k_4}\\
+&=\frac{g}{\mathcal V}\delta_{\bm k_1+\bm k_2,\bm k_3+\bm k_4}.
+\end{align}
+第二行中四个平面波重叠给出 $\mathcal V^{-2}$，盒积分给出 $\mathcal V$ 乘总动量的 Kronecker delta。
+代入式 \eqref{eq:boson-two-body} 就得到动量守恒的四算符相互作用，第 5.7 节据此计算能量修正。
+
 \subsection{对称化与反对称化的坐标态}
 玻色或费米坐标态的统一定义为
 \begin{equation}
@@ -58,8 +73,7 @@ $\hat N=\int\hat n\left(q\right)\,\mathrm{d}q$。
 \end{equation}
 其中 $w_+\left(P\right)=1$、$w_-\left(P\right)=\operatorname{sgn}\left(P\right)$。
 费米情形右边也是 delta 矩阵 $\left[\delta\left(q'_j,q_i\right)\right]$ 的行列式除以 $N!$。
-这个内积核是带标签坐标空间上的对称或反对称投影。它作用于具有相应交换性质的波函数时，
-每个置换算出的项都等于原波函数，故在 $N$ 粒子物理扇区有
+这个内积核是带标签坐标空间上的对称或反对称投影。在相应的物理子空间，置换符号与 ket 自身的交换符号相消，故在 $N$ 粒子物理扇区有
 \begin{equation}
 \int\Ket{q_1,\ldots,q_N}\Bra{q_1,\ldots,q_N}\prod_{j=1}^N\mathrm{d}q_j=\hat I_N .
 \end{equation}
@@ -68,16 +82,15 @@ $\hat N=\int\hat n\left(q\right)\,\mathrm{d}q$。
 
 在式 \eqref{eq:field-coordinate-state} 取与粒子数态的重叠，得到
 \begin{equation}
-\Braket{q_1,\ldots,q_N|\bm n}=\Psi_{\bm n}^{(0)}\left(q_1,\ldots,q_N\right),\qquad
 \Ket{\bm n}=\int\Ket{q_1,\ldots,q_N}
-\Psi_{\bm n}^{(0)}\left(q_1,\ldots,q_N\right)\prod_{j=1}^N\mathrm{d}q_j ,
+\Braket{q_1,\ldots,q_N|\bm n}\prod_{j=1}^N\mathrm{d}q_j .
 \end{equation}
-这里 $\Psi_{\bm n}^{(0)}$ 按统计类型取归一化对称波函数或 Slater 行列式。
+重叠由直积基投影到相应的对称态或反对称态计算，费米情形即 Slater 行列式。
 例如五玻色子的 $\Ket{3,2,0,\ldots}$，将其五个模产生算符换成场积分，
 得到坐标 ket 乘以 $\sqrt{5!/\left(3!2!\right)}$ 和一项轨道乘积。
 分别交换 $q_1$ 与 $q_4$ 或 $q_5$，以及作其余置换，都可在坐标 ket 不变的情况下得到不同轨道乘积。
-对 $5!/\left(3!2!\right)$ 种不同占据排列平均后，系数变成 $\sqrt{3!2!/5!}$，正是对称波函数的因子。
-逆向取内积时，核中的每个置换作用在该对称波函数上，均给出同一个函数。
+对 $5!/\left(3!2!\right)$ 种不同占据排列平均后，系数变成 $\sqrt{3!2!/5!}$，正是对称 ket 的归一化因子。
+逆向取内积时，对称投影在对称 ket 上给出原态。
 费米情形中，改换积分标签引入坐标 ket 的置换符号，因而相应求和成为行列式。
 
 \subsection{场算符作用与坐标本征值}

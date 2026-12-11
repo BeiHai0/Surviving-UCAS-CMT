@@ -1,0 +1,235 @@
+% !TeX root = ../main.tex
+% 依据第五章课件第 3--78 页，保留课件六节顺序。
+\chapter{置换群}
+\label{chap:permutations}
+本章以 $S_n$ 表示 $n$ 个客体的置换群，不与点群 $\mathrm S_{2n}$ 混淆。乘积中右侧置换先作用；不可约表示以杨图 $\left[\lambda\right]$ 标记，维数记作 $d_{\left[\lambda\right]}$。课件的“正则杨表”即每行、每列均递增的标准杨表。
+
+\section{置换群的一般性质}
+\subsection{置换、轮换与生成元}
+置换是集合 $\left\{1,\ldots,n\right\}$ 到自身的双射。两行记号
+\begin{equation}
+R=\begin{pmatrix}1&2&\cdots&n\\r_1&r_2&\cdots&r_n\end{pmatrix}
+\end{equation}
+表示原来在位置 $j$ 的客体移到 $r_j$。这是对应关系的表，不按通常的矩阵乘法相乘。$SR$ 表示先作 $R$ 再作 $S$，共有 $n!$ 个置换。
+轮换 $\left(a_1a_2\cdots a_l\right)$ 把 $a_1$ 移至 $a_2$，依次循环。沿某个客体的像反复追踪，直至回到起点，再追踪尚未出现的客体，得到任一置换的无公共客体轮换分解。此分解除轮换排列顺序和每个轮换的循环起点外唯一。无公共客体的轮换可交换，并且
+\begin{equation}
+\left(a_1a_2\cdots a_l\right)=\left(a_1a_l\right)\cdots\left(a_1a_3\right)\left(a_1a_2\right).
+\end{equation}
+相邻客体对换 $P_a=\left(a\ a+1\right)$ 生成 $S_n$，其定义关系为
+\begin{equation}
+P_a^2=E,\qquad P_aP_b=P_bP_a\quad\left(|a-b|>1\right),\qquad
+P_aP_{a+1}P_a=P_{a+1}P_aP_{a+1}.
+\end{equation}
+例如，任意对换可写成
+\begin{equation}
+\left(a\ b\right)=P_aP_{a+1}\cdots P_{b-2}P_{b-1}P_{b-2}\cdots P_{a+1}P_a,\qquad a<b.
+\end{equation}
+
+\subsection{类、宇称与 Cayley 定理}
+共轭只改变轮换中客体的名称：
+\begin{equation}
+S\left(a_1\cdots a_l\right)S^{-1}=\left(Sa_1\cdots Sa_l\right).
+\end{equation}
+所以共轭元素有相同轮换结构；反过来，对相同长度的轮换逐一配对，可构造所需的重命名置换。因此 $S_n$ 的类由 $n$ 的配分标记。若长度为 $l$ 的轮换有 $\nu_l$ 个，则
+\begin{equation}
+\sum_{l=1}^n l\nu_l=n,\qquad
+N_{\left(1^{\nu_1}2^{\nu_2}\cdots\right)}=\frac{n!}{\prod_l l^{\nu_l}\nu_l!}.
+\end{equation}
+分母的 $l^{\nu_l}$ 去掉各轮换循环起点的重复，$\nu_l!$ 去掉同长度轮换次序的重复。元素的阶为各轮换长度的最小公倍数。
+置换宇称定义为其置换矩阵的行列式，记作 $\delta\left(R\right)$。每个对换的行列式为 $-1$，所以对换分解虽不唯一，其个数的奇偶性唯一，且
+\begin{equation}
+\delta\left(R\right)=\left(-1\right)^{\sum_l\left(l-1\right)\nu_l},\qquad
+\delta\left(SR\right)=\delta\left(S\right)\delta\left(R\right).
+\end{equation}
+偶置换构成交变子群 $A_n$；当 $n\geqslant2$，它是指数二正规子群，阶为 $n!/2$。
+\begin{theorem}[Cayley 定理]
+任意 $g$ 阶有限群同构于 $S_g$ 的一个子群。
+\end{theorem}
+\begin{proof}
+对每个 $R\in G$ 定义群元素集合上的置换 $\pi_R\left(S\right)=RS$。重排定理保证它是双射；结合律保证 $\pi_R\pi_T=\pi_{RT}$。若 $\pi_R$ 为恒等置换，则作用于 $E$ 得 $R=E$，所以对应为单射。
+\end{proof}
+在这个正则嵌入中，若 $R$ 的阶为 $l$，其左乘置换的全部轮换长度均为 $l$：$R^kS=S$ 等价于 $R^k=E$。
+
+\section{杨图、杨表和杨算符}
+\subsection{配分、正则杨表和钩形规则}
+配分 $\lambda_1\geqslant\lambda_2\geqslant\cdots\geqslant\lambda_r>0$、$\sum_i\lambda_i=n$ 对应一个左对齐的杨图，第 $i$ 行有 $\lambda_i$ 格。转置行列得到对偶图 $\left[\lambda'\right]$。
+把 $1,\ldots,n$ 各填一次得到杨表。正则杨表要求每行从左到右、每列从上到下递增。课件的大小顺序是按行从左到右逐项比较，在第一次不同处填数较大的杨表较大。例如 $\left[2,1\right]$ 的两个正则杨表为
+\begin{equation}
+Y_1=\begin{array}{|c|c|}\hline1&2\\\hline3&\multicolumn{1}{c}{}\\\cline{1-1}\end{array},\qquad
+Y_2=\begin{array}{|c|c|}\hline1&3\\\hline2&\multicolumn{1}{c}{}\\\cline{1-1}\end{array},\qquad Y_1<Y_2.
+\end{equation}
+\begin{theorem}[维数定理与钩形规则]
+$S_n$ 的不等价不可约表示由杨图标记，$d_{\left[\lambda\right]}$ 等于该图正则杨表数，并满足
+\begin{equation}
+d_{\left[\lambda\right]}=\frac{n!}{\prod_{\left(i,j\right)\in\lambda}h_{ij}},\qquad
+h_{ij}=\lambda_i-j+\lambda'_j-i+1.
+\end{equation}
+\end{theorem}
+钩长数包括本格、右侧格和下方格。此处引用课件的维数定理；钩形乘积公式不是仅由类数等于配分数就能推出的。
+例如 $\left[3,1\right]$ 的钩长为第一行 $4,2,1$ 和第二行 $1$，故维数为 $24/8=3$。$S_4$ 五个不可约表示的维数依次为
+\begin{equation}
+\begin{array}{c|ccccc}
+\left[\lambda\right]&\left[4\right]&\left[3,1\right]&\left[2,2\right]&\left[2,1^2\right]&\left[1^4\right]\\\hline
+d_{\left[\lambda\right]}&1&3&2&3&1
+\end{array},\qquad1^2+3^2+2^2+3^2+1^2=24.
+\end{equation}
+
+\subsection{横算符、纵算符及乘法顺序}
+给定杨表，$R\left(\lambda\right)$ 为各行内部的置换子群，$C\left(\lambda\right)$ 为各列内部的置换子群。沿用课件，
+\begin{equation}
+\mathcal P=\sum_{p\in R\left(\lambda\right)}p,\qquad
+\mathcal Q=\sum_{q\in C\left(\lambda\right)}\delta\left(q\right)q,\qquad
+Y=\mathcal P\mathcal Q.
+\end{equation}
+算符作用时先作纵反对称化，再作横对称化，不能随意交换次序。由子群重排可得 $p\mathcal P=\mathcal Pp=\mathcal P$、$q\mathcal Q=\mathcal Qq=\delta\left(q\right)\mathcal Q$，所以 $pY=Y$、$Yq=\delta\left(q\right)Y$。不应把这些单侧性质误写为 $qY=\delta\left(q\right)Y$。
+两个子群的交只有 $E$：同时保持每行和每列就必须固定每格。若 $pq=p'q'$，则 $p'^{-1}p=q'q^{-1}=E$，故展开式中的各项互异，$Y\ne0$。对上面的两个杨表，
+\begin{equation}
+Y_1=\left[E+\left(12\right)\right]\left[E-\left(13\right)\right],\qquad
+Y_2=\left[E+\left(13\right)\right]\left[E-\left(12\right)\right].
+\end{equation}
+课件所称“本质的原始幂等元”指准幂等关系
+\begin{equation}
+Y^2=\frac{n!}{d_{\left[\lambda\right]}}Y,\qquad
+e=\frac{d_{\left[\lambda\right]}}{n!}Y,\qquad e^2=e.
+\end{equation}
+这不意味着 $e$ 为厄米正交投影，同一杨图不同杨表的 $e$ 也不一定相互正交。
+
+\section{不可约表示的特征标}
+\subsection{课件的图形填充规则}
+先将轮换长度升序排列为 $l_1,\ldots,l_m$，依次填入 $l_1$ 个 $1$、$l_2$ 个 $2$ 等。每填完一种数字，已填部分必须是正则杨图；同一数字的格子须连通，并可从其最左下格出发，只向右或向上、不回头地遍历。这相当于每次添加一条不含 $2\times2$ 方块的边条。
+若第 $a$ 条边条占据 $r_a$ 行，该次填充的符号为 $\prod_a\left(-1\right)^{r_a-1}$。所有允许填充的符号相加就是特征标；没有允许填充则为零。这是课件采用的边条规则，亦称 Murnaghan--Nakayama 规则。递归写为
+\begin{equation}
+\chi^{\left[\lambda\right]}_{\left(l_1,\ldots,l_m\right)}
+=\sum_{\lambda/\nu\text{ 为长度 }l_m\text{ 的边条}}\left(-1\right)^{r\left(\lambda/\nu\right)-1}
+\chi^{\left[\nu\right]}_{\left(l_1,\ldots,l_{m-1}\right)}.
+\end{equation}
+空图的空置换特征标为 $1$。轮换长度为 $1$ 时，每次添加一格，故恒元类的填充数就是正则杨表数，与维数定理一致。
+例如 $S_3$ 的表为
+\begin{equation}
+\begin{array}{c|ccc}
+&E&3\left(12\right)&2\left(123\right)\\\hline
+\left[3\right]&1&1&1\\
+\left[2,1\right]&2&0&-1\\
+\left[1^3\right]&1&-1&1
+\end{array}.
+\end{equation}
+$\left[2,1\right]$ 上的三格边条占两行，贡献 $-1$；对换类的两个填充贡献 $1$ 和 $-1$，相互抵消。单行图给出恒等表示，单列图给出宇称表示。转置边条使符号多出 $\left(-1\right)^{l_a-1}$，因此
+\begin{equation}
+\chi^{\left[\lambda'\right]}\left(R\right)=\delta\left(R\right)\chi^{\left[\lambda\right]}\left(R\right).
+\end{equation}
+
+\section{不可约标准表示}
+\subsection{最小左理想与矩阵的构造}
+令 $\mathcal L=\mathbb C\left[S_n\right]$ 为复群代数。课件的杨算符定理说明 $\mathcal L Y$ 是 $d_{\left[\lambda\right]}$ 维最小左理想，群的左乘在其上给出不可约表示。同图不同杨表给出等价表示，不同图给出不等价表示。
+具体计算时，先展开所有 $RY$，选择线性无关的一组 $b_1,\ldots,b_d$，再把生成元作用展开为
+\begin{equation}
+P_ab_\nu=\sum_\mu b_\mu D_{\mu\nu}\left(P_a\right).
+\end{equation}
+展开系数构成第 $\nu$ 列，而不是第 $\nu$ 行。这种基一般不正交，表示矩阵也一般不正交。
+以 $S_3$ 的 $Y_1$ 为例，取 $b_1=Y_1$、$b_2=\left(23\right)Y_1$，直接用置换乘法收集群代数系数得到
+\begin{equation}
+D\left(12\right)=\begin{pmatrix}1&-1\\0&-1\end{pmatrix},\qquad
+D\left(23\right)=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{equation}
+例如 $\left(12\right)b_2=-b_1-b_2$。它们平方均为单位矩阵，满足辫关系，特征标与 $\left[2,1\right]$ 相同。
+
+\subsection{标准基与群代数分解}
+课件先修正同图的准幂等元，使它们相互正交，再构造标准基。将正则杨表从小到大标为 $\mu=1,\ldots,d$，修正后的原始幂等元写作
+\begin{equation}
+e_\mu^{\left[\lambda\right]}=\frac{d_{\left[\lambda\right]}}{n!}Y_\mu^{\left[\lambda\right]}y_\mu^{\left[\lambda\right]},\qquad
+y_d=E,\qquad y_\mu=E-\sum_{\rho=\mu+1}^{d}P_{\mu\rho}^{\left[\lambda\right]}y_\rho.
+\end{equation}
+这里，当 $Y_\mu Y_\rho=0$ 时 $P_{\mu\rho}=0$；否则取课件所述将表 $\rho$ 变到表 $\mu$ 的置换在横、纵分解中的横向因子。此递推需使用该固定杨表顺序，不能直接把所有 $Y_\mu$ 分别归一化当成一组正交幂等元。
+令 $R_{\mu\nu}$ 把第 $\nu$ 个表变成第 $\mu$ 个表，课件标准基为 $b_{\mu\nu}^{\left[\lambda\right]}=R_{\mu\nu}e_\nu^{\left[\lambda\right]}$，其矩阵单位关系为
+\begin{equation}
+b_{\mu\rho}^{\left[\lambda\right]}b_{\nu\gamma}^{\left[\tau\right]}=\delta_{\lambda\tau}\delta_{\rho\nu}b_{\mu\gamma}^{\left[\lambda\right]},\qquad
+\sum_{\lambda,\mu}b_{\mu\mu}^{\left[\lambda\right]}=E.
+\end{equation}
+固定 $\lambda,\nu$，改变 $\mu$ 得最小左理想；固定 $\lambda,\mu$ 得最小右理想。因而
+\begin{equation}
+\mathcal L\cong\bigoplus_{\lambda\vdash n}M_{d_{\left[\lambda\right]}}\left(\mathbb C\right),\qquad
+n!=\sum_{\lambda\vdash n}d_{\left[\lambda\right]}^2.
+\end{equation}
+“幂等元相互正交”在这里是乘积为零的代数意义，不等于已经选好了厄米正交归一的向量基。
+
+\section{不可约正交表示}
+\subsection{子群链与轴距}
+沿子群链 $S_n\supset S_{n-1}\supset\cdots\supset S_1$ 限制不可约表示，每次从杨图删去一个可去角格，得到的各图各出现一次：
+\begin{equation}
+\left[\lambda\right]\downarrow S_{n-1}=\bigoplus_{\mu:\lambda/\mu\text{ 为一角格}}\left[\mu\right].
+\end{equation}
+连续删去填有 $n,n-1,\ldots$ 的格子，得到一条子群分支路径，恰好对应一个正则杨表，因此可用 $\Ket{Y_r^{\left[\lambda\right]}}$ 标记正交基。
+对相邻对换 $\left(k-1\ k\right)$，定义从 $k-1$ 到 $k$ 的轴距 $\mu$：向右或向上每格计 $+1$，向左或向下计 $-1$。若格坐标为 $\left(i,j\right)$，则
+\begin{equation}
+\mu=\left(j_k-i_k\right)-\left(j_{k-1}-i_{k-1}\right).
+\end{equation}
+两数同一行时 $\mu=1$，同一列时 $\mu=-1$，对换分别作用为 $+1$、$-1$。若不同行也不同列，交换两数得到另一正则杨表 $Y_s$，课件公式为
+\begin{equation}
+\left(k-1\ k\right)\Ket{Y_r}=\frac1\mu\Ket{Y_r}+\frac{\sqrt{\mu^2-1}}{|\mu|}\Ket{Y_s}.
+\end{equation}
+在交换后的表中轴距为 $-\mu$，于是两维块为
+\begin{equation}
+\begin{pmatrix}\mu^{-1}&\sqrt{1-\mu^{-2}}\\\sqrt{1-\mu^{-2}}&-\mu^{-1}\end{pmatrix}.
+\end{equation}
+它为实对称正交矩阵，平方为单位矩阵；所有相邻对换的矩阵满足生成关系，因而确定整个群的表示。
+按 $Y_1,Y_2$ 的顺序，$S_3$ 的正交表示为
+\begin{equation}
+D\left(12\right)=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+D\left(23\right)=\begin{pmatrix}-\frac12&\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&\frac12\end{pmatrix}.
+\end{equation}
+非相邻对换如 $\left(13\right)=\left(12\right)\left(23\right)\left(12\right)$，直接按同序矩阵相乘即可。换基可以改变非对角元符号，但不能混用不同基的矩阵。
+
+\subsection{投影算符与具有置换对称性的波函数}
+在任一幺正置换作用 $P_R$ 上，定义
+\begin{equation}
+P_{rs}^{\left[\lambda\right]}=\frac{d_{\left[\lambda\right]}}{n!}\sum_{R\in S_n}D_{rs}^{\left[\lambda\right]}\left(R\right)^*P_R.
+\end{equation}
+矩阵元正交定理给出 $P_{rs}^{\left[\lambda\right]}P_{tu}^{\left[\tau\right]}=\delta_{\lambda\tau}\delta_{st}P_{ru}^{\left[\lambda\right]}$，且 $\left(P_{rs}\right)^\dag=P_{sr}$。若试探函数 $\phi$ 满足 $P_{ss}\phi\ne0$，则
+\begin{equation}
+\psi_r^{\left[\lambda\right]}=\frac{P_{rs}^{\left[\lambda\right]}\phi}{\sqrt{\Braket{\phi|P_{ss}^{\left[\lambda\right]}|\phi}}}
+\end{equation}
+是一组正交归一的不可约基。分母与 $r$ 无关，因为 $P_{sr}P_{rs}=P_{ss}$。如果投影为零，应换试探函数，而不是把零向量归一化。课件的 $uds$ 组态构造及自旋、味道波函数均按此方法分别投影并组合。
+
+\section{不可约表示的内积、外积和分导表示}
+\subsection{内积：同一置换群的表示直乘}
+课件的表示“内积”是同一个 $S_n$ 上两个表示逐群元直乘，不是向量内积：
+\begin{equation}
+\left[\lambda\right]\otimes\left[\mu\right]=\bigoplus_\nu a_{\lambda\mu\nu}\left[\nu\right],\qquad
+a_{\lambda\mu\nu}=\frac1{n!}\sum_C|C|\chi^\lambda\left(C\right)\chi^\mu\left(C\right)\chi^\nu\left(C\right).
+\end{equation}
+$S_n$ 的特征标为实数，故重数公式对三个标签对称。单行表示不改变原表示；单列表示使杨图转置。由 $S_3$ 特征标表，
+\begin{equation}
+\left[2,1\right]\otimes\left[2,1\right]=\left[3\right]\oplus\left[2,1\right]\oplus\left[1^3\right],\qquad4=1+2+1.
+\end{equation}
+
+\subsection{外积与 Littlewood--Richardson 规则}
+令 $S_n$、$S_m$ 分别置换互不相交的两组客体，$H=S_n\otimes S_m$ 是 $S_{n+m}$ 的子群。课件用 $\odot$ 表示把 $H$ 的不可约表示诱导到全群得到的外积：
+\begin{equation}
+\left[\lambda\right]\odot\left[\mu\right]=\operatorname{Ind}_{S_n\otimes S_m}^{S_{n+m}}\left(\left[\lambda\right]\otimes\left[\mu\right]\right)
+=\bigoplus_\omega a_{\lambda\mu}^{\omega}\left[\omega\right].
+\end{equation}
+因此维数检验必须含陪集指数：
+\begin{equation}
+\frac{\left(n+m\right)!}{n!m!}d_\lambda d_\mu=\sum_\omega a_{\lambda\mu}^{\omega}d_\omega.
+\end{equation}
+Littlewood--Richardson 规则计算这些重数。以 $\lambda$ 为底图，将 $\mu$ 第 $j$ 行的格子填为 $j$，逐行添加。每轮添加后总图仍须正则；新增斜表每行弱递增、每列严格递增；从上至下逐行、每行自右向左读新增数字，任何前缀中数字 $j$ 的数目不得少于 $j+1$ 的数目。最后得到 $\omega$ 的合法填法数就是 $a_{\lambda\mu}^{\omega}$。同一外形可能对应多个填法，不能只数不同外形。
+当 $\mu$ 只有一行时，添加横条（不能同列）；只有一列时，添加竖条（不能同行）。例如
+\begin{align}
+\left[1\right]\odot\left[1\right]&=\left[2\right]\oplus\left[1^2\right],\\
+\left[2\right]\odot\left[1\right]&=\left[3\right]\oplus\left[2,1\right],\\
+\left[2,1\right]\odot\left[1^2\right]&=\left[3,2\right]\oplus\left[3,1^2\right]\oplus\left[2^2,1\right]\oplus\left[2,1^3\right].
+\end{align}
+最后一式在两行基础图的不同两行各加一格，允许新建行且须保持行长递减，恰得四个图；维数为 $\binom52\cdot2=5+6+5+4=20$。
+
+\subsection{分导表示与互反律}
+“分导表示”指把全群表示限制到子群。Frobenius 互反律说明限制与诱导中的重数相同：
+\begin{equation}
+\left[\omega\right]\downarrow\left(S_n\otimes S_m\right)=\bigoplus_{\lambda,\mu}a_{\lambda\mu}^{\omega}\left(\left[\lambda\right]\otimes\left[\mu\right]\right).
+\end{equation}
+可反向使用上述填图规则：枚举保留的 $n$ 格图 $\lambda$，对剩余斜图测试各种内容 $\mu$。课件例 $S_6$ 的 $\left[4,2\right]$ 限制到 $S_3\otimes S_3$ 为
+\begin{align}
+\left[4,2\right]\downarrow\left(S_3\otimes S_3\right)
+={}&\left(\left[3\right]\otimes\left[3\right]\right)\oplus\left(\left[3\right]\otimes\left[2,1\right]\right)\\
+&\oplus\left(\left[2,1\right]\otimes\left[3\right]\right)\oplus\left(\left[2,1\right]\otimes\left[2,1\right]\right).
+\end{align}
+四个重数都是 $1$；钩长公式给 $d_{\left[4,2\right]}=9$，右侧维数为 $1+2+2+4=9$。这里不再乘陪集指数，因为限制表示保持原空间维数。

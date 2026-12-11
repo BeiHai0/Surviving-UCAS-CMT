@@ -12,24 +12,24 @@
 在 $\mathbb{R}^3$ 中取标准正交基 $\vec{\mathrm{e}}_1,\vec{\mathrm{e}}_2,\vec{\mathrm{e}}_3$，令
 \begin{equation}
 \vec r=x_1\vec{\mathrm{e}}_1+x_2\vec{\mathrm{e}}_2+x_3\vec{\mathrm{e}}_3,
-\qquad x=\left(x_1,x_2,x_3\right)^{\mathrm{T}}.
+\qquad x=\left(x_1,x_2,x_3\right)^{\top}.
 \end{equation}
 实线性变换 $g:\vec r\mapsto\vec r'$ 在此基下写为 $x'=gx$。
 要求它保持任意矢量的模长，即
 \begin{equation}
-x'^{\mathrm{T}}x'=x^{\mathrm{T}}x,
-\qquad x^{\mathrm{T}}\left(g^{\mathrm{T}}g-E\right)x=0\quad\left(\forall x\in\mathbb{R}^3\right).
+x'^{\top}x'=x^{\top}x,
+\qquad x^{\top}\left(g^{\top}g-E\right)x=0\quad\left(\forall x\in\mathbb{R}^3\right).
 \end{equation}
-矩阵 $g^{\mathrm{T}}g-E$ 为实对称矩阵。依次取 $x$ 为各坐标基矢及两基矢之和，
-可知其对角元和非对角元均为零，故保持模长等价于 $g^{\mathrm{T}}g=E$。
+矩阵 $g^{\top}g-E$ 为实对称矩阵。依次取 $x$ 为各坐标基矢及两基矢之和，
+可知其对角元和非对角元均为零，故保持模长等价于 $g^{\top}g=E$。
 
 \begin{definition}[实正交矩阵群]
 \begin{equation}
-\mathrm{O}\left(3\right)=\left\{g\in M_3\left(\mathbb{R}\right)\mid g^{\mathrm{T}}g=E\right\}.
+\mathrm{O}\left(3\right)=\left\{g\in M_3\left(\mathbb{R}\right)\mid g^{\top}g=E\right\}.
 \end{equation}
 其中 $M_3\left(\mathbb{R}\right)$ 为三阶实矩阵全体，群运算为矩阵乘法。
 \end{definition}
-正交矩阵满足 $g^{-1}=g^{\mathrm{T}}$。两边取行列式得
+正交矩阵满足 $g^{-1}=g^{\top}$。两边取行列式得
 \begin{equation}
 \left(\det g\right)^2=1,\qquad\det g=\pm1.
 \end{equation}
@@ -67,10 +67,10 @@ I=\begin{bmatrix}-1&0&0\\0&-1&0\\0&0&-1\end{bmatrix}.
 任意 $g\in\mathrm{SO}\left(3\right)$ 都存在非零实矢量 $\vec n$，使 $g\vec n=\vec n$。
 \end{theorem}
 \begin{proof}
-只需证明 $\det\left(g-E\right)=0$。利用 $gg^{\mathrm{T}}=E$ 和 $\det g=1$，有
+只需证明 $\det\left(g-E\right)=0$。利用 $gg^{\top}=E$ 和 $\det g=1$，有
 \begin{align}
-\det\left(g-E\right)&=\det\left(g-gg^{\mathrm{T}}\right)
-=\det g\det\left(E-g^{\mathrm{T}}\right)\\
+\det\left(g-E\right)&=\det\left(g-gg^{\top}\right)
+=\det g\det\left(E-g^{\top}\right)\\
 &=\det\left(E-g\right)=-\det\left(g-E\right).
 \end{align}
 最后一个负号来自三维空间中 $\det\left(-A\right)=\left(-1\right)^3\det A$，故行列式为零。
@@ -136,7 +136,7 @@ $r\left(sr^j\right)r^{-1}=sr^{j-2}$。
 \subsection{三维欧式空间中绕任意轴的转动}
 取坐标轴单位矢量 $\vec i,\vec j,\vec k$，令
 \begin{equation}
-\hat n\left(\theta,\varphi\right)=\left(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta\right)^{\mathrm{T}}.
+\hat n\left(\theta,\varphi\right)=\left(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta\right)^{\top}.
 \end{equation}
 先绕 $\vec j$ 转 $\theta$，再绕 $\vec k$ 转 $\varphi$，可将 $\vec k$ 变到 $\hat n$，故取
 \begin{align}
@@ -144,7 +144,7 @@ g=S\left(\varphi,\theta\right)&=C_{\vec k}\left(\varphi\right)C_{\vec j}\left(\t
 &=\begin{bmatrix}\cos\varphi&-\sin\varphi&0\\\sin\varphi&\cos\varphi&0\\0&0&1\end{bmatrix}
 \begin{bmatrix}\cos\theta&0&\sin\theta\\0&1&0\\-\sin\theta&0&\cos\theta\end{bmatrix}.
 \end{align}
-直接作用于 $\vec k=\left(0,0,1\right)^{\mathrm{T}}$ 即得 $S\vec k=\hat n$。
+直接作用于 $\vec k=\left(0,0,1\right)^{\top}$ 即得 $S\vec k=\hat n$。
 因此任意轴转动写为
 \begin{equation}
 C_{\hat n\left(\theta,\varphi\right)}\left(\omega\right)
@@ -360,7 +360,7 @@ g:\vec v_i\mapsto\vec v_i'=\sum_{k=1}^{3}\vec v_k g_{ki},\qquad g_{ki}\in\mathbb
 \left(\vec v_1',\vec v_2',\vec v_3'\right)=\left(\vec v_1,\vec v_2,\vec v_3\right)g.
 \end{equation}
 这里 $g_{ki}$ 是在晶格基下的矩阵元。晶格基一般不正交，因此该整数矩阵
-本身未必满足 $g^{\mathrm{T}}g=E$，但它与正交坐标基下的正交矩阵相似，二者迹相同。
+本身未必满足 $g^{\top}g=E$，但它与正交坐标基下的正交矩阵相似，二者迹相同。
 此外 $g^{-1}$ 也保持晶格，故其逆矩阵也为整数矩阵。
 
 \subsection{晶体制约定理}
@@ -494,7 +494,7 @@ $\mathrm{T}_d$ 通过对四个顶点的置换同构于四阶置换群 $\mathrm{S
 \subsection{正多面体与 Euler 公式}
 设正多面体每个面是正 $n$ 边形，每个顶点有 $m$ 条棱相交，面数、棱数、顶点数分别为 $N,L,V$。计数给出
 \begin{equation}
-nN=2L,qquad mV=2L,qquad V-L+N=2.
+nN=2L,\qquad mV=2L,\qquad V-L+N=2.
 \end{equation}
 每个顶点处内角之和小于 $2\pi$，故
 \begin{equation}

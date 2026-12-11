@@ -1,0 +1,332 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+\usepackage[inline]{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ============================================================
+% 基本信息
+% ============================================================
+\newcommand{\coursename}{高等量子力学}
+\newcommand{\assignmentnumber}{第 8 次作业}
+\newcommand{\teachername}{\underline{\makebox[2.8cm][c]{金彪}}}
+\newcommand{\studentname}{\underline{\makebox[2.8cm][c]{林照翔}}}
+\newcommand{\studentid}{\underline{\makebox[3.0cm][c]{202628001207046}}}
+
+% ============================================================
+% 页面样式
+% ============================================================
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{\assignmentnumber}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+% 列表参数
+% ============================================================
+\setlist[enumerate,1]{
+  label=(\alph*),
+  leftmargin=3.2em,
+  itemsep=0.55em,
+  topsep=0.45em
+}
+
+\newlist{inlineenum}{enumerate*}{1}
+\setlist[inlineenum,1]{
+  label=(\alph*),
+  labelsep=0.5em,
+  itemjoin={；\quad},
+  itemjoin*={；\quad}
+}
+
+% ============================================================
+% 题目与回答空间
+% ============================================================
+\newcounter{problem}
+\newenvironment{problem}
+  {\refstepcounter{problem}%
+   \par\medskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 题目\chinese{problem}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{4pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 回答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\smallskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\newcommand{\answerspace}[1]{\par\vspace*{#1}}
+
+\allowdisplaybreaks[2]
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}}
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \coursename\quad \assignmentnumber}\par
+  \vspace{0.7em}
+  \small
+  教师：\teachername\qquad
+  姓名：\studentname\qquad
+  学号：\studentid
+\end{center}
+\vspace{0.4em}
+
+\setcounter{problem}{42}
+
+\begin{problem}
+证明 $\hat H\Ket{\psi_{\bm k}^{\pm}}=E_k\Ket{\psi_{\bm k}^{\pm}}$，
+不要利用关系式 $\hat H\hat\Omega^{\pm}=\hat\Omega^{\pm}\hat H_0$。
+\end{problem}
+\begin{answer}
+设 $\hat H=\hat H_0+\hat V$，自由态满足
+$\hat H_0\Ket{\bm k}=E_k\Ket{\bm k}$，其中 $E_k=\hbar^2k^2/(2\mu)$。
+从规定入射、出射边界条件的 Lippmann--Schwinger 方程出发：
+\begin{equation}\label{eq:ls}
+\Ket{\psi_{\bm k}^{\pm}}=\Ket{\bm k}
++\hat G_0^{\pm}(E_k)\hat V\Ket{\psi_{\bm k}^{\pm}},\qquad
+\hat G_0^{\pm}(E)=\lim_{\eta\downarrow0}(E-\hat H_0\pm\mathrm{i}\eta)^{-1}.
+\end{equation}
+这里假设势满足散射态及 Green 算符边界值存在的条件。散射态是广义本征态，
+以下等式在分布意义下，或与适当测试波包配对后理解。
+
+首先说明不能直接把有限的 $\eta$ 当成零。对于 $\eta>0$，逆算符恒等式为
+\begin{equation}
+(E_k-\hat H_0)(E_k-\hat H_0\pm\mathrm{i}\eta)^{-1}
+=\hat I\mp\mathrm{i}\eta(E_k-\hat H_0\pm\mathrm{i}\eta)^{-1}.
+\end{equation}
+在自由动量表象中，取 $x=E_k-E_q$。由分布公式
+\begin{equation}
+\frac1{x\pm\mathrm{i}0}=\mathcal P\frac1x\mp\mathrm{i}\pi\delta(x)
+\end{equation}
+可知
+\begin{equation}
+\frac{x}{x\pm\mathrm{i}0}
+=x\mathcal P\frac1x\mp\mathrm{i}\pi x\delta(x)=1.
+\end{equation}
+因为 $x\delta(x)=0$，而 $x\mathcal P(1/x)$ 对任意测试函数的作用与常数分布 $1$ 相同。
+因此自由 Green 算符满足边界值恒等式
+\begin{equation}
+(E_k-\hat H_0)\hat G_0^{\pm}(E_k)=\hat I.
+\end{equation}
+现在用 $E_k-\hat H_0$ 左乘式 \eqref{eq:ls}：
+\begin{align}
+(E_k-\hat H_0)\Ket{\psi_{\bm k}^{\pm}}
+&=(E_k-\hat H_0)\Ket{\bm k}
++(E_k-\hat H_0)\hat G_0^{\pm}(E_k)\hat V\Ket{\psi_{\bm k}^{\pm}}\\
+&=0+\hat V\Ket{\psi_{\bm k}^{\pm}}.
+\end{align}
+移项并使用 $\hat H=\hat H_0+\hat V$，即得
+\begin{equation}
+\boxed{\hat H\Ket{\psi_{\bm k}^{\pm}}=E_k\Ket{\psi_{\bm k}^{\pm}}.}
+\end{equation}
+两个符号规定不同的散射边界条件，但都满足同一个定态薛定谔方程。
+证明中只使用自由态的本征方程及 Green 算符的定义，没有使用波算符的交织关系。
+\end{answer}
+\clearpage
+
+\begin{problem}
+质量为 $m$ 的粒子被很重的靶粒子散射，两者自旋均为 $1/2$。相互作用为
+\begin{equation}
+\hat V(\bm r;s_1,s_2)=V_0\delta^{(3)}(\bm r)
+(\hat I+\hat{\bm\sigma}_1\cdot\hat{\bm\sigma}_2).
+\end{equation}
+入射粒子自旋为 $\Ket{\downarrow}$，靶粒子处于非极化态
+$\hat\rho_2=\tfrac12\Ket{\uparrow}\Bra{\uparrow}+\tfrac12\Ket{\downarrow}\Bra{\downarrow}$。
+用 Born 近似求散射后入射粒子自旋仍向下的概率。
+\end{problem}
+\begin{answer}
+按 $\Ket{s_1s_2}=\Ket{s_1}_1\otimes\Ket{s_2}_2$ 记自旋直积态；
+第一个箭头始终指入射粒子。重靶极限下约化质量取 $\mu\simeq m$，
+且无外场引起的自旋能级劈裂，各自旋通道具有相同的末态波数。
+本题的 $\delta(\bm r)$ 按三维 delta 函数理解，在题设的一阶 Born 近似中
+$\int\delta^{(3)}(\bm r)\mathrm{e}^{-\mathrm{i}\bm q\cdot\bm r}\,\mathrm{d}^3r=1$。
+故自旋空间上的散射振幅算符为
+\begin{equation}
+\hat F=-\frac{m}{2\pi\hbar^2}\int\mathrm{e}^{-\mathrm{i}\bm q\cdot\bm r}
+\hat V(\bm r)\,\mathrm{d}^3r
+=c\hat A,\qquad c=-\frac{mV_0}{2\pi\hbar^2},\quad
+\hat A=\hat I+\hat{\bm\sigma}_1\cdot\hat{\bm\sigma}_2.
+\end{equation}
+为求矩阵元，定义 $\hat\sigma_{a\pm}=(\hat\sigma_{ax}\pm\mathrm{i}\hat\sigma_{ay})/2$。
+由 Pauli 矩阵的作用 $\hat\sigma_+\Ket{\downarrow}=\Ket{\uparrow}$、
+$\hat\sigma_-\Ket{\uparrow}=\Ket{\downarrow}$，以及相反方向作用为零，得到
+\begin{equation}
+\hat{\bm\sigma}_1\cdot\hat{\bm\sigma}_2
+=\hat\sigma_{1z}\hat\sigma_{2z}
++2(\hat\sigma_{1+}\hat\sigma_{2-}+\hat\sigma_{1-}\hat\sigma_{2+}).
+\end{equation}
+分别作用于四个基底态：
+\begin{align}
+\hat A\Ket{\uparrow\uparrow}&=2\Ket{\uparrow\uparrow},&
+\hat A\Ket{\downarrow\downarrow}&=2\Ket{\downarrow\downarrow},\\
+\hat A\Ket{\uparrow\downarrow}&=2\Ket{\downarrow\uparrow},&
+\hat A\Ket{\downarrow\uparrow}&=2\Ket{\uparrow\downarrow}.
+\end{align}
+其中反平行态上 $\hat I$ 与 $\hat\sigma_{1z}\hat\sigma_{2z}$ 两项相消，只有翻转项留下。
+也就是说 $\hat A=2\hat P_{12}^{\mathrm{spin}}$，这里 $\hat P_{12}^{\mathrm{spin}}$
+是交换两个自旋因子的算符，并不是交换粒子的空间坐标。
+
+初态密度算符为
+\begin{equation}
+\hat\rho_{\mathrm i}=\frac12\Ket{\downarrow\uparrow}\Bra{\downarrow\uparrow}
++\frac12\Ket{\downarrow\downarrow}\Bra{\downarrow\downarrow}.
+\end{equation}
+散射后的未归一化自旋密度算符是
+\begin{equation}
+\hat F\hat\rho_{\mathrm i}\hat F^\dag
+=2|c|^2\left(\Ket{\uparrow\downarrow}\Bra{\uparrow\downarrow}
++\Ket{\downarrow\downarrow}\Bra{\downarrow\downarrow}\right).
+\end{equation}
+其迹为不分辨末态自旋的微分截面 $4|c|^2$。要计算已经发生散射后的条件概率，
+必须先以该迹归一化。用投影算符
+$\hat\Pi_{1\downarrow}=\Ket{\downarrow}_1\Bra{\downarrow}_1\otimes\hat I_2$，得到
+\begin{equation}
+\boxed{P(\downarrow\mid\text{已散射})=
+\frac{\mathrm{Tr}(\hat\Pi_{1\downarrow}\hat F\hat\rho_{\mathrm i}\hat F^\dag)}
+{\mathrm{Tr}(\hat F\hat\rho_{\mathrm i}\hat F^\dag)}
+=\frac{2|c|^2}{4|c|^2}=\frac12.}
+\end{equation}
+此处默认 $V_0\ne0$，使条件事件具有非零散射截面。
+两个初始靶自旋分支具有相同的散射强度；靶向上时入射粒子翻转，靶向下时保持向下。
+振幅与角度无关，所以固定方向探测与对散射方向积分均给出同一个概率。
+\end{answer}
+\clearpage
+
+\begin{problem}
+在上题中，初始态改为
+\begin{equation}
+\hat\rho_m=\frac13\Ket{\chi_1}\Bra{\chi_1}+\frac23\Ket{\chi_2}\Bra{\chi_2},\qquad
+\Ket{\chi_1}=\Ket{\uparrow}_1\Ket{\uparrow}_2,\quad
+\Ket{\chi_2}=\Ket{\uparrow}_1\Ket{\downarrow}_2.
+\end{equation}
+求微分散射截面 $\sigma_{\mathrm i}$。
+\end{problem}
+\begin{answer}
+沿用上题的 $c=-mV_0/(2\pi\hbar^2)$ 和 $\hat F=c\hat A$。
+末态自旋未指定，故须对全部正交末态求和，并按初态的混合概率平均：
+\begin{equation}
+\sigma_{\mathrm i}(\theta)\equiv\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}
+=\frac13\sum_f|\Braket{f|\hat F|\chi_1}|^2
++\frac23\sum_f|\Braket{f|\hat F|\chi_2}|^2.
+\end{equation}
+这是非相干混合，不能先把两个初态的振幅按概率相加再取模平方。
+由前题计算的算符作用，
+\begin{equation}
+\hat F\Ket{\chi_1}=2c\Ket{\uparrow\uparrow},\qquad
+\hat F\Ket{\chi_2}=2c\Ket{\downarrow\uparrow}.
+\end{equation}
+因此两个初态各自的末态求和均为 $4|c|^2$，从而
+\begin{equation}
+\boxed{\sigma_{\mathrm i}(\theta)=\left(\frac13+\frac23\right)4|c|^2
+=\frac{m^2|V_0|^2}{\pi^2\hbar^4}.}
+\end{equation}
+该微分截面为常数，散射是各向同性的。
+分别选取两个可能末态，得到
+\begin{equation}
+\frac{\mathrm{d}\sigma_{\uparrow\uparrow}}{\mathrm{d}\Omega}
+=\frac43|c|^2,\qquad
+\frac{\mathrm{d}\sigma_{\downarrow\uparrow}}{\mathrm{d}\Omega}
+=\frac83|c|^2,
+\end{equation}
+其他末态的截面为零，二者相加与总的微分截面一致。
+还可由 $\hat A=2\hat P_{12}^{\mathrm{spin}}$ 直接核对。自旋交换算符是幺正算符，即
+\begin{equation}
+(\hat P_{12}^{\mathrm{spin}})^\dag\hat P_{12}^{\mathrm{spin}}=\hat I.
+\end{equation}
+因此
+\begin{equation}
+\hat F^\dag\hat F=4|c|^2\hat I,\qquad
+\mathrm{Tr}(\hat F\hat\rho_m\hat F^\dag)=4|c|^2\mathrm{Tr}\hat\rho_m=4|c|^2.
+\end{equation}
+因此对本题的特殊相互作用，只要末态自旋不分辨，归一化初始自旋密度算符的具体选择不影响微分截面。
+\end{answer}
+\clearpage
+
+\begin{problem}
+考虑两个自旋大小为 $s$ 的全同粒子间的非极化散射，相互作用与自旋无关。证明：
+\begin{enumerate}
+\item 玻色子系统：$\displaystyle\sigma=\frac{s+1}{2s+1}\sigma_S+\frac{s}{2s+1}\sigma_A$；
+\item 费米子系统：$\displaystyle\sigma=\frac{s}{2s+1}\sigma_S+\frac{s+1}{2s+1}\sigma_A$。
+\end{enumerate}
+\end{problem}
+\begin{answer}
+这里 $\sigma_S,\sigma_A$ 分别指\textbf{空间波函数}对称、反对称时的微分截面。
+取质心系，以 $f(\theta)$ 表示暂把粒子当成可区分时的散射振幅。
+对中心相互作用，交换两个末态粒子使相对坐标 $\bm r\mapsto-\bm r$，
+等价于 $\theta\mapsto\pi-\theta$。于是
+\begin{equation}
+\sigma_S(\theta)=|f(\theta)+f(\pi-\theta)|^2,\qquad
+\sigma_A(\theta)=|f(\theta)-f(\pi-\theta)|^2.
+\end{equation}
+对一般角分布，将 $f(\pi-\theta)$ 替换为交换后的方向振幅即可，以下自旋计数不变。
+
+\textbf{自旋对称子空间的维数。}
+单粒子自旋空间维数为 $d=2s+1$，取正交基 $\Ket{m}$，$m=-s,-s+1,\ldots,s$。
+两粒子自旋空间维数为 $d^2$。交换对称子空间的一组正交基由两类态组成：
+\begin{equation}
+\Ket{m,m}\quad(d\text{ 个}),\qquad
+\frac{\Ket{m,n}+\Ket{n,m}}{\sqrt2}\quad(m<n).
+\end{equation}
+不同指标的无序配对共有 $d(d-1)/2$ 个，因此
+\begin{equation}
+N_+=d+\frac{d(d-1)}2=\frac{d(d+1)}2=(2s+1)(s+1).
+\end{equation}
+交换反对称子空间的基底为
+\begin{equation}
+\frac{\Ket{m,n}-\Ket{n,m}}{\sqrt2}\quad(m<n),\qquad
+N_-=\frac{d(d-1)}2=(2s+1)s.
+\end{equation}
+两者相加为 $d^2$，因此没有遗漏自旋态。
+
+非极化散射通常指两粒子初始自旋独立且各自完全混合，即
+\begin{equation}
+\hat\rho_{\mathrm{spin}}=\frac{\hat I_d}{d}\otimes\frac{\hat I_d}{d}
+=\frac{\hat I_{d^2}}{d^2}.
+\end{equation}
+故进入自旋对称与反对称子空间的概率分别为
+\begin{equation}
+w_+=\frac{N_+}{d^2}=\frac{s+1}{2s+1},\qquad
+w_-=\frac{N_-}{d^2}=\frac{s}{2s+1}.
+\end{equation}
+这里的无关联条件不可省略：只有单粒子约化密度算符非极化，并不保证上述权重，
+例如自旋单态也有非极化的单粒子约化态。
+
+\textbf{总态的交换对称性。}
+空间部分与自旋部分的交换本征值之积，必须等于粒子统计所要求的符号。
+相互作用与自旋无关，因此在固定的空间交换对称性内，截面不依赖具体自旋基底态。
+两类自旋子空间相互正交，未分辨自旋时将其截面按概率相加。
+\begin{enumerate}
+\item 对玻色子，总态对称。自旋对称配空间对称，自旋反对称配空间反对称，故
+\begin{equation}
+\boxed{\sigma=w_+\sigma_S+w_-\sigma_A
+=\frac{s+1}{2s+1}\sigma_S+\frac{s}{2s+1}\sigma_A.}
+\end{equation}
+\item 对费米子，总态反对称。自旋对称配空间反对称，自旋反对称配空间对称，故
+\begin{equation}
+\boxed{\sigma=w_-\sigma_S+w_+\sigma_A
+=\frac{s}{2s+1}\sigma_S+\frac{s+1}{2s+1}\sigma_A.}
+\end{equation}
+\end{enumerate}
+例如 $s=0$ 的玻色子只有空间对称通道；$s=1/2$ 的费米子则为
+$\sigma=\tfrac14\sigma_S+\tfrac34\sigma_A$，分别对应一个自旋单态和三个自旋三重态。
+上述角分布采用全同粒子的通常探测约定；若计算每次碰撞只计一次的总截面，
+应在不重复计数的半球积分，或在全立体角积分后乘 $1/2$，这不改变自旋权重。
+\end{answer}
+\end{document}

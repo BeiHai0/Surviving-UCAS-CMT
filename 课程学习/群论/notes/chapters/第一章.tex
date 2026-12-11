@@ -1,6 +1,6 @@
 % !TeX root = ../main.tex
 % 来源：群论.md 第一章。保留原稿术语与记号，明显笔误除外。
-\chapter{群的基本知识}
+\chapter{群的基本概念}
 
 本章以乘法记号表示一般群运算；它既可以是数或矩阵的乘法，
 也可以是加法或变换的复合。恒元记为 $e$，群的阶记为 $n_G=|G|$。
@@ -213,13 +213,13 @@ T\left(a\right)\left[T\left(b\right)T\left(c\right)\right]x=x+a+b+c=\left[T\left
 \end{equation}
 恒元为 $T\left(0\right)$，逆元为 $T\left(-a\right)$。因此 $\mathrm{T}_1$ 是一维 Abel 李群。
 
-平移在 $x$ 上是仿射变换；引入齐次坐标 $\left(x,1\right)^{\mathrm{T}}$ 后，可表示为
+平移在 $x$ 上是仿射变换；引入齐次坐标 $\left(x,1\right)^{\top}$ 后，可表示为
 \begin{equation}
 \begin{bmatrix}1&a\\0&1\end{bmatrix}
 \begin{bmatrix}x\\1\end{bmatrix}
 =\begin{bmatrix}x+a\\1\end{bmatrix}.
 \end{equation}
-推广到 $n$ 维，令 $\bm{a}=\left(a_1,\ldots,a_n\right)^{\mathrm{T}}$，则矩阵表示为
+推广到 $n$ 维，令 $\bm{a}=\left(a_1,\ldots,a_n\right)^{\top}$，则矩阵表示为
 \begin{equation}
 T_n\left(\bm{a}\right)\ \longleftrightarrow\
 \begin{bmatrix}I_n&\bm{a}\\0&1\end{bmatrix},\qquad
@@ -228,7 +228,7 @@ T_n\left(\bm{a}\right)\ \longleftrightarrow\
 =\begin{bmatrix}\bm{x}+\bm{a}\\1\end{bmatrix}.
 \end{equation}
 它与逐坐标写出的 $\left(n+1\right)\times\left(n+1\right)$ 矩阵相同：最后一列为
-$\left(a_1,\ldots,a_n,1\right)^{\mathrm{T}}$，其余部分为单位矩阵。
+$\left(a_1,\ldots,a_n,1\right)^{\top}$，其余部分为单位矩阵。
 \end{example}
 
 \section{群的重排定理}
@@ -391,15 +391,15 @@ $\left(g^r\right)^s=e$，而 $\left(g^r\right)^t=e$ 意味着 $rs\mid rt$，所�
 \begin{align}
 \mathrm{U}\left(n\right)&=\left\{A\in\mathrm{GL}\left(n,\mathbb{C}\right)\mid A^\dagger A=AA^\dagger=I_n\right\},\\
 \mathrm{SU}\left(n\right)&=\left\{A\in\mathrm{U}\left(n\right)\mid\det A=1\right\},\\
-\mathrm{O}\left(n\right)&=\left\{A\in\mathrm{GL}\left(n,\mathbb{R}\right)\mid A^{\mathrm{T}}A=AA^{\mathrm{T}}=I_n\right\},\\
+\mathrm{O}\left(n\right)&=\left\{A\in\mathrm{GL}\left(n,\mathbb{R}\right)\mid A^{\top}A=AA^{\top}=I_n\right\},\\
 \mathrm{SO}\left(n\right)&=\left\{A\in\mathrm{O}\left(n\right)\mid\det A=1\right\}.
 \end{align}
 它们依次称为\textbf{幺正群、特殊幺正群、正交群、特殊正交群}。
-这里 $A^{\mathrm{T}}$ 为转置，$A^\dagger$ 为 Hermitian 共轭。
+这里 $A^{\top}$ 为转置，$A^\dagger$ 为 Hermitian 共轭。
 
 这些集合确实构成群。例如，若 $A,B$ 幺正，则
 $\left(AB\right)^\dagger\left(AB\right)=B^\dagger A^\dagger AB=I_n$，且 $A^{-1}=A^\dagger$ 仍幺正。
-正交矩阵的验证将 $\dagger$ 换为 $\mathrm{T}$ 即得。
+正交矩阵的验证将 $\dagger$ 换为 $\top$ 即得。
 特殊群的封闭性与逆元性质则来自
 $\det\left(AB\right)=\det A\det B$ 及 $\det\left(A^{-1}\right)=\left(\det A\right)^{-1}$。
 

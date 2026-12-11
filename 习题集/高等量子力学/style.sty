@@ -35,6 +35,11 @@
 \theoremstyle{definition}
 \newtheorem{problem}{问题}[chapter]
 
+% 基础知识沿用 definition 样式，显示最近一道问题的编号；放在对应问题之后。
+% 使用独立计数器生成交叉引用锚点，不推进问题编号。
+\newtheorem{knowledge}{基础知识}[chapter]
+\renewcommand{\theknowledge}{\theproblem}
+
 % 解答沿用 definition 样式，显示最近一道问题的编号；放在对应问题之后。
 % 使用独立计数器生成交叉引用锚点，不推进问题编号。
 \newtheorem{solution}{解答}[chapter]

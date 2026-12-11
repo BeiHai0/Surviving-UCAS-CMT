@@ -1,0 +1,327 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm,graphicx}
+\usepackage{xcolor}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+% inline 选项用于启用 enumerate* 行内列表环境。
+\usepackage[inline]{enumitem}
+\usepackage{fancyhdr}
+
+% ============================================================
+% 基本信息：只需修改下面几项
+% ============================================================
+\newcommand{\coursename}{超导物理}
+\newcommand{\assignmentnumber}{第5次作业}
+\newcommand{\teachername}{\underline{郑东宁、刘国东}}
+\newcommand{\studentname}{\underline{林照翔}}
+\newcommand{\studentid}{\underline{202628001207046}}
+
+% ============================================================
+% 数学公式书写规范
+% ============================================================
+% 1. 行内公式使用一对美元符号。
+% 2. 独立成行的公式统一使用 equation 环境，不使用反斜杠方括号形式。
+% 3. 虚数单位 i、自然常数 e 和微分符号 d 均使用直立体 \mathrm。
+%
+
+% 独立公式的推荐写法：
+% \begin{equation}
+%   ...
+% \end{equation}
+%
+
+% ============================================================
+% 页面样式
+% ============================================================
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setlength{\emergencystretch}{2em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{\assignmentnumber}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+% 列表参数
+% ============================================================
+% enumerate 是每个条目 另起一行 的普通编号列表。
+% label 决定编号格式：\alph* 依次产生 a、b、c，外加括号后显示为 (a)、(b)、(c)。
+\setlist[enumerate,1]{
+  label=(\alph*),
+  leftmargin=3.2em,
+  itemsep=0.55em,
+  topsep=0.45em
+}
+
+% inlineenum 是基于 enumerate* 定义的行内编号列表。
+% 所有格式均在此处统一设置，正文中不必为每一道题重复填写参数。
+% label 决定编号格式；labelsep 决定编号与本项正文之间的距离。
+% itemjoin 决定相邻条目之间插入的内容。
+% itemjoin* 决定最后两个条目之间插入的内容，通常与 itemjoin 保持一致。
+% 内容过长时，行内列表仍会自动换行。
+\newlist{inlineenum}{enumerate*}{1}
+\setlist[inlineenum,1]{
+  label=(\alph*),
+  labelsep=0.5em,
+  itemjoin={；\quad},
+  itemjoin*={；\quad}
+}
+
+% 其他常用 label 写法：
+%   label=\arabic*.     -> 1. 2. 3.
+%   label=(\arabic*)   -> (1) (2) (3)
+%   label=\alph*)      -> a) b) c)
+%   label=(\roman*)    -> (i) (ii) (iii)
+%   label=\Alph*.      -> A. B. C.
+
+% ============================================================
+% 题目与回答环境
+% ============================================================
+% problem 使用独立计数器，每次进入环境时自动加一。
+% \chinese{problem} 将题号显示为“一”“二”“三”等中文数字。
+% \refstepcounter 使题目可以配合 \label 和 \ref 进行交叉引用。
+% “题目一”等题目标识使用白底黑字描边框，与黑底白字的“回答”标签相区分。
+\newcounter{problem}
+\newenvironment{problem}
+  {\refstepcounter{problem}%
+   \par\medskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 题目\chinese{problem}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+% answer 环境用于书写答案。
+% “回答”使用黑底白字标签，保证黑白打印时仍有醒目的视觉区分；
+% 答案结束处会自动添加一条黑色细分隔线。
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{4pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 回答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\smallskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \coursename\quad \assignmentnumber}\par
+  \vspace{0.7em}
+  \small
+  教师：\teachername\qquad
+  姓名：\studentname\qquad
+  学号：\studentid
+\end{center}
+\vspace{0.4em}
+
+% 来源：第5次作业.pdf（两页）。原件小结能量题重复且题号重启，此处合并重复题。
+\noindent\textit{题目整理说明：原 PDF 中重复的小结能量题合并为第三题，第二页新增的交流 Josephson 方程题列为第四题。}
+
+\begin{problem}
+利用 RCSJ 模型，图示简要说明强过阻尼和弱欠阻尼两种情形的约瑟夫森结的 I--V 曲线特点，进一步讨论噪声的影响。
+\end{problem}
+\begin{answer}
+RCSJ 模型将理想 Josephson 结、电阻 $R$ 和电容 $C$ 并联。取电流偏置 $I$，电流守恒和电压相位关系给出
+\begin{equation}
+ I=I_C\sin\varphi+\frac{V}{R}+C\frac{\mathrm dV}{\mathrm dt},
+ \qquad V=\frac{\Phi_0}{2\pi}\dot\varphi.
+\end{equation}
+因此相位满足
+\begin{equation}
+ \frac{\Phi_0 C}{2\pi}\ddot\varphi+
+ \frac{\Phi_0}{2\pi R}\dot\varphi+I_C\sin\varphi=I.
+\end{equation}
+定义 $\omega_p=\sqrt{2\pi I_C/(\Phi_0C)}$、$Q=\omega_pRC$ 和 Stewart--McCumber 参数
+\begin{equation}
+ \beta_C=Q^2=\frac{2\pi I_CR^2C}{\Phi_0}.
+\end{equation}
+这里将题中的欠阻尼情形理解为阻尼较弱，$Q\gg1$。当 $\beta_C\ll1$ 时强过阻尼，可忽略惯性项。$|I|\leq I_C$ 时存在稳定静态相位，平均电压为零。对 $I>I_C$，
+\begin{equation}
+ \dot\varphi=\frac{2\pi R}{\Phi_0}(I-I_C\sin\varphi),\quad
+ T=\frac{\Phi_0}{2\pi R}\int_0^{2\pi}
+ \frac{\mathrm d\varphi}{I-I_C\sin\varphi}
+ =\frac{\Phi_0}{R\sqrt{I^2-I_C^2}},
+\end{equation}
+相位在一周期增加 $2\pi$，故
+\begin{equation}
+ \overline V=\frac{\Phi_0}{T}=R\sqrt{I^2-I_C^2}.
+\end{equation}
+负电流由奇对称性得到 $\overline V=R\operatorname{sgn}(I)\sqrt{I^2-I_C^2}$。理想无噪声准静态扫描的过阻尼曲线连续且无磁滞，大电流时趋于 $V=RI$。
+
+欠阻尼时电容储能使相位越过势垒后能够持续运行。升流至 $I_C$ 时从零电压态切换到有限电压态；降流时运行态持续到重俘获电流 $I_r<I_C$ 才回到零电压态，因此存在磁滞。$Q\gg1$ 时，可由分离轨道上一周期的能量平衡估计 $I_r$。取 $\tau=\omega_pt$，归一化方程为 $\varphi''+Q^{-1}\varphi'+\sin\varphi=i$。零倾斜分离轨道满足 $\varphi'=2\cos(\varphi/2)$，$-\pi<\varphi<\pi$，一周期耗散为
+\begin{equation}
+ \frac1Q\int(\varphi')^2\mathrm d\tau
+ =\frac1Q\int_{-\pi}^{\pi}2\cos(\varphi/2)\,\mathrm d\varphi
+ =\frac8Q.
+\end{equation}
+偏置做功为 $2\pi i$，于是 $I_r/I_C\simeq4/(\pi Q)$。该近似要求强欠阻尼。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.46\linewidth,height=5cm,xlabel={$\overline V/(RI_C)$},ylabel={$I/I_C$},xmin=0,xmax=2,ymin=0,ymax=2.3,title={强过阻尼},samples=100]
+\addplot[thick,blue] coordinates {(0,0)(0,1)};
+\addplot[thick,blue,domain=0:2]{sqrt(1+x*x)};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[width=.46\linewidth,height=5cm,xlabel={$\overline V/(RI_C)$},ylabel={$I/I_C$},xmin=0,xmax=2,ymin=0,ymax=2.3,title={欠阻尼（示意）}]
+\addplot[thick,blue] coordinates {(0,0)(0,1)(1,1)(2,2)};
+\addplot[thick,red,dashed] coordinates {(2,2)(.3,.3)(0,.3)(0,0)};
+\draw[->,blue,thick] (axis cs:.35,1)--(axis cs:.75,1);
+\draw[->,red,thick] (axis cs:.25,.3)--(axis cs:.05,.3);
+\node[blue] at (axis cs:.5,1.25){升流};
+\node[red] at (axis cs:1,.35){降流};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+右图有限电压支采用大电流欧姆支的示意延拓，重俘获位置仅为示意。
+
+加入电流噪声 $I_N(t)$ 后，方程右端变为 $I+I_N(t)$。相位的倾斜周期势能为
+\begin{equation}
+ U(\varphi)=-E_{J0}\cos\varphi-\frac{\Phi_0 I}{2\pi}\varphi,
+ \qquad E_{J0}=\frac{\Phi_0I_C}{2\pi}.
+\end{equation}
+对 $0<i=I/I_C<1$，相邻极小值和极大值分别在 $\arcsin i$ 和 $\pi-\arcsin i$，两处势能相减得到
+\begin{equation}
+ \Delta U=2E_{J0}\left[\sqrt{1-i^2}-i\arccos i\right].
+\end{equation}
+热噪声引起越垒，速率含因子 $\exp[-\Delta U/(k_BT)]$，因此实际切换可在 $I<I_C$ 发生，切换电流出现分布并依赖温度和扫描速率。过阻尼时相位滑移使临界处变圆滑，有限偏置下可有小的平均电压。欠阻尼时噪声引起提前切换及随机重俘获，通常使磁滞缩小；较强涨落下可出现相位扩散。零偏置且无非平衡驱动时，正反滑移平均抵消，平均电压为零。
+\end{answer}
+
+\begin{problem}
+RF-SQUID 为含一个 Josephson 结的超导环。（i）证明
+$I_S=-I_C\sin(2\pi\Phi/\Phi_0)$。（ii）由 $\Phi=\Phi_{\rm ext}+LI_{\rm cir}$ 证明
+\begin{equation*}
+ \frac\Phi{\Phi_0}=\frac{\Phi_{\rm ext}}{\Phi_0}
+ -\frac{\beta_{L\mathrm{rf}}}{2\pi}\sin\frac{2\pi\Phi}{\Phi_0},
+ \qquad \beta_{L\mathrm{rf}}=\frac{2\pi LI_C}{\Phi_0},
+\end{equation*}
+并画出 $\beta_{L\mathrm{rf}}=0,1,10$ 时的磁通响应曲线。
+\end{problem}
+\begin{answer}
+取正环流产生正磁通，并沿该方向定义结的规范不变相位差 $\varphi$。忽略超导臂的动能电感时，闭合环路的相位单值条件为
+\begin{equation}
+ \varphi+\frac{2\pi\Phi}{\Phi_0}=2\pi n,\qquad n\in\mathbb Z.
+\end{equation}
+因此由直流 Josephson 关系，
+\begin{equation}
+ I_S=I_C\sin\varphi
+ =I_C\sin(2\pi n-2\pi\Phi/\Phi_0)
+ =-I_C\sin(2\pi\Phi/\Phi_0).
+\end{equation}
+静态单结环中 $I_{\rm cir}=I_S$，代入总磁通的定义并除以 $\Phi_0$，
+\begin{equation}
+ \frac\Phi{\Phi_0}=\frac{\Phi_{\rm ext}}{\Phi_0}
+ -\frac{LI_C}{\Phi_0}\sin\frac{2\pi\Phi}{\Phi_0},
+\end{equation}
+即可得到题给关系。若动能电感不可忽略，应在环路相位约束中加入它，相应的有效磁通和总电感也须一致定义。
+
+令 $f=\Phi/\Phi_0$、$f_e=\Phi_{\rm ext}/\Phi_0$、$\beta=\beta_{L\mathrm{rf}}$。以 $f$ 为参数绘图，
+\begin{equation}
+ f_e=f+\frac\beta{2\pi}\sin(2\pi f).
+\end{equation}
+为判断支的稳定性，写静态势能
+\begin{equation}
+ U(\Phi)=\frac{(\Phi-\Phi_{\rm ext})^2}{2L}
+ -E_{J0}\cos(2\pi\Phi/\Phi_0).
+\end{equation}
+令一阶导数为零得到上述磁通方程，二阶导数为
+\begin{equation}
+ \frac{\mathrm d^2U}{\mathrm d\Phi^2}
+ =\frac1L[1+\beta\cos(2\pi f)].
+\end{equation}
+$\beta=0$ 时 $f=f_e$。$\beta=1$ 时 $\mathrm df_e/\mathrm df=1+\cos(2\pi f)\geq0$，响应单值，在半整数磁通处斜率 $\mathrm df/\mathrm df_e$ 发散。这些点二次曲率为零，正的四次项仍给出局部极小值。$\beta=10$ 时出现多个解，$1+10\cos(2\pi f)>0$ 的支局部稳定，小于零的支不稳定。准静态扫描时可沿亚稳支运动，到转折点发生跳跃并形成磁滞，转折条件为 $\cos(2\pi f)=-1/10$。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.85\linewidth,height=7cm,xlabel={$\Phi_{\rm ext}/\Phi_0$},ylabel={$\Phi/\Phi_0$},xmin=-2.5,xmax=2.5,ymin=-2.5,ymax=2.5,grid=major,legend pos=north west,samples=900,domain=-2.5:2.5]
+\addplot[black,thin] ({x},{x});
+\addlegendentry{$\beta=0$}
+\addplot[red,thick] ({x+sin(deg(2*pi*x))/(2*pi)},{x});
+\addlegendentry{$\beta=1$}
+\addplot[blue,dashed] ({x+10*sin(deg(2*pi*x))/(2*pi)},{x});
+\addlegendentry{$\beta=10$，全部静态解}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+蓝色曲线包含稳定及不稳定支，实际扫描轨迹在失稳处跳跃。严格全局热平衡选择最低势能支，磁滞要求亚稳态在扫描时间内能够保持。
+\end{answer}
+
+\begin{problem}
+从能量角度讨论小结。结区的长、宽、厚度分别为 $L,W,d$，有效磁厚度为 $t_B=d+2\lambda_L$，磁通为 $\Phi=B_yLt_B$，相位分布为
+$\varphi(x)=2\pi\Phi x/(\Phi_0L)+\varphi_0$。题给
+\begin{align*}
+ E_B&\simeq\frac{B_y^2WLt_B}{2\mu_0}
+ =\frac{\Phi^2W}{2\mu_0Lt_B},\\
+ E_J&=\frac{\Phi_0I_C}{2\pi}
+ -\int_{-W/2}^{W/2}\int_{-L/2}^{L/2}
+ \frac{\Phi_0J_C(x,y)}{2\pi}\cos[\varphi(x)]\,\mathrm dx\,\mathrm dy\\
+ &=\frac{\Phi_0I_C}{2\pi}
+ \left[1-\frac{\sin(\pi\Phi/\Phi_0)}{\pi\Phi/\Phi_0}\cos\varphi_0\right].
+\end{align*}
+论证在典型磁通 $\Phi=\Phi_0$ 时，$E_B\gg E_J$ 对应约瑟夫森小结条件。
+\end{problem}
+\begin{answer}
+此题的 $L$ 表示结长。题给的正弦积分结果采用均匀临界电流密度 $J_C$，并令 $I_C=J_CLW$ 为零场临界电流。积分中奇函数部分消去，而
+\begin{equation}
+ \int_{-L/2}^{L/2}\cos\left(\frac{2\pi\Phi x}{\Phi_0L}+\varphi_0\right)\mathrm dx
+ =L\frac{\sin(\pi\Phi/\Phi_0)}{\pi\Phi/\Phi_0}\cos\varphi_0,
+\end{equation}
+再乘以宽度 $W$ 即得到题给 $E_J$。在 $\Phi=\Phi_0$ 时，正弦因子为零，故
+\begin{equation}
+ E_J=\frac{\Phi_0J_CLW}{2\pi},\qquad
+ E_B=\frac{\Phi_0^2W}{2\mu_0Lt_B}.
+\end{equation}
+两者之比为
+\begin{equation}
+ \frac{E_B}{E_J}=\frac{\pi\Phi_0}{\mu_0t_BJ_CL^2}.
+\end{equation}
+定义 Josephson 穿透深度
+\begin{equation}
+ \lambda_J=\sqrt{\frac{\Phi_0}{2\pi\mu_0t_BJ_C}},
+\end{equation}
+于是
+\begin{equation}
+ \boxed{\frac{E_B}{E_J}=2\pi^2\left(\frac{\lambda_J}{L}\right)^2}.
+\end{equation}
+按题设能量判据，$E_B\gg E_J$ 给出 $L^2\ll2\pi^2\lambda_J^2$。它在尺度意义上说明结长应远小于 Josephson 穿透深度，通常采用的充分条件为 $L\ll\lambda_J$。磁场改变的能量代价大于 Josephson 耦合能尺度时，结电流产生的自场修正很小，外场规定的近似线性相位分布自洽。若两个面内方向的自场都需要考虑，还应要求 $W\ll\lambda_J$；题给的一维能量比较直接约束的是 $L$。这里比较的是题设能量尺度，任意添加的能量零点不能用来定义几何判据。
+\end{answer}
+
+\begin{problem}
+从互联通超导体的磁通量子化导出交流 Josephson 方程
+$\mathrm d\varphi/\mathrm dt=(2e/\hbar)V$。
+提示：考虑嵌有一个 Josephson 结的 RF-SQUID，在外加磁通变化时讨论环流的变化。
+\end{problem}
+\begin{answer}
+沿固定的环路方向定义相位差，并令总磁通为 $\Phi=\Phi_{\rm ext}+LI_{\rm cir}$。在超导臂相位降可忽略的集总模型中，
+\begin{equation}
+ \varphi+\frac{2\pi}{\Phi_0}
+ (\Phi_{\rm ext}+LI_{\rm cir})=2\pi n.
+\end{equation}
+在超导臂无额外相位滑移的时间区间，取固定绕数 $n$ 和连续展开的结相位，对时间求导，
+\begin{equation}
+ \dot\varphi=-\frac{2\pi}{\Phi_0}
+ (\dot\Phi_{\rm ext}+L\dot I_{\rm cir}).
+\end{equation}
+外加磁通变化产生法拉第电动势。沿同一环路定义结电压降 $V$，环路电压方程为
+\begin{equation}
+ V+L\dot I_{\rm cir}=-\dot\Phi_{\rm ext},
+ \qquad V=-\dot\Phi.
+\end{equation}
+这里 $L\dot I_{\rm cir}$ 是自感电压，体现环流随外加磁通变化的响应。将电压方程代入相位约束的时间导数，得到
+\begin{equation}
+ \boxed{\dot\varphi=\frac{2\pi}{\Phi_0}V
+ =\frac{2e}{\hbar}V}.
+\end{equation}
+若超导臂动能电感不可忽略，应在相位约束及电压方程中一致加入该电感，消元后仍得到相同的结电压相位关系。恒定电压时，积分得 $\varphi(t)=\varphi(0)+(2eV/\hbar)t$，代入 $I_S=I_C\sin\varphi$，超电流以频率 $f=2e|V|/h$ 振荡。
+\end{answer}
+\end{document}

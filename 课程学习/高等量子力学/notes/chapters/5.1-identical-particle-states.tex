@@ -3,17 +3,16 @@
 
 设系统由 $N$ 个全同粒子组成。用 $q_i=\left(\bm r_i,\sigma_i\right)$ 统一表示第 $i$ 个粒子的空间坐标和自旋标记，并约定 $\int\mathrm{d}q_i$ 包括空间积分和离散自旋求和。
 态满足 $\mathrm{i}\hbar\,\mathrm{d}\Ket{\Psi\left(t\right)}/\mathrm{d}t=\hat H\Ket{\Psi\left(t\right)}$，
-定态满足 $\hat H\Ket{\Psi}=E\Ket{\Psi}$。在坐标表象，$\hat H$ 作用于 $\Psi\left(q_1,\ldots,q_N\right)$ 的相应变元。
+定态满足 $\hat H\Ket{\Psi}=E\Ket{\Psi}$。
 
-定义交换算符 $\hat P_{ij}$，其作用是将波函数的第 $i,j$ 个完整坐标互换。
-例如对两粒子，
-$\left(\hat P_{12}\Psi\right)\left(q_1,q_2\right)=\Psi\left(q_2,q_1\right)$。
-将积分变量 $q_1,q_2$ 互换即有
-\begin{align}
-\int\Psi^*\left(q_2,q_1\right)\Phi\left(q_1,q_2\right)\,\mathrm{d}q_1\,\mathrm{d}q_2
-&=\int\Psi^*\left(q_1,q_2\right)\Phi\left(q_2,q_1\right)\,\mathrm{d}q_1\,\mathrm{d}q_2 .
-\end{align}
-故 $\hat P_{12}^\dag=\hat P_{12}$。互换两次为恒等，所以
+定义交换算符 $\hat P_{ij}$，它在直积 ket 上互换第 $i,j$ 个张量因子。
+对两粒子，$\hat P_{12}\Ket{a,b}=\Ket{b,a}$。由直积内积的因子化，
+\begin{equation}
+\Braket{a,b|\hat P_{12}|c,d}
+=\Braket{a|d}\Braket{b|c}
+=\Braket{b,a|c,d}.
+\end{equation}
+由乘积基的完备性，$\hat P_{12}^\dag=\hat P_{12}$。互换两次为恒等，所以
 $\hat P_{ij}^{-1}=\hat P_{ij}^\dag=\hat P_{ij}$。
 全同粒子的 Hamilton 算符在粒子重标号下保持不变，即 $\hat P_{ij}\hat H\hat P_{ij}^{-1}=\hat H$，
 其中微分算符和坐标要一起交换。于是

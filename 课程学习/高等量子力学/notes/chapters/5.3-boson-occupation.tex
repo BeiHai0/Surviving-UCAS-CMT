@@ -29,7 +29,7 @@ $\bm e_a$ 为仅在第 $a$ 位取一的占据数向量。公共本征态与升�
 在 $n_a=0$ 时，湮灭结果定义为零向量。由于不同模式的产生算符对易，乘积次序任意。
 在有限粒子子空间，可先在基矢张成的稠密线性空间上理解这些算符。
 
-对固定 $N$，坐标波函数 $\Psi_{\mathrm S;\{n_a\}}^{(0)}$ 与 $\Ket{\bm n}$ 一一对应。
+对固定 $N$，$\Ket{\bm n}$ 与上一节构造的归一化对称 ket $\Ket{\bm n}_{\mathrm S}$ 一一对应。
 上一节的十粒子态成为
 \begin{equation}
 \Ket{4,3,2,1,0,\ldots}
@@ -47,27 +47,23 @@ $\bm e_a$ 为仅在第 $a$ 位取一的占据数向量。公共本征态与升�
 若 $\hat F$ 由一体项和二体项组成，分别在粒子数表象表示。
 构造这些表示的准则是其在 $\Ket{\bm n}$ 之间的所有矩阵元等于坐标表象中相应的矩阵元。
 
-\subsection{一体算符的坐标矩阵元}
+\subsection{一体算符在对称子空间中的矩阵元}
 将一体算符写成 $\hat F^{(1)}=\sum_{j=1}^N\hat f\left(q_j\right)$，
-单粒子矩阵元 $f_{ab}=\Braket{\phi_a|\hat f|\phi_b}$。
-对称化的初态和末态都在交换下不变，故将积分中的 $q_1$ 和 $q_j$ 换名，就能把任一项化为第一项。
-矩阵元因此是 $N$ 倍的 $\hat f\left(q_1\right)$ 矩阵元。
-
-为完成剩余积分，按坐标 $q_1$ 的轨道对对称波函数分组。记
-$\Psi_{\bm n}$ 为上一节的归一化坐标波函数。第一坐标在轨道 $a$ 时，
-剩余坐标的占据为 $\bm n-\bm e_a$。这一组的配置数与总配置数之比为
+单粒子矩阵元 $f_{ab}=\Braket{a|\hat f|b}$。
+由于初末 ket 都在槽位交换下不变，$\hat f_j=\hat P_{1j}\hat f_1\hat P_{1j}$ 的矩阵元等于 $\hat f_1$ 的矩阵元，故总和给出 $N$ 倍。
+把对称 ket 的直积项按第一个槽位的轨道 $a$ 分组。其余槽位的占据为 $\bm n-\bm e_a$，这一组的配置数与总配置数之比为
 \begin{equation}
 \frac{\left(N-1\right)!/\left[\left(n_a-1\right)!\prod_{b\ne a}n_b!\right]}
 {N!/\prod_b n_b!}=\frac{n_a}{N}.
 \end{equation}
-因此将每组写成归一化的剩余波函数后，分解为
+组内的直积项正交且等权，因此归一化后得到
 \begin{equation}
-\Psi_{\bm n}\left(q_1,\ldots,q_N\right)
+\Ket{\bm n}_{\mathrm S}
 =\sum_{a:\,n_a>0}\sqrt{\frac{n_a}{N}}\,
-\phi_a\left(q_1\right)\Psi_{\bm n-\bm e_a}\left(q_2,\ldots,q_N\right).
+\Ket{a}\otimes\Ket{\bm n-\bm e_a}_{\mathrm S}.
 \label{eq:boson-remove-coordinate}
 \end{equation}
-把 bra 和 ket 各自分解，$q_2,\ldots,q_N$ 的积分要求两边的剩余占据完全相同。
+将 bra 和 ket 分解后，剩余张量因子的内积要求两边的占据完全相同。
 若 $\bm n'=\bm n$，则两边从同一轨道取出粒子，故
 $\Braket{\bm n|\hat F^{(1)}|\bm n}=\sum_a n_a f_{aa}$。
 若 $\bm n'=\bm n+\bm e_a-\bm e_b$，$a\ne b$，则只有从末态取出 $a$、从初态取出 $b$ 的一项，
@@ -80,7 +76,7 @@ $\Braket{\bm n|\hat F^{(1)}|\bm n}=\sum_a n_a f_{aa}$。
 
 讲义的对角例取三个粒子，占据为 $\left(2,1\right)$。
 三个乘积项中，$q_1$ 有两项在轨道 $1$，剩余的是 $\left(1,1\right)$；
-另一项在轨道 $2$，剩余的是 $\left(2,0\right)$。前一组未归一化的剩余波函数平方范数是 $2$，
+另一项在轨道 $2$，剩余的是 $\left(2,0\right)$。前一组未归一化的剩余 ket平方范数是 $2$，
 后一组是 $1$。乘以整体归一化平方 $2!1!/3!$ 和算符给出的 $3$ 倍，得到 $2f_{11}+f_{22}$。
 
 三粒子的非对角例按原图记 $A=\left(3,0,0\right)$、$B=\left(1,1,1\right)$、
@@ -91,7 +87,7 @@ $A,D$ 与 $A,B$ 至少需移动两个；从 $A$ 取出一粒后只能留下 $\le
 
 五粒子的例子取初态 $\left(3,2\right)$、末态 $\left(2,3\right)$。
 从初态取出轨道 $1$，从末态取出轨道 $2$，两边都剩下 $\left(2,2\right)$。
-其六个不同乘积配置各自正交。初末波函数的归一化平方均为 $3!2!/5!$，
+其六个不同乘积配置各自正交。初末 ket的归一化平方均为 $3!2!/5!$，
 因此共同的六项给出
 \begin{equation}
 5\sqrt{\frac{3!2!}{5!}}\sqrt{\frac{2!3!}{5!}}\frac{4!}{2!2!}\,f_{21}=3f_{21}.
@@ -105,20 +101,17 @@ $A,D$ 与 $A,B$ 至少需移动两个；从 $A$ 取出一粒后只能留下 $\le
 \end{equation}
 对角项只有 $a=b$ 时保持占据，作用为 $n_a$。
 非对角项先从 $b$ 移去一粒再向 $a$ 放入一粒，作用系数为 $\sqrt{n_b}\sqrt{n_a+1}$，
-与坐标积分相同。
+与直积 ket 的结果一致。
 
 对于 $\hat H_0$，单粒子基由 $\hat h$ 的本征态构成，
 所以 $h_{ab}=\epsilon_b\delta_{ab}$，$\hat H_0=\sum_a\epsilon_a\hat a_a^\dag\hat a_a$。
-总动能和总动量分别使用 $\hat f=-\hbar^2\nabla^2/\left(2m\right)$ 与 $\hat f=-\mathrm{i}\hbar\nabla$，
-其中 $m$ 为单粒子质量，$\nabla$ 作用于右侧轨道波函数。
-例如动量系数是 $\int\phi_a^*\left(q\right)\left(-\mathrm{i}\hbar\nabla\right)
-\phi_b\left(q\right)\,\mathrm{d}q$。
+总动能和总动量分别取 $\hat f=\hat{\bm p}^{\,2}/\left(2m\right)$ 与 $\hat f=\hat{\bm p}$，其中 $m$ 为单粒子质量。
 
 密度算符在坐标表象是 $\hat n\left(q'\right)=\sum_{i=1}^N\delta\left(q',q_i\right)$。
 单粒子 delta 算符的矩阵元由抽样性质得到
-$\phi_a^*\left(q'\right)\phi_b\left(q'\right)$，因此
+$\Braket{a|q'}\Braket{q'|b}$，因此
 \begin{equation}
-\hat n\left(q'\right)=\sum_{a,b}\phi_a^*\left(q'\right)\phi_b\left(q'\right)\hat a_a^\dag\hat a_b .
+\hat n\left(q'\right)=\sum_{a,b}\Braket{a|q'}\Braket{q'|b}\hat a_a^\dag\hat a_b .
 \end{equation}
 若只测空间密度，对 $q'$ 的自旋标记求和。总粒子数既可从 $\hat f=\hat I$ 代入
 式 \eqref{eq:boson-one-body} 得到，也可对密度积分；后者因单粒子正交性只留下 $\sum_a\hat a_a^\dag\hat a_a$。
@@ -128,16 +121,15 @@ $\phi_a^*\left(q'\right)\phi_b\left(q'\right)$，因此
 设 $\hat F^{(2)}=\frac12\sum_{i\ne j}\hat u\left(q_i,q_j\right)$，其中 $\hat u$ 在两个坐标交换下不变。
 用未经对称化的两粒子直积基定义
 \begin{equation}
-u_{ab;cd}=\int\phi_a^*\left(q\right)\phi_b^*\left(q'\right)
-\hat u\left(q,q'\right)\phi_c\left(q\right)\phi_d\left(q'\right)\,\mathrm{d}q\,\mathrm{d}q'.
+u_{ab;cd}=\Braket{a,b|\hat u|c,d}.
 \end{equation}
-各有序粒子对给出同一个坐标矩阵元，因此只需作用于 $q_1,q_2$ 再乘以 $N\left(N-1\right)/2$。
-连续两次应用式 \eqref{eq:boson-remove-coordinate}，从 ket 的两个坐标依次取出轨道 $c,d$，
+各有序粒子对给出同一个矩阵元，因此只需作用于前两个张量因子 再乘以 $N\left(N-1\right)/2$。
+连续两次应用式 \eqref{eq:boson-remove-coordinate}，从 ket 的两个槽位依次取出轨道 $c,d$，
 得到权重
 \begin{equation}
 \sqrt{\frac{n_c\left(n_d-\delta_{cd}\right)}{N\left(N-1\right)}}.
 \end{equation}
-对 bra 的权重同理，剩余 $N-2$ 个坐标的内积要求占据完全一致。
+对 bra 的权重同理，剩余 $N-2$ 个槽位的内积要求占据完全一致。
 这些因子正好对应 $\hat a_d\hat a_c$ 的湮灭和 $\hat a_a^\dag\hat a_b^\dag$ 的产生，
 故
 \begin{equation}
@@ -146,5 +138,5 @@ u_{ab;cd}=\int\phi_a^*\left(q\right)\phi_b^*\left(q'\right)
 \end{equation}
 当同一轨道被取出两次时，所需占据至少为二。讲义的二体顶点有两个入射轨道 $c,d$ 和两个出射轨道 $a,b$。
 相应的矩阵元可为对角元，也可连接改变一个或两个单粒子轨道的配置。
-若多于两个轨道占据的粒子需要移动，剩余坐标的正交性使矩阵元为零。
+若多于两个轨道占据的粒子需要移动，剩余占据态的正交性使矩阵元为零。
 粒子数表象的完整算符为 $\hat F^{(1)}+\hat F^{(2)}$。

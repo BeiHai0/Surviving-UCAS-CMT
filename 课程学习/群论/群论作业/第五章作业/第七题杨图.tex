@@ -1,0 +1,545 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{tikz,amsmath}
+\definecolor{one}{HTML}{CDE6F5}
+\definecolor{two}{HTML}{FFDEAF}
+\newcommand{\boxcell}[3]{\draw[fill=#3] (#1,-#2) rectangle +(1,-1);}
+\newcommand{\digit}[3]{\node at (#1+.5,-#2-.5){\small #3};}
+\pagestyle{plain}
+\begin{document}
+\section*{第七题（1）\quad $[3,2,1]\odot[3]$}
+基础杨图\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{white}
+\end{tikzpicture}\qquad 添三个 1，同列最多添一格。\par\medskip
+按第一行新增的格数排列。每个图对应一个不可约表示。\par\bigskip
+\noindent 第一行添 3 格\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{5}{0}{one}\digit{5}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{white}
+\end{tikzpicture}\par\bigskip
+\noindent 第一行添 2 格\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{white}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{one}\digit{1}{2}{1}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{white}
+\boxcell{0}{3}{one}\digit{0}{3}{1}
+\end{tikzpicture}\par\bigskip
+\noindent 第一行添 1 格\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{one}\digit{1}{2}{1}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{white}
+\boxcell{0}{3}{one}\digit{0}{3}{1}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{one}\digit{1}{2}{1}
+\boxcell{0}{3}{one}\digit{0}{3}{1}
+\end{tikzpicture}\par\bigskip
+\noindent 第一行添 0 格\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{one}\digit{1}{2}{1}
+\boxcell{0}{3}{one}\digit{0}{3}{1}
+\end{tikzpicture}\par\bigskip
+\newpage
+\section*{第七题（2）\quad $[3,2]\odot[2,1]$}
+基础杨图\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\end{tikzpicture}\qquad 先添两个 1，再添一个 2。\par\medskip
+每行从左向右读：箭头左边是添完两个 1 的中间图，右边列出添 2 后的所有合法结果。读新增格时从上到下、每行从右到左，读到 2 之前必须已经读到一个 1。星号标出形状相同、填法不同的两个结果。\par\bigskip
+\noindent \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\end{tikzpicture}\quad $\longrightarrow$\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{two}\digit{2}{1}{2}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{two}\digit{0}{2}{2}
+\end{tikzpicture}\par\medskip
+\noindent \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\end{tikzpicture}\quad $\longrightarrow$\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{3}{1}{two}\digit{3}{1}{2}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{two}\digit{0}{2}{2}
+\end{tikzpicture}\,$\star$\par\medskip
+\noindent \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{one}\digit{0}{2}{1}
+\end{tikzpicture}\quad $\longrightarrow$\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{two}\digit{2}{1}{2}
+\boxcell{0}{2}{one}\digit{0}{2}{1}
+\end{tikzpicture}\,$\star$\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{one}\digit{0}{2}{1}
+\boxcell{1}{2}{two}\digit{1}{2}{2}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{one}\digit{3}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{one}\digit{0}{2}{1}
+\boxcell{0}{3}{two}\digit{0}{3}{2}
+\end{tikzpicture}\par\medskip
+\noindent \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{one}\digit{0}{2}{1}
+\end{tikzpicture}\quad $\longrightarrow$\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{one}\digit{0}{2}{1}
+\boxcell{1}{2}{two}\digit{1}{2}{2}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{one}\digit{0}{2}{1}
+\boxcell{0}{3}{two}\digit{0}{3}{2}
+\end{tikzpicture}\par\medskip
+\noindent \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{one}\digit{0}{2}{1}
+\boxcell{1}{2}{one}\digit{1}{2}{1}
+\end{tikzpicture}\quad $\longrightarrow$\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{one}\digit{0}{2}{1}
+\boxcell{1}{2}{one}\digit{1}{2}{1}
+\boxcell{0}{3}{two}\digit{0}{3}{2}
+\end{tikzpicture}\par\medskip
+\newpage
+\section*{第七题（3）\quad $[2,1]\odot[4,2^3]$}
+基础杨图\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\end{tikzpicture}\qquad 先添两个 1，再添一个 2。\par\medskip
+每行从左向右读：箭头左边是添完两个 1 的中间图，右边列出添 2 后的所有合法结果。读新增格时从上到下、每行从右到左，读到 2 之前必须已经读到一个 1。星号标出形状相同、填法不同的两个结果。\par\bigskip
+\noindent \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{5}{0}{one}\digit{5}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\end{tikzpicture}\quad $\longrightarrow$\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{5}{0}{one}\digit{5}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{two}\digit{2}{1}{2}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{5}{0}{one}\digit{5}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\boxcell{0}{4}{two}\digit{0}{4}{2}
+\end{tikzpicture}\par\medskip
+\noindent \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\end{tikzpicture}\quad $\longrightarrow$\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{3}{1}{two}\digit{3}{1}{2}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{2}{2}{two}\digit{2}{2}{2}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\boxcell{0}{4}{two}\digit{0}{4}{2}
+\end{tikzpicture}\,$\star$\par\medskip
+\noindent \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\boxcell{0}{4}{one}\digit{0}{4}{1}
+\end{tikzpicture}\quad $\longrightarrow$\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{two}\digit{2}{1}{2}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\boxcell{0}{4}{one}\digit{0}{4}{1}
+\end{tikzpicture}\,$\star$\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\boxcell{0}{4}{one}\digit{0}{4}{1}
+\boxcell{1}{4}{two}\digit{1}{4}{2}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{4}{0}{one}\digit{4}{0}{1}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\boxcell{0}{4}{one}\digit{0}{4}{1}
+\boxcell{0}{5}{two}\digit{0}{5}{2}
+\end{tikzpicture}\par\medskip
+\noindent \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{3}{1}{one}\digit{3}{1}{1}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\end{tikzpicture}\quad $\longrightarrow$\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{3}{1}{one}\digit{3}{1}{1}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{2}{2}{two}\digit{2}{2}{2}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{3}{1}{one}\digit{3}{1}{1}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\boxcell{0}{4}{two}\digit{0}{4}{2}
+\end{tikzpicture}\par\medskip
+\noindent \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\boxcell{0}{4}{one}\digit{0}{4}{1}
+\end{tikzpicture}\quad $\longrightarrow$\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{2}{2}{two}\digit{2}{2}{2}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\boxcell{0}{4}{one}\digit{0}{4}{1}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\boxcell{0}{4}{one}\digit{0}{4}{1}
+\boxcell{1}{4}{two}\digit{1}{4}{2}
+\end{tikzpicture}\qquad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{2}{1}{one}\digit{2}{1}{1}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\boxcell{0}{4}{one}\digit{0}{4}{1}
+\boxcell{0}{5}{two}\digit{0}{5}{2}
+\end{tikzpicture}\par\medskip
+\noindent \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\boxcell{0}{4}{one}\digit{0}{4}{1}
+\boxcell{1}{4}{one}\digit{1}{4}{1}
+\end{tikzpicture}\quad $\longrightarrow$\quad \begin{tikzpicture}[x=.34cm,y=.34cm,baseline=(current bounding box.center),line width=.4pt]
+\boxcell{0}{0}{white}
+\boxcell{1}{0}{white}
+\boxcell{2}{0}{white}
+\boxcell{3}{0}{white}
+\boxcell{0}{1}{white}
+\boxcell{1}{1}{white}
+\boxcell{0}{2}{white}
+\boxcell{1}{2}{white}
+\boxcell{0}{3}{white}
+\boxcell{1}{3}{white}
+\boxcell{0}{4}{one}\digit{0}{4}{1}
+\boxcell{1}{4}{one}\digit{1}{4}{1}
+\boxcell{0}{5}{two}\digit{0}{5}{2}
+\end{tikzpicture}\par\medskip
+\end{document}

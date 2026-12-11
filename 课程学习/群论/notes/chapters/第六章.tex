@@ -1,0 +1,342 @@
+% !TeX root = ../main.tex
+% 来源：第六章_三维转动群和李群基础.pdf，第 3--124 页。
+\chapter{三维转动群和李群基础}
+\label{chap:rotation}
+
+\section{三维转动群与二维幺模幺正群}
+\subsection{转动矩阵及其生成元}
+考虑主动转动。在固定坐标系中，空间点由 $\bm x$ 移到 $\bm x'=F\left(\bm x\right)$。三维空间转动满足以下三个条件。
+\begin{enumerate}
+\item \textbf{原点不变。} $F\left(\bm 0\right)=\bm 0$。因此可用原点作参照，把两点之间的距离条件用于比较位置矢量的模长。
+\item \textbf{两点间距离不变。} 对任意 $\bm x,\bm y$，新旧距离相同。令 $\bm y=\bm 0$ 得到模长不变，再展开距离的平方，消去两端的模长项，得到
+\begin{equation}
+F\left(\bm x\right)\cdot F\left(\bm y\right)=\bm x\cdot\bm y.
+\end{equation}
+因此标准正交基 $\hat e_a$ 的像仍是一组正交归一基，而 $F\left(\bm x\right)$ 在第 $a$ 个像基矢上的分量仍为 $x_a$。以这些像基矢为列组成实矩阵 $R$，便有 $F\left(\bm x\right)=R\bm x$ 和 $R^{\top}R=E$。线性与正交性都由前两个条件得到。
+\item \textbf{手征性不变。} 取原来的基为右手系，则像基的混合积为
+\begin{equation}
+\left(R\hat e_1\times R\hat e_2\right)\cdot R\hat e_3=\det R.
+\end{equation}
+正交性只给出 $\det R=\pm1$。要使像基仍为右手系，须取 $\det R=1$。
+\end{enumerate}
+反过来，满足下列条件的矩阵也同时保持原点、距离和手征性：
+\begin{equation}
+\bm x'=R\bm x,\qquad R^{\top}R=E,\qquad\det R=1.
+\end{equation}
+这些矩阵构成 $\mathrm{SO}\left(3\right)$。允许行列式为 $-1$ 得到 $\mathrm O\left(3\right)$；任意非固有变换可唯一写为 $\sigma R$，其中 $\sigma=-E$。
+绕第三轴主动转过 $\omega$ 时，$\hat e_1$ 的像为 $\hat e_1\cos\omega+\hat e_2\sin\omega$，$\hat e_2$ 的像为 $-\hat e_1\sin\omega+\hat e_2\cos\omega$，$\hat e_3$ 保持不变。把这三个像依次作为矩阵的列，得到下式。指数中的 $T_3$ 由恒元处的导数 $\left.\mathrm i\,\mathrm dR/\mathrm d\omega\right|_{\omega=0}$ 给出。
+\begin{align}
+R\left(\hat e_3,\omega\right)&=\begin{pmatrix}\cos\omega&-\sin\omega&0\\\sin\omega&\cos\omega&0\\0&0&1\end{pmatrix}=\mathrm e^{-\mathrm i\omega T_3},\\
+\left(T_a\right)_{bc}&=-\mathrm i\epsilon_{abc},\qquad
+\left[T_a,T_b\right]=\mathrm i\sum_c\epsilon_{abc}T_c,\\
+R\left(\hat n,\omega\right)&=\mathrm e^{-\mathrm i\omega\hat n\cdot\bm T}.
+\end{align}
+其余两个坐标轴的矩阵由指标循环置换得到。设
+\begin{equation}
+\hat n=\begin{pmatrix}\sin\theta\cos\phi\\\sin\theta\sin\phi\\\cos\theta\end{pmatrix},\qquad
+S\left(\phi,\theta\right)=R\left(\hat e_3,\phi\right)R\left(\hat e_2,\theta\right).
+\end{equation}
+因为 $S\hat e_3=\hat n$，先把转轴转至第三轴、绕第三轴转动、再转回，给出
+\begin{equation}
+R\left(\hat n,\omega\right)=S\left(\phi,\theta\right)R\left(\hat e_3,\omega\right)S^{-1}\left(\phi,\theta\right).
+\end{equation}
+令 $N\bm v=\hat n\times\bm v$，则 $N^2=\hat n\hat n^{\top}-E$、$N^3=-N$。把指数级数的奇次、偶次幂分别相加，得 Rodrigues 公式
+\begin{equation}
+R=E+N\sin\omega+N^2\left(1-\cos\omega\right)
+=\cos\omega E+\left(1-\cos\omega\right)\hat n\hat n^{\top}+\sin\omega N.
+\end{equation}
+因此 $\mathrm{Tr}\,R=1+2\cos\omega$，$R\hat n=\hat n$。取 $0\leqslant\omega\leqslant\pi$ 后，迹决定转角；当 $0<\omega<\pi$ 时，$R-R^{\top}$ 决定定向转轴。恒元的转轴不唯一，半周转动的轴正负等价。相同主值转角的元素互相共轭。
+
+\subsection{Pauli 矩阵与二重覆盖}
+定义
+\begin{equation}
+\sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+\sigma_2=\begin{pmatrix}0&-\mathrm i\\\mathrm i&0\end{pmatrix},\quad
+\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{equation}
+它们满足 $\sigma_a\sigma_b=\delta_{ab}E+\mathrm i\sum_c\epsilon_{abc}\sigma_c$。二维幺模幺正矩阵的一般形式为
+\begin{align}
+u&=\begin{pmatrix}a&b\\-b^*&a^*\end{pmatrix},\qquad |a|^2+|b|^2=1,\\
+u\left(\hat n,\omega\right)&=\mathrm e^{-\mathrm i\omega\hat n\cdot\bm\sigma/2}
+=E\cos\frac\omega2-\mathrm i\hat n\cdot\bm\sigma\sin\frac\omega2.
+\end{align}
+第二式利用 $\left(\hat n\cdot\bm\sigma\right)^2=E$ 将指数求和。$u$ 的集合构成 $\mathrm{SU}\left(2\right)$；其转角周期为 $4\pi$，而 $u\left(\hat n,2\pi\right)=-E$。
+把实三维矢量对应到无迹厄米矩阵 $X=\bm x\cdot\bm\sigma$，定义
+\begin{equation}
+X'=uXu^\dag,\qquad R_{ab}\left(u\right)=\frac12\mathrm{Tr}\left(\sigma_a u\sigma_bu^\dag\right).
+\end{equation}
+共轭保持厄米性、迹和 $\det X=-|\bm x|^2$，因而诱导正交变换；连续性与恒元处的行列式保证其行列式为 $1$。相继共轭给出 $R\left(uv\right)=R\left(u\right)R\left(v\right)$。若 $R\left(u\right)=E$，则 $u$ 与全部 Pauli 矩阵对易，只能为标量矩阵，结合幺模条件得 $u=\pm E$。每个轴角转动均由上式得到，故
+\begin{equation}
+\mathrm{SU}\left(2\right)/\left\{E,-E\right\}\cong\mathrm{SO}\left(3\right).
+\end{equation}
+
+\section{李群的基本概念及性质}
+\subsection{组合函数、生成元和微量算符}
+李群是群运算和取逆均光滑的有限维流形。取恒元附近的独立局部坐标 $r_1,\ldots,r_g$，其中 $g$ 为维数，恒元坐标取零。用组合函数 $f$ 表示群乘法
+\begin{equation}
+R\left(r\right)R\left(s\right)=R\left(f\left(r;s\right)\right),\qquad
+f\left(r;0\right)=f\left(0;r\right)=r.
+\end{equation}
+结合律要求 $f\left(f\left(r;s\right);t\right)=f\left(r;f\left(s;t\right)\right)$；逆元坐标 $\bar r$ 满足 $f\left(r;\bar r\right)=0$。这些式子只在相应坐标有效时使用，不要求全群存在单一无奇点坐标系。
+若 $D$ 为幺正表示，将它在恒元附近展开，并把一阶系数写成 $-\mathrm i I_a$，则 $I_a$ 为厄米生成元。
+\begin{equation}
+D\left(A\left(\alpha\right)\right)=E-\mathrm i\sum_a\alpha_a I_a+O\left(|\alpha|^2\right),\qquad
+I_a=\left.\mathrm i\frac{\partial D}{\partial\alpha_a}\right|_0.
+\end{equation}
+对标量函数，$P_R\psi\left(x\right)=\psi\left(R^{-1}x\right)$。若 $v_a^b\left(x\right)=\left.\partial\left(Ax\right)_b/\partial\alpha_a\right|_0$，逆变换的一阶变化为 $-\alpha_av_a^b$，链式法则给出
+\begin{equation}
+I_a^{\left(0\right)}=-\mathrm i\sum_bv_a^b\left(x\right)\frac{\partial}{\partial x_b},\qquad
+P_A=E-\mathrm i\sum_a\alpha_a I_a^{\left(0\right)}+O\left(|\alpha|^2\right).
+\end{equation}
+在不变函数基上，$I_a^{\left(0\right)}\psi_\mu=\sum_\nu\psi_\nu\left(I_a\right)_{\nu\mu}$，说明矩阵生成元是微量算符在该空间的表示。三维转动给出
+\begin{equation}
+\bm L=-\mathrm i\bm x\times\bm\nabla,\qquad
+\left[L_a,L_b\right]=\mathrm i\sum_c\epsilon_{abc}L_c.
+\end{equation}
+补充：独立群参数本身不保证任意表示中的生成元线性无关，例如恒等表示的生成元全为零；需要局部忠实的作用。
+
+\subsection{整体性质与覆盖群}
+连通性描述的是群流形的整体性质。非连通李群的恒元连通分支 $G_0$ 是正规子群，其他分支为其陪集。
+$\mathrm{SU}\left(2\right)$ 的四个实矩阵参数满足单位球面方程，故群流形为 $S^3$，紧致且单连通。轴角坐标的半径为 $2\pi$ 的球，其整个边界对应 $-E$。$\mathrm{SO}\left(3\right)$ 则以半径 $\pi$ 的球加边界对径点等同表示，基本群为 $\mathbb Z_2$。$\mathrm{SO}\left(2\right)$ 的覆盖群为实数加法群，覆盖映射为角度模 $2\pi$。
+紧致性是拓扑性质；在有限维矩阵空间中可用闭且有界判定，单凭参数范围有界不足以判断。$\mathrm U\left(n\right)$、$\mathrm{SU}\left(n\right)$ 紧致，平移群 $\mathbb R^n$ 非紧致。
+
+\subsection{不变积分和紧致群表示}
+紧致群存在左右不变的归一化 Haar 测度 $\mathrm d\mu$，满足
+\begin{equation}
+\int_G\mathrm d\mu\left(R\right)=1,\qquad
+\int_GF\left(SR\right)\,\mathrm d\mu\left(R\right)=\int_GF\left(RS\right)\,\mathrm d\mu\left(R\right)=\int_GF\left(R\right)\,\mathrm d\mu\left(R\right).
+\end{equation}
+若局部写作 $\mathrm d\mu=\rho\left(r\right)\,\mathrm d^gr$，左乘变量替换 $t=f\left(s;r\right)$ 要求 $\rho\left(t\right)|\det\left(\partial t/\partial r\right)|=\rho\left(r\right)$。这个条件确定了权函数在左乘下的变换规律。
+对 $\mathrm{SU}\left(2\right)$，令四维单位球坐标为 $\left(\cos\frac\omega2,\hat n\sin\frac\omega2\right)$，球面体积元给出
+\begin{equation}
+\mathrm d\mu=\frac{1}{4\pi^2}\sin^2\frac\omega2\sin\theta\,\mathrm d\omega\,\mathrm d\theta\,\mathrm d\phi,
+\quad 0\leqslant\omega\leqslant2\pi,\quad0\leqslant\theta\leqslant\pi,\quad-\pi\leqslant\phi<\pi.
+\end{equation}
+紧致群的有限维连续表示可幺正化：从任一正定内积出发，取 $\int_G\langle D\left(R\right)v,D\left(R\right)w\rangle\,\mathrm d\mu$，其正定性及群不变性分别来自原内积和测度不变性。正交补因而不变，表示完全可约。有限群的正交关系推广为
+\begin{align}
+\int_G D^{\left(a\right)}_{ij}\left(R\right)^*D^{\left(b\right)}_{kl}\left(R\right)\,\mathrm d\mu&=\frac{\delta_{ab}\delta_{ik}\delta_{jl}}{d_a},\\
+\int_G\chi_a\left(R\right)^*\chi_b\left(R\right)\,\mathrm d\mu&=\delta_{ab},\qquad
+n_a=\int_G\chi_a\left(R\right)^*\chi\left(R\right)\,\mathrm d\mu.
+\end{align}
+这里 $d_a$ 是不可约表示维数。特征标模方积分等于 $1$ 是不可约判据。
+
+\section{二维幺模幺正群的不等价不可约表示}
+\subsection{欧拉角与齐次多项式基}
+用绕固定坐标轴的三次转动定义欧拉角，分解顺序为 $3$--$2$--$3$。
+\begin{equation}
+R\left(\alpha,\beta,\gamma\right)=R\left(\hat e_3,\alpha\right)R\left(\hat e_2,\beta\right)R\left(\hat e_3,\gamma\right).
+\end{equation}
+最右因子先作用。$\mathrm{SO}\left(3\right)$ 可取 $-\pi\leqslant\alpha,\gamma<\pi$、$0\leqslant\beta\leqslant\pi$；端点有坐标简并。其归一化测度为 $\sin\beta\,\mathrm d\alpha\,\mathrm d\beta\,\mathrm d\gamma/\left(8\pi^2\right)$。覆盖整个 $\mathrm{SU}\left(2\right)$ 时须把一个外侧角的范围扩为 $4\pi$，测度分母相应为 $16\pi^2$。
+在二维复变量 $\xi,\eta$ 的 $2j$ 次齐次多项式空间中，取如下基函数
+\begin{equation}
+\psi_\mu^j\left(\xi,\eta\right)=\frac{\left(-1\right)^{j-\mu}\xi^{j-\mu}\eta^{j+\mu}}{\sqrt{\left(j+\mu\right)!\left(j-\mu\right)!}},\qquad
+j=0,\tfrac12,1,\ldots,\quad\mu=j,j-1,\ldots,-j.
+\end{equation}
+线性变量替换保持总次数，所以此空间不变，维数为 $2j+1$。表示定义为
+\begin{equation}
+P_u\psi_\mu^j=\psi_\mu^j\left(u^{-1}\begin{pmatrix}\xi\\\eta\end{pmatrix}\right)=\sum_\nu\psi_\nu^jD^j_{\nu\mu}\left(u\right).
+\end{equation}
+对第三轴转动，$\xi''=\mathrm e^{\mathrm i\omega/2}\xi$、$\eta''=\mathrm e^{-\mathrm i\omega/2}\eta$，直接代入得 $D^j_{\nu\mu}=\delta_{\nu\mu}\mathrm e^{-\mathrm i\mu\omega}$。
+
+\subsection{小转动矩阵及其生成元}
+对第二轴转动，写 $c=\cos\frac\beta2$、$s=\sin\frac\beta2$，则 $\xi''=c\xi+s\eta$、$\eta''=-s\xi+c\eta$。分别作二项式展开并收集 $\xi^{j-\nu}\eta^{j+\nu}$ 的系数，得到
+\begin{equation}
+d^j_{\nu\mu}\left(\beta\right)=\sqrt{\left(j+\mu\right)!\left(j-\mu\right)!\left(j+\nu\right)!\left(j-\nu\right)!}
+\sum_n\frac{\left(-1\right)^n c^{2j+\nu-\mu-2n}s^{2n-\nu+\mu}}{\left(j+\nu-n\right)!\left(j-\mu-n\right)!n!\left(n-\nu+\mu\right)!}.
+\end{equation}
+求和范围为 $\max\left(0,\nu-\mu\right)\leqslant n\leqslant\min\left(j+\nu,j-\mu\right)$，恰好保证所有阶乘的自变量为非负整数。按上述行列顺序，
+\begin{align}
+d^{1/2}\left(\beta\right)&=\begin{pmatrix}\cos\frac\beta2&-\sin\frac\beta2\\\sin\frac\beta2&\cos\frac\beta2\end{pmatrix},\\
+d^1\left(\beta\right)&=\begin{pmatrix}\cos^2\frac\beta2&-\frac{\sin\beta}{\sqrt2}&\sin^2\frac\beta2\\\frac{\sin\beta}{\sqrt2}&\cos\beta&-\frac{\sin\beta}{\sqrt2}\\\sin^2\frac\beta2&\frac{\sin\beta}{\sqrt2}&\cos^2\frac\beta2\end{pmatrix},\\
+D^j_{\mu\nu}\left(\alpha,\beta,\gamma\right)&=\mathrm e^{-\mathrm i\mu\alpha}d^j_{\mu\nu}\left(\beta\right)\mathrm e^{-\mathrm i\nu\gamma}.
+\end{align}
+$d^j$ 为实正交矩阵，$d^j\left(-\beta\right)=d^j\left(\beta\right)^{\top}$，$D^j$ 为幺正矩阵。特别地 $D^0=1$，$D^{1/2}\left(u\right)=u$。
+令 $I_\pm=I_1\pm\mathrm iI_2$，则
+\begin{align}
+I_3\Ket{j\mu}&=\mu\Ket{j\mu},\\
+I_\pm\Ket{j\mu}&=\sqrt{\left(j\mp\mu\right)\left(j\pm\mu+1\right)}\Ket{j,\mu\pm1},\\
+\bm I^2\Ket{j\mu}&=j\left(j+1\right)\Ket{j\mu}.
+\end{align}
+这些关系可由多项式基求微商得到；也可用 $\left[I_3,I_\pm\right]=\pm I_\pm$ 及 $I_\mp I_\pm=\bm I^2-I_3^2\mp I_3$ 求出升降系数。任一非零不变子空间经 $I_3$ 的谱投影得到某个权矢量，再经升降算符得到全部基，故 $D^j$ 不可约。反过来，在任一有限维不可约幺正表示中选最高权矢量，降低链终止要求 $2j$ 为非负整数，故上述表示穷尽全部情形。
+
+\subsection{特征标、共轭表示和整数自旋}
+把同一共轭类的代表元取为第三轴转动，有
+\begin{equation}
+\chi^j\left(\omega\right)=\sum_{\mu=-j}^j\mathrm e^{-\mathrm i\mu\omega}=\frac{\sin\left(\left(j+\tfrac12\right)\omega\right)}{\sin\frac\omega2}.
+\end{equation}
+分母为零处按连续极限取值。$D^j\left(-u\right)=\left(-1\right)^{2j}D^j\left(u\right)$，故只有整数 $j=l$ 的表示能下降到 $\mathrm{SO}\left(3\right)$，半整数表示是该群的双值表示。其中 $j=0$ 给出一维恒等表示。
+设 $B_{\mu\nu}=\left(-1\right)^{j-\mu}\delta_{\mu,-\nu}$，则
+\begin{equation}
+D^j\left(u\right)^*=BD^j\left(u\right)B^{-1},\qquad B B^*=\left(-1\right)^{2j}E.
+\end{equation}
+因此整数表示为实型，半整数表示为赝实型，不能仅由“等价于共轭表示”推断可化成实矩阵。
+以球基矢为列组成换基矩阵 $M$，即可把三维自身表示写成 $D^1$ 的形式。
+\begin{equation}
+M=\frac1{\sqrt2}\begin{pmatrix}-1&0&1\\-\mathrm i&0&-\mathrm i\\0&\sqrt2&0\end{pmatrix},\qquad D^1\left(u\right)=M^{-1}R\left(u\right)M.
+\end{equation}
+由于 $\mathrm O\left(3\right)=\mathrm{SO}\left(3\right)\otimes\left\{E,\sigma\right\}$，其不可约表示标记为 $\left(l,p\right)$，其中 $p=\pm1$ 是宇称，
+\begin{equation}
+D^{l,p}\left(\sigma^\varepsilon R\right)=p^\varepsilon D^l\left(R\right),\qquad\varepsilon=0,1.
+\end{equation}
+
+\section{李氏定理与李代数}
+\subsection{由生成元到有限变换}
+李氏第一定理说明，连通李群的光滑表示由其生成元唯一决定。沿单参数子群，表示的乘法性质给出
+\begin{equation}
+\frac{\mathrm dD\left(t\right)}{\mathrm dt}=-\mathrm iI D\left(t\right),\qquad D\left(0\right)=E,\qquad D\left(t\right)=\mathrm e^{-\mathrm itI}.
+\end{equation}
+连通群由恒元邻域生成，故任意群元可写为有限个指数的乘积。紧致连通群的每个元素本身也是某个单参数子群上的指数；一般非紧致群不能直接沿用后一结论。生成元不决定非连通分支的作用，李代数表示也可能只积分到覆盖群，而不能下降到指定的商群。
+例如，沿同一直线的两次 Lorentz 推进可用速度组合 $v\circ w=\left(v+w\right)/\left(1+vw/c^2\right)$。改取快度 $\eta=\operatorname{artanh}\left(v/c\right)$ 后组合变为相加，体现适当局部参数下的一维指数结构。
+
+\subsection{对易关系、Jacobi 恒等式与伴随表示}
+李氏第二定理给出同一群的各表示生成元所满足的共同对易关系
+\begin{equation}
+\left[I_a,I_b\right]=\mathrm i\sum_c c_{ab}^{\ \ c}I_c.
+\end{equation}
+结构常数依赖于生成元基，不依赖于具体表示。对矩阵乘积展开可验证
+\begin{equation}
+\left[I_a,\left[I_b,I_c\right]\right]+\left[I_b,\left[I_c,I_a\right]\right]+\left[I_c,\left[I_a,I_b\right]\right]=0.
+\end{equation}
+代入并收集线性无关生成元，得到李氏第三定理中的结构常数条件
+\begin{equation}
+c_{ab}^{\ \ c}=-c_{ba}^{\ \ c},\qquad
+\sum_e\left(c_{bc}^{\ \ e}c_{ae}^{\ \ d}+c_{ca}^{\ \ e}c_{be}^{\ \ d}+c_{ab}^{\ \ e}c_{ce}^{\ \ d}\right)=0.
+\end{equation}
+注意：若用不忠实表示验证，不能仅靠该表示中生成元的线性独立性推断全部结构常数。
+共轭作用保持恒元处切空间，定义伴随表示
+\begin{equation}
+D\left(R\right)I_bD\left(R\right)^{-1}=\sum_a I_a\mathcal D_{ab}\left(R\right),\qquad
+\left(I_c^{\mathrm{ad}}\right)_{ab}=\mathrm i c_{cb}^{\ \ a}.
+\end{equation}
+第二式由共轭作用的一阶展开与 $\mathcal D\left(A\right)=E-\mathrm i\alpha_c I_c^{\mathrm{ad}}$ 比较得到。转动群中 $c_{ab}^{\ \ c}=\epsilon_{abc}$，伴随表示就是三维转动表示。
+
+\subsection{子代数、理想和 Casimir 算子}
+李代数是带双线性反对称括号、满足 Jacobi 恒等式的线性空间。子空间 $\mathfrak h$ 是子代数的条件为 $\left[\mathfrak h,\mathfrak h\right]\subseteq\mathfrak h$，是理想的条件为 $\left[\mathfrak g,\mathfrak h\right]\subseteq\mathfrak h$。这里使用标准反厄米基 $X_a=-\mathrm iI_a$ 时，$\left[X_a,X_b\right]=\sum_c c_{ab}^{\ \ c}X_c$。
+非 Abel 且无非平凡理想称为单纯；无非零可解理想称为半单纯。若 $\mathfrak g=\mathfrak g_1\oplus\mathfrak g_2$ 且两部分对易，则是李代数直和；这不自动意味着相应群是全局直积。
+紧致李代数可选取伴随不变正定内积下的正交基，使结构常数全反对称。这时
+\begin{equation}
+C=\sum_a I_a^2,\qquad
+\left[I_b,C\right]=\mathrm i\sum_{a,c}c_{ba}^{\ \ c}\left(I_cI_a+I_aI_c\right)=0.
+\end{equation}
+最后一步使用结构常数对 $a,c$ 反对称，而括号内对称。舒尔引理说明 $C$ 在不可约表示中为标量；对转动群，$C=j\left(j+1\right)E$。一般基下须用不变度规的逆矩阵缩并，不能无条件写成平方和。
+
+\section{直乘表示的约化与 CG 系数}
+\subsection{CG 级数}
+两个独立角动量的总生成元为
+\begin{equation}
+I_a=I_a^{j_1}\otimes E+E\otimes I_a^{j_2}.
+\end{equation}
+直乘特征标是两特征标之积。逐个统计权 $M=m_1+m_2$ 的重数：最高权 $j_1+j_2$ 出现一次，减去这一不可约表示的全部权后，下一最高权为 $j_1+j_2-1$；依次减至 $|j_1-j_2|$，得到
+\begin{equation}
+D^{j_1}\otimes D^{j_2}=\bigoplus_{J=|j_1-j_2|}^{j_1+j_2}D^J,\qquad
+\left(2j_1+1\right)\left(2j_2+1\right)=\sum_J\left(2J+1\right).
+\end{equation}
+步长为 $1$，且每种 $J$ 只出现一次。把从乘积基到耦合基的展开系数称为 Clebsch--Gordan（CG）系数
+\begin{equation}
+\Ket{JM}=\sum_{m_1,m_2}\Ket{j_1m_1}\otimes\Ket{j_2m_2}\,C^{j_1j_2}_{m_1m_2,JM}.
+\end{equation}
+由 $I_3$ 本征方程可知，非零系数必须满足 $M=m_1+m_2$。可选择各个 $J$ 多重态的公共相位，使全部 CG 系数为实数；归一性和完备性为
+\begin{align}
+\sum_{m_1m_2}C^{j_1j_2}_{m_1m_2,JM}C^{j_1j_2}_{m_1m_2,J'M'}&=\delta_{JJ'}\delta_{MM'},\\
+\sum_{JM}C^{j_1j_2}_{m_1m_2,JM}C^{j_1j_2}_{n_1n_2,JM}&=\delta_{m_1n_1}\delta_{m_2n_2}.
+\end{align}
+将 $I_+=I_{1+}+I_{2+}$ 作用在换基式两边并比较乘积基系数，得到递推式
+\begin{align}
+\sqrt{\left(J-M\right)\left(J+M+1\right)}C^{j_1j_2}_{m_1m_2,J,M+1}
+={}&\sqrt{\left(j_1+m_1\right)\left(j_1-m_1+1\right)}C^{j_1j_2}_{m_1-1,m_2,JM}\\
+&+\sqrt{\left(j_2+m_2\right)\left(j_2-m_2+1\right)}C^{j_1j_2}_{m_1,m_2-1,JM}.
+\end{align}
+右侧仅在 $m_1+m_2=M+1$ 时有意义；越界系数取零。从最高权开始，结合归一性、与已求多重态正交性即可逐步计算。
+例如两自旋 $1/2$ 的三重态和单态为
+\begin{align}
+\Ket{1,1}&=\Ket{+}\Ket{+},\qquad\Ket{1,-1}=\Ket{-}\Ket{-},\\
+\Ket{1,0}&=\frac{\Ket{+}\Ket{-}+\Ket{-}\Ket{+}}{\sqrt2},\qquad
+\Ket{0,0}=\frac{\Ket{+}\Ket{-}-\Ket{-}\Ket{+}}{\sqrt2}.
+\end{align}
+其中 $\Ket{\pm}$ 的第三分量为 $\pm1/2$。从杨图看，这是 $\left[1\right]\otimes\left[1\right]=\left[2\right]\oplus\left[1^2\right]$ 的对称与反对称分解；在二维基本空间上对应维数 $3+1$。
+
+\section{张量和旋量}
+\subsection{标量场、矢量场与张量场}
+必须区分点的位置变化和场的内部分量变化。标量场只发生位置变化；矢量场同时转动其方向：
+\begin{align}
+P_Rf\left(x\right)&=f\left(R^{-1}x\right),\\
+\left(O_RV\right)_a\left(x\right)&=\sum_bR_{ab}V_b\left(R^{-1}x\right),\qquad O_R=P_RQ_R=Q_RP_R.
+\end{align}
+$Q_R$ 只作用于分量指标。$n$ 阶笛卡尔张量有 $n$ 个指标，每个指标按矢量变换：
+\begin{equation}
+\left(O_RT\right)_{a_1\cdots a_n}\left(x\right)=\sum_{b_1\cdots b_n}R_{a_1b_1}\cdots R_{a_nb_n}T_{b_1\cdots b_n}\left(R^{-1}x\right).
+\end{equation}
+张量阶数与其不可约成分的角动量不同。例如二阶张量的迹、反对称部分、对称无迹部分分别承载 $D^0,D^1,D^2$，维数为 $1,3,5$。
+
+\subsection{旋量与球基的约定}
+按 $D^s$ 变换的 $2s+1$ 个分量构成一个 $s$ 阶旋量，其中 $s=1/2$ 对应基本旋量。对于半整数 $s$，变换由转动 $R$ 的提升 $u$ 决定。
+\begin{equation}
+\left(O_u\psi^s\right)_\sigma\left(x\right)=\sum_\lambda D^s_{\sigma\lambda}\left(u\right)\psi^s_\lambda\left(R\left(u\right)^{-1}x\right).
+\end{equation}
+在 $s=1$ 时，矢量的旋量分量为 $V^1=M^{-1}V$，各分量为
+\begin{equation}
+V^1_1=-\frac{V_1-\mathrm iV_2}{\sqrt2},\qquad V^1_0=V_3,\qquad V^1_{-1}=\frac{V_1+\mathrm iV_2}{\sqrt2}.
+\end{equation}
+球基为 $M$ 的三列：$\bm e^1_1=-\left(\hat e_1+\mathrm i\hat e_2\right)/\sqrt2$、$\bm e^1_0=\hat e_3$、$\bm e^1_{-1}=\left(\hat e_1-\mathrm i\hat e_2\right)/\sqrt2$，满足 $V=\sum_\rho\bm e^1_\rho V^1_\rho$。分量通过基矢的厄米共轭投影获得，因此它们的虚数符号与基矢相反。
+
+\section{物理应用}
+\subsection{球谐函数}
+若 $H$ 球对称且作用于标量波函数，则 $\left[H,P_R\right]=0$，固定能量本征空间对转动不变。约化后，属 $D^l$ 第 $m$ 列的函数满足
+\begin{equation}
+\bm L^2\psi_m^l=l\left(l+1\right)\psi_m^l,\qquad L_3\psi_m^l=m\psi_m^l.
+\end{equation}
+取第三轴上的点 $x_0=r\hat e_3$。绕第三轴转动不改变此点，而按表示变换律，$\psi_m^l\left(x_0\right)$ 同时应乘上 $\mathrm e^{-\mathrm im\gamma}$。等式对任意 $\gamma$ 成立，所以只有 $m=0$ 的分量可能非零。现取 $R=R\left(\phi,\theta,0\right)$ 使 $x=Rx_0$。在点 $x$ 处写出 $P_R$ 的两种作用方式，有
+\begin{equation}
+\psi_m^l\left(x_0\right)=\sum_\nu \psi_\nu^l\left(x\right)D^l_{\nu m}\left(R\right).
+\end{equation}
+右乘 $D^l\left(R\right)^\dag$ 解出 $\psi_m^l\left(x\right)=\psi_0^l\left(x_0\right)D^l_{m0}\left(R\right)^*$。将球面归一化系数划入角向函数，得到径向、角向分离：
+\begin{equation}
+\psi_m^l\left(x\right)=\varphi_l\left(r\right)Y_m^l\left(\theta,\phi\right),\qquad
+Y_m^l\left(\theta,\phi\right)=\sqrt{\frac{2l+1}{4\pi}}D^l_{m0}\left(\phi,\theta,0\right)^*
+=\sqrt{\frac{2l+1}{4\pi}}\mathrm e^{\mathrm im\phi}d^l_{m0}\left(\theta\right).
+\end{equation}
+同一 $l$ 可有多个径向函数，此处省略额外的能量或重数指标。由表示矩阵正交性及小转动矩阵的对称性得
+\begin{align}
+\int Y_m^l\left(\hat r\right)^*Y_{m'}^{l'}\left(\hat r\right)\,\mathrm d\Omega&=\delta_{ll'}\delta_{mm'},\qquad \mathrm d\Omega=\sin\theta\,\mathrm d\theta\,\mathrm d\phi,\\
+Y_m^l\left(\hat r\right)^*&=\left(-1\right)^mY_{-m}^l\left(\hat r\right),\qquad
+Y_m^l\left(-\hat r\right)=\left(-1\right)^lY_m^l\left(\hat r\right),\\
+P_l\left(\cos\theta\right)&=d^l_{00}\left(\theta\right),\qquad
+\int_0^\pi P_l\left(\cos\theta\right)P_{l'}\left(\cos\theta\right)\sin\theta\,\mathrm d\theta=\frac{2\delta_{ll'}}{2l+1}.
+\end{align}
+
+\subsection{总角动量与球旋函数}
+旋量场的转动由 $O_R=P_RQ_R$ 给出，一阶展开得到
+\begin{equation}
+J_a=L_a+S_a,\qquad\left[L_a,S_b\right]=0,\qquad\left[J_a,J_b\right]=\mathrm i\sum_c\epsilon_{abc}J_c.
+\end{equation}
+球对称旋量系统保证总角动量守恒，一般不保证轨道角动量单独守恒。令 $\chi_\sigma^s$ 为自旋基，耦合乘积 $Y_m^l\chi_\sigma^s$ 得球旋函数
+\begin{equation}
+\mathcal Y_{JM}^{ls}\left(\hat r\right)=\sum_{m,\sigma}Y_m^l\left(\hat r\right)\chi_\sigma^s C^{ls}_{m\sigma,JM}.
+\end{equation}
+它是 $\bm J^2,J_3,\bm L^2,\bm S^2$ 的共同本征函数，对应本征值依次为 $J\left(J+1\right),M,l\left(l+1\right),s\left(s+1\right)$，并且
+\begin{equation}
+\bm L\cdot\bm S\,\mathcal Y_{JM}^{ls}=\frac12\left[J\left(J+1\right)-l\left(l+1\right)-s\left(s+1\right)\right]\mathcal Y_{JM}^{ls}.
+\end{equation}
+这是自旋轨道耦合在耦合角动量基中的对角形式。
+
+\subsection{不可约张量算符与 Wigner--Eckart 定理}
+秩为 $k$ 的不可约张量算符是一组在转动共轭作用下按 $D^k$ 变换的算符，记为 $L^k_\rho$。
+\begin{equation}
+O_RL^k_\rho O_R^{-1}=\sum_\lambda L^k_\lambda D^k_{\lambda\rho}\left(R\right).
+\end{equation}
+对无穷小转动展开，得到
+\begin{equation}
+\left[J_3,L^k_\rho\right]=\rho L^k_\rho,\qquad
+\left[J_\pm,L^k_\rho\right]=\sqrt{\left(k\mp\rho\right)\left(k\pm\rho+1\right)}L^k_{\rho\pm1}.
+\end{equation}
+标量算符为 $k=0$。矢量算符的不可约组合为 $L^1_{\pm1}=\mp\left(V_1\pm\mathrm iV_2\right)/\sqrt2$、$L^1_0=V_3$。这里与上一节的矢量场旋量分量不同：前者是算符经共轭变换形成的基，后者是固定球基上的坐标分量。$r^kY_\rho^k$ 是典型的轨道多极矩算符，对自旋空间为标量。
+为推导矩阵元分解，先按 CG 系数耦合算符作用后的函数：
+\begin{equation}
+F_M^J=\sum_{\rho,\mu}L_\rho^k\psi_\mu^j C^{kj}_{\rho\mu,JM}.
+\end{equation}
+由算符和波函数的变换律，$F_M^J$ 按 $D^J$ 变换。它与属 $D^{j'}$ 的函数 $\varphi_{\mu'}^{j'}$ 的内积是两不可约表示之间的交织映射，舒尔引理给出 $J=j'$、$M=\mu'$ 时才可能非零，且非零值不依赖于 $M$。反演 CG 换基即得
+\begin{equation}
+\Braket{\varphi_{\mu'}^{j'}|L^k_\rho|\psi_\mu^j}
+=\Braket{\varphi^{j'}\Vert L^k\Vert\psi^j}\,C^{kj}_{\rho\mu,j'\mu'}.
+\end{equation}
+约化矩阵元的定义已吸收维数归一化因子。算符秩 $k$ 放在 CG 系数第一个位置，不能任意交换而忽略相位。选择定则为 $\mu'=\mu+\rho$、$|j-k|\leqslant j'\leqslant j+k$；若态和算符还有宇称，则还需 $p'=p_kp$。这些条件只说明允许非零，并不保证约化矩阵元一定非零。

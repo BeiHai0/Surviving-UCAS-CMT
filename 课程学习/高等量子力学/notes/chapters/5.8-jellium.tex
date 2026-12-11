@@ -40,22 +40,22 @@ $-u_0N/\left(2\mathcal V\right)$ 在固定 $N$ 时为常数。
 
 \subsection{平面波与自旋表象}
 用 $\Ket{\sigma}$（$\sigma=\uparrow,\downarrow$）表示选定的自旋基，用 $s$ 表示自旋坐标。
-自旋波函数 $\chi_\sigma\left(s\right)=\Braket{s|\sigma}$ 满足
+自旋基重叠 $\Braket{s|\sigma}$ 满足
 $\sum_s\chi_\sigma^*\left(s\right)\chi_{\sigma'}\left(s\right)=\delta_{\sigma\sigma'}$
-和 $\sum_\sigma\chi_\sigma\left(s\right)\chi_\sigma^*\left(s'\right)=\delta_{ss'}$。
+和 $\sum_\sigma\Braket{s|\sigma}\chi_\sigma^*\left(s'\right)=\delta_{ss'}$。
 第一式来自在自旋内积插入 $s$ 的完备基，第二式来自取 $\sigma$ 完备关系的坐标矩阵元。
-若两个基取同一套 Pauli 自旋基，$\chi_\sigma\left(s\right)=\delta_{\sigma s}$，两式也可直接求和验证。
+若两个基取同一套 Pauli 自旋基，$\Braket{s|\sigma}=\delta_{\sigma s}$，两式也可直接求和验证。
 与周期盒的平面波相乘，得到单粒子轨道
 \begin{equation}
-\phi_{\bm k\sigma}\left(\bm r,s\right)=\frac{\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}}{\sqrt{\mathcal V}}
-\chi_\sigma\left(s\right),\qquad
+\Braket{\bm r,s|\bm k,\sigma}=\frac{\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}}{\sqrt{\mathcal V}}
+\Braket{s|\sigma},\qquad
 \epsilon_{\bm k}=\frac{\hbar^2 k^2}{2m_{\mathrm e}}.
 \end{equation}
 其内积为 $\delta_{\bm k\bm k'}\delta_{\sigma\sigma'}$，完备核为周期位置 delta 乘 $\delta_{ss'}$。
 场的模展开为
 \begin{equation}
 \hat\psi\left(\bm r,s\right)
-=\sum_{\bm k,\sigma}\hat c_{\bm k\sigma}\phi_{\bm k\sigma}\left(\bm r,s\right).
+=\sum_{\bm k,\sigma}\hat c_{\bm k\sigma}\Braket{\bm r,s|\bm k,\sigma}.
 \end{equation}
 模算符的混合反对易子为 $\delta_{\bm k\bm k'}\delta_{\sigma\sigma'}\hat I$，场的混合反对易子为上述完备核乘 $\hat I$。
 对动能矩阵元，Laplacian 给出 $\epsilon_{\bm k'}$，随后两个正交 delta 使动能对角。
