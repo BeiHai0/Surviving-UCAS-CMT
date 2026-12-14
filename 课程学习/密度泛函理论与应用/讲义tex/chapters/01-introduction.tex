@@ -1,191 +1,167 @@
-\chapter{材料计算的对象与基本语言}
+\chapter{导论与基础知识}
 \label{chap:introduction}
 
-\section{从一个材料问题开始}
-为什么两种元素组成相同的晶体会有不同的导电性？为什么原子会停在某个键长上？
-这些问题同时涉及组成、空间结构、电子占据和外部条件。
-材料的性质并非只由元素名称决定，还取决于晶体对称性、缺陷、磁序、温度、压力及所处的相。
-计算的第一步因而是把问题写成明确的物理模型：研究什么体系、什么状态和什么可观测量。
+\section{材料计算的研究对象与物理问题}
+凝聚态物理连接原子尺度的微观规律与宏观世界的材料性质。同样由碳元素构成，金刚石是宽禁带绝缘体，石墨与石墨烯却是良导体，巴基球与碳纳米管又展现出独特的低维物性。这说明材料性质不仅取决于元素组成，更取决于原子排布、晶体对称性、电子结构、缺陷、磁序以及温度和压力等外部条件。从微观角度回答“给定原子结构会呈现什么物理性质”以及“如何按需设计新材料”，正是密度泛函理论（Density Functional Theory, DFT）与计算材料学的核心任务。
 
-设所有核坐标组成构型 $\bm{R}=\{\bm{R}_I\}$，该构型下的电子基态能量为 $E_0(\bm{R})$。
-把核间排斥 $E_{nn}(\bm{R})$ 加入，得到势能面
+在还原论视角下，多粒子体系遵循已知的量子力学基本方程；但正如 P.~W.~Anderson 在 \textit{More is Different} 中指出的，大量粒子聚集时会产生无法由单粒子简单外推的涌现（emergence）现象。现代物理学由此建立在实验、理论与计算三大支柱之上：理论提供基本方程与物理近似，计算在复杂多体条件下求解模型并连接微观图像与实验测量，实验则检验预测并发现新现象。借助高通量计算与材料数据库（如 Materials Project、Atomly 等），计算模拟已成为发现新材料和理解实验数据的重要工具。
+
+从数学上看，给定所有原子核构型 $\bm{R}=\{\bm{R}_I\}$，求解电子基态能量 $E_0(\bm{R})$ 并加上核间库仑排斥能 $E_{nn}(\bm{R})$，即可得到体系的势能面（Potential Energy Surface, PES）：
 \begin{equation}
   U(\bm{R})=E_0(\bm{R})+E_{nn}(\bm{R}).
 \end{equation}
-结构优化寻找 $U$ 的局部极小点；核所受的力为
+原子核所受的力由势能面的负梯度给出：
 \begin{equation}
   \bm{F}_I=-\nabla_{\bm{R}_I}U(\bm{R}).
 \end{equation}
-局部极小点不一定是全局最稳定结构。
-若比较不同组成、粒子数或有限温状态，还需引入相应化学势、熵和自由能，不能直接比较任意两个总能量。
+势能面的极小点对应平衡几何结构，二阶导数给出晶格振动与弹性常数，不同构型之间的势垒决定相变与化学反应动力学。
 
-\begin{example}[从键长到振动]
-  双原子分子的核间距记为 $R$，平衡距离为 $R_0$。
-  在极小点附近作 Taylor 展开，得到
+\begin{example}[从势能曲线到分子振动]
+  设双原子分子的核间距为 $R$，平衡键长为 $R_0$。在极小点附近将势能面作 Taylor 展开：
   \begin{equation}
     U(R)=U(R_0)+\frac{1}{2}K(R-R_0)^2+O\bigl((R-R_0)^3\bigr),\qquad K=U''(R_0)>0.
   \end{equation}
-  约化质量为 $M_{\mathrm{red}}=M_1M_2/(M_1+M_2)$，于是小振动角频率为
+  记约化质量为 $M_{\mathrm{red}}=M_1M_2/(M_1+M_2)$，则简谐振动角频率为
   \begin{equation}
     \omega=\sqrt{\frac{K}{M_{\mathrm{red}}}}.
   \end{equation}
-  电子计算给出势能曲线，曲线的导数再连接结构、受力和振动。
+  电子结构计算给出的势能曲线及其导数，由此直接联系平衡键长、受力与振动光谱。
 \end{example}
 
-\section{计算、理论与实验如何相互检验}
-理论规定自由度和近似；算法在有限资源下求解模型；实验测量真实样品在具体条件下的响应。
-三者之间的差异需要拆开分析。例如，零温完美晶体的计算与室温含缺陷样品的测量，
-即使都准确，也可能得到不同的晶格常数。
+\section{多尺度计算方法与软件黑箱问题}
+凝聚态与材料问题跨越从原子尺度（$10^{-10}\,\mathrm{m}$、$10^{-14}\,\mathrm{s}$）到宏观尺度（$1\,\mathrm{m}$、$1\,\mathrm{s}$）的十余个数量级。任何单一方法都难以同时覆盖全部尺度，通常按保留的物理自由度分层处理（表~\ref{tab:scales}）。多尺度模拟通过将微观层次算出的能量、力、弹性常数或有效参数传递给更高层次，实现跨尺度衔接。
 
-常见方法的关系可以按自由度理解，而不必给每种方法规定僵硬的空间和时间范围。
 \begin{table}[htbp]
   \centering
-  \caption{不同模型保留的自由度与主要代价}
+  \caption{材料计算中常见方法的时间、空间尺度与自由度}
   \label{tab:scales}
-  \begin{tabular}{p{0.18\textwidth}p{0.33\textwidth}p{0.34\textwidth}}
+  \begin{tabular}{L{0.18\textwidth}L{0.20\textwidth}L{0.27\textwidth}L{0.23\textwidth}}
     \toprule
-    方法 & 保留的主要自由度 & 主要限制 \\
+    方法层次 & 典型空间/时间尺度 & 保留的主要自由度 & 典型软件 \\
     \midrule
-    多体波函数方法 & 电子波函数及电子关联 & 多体空间随粒子数迅速增长 \\
-    Kohn--Sham DFT & 电子密度与辅助单粒子轨道 & 泛函近似和轨道计算代价 \\
-    紧束缚方法 & 少量局域轨道中的电子 & 参数、基组及模型适用范围 \\
-    原子势与分子动力学 & 原子位置、速度 & 势能面的准确性与采样时间 \\
-    连续介质模型 & 位移、密度等粗粒化场 & 本构关系和粗粒化假设 \\
+    量子化学波函数法 & $<1\,\mathrm{nm}$ / 静态 & 多电子波函数及电子关联 & Gaussian, ORCA \\
+    Kohn--Sham DFT & $10^{-10}\text{--}10^{-8}\,\mathrm{m}$ / ps & 电子密度与单粒子辅助轨道 & VASP, QE, ABINIT, SIESTA, WIEN2k \\
+    紧束缚 / 半经验 & $10^{-9}\text{--}10^{-7}\,\mathrm{m}$ / ns & 少量价轨道矩阵元 & DFTB+, MOPAC \\
+    经验势与 MD/MC & $10^{-9}\text{--}10^{-6}\,\mathrm{m}$ / $\mu\mathrm{s}$ & 经典原子位置与速度 & LAMMPS, GROMACS \\
+    连续介质模型 & $>10^{-6}\,\mathrm{m}$ / ms--s & 位移、应力、温度等宏观场 & 有限元 / 有限差分程序 \\
     \bottomrule
   \end{tabular}
 \end{table}
-空间尺度扩大往往需要减少自由度；时间尺度扩大往往需要更便宜的力计算。
-跨尺度计算需要传递能量、力、弹性常数或输运系数，同时传递误差范围。
 
-\section{预备知识：复数、导数与矩阵}
-\subsection{复振幅与概率}
-量子态的系数一般为复数 $z=a+\mathrm{i}b$，其中 $a,b$ 为实数，$\mathrm{i}^2=-1$。
-复共轭为 $z^*=a-\mathrm{i}b$，模平方为 $|z|^2=z^*z=a^2+b^2$。
-Euler 公式 $\mathrm{e}^{\mathrm{i}\theta}=\cos\theta+\mathrm{i}\sin\theta$ 把模长与相位分开。
-概率由振幅的模平方给出，不是由振幅本身给出。
+尽管现代第一性原理软件高度成熟，但科学计算软件相当于“实验仪器”：不理解仪器原理，既难以正确设置参数，也无法判断结果的物理可靠性。一次计算机模拟的误差来自三个层面：
+\begin{enumerate}
+  \item \textbf{物理模型误差}：绝热近似、交换关联泛函、赝势或边界条件等物理近似带来的偏差；
+  \item \textbf{数值截断误差}：有限基组、实空间网格、$k$ 点采样、时间步长与迭代收敛阈值带来的离散误差；
+  \item \textbf{计算机舍入误差}：有限浮点字长与算法数值稳定性带来的误差。
+\end{enumerate}
+因此，学习 DFT 理论与计算细节的目的，是在面对具体材料问题时能够合理选择模型、系统检验数值收敛，并准确解读计算输出。
 
-例如归一化叠加态 $a\Ket{0}+b\Ket{1}$ 满足 $|a|^2+|b|^2=1$，
-但测量叠加基中的概率还会依赖 $a^*b$ 的相位。
-整个态同乘 $\mathrm{e}^{\mathrm{i}\theta}$ 不改变期望值；不同分量之间的相对相位则可影响干涉。
-恢复 SI 单位，含时薛定谔方程及能量本征态的演化为
+\section{量子力学与数学预备知识}
+\subsection{薛定谔方程、定态问题与典型模型}
+在 SI 单位下，单个微观粒子在势场 $V(\bm{r})$ 中的含时薛定谔方程为
+\begin{equation}
+  \mathrm{i}\hbar\frac{\partial}{\partial t}\psi(\bm{r},t)=\hat{H}\psi(\bm{r},t)=\left[-\frac{\hbar^2}{2m}\nabla^2+V(\bm{r})\right]\psi(\bm{r},t).
+\end{equation}
+波函数模平方 $|\psi(\bm{r},t)|^2\,\mathrm{d}^3\bm{r}$ 给出 $t$ 时刻在 $\bm{r}$ 附近体积元 $\mathrm{d}^3\bm{r}$ 内找到粒子的概率，归一化条件为 $\int |\psi(\bm{r},t)|^2\,\mathrm{d}^3\bm{r}=1$。当势场不含时，分离变量 $\psi(\bm{r},t)=\psi(\bm{r})\mathrm{e}^{-\mathrm{i}Et/\hbar}$ 得到定态薛定谔方程：
+\begin{equation}
+  \left[-\frac{\hbar^2}{2m}\nabla^2+V(\bm{r})\right]\psi(\bm{r})=E\psi(\bm{r}).
+\end{equation}
+由波函数的单值、连续和可微（除奇异势外）条件以及边界条件，可确定分立或连续的能量本征值与本征态。本征态的概率密度不随整体时间相位 $\mathrm{e}^{-\mathrm{i}Et/\hbar}$ 变化，而不同能量本征态的线性叠加 $\Psi=\sum_a c_a\psi_a$ 会因相对相位演化呈现干涉与含时行为。
+
+在凝聚态与电子结构理论中，三个基础定态模型反复出现：
+\begin{itemize}
+  \item \textbf{一维无限深与有限深方势阱}（宽 $a$）：无限深势阱波函数为 $\psi_n(x)=\sqrt{2/a}\sin(n\pi x/a)$，能级为 $E_n=\hbar^2\pi^2 n^2/(2ma^2)$（$n=1,2,\ldots$），第 $n$ 态有 $n-1$ 个内部节点，基态存在非零零点能；三维推广直接用于推导自由电子气与 Thomas--Fermi 动能。当势阱高度为有限值 $U_0$ 时，波函数以指数尾渗入势壁之外，仅存在有限个分立束缚能级（且各能级低于同宽无限深势阱），高于 $U_0$ 则变为连续谱。
+  \item \textbf{有限高方势垒与隧穿效应}：粒子入射高 $U_0$、宽 $a$ 的方势垒，令 $k_1=\sqrt{2mE}/\hbar$。当 $E<U_0$ 时，势垒内波函数按 $\mathrm{e}^{-\kappa x}$ 衰减（$\kappa=\sqrt{2m(U_0-E)}/\hbar$），精确透射系数及其宽势垒极限（$\kappa a\gg 1$）为
+  \begin{equation}
+    T=\frac{4k_1^2\kappa^2}{(k_1^2+\kappa^2)^2\sinh^2(\kappa a)+4k_1^2\kappa^2}
+    \xrightarrow{\kappa a\gg 1}\frac{16E(U_0-E)}{U_0^2}\mathrm{e}^{-2\kappa a}\sim\mathrm{e}^{-2\kappa a}.
+  \end{equation}
+  当 $E>U_0$ 时，令 $k_2=\sqrt{2m(E-U_0)}/\hbar$，反射系数 $R=\frac{(k_1^2-k_2^2)^2\sin^2(k_2 a)}{(k_1^2-k_2^2)^2\sin^2(k_2 a)+4k_1^2 k_2^2}$ 一般不为零，粒子仍有一定概率被反射。扫描隧道显微镜（STM）正是利用电子隧穿电流 $I_t\propto V_t\exp(-2\kappa d)$ 对针尖--样品间距 $d$ 的指数敏感性，实现原子级表面成像。
+  \item \textbf{氢原子}：球坐标下分离变量 $\psi_{nlm}(r,\theta,\phi)=R_{nl}(r)Y_{lm}(\theta,\phi)$，角向部分为球谐函数 $Y_{lm}$，径向部分满足连带拉盖尔方程，具有 $n-l-1$ 个径向节点；能量 $E_n=-Z^2 E_h/(2n^2)$（氢原子基态 $E_1\approx-13.6\,\mathrm{eV}$），量子数满足 $n=1,2,\ldots$，$l=0,1,\ldots,n-1$，$m=-l,\ldots,l$。多电子原子中各轨道大致按马德隆（Madelung）规则（$n+l$ 递增，相同则 $n$ 递增）填充。
+\end{itemize}
+
+\begin{example}[有限深势阱的束缚能级与光电离波长]
+  一电子被束缚在阱高 $U_0=450\,\mathrm{eV}$、阱宽 $L=0.1\,\mathrm{nm}$ 的一维有限深势阱中。数值求解超越本征方程可得 4 个束缚态能级：$E_1=27\,\mathrm{eV}$、$E_2=106\,\mathrm{eV}$、$E_3=233\,\mathrm{eV}$、$E_4=393\,\mathrm{eV}$（均低于同宽无限深势阱的 $E_n^\infty\approx 37.6\,n^2\,\mathrm{eV}$）。
+
+  若电子处于基态，要吸收单个光子逃离势阱进入连续谱，所需最小能量为 $\Delta E=U_0-E_1=450-27=423\,\mathrm{eV}$，对应的最长光波长为
+  \begin{equation}
+    \lambda_{\max}=\frac{hc}{U_0-E_1}=\frac{(6.626\times 10^{-34}\,\mathrm{J\cdot s})(2.998\times 10^8\,\mathrm{m/s})}{(423\,\mathrm{eV})(1.602\times 10^{-19}\,\mathrm{J/eV})}\approx 2.93\,\mathrm{nm}.
+  \end{equation}
+  若改用更短波长 $\lambda=2\,\mathrm{nm}$ 的光照射（光子能量 $hc/\lambda\approx 620\,\mathrm{eV}$），电子逃离势阱后还将获得动能 $K=hc/\lambda-(U_0-E_1)\approx 197\,\mathrm{eV}$。
+\end{example}
+
+\begin{example}[一维方势垒中电子与质子的隧穿透射率]
+  一能量为 $E=5.1\,\mathrm{eV}$ 的电子射向高 $U_0=6.8\,\mathrm{eV}$、厚 $L=750\,\mathrm{pm}$ 的方势垒。电子在势垒内的衰减波数为
+  \begin{align}
+    \kappa_e&=\frac{\sqrt{2m_e(U_0-E)}}{\hbar}\notag\\
+    &=\frac{\sqrt{2(9.109\times 10^{-31}\,\mathrm{kg})(1.7\,\mathrm{eV})(1.602\times 10^{-19}\,\mathrm{J/eV})}}{1.055\times 10^{-34}\,\mathrm{J\cdot s}}\approx 6.67\times 10^9\,\mathrm{m}^{-1}.
+  \end{align}
+  由此得 $2\kappa_e L=2(6.67\times 10^9\,\mathrm{m}^{-1})(7.50\times 10^{-10}\,\mathrm{m})=10.0$。按指数近似 $T_e\approx\mathrm{e}^{-2\kappa_e L}=\mathrm{e}^{-10.0}\approx 4.5\times 10^{-5}$（每百万个入射电子约有 45 个隧穿；计入前因子 $16E(U_0-E)/U_0^2=3.0$ 时精确透射率为 $1.36\times 10^{-4}$）。
+
+  若将电子换为同能量的质子（$m_p\approx 1836\,m_e$），衰减波数增大为 $\kappa_p=\sqrt{m_p/m_e}\,\kappa_e\approx 42.85\,\kappa_e$，于是 $2\kappa_p L\approx 428.5$，透射率骤降至 $T_p\approx\mathrm{e}^{-428.5}\approx 10^{-186}$，几乎为零。类似地，对于 $E=1\,\mathrm{eV}$、$U_0=2\,\mathrm{eV}$ 的势垒，电子在 $a=0.5\,\mathrm{nm}$ 和 $0.2\,\mathrm{nm}$ 处的透射率分别为 $0.024$ 和 $0.51$，而质子在 $a=0.2\,\mathrm{nm}$ 处仅为 $3\times 10^{-38}$。质量与势垒尺寸增大使隧穿迅速消失，量子力学平滑过渡到经典行为。
+\end{example}
+
+\subsection{Dirac 记号、Hermitian 算符与分部积分}
+用 Dirac 记号表示量子态 $\Ket{\psi}$ 及其内积 $\Braket{\phi|\psi}=\int\phi^*(\bm{r})\psi(\bm{r})\,\mathrm{d}^3\bm{r}$，物理量算符 $\hat{A}$ 的期望值为
+\begin{equation}
+  \langle A\rangle=\frac{\Braket{\psi|\hat{A}|\psi}}{\Braket{\psi|\psi}}.
+\end{equation}
+在正交归一基 $\{\Ket{a}\}$ 中，算符表示为矩阵 $A_{ab}=\Braket{a|\hat{A}|b}$。对于 Hermitian 算符（$A^\dag=A$），本征方程 $Ac=\lambda c$ 左乘 $c^\dag$ 得 $\lambda=c^\dag Ac/(c^\dag c)$，从而本征值为实数；对不同本征值 $\lambda_a\neq\lambda_b$，由 $(\lambda_b-\lambda_a)c_a^\dag c_b=0$ 知本征矢正交，简并子空间内可通过正交化选出一组正交归一本征矢。
+
+处理动能算符时常需利用 Green 第一恒等式进行分部积分：
+\begin{equation}
+  \int_\mathcal{V}\psi^*(-\nabla^2\psi)\,\mathrm{d}^3\bm{r}=\int_\mathcal{V}|\nabla\psi|^2\,\mathrm{d}^3\bm{r}-\int_{\partial\mathcal{V}}\psi^*\nabla\psi\cdot\mathrm{d}\bm{S}.
+\end{equation}
+对孤立体系（无穷远波函数衰减为零）或满足周期边界条件的晶体，表面积分项消失，动能期望值恒非负。
+
+\subsection{多电子波函数、自旋与电子数密度}
+电子具有自旋 $1/2$（$\sigma\in\{\uparrow,\downarrow\}$）。Pauli 不相容原理要求每个正交自旋轨道至多容纳一个电子；在无磁、自旋简并情形下，每个空间轨道可容纳自旋向上与向下各一个电子（占据数上限为 $2$）。为记号简洁，后文除特别强调自旋极化情形外，轨道 $\phi_i(\bm{r})$ 与多电子波函数 $\Psi(\bm{r}_1,\ldots,\bm{r}_N)$ 均直接以空间坐标 $\bm{r}$ 书写（若计入自旋，内积与积分均默认包含对自旋指标的求和）。
+
+对归一化的 $N$ 电子反对称波函数 $\Psi(\bm{r}_1,\ldots,\bm{r}_N)$，电子数密度定义为对其余 $N-1$ 个电子的坐标积分（并含自旋求和）：
+\begin{equation}
+  n(\bm{r})=N\int |\Psi(\bm{r},\bm{r}_2,\ldots,\bm{r}_N)|^2\,\mathrm{d}^3\bm{r}_2\cdots\mathrm{d}^3\bm{r}_N.
+\end{equation}
+它满足非负性 $n(\bm{r})\geq 0$ 与总粒子数归一化 $\int n(\bm{r})\,\mathrm{d}^3\bm{r}=N$，电荷密度为 $-en(\bm{r})$。
+
+\subsection{Rayleigh--Ritz 变分原理与泛函微积分}
+设哈密顿算符 $\hat{H}$ 的最低本征值为 $E_0$。将任意归一化试探态按正交归一能量本征态展开 $\Ket{\Psi}=\sum_a c_a\Ket{\Psi_a}$（$\sum_a|c_a|^2=1$），则
+\begin{equation}
+  \Braket{\Psi|\hat{H}|\Psi}-E_0=\sum_a|c_a|^2(E_a-E_0)\geq 0.
+\end{equation}
+即任何试探态的能量期望值都不低于精确基态能量，等号成立当且仅当 $\Ket{\Psi}$ 属于基态子空间。这就是 Rayleigh--Ritz 变分原理，是 Hartree--Fock 与密度泛函理论的共同数学基石。
+
+普通函数把数映射为数，而\textbf{泛函}（functional）把整个函数映射为数（例如最速降线问题中的下落时间 $T[y]=\int_0^{x_1}\sqrt{(1+y'^2)/(2gy)}\,\mathrm{d}x$，或 DFT 中的总能量 $E[n]$）。若 $E[n]$ 对函数变分 $\delta n$ 可微，其一阶变分定义为
+\begin{equation}
+  \delta E[n]\coloneqq\left.\frac{\mathrm{d}}{\mathrm{d}\eta}E[n+\eta\delta n]\right|_{\eta=0}=\int\frac{\delta E}{\delta n(\bm{r})}\delta n(\bm{r})\,\mathrm{d}^3\bm{r},
+\end{equation}
+其中 $\delta E/\delta n(\bm{r})$ 称为泛函导数。以下两个基本公式在后文频繁使用：
 \begin{align}
-  \mathrm{i}\hbar\frac{\partial}{\partial t}\Ket{\psi(t)}&=\hat{H}\Ket{\psi(t)},\\
-  \Ket{\psi(t)}&=\mathrm{e}^{-\mathrm{i}Et/\hbar}\Ket{\psi(0)}\quad\text{当 }\hat{H}\Ket{\psi(0)}=E\Ket{\psi(0)}.
+  E_{\mathrm{ext}}[n]&=\int v(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r} & \Longrightarrow \quad \frac{\delta E_{\mathrm{ext}}}{\delta n(\bm{r})}&=v(\bm{r}),\\
+  A[n]&=C\int n(\bm{r})^p\,\mathrm{d}^3\bm{r} & \Longrightarrow \quad \frac{\delta A}{\delta n(\bm{r})}&=Cp\,n(\bm{r})^{p-1}.
 \end{align}
-本征态的概率密度不随这个整体时间相位改变，多个能量的叠加一般会产生时间依赖。
-
-\subsection{梯度、Laplacian 与边界条件}
-对标量场 $f(\bm{r})$，梯度指向函数增加最快的方向，Laplacian 为梯度的散度：
+当存在约束条件 $G[n]=0$（如粒子数守恒 $\int n(\bm{r})\,\mathrm{d}^3\bm{r}-N=0$）时，引入 Lagrange 乘子 $\mu$ 构造增广泛函
 \begin{equation}
-  \nabla f=(\partial_xf,\partial_yf,\partial_zf),\qquad\nabla^2f=\partial_x^2f+\partial_y^2f+\partial_z^2f.
+  \mathcal{L}[n]=E[n]-\mu\left(\int n(\bm{r})\,\mathrm{d}^3\bm{r}-N\right).
 \end{equation}
-同一微分表达式配上不同边界条件，会产生不同谱。
-孤立分子的束缚轨道在远处衰减；周期晶胞则要求相邻边界按周期或 Bloch 相位连接。
-动能中的分部积分满足
-\begin{equation}
-  \int_\mathcal{V}\psi^*(-\nabla^2\psi)\,\mathrm{d}^3r=\int_\mathcal{V}|\nabla\psi|^2\,\mathrm{d}^3r-\int_{\partial\mathcal{V}}\psi^*\nabla\psi\cdot\mathrm{d}\bm{S}.
-\end{equation}
-$\mathcal{V}$ 为积分区域，$\partial\mathcal{V}$ 为边界，$\mathrm{d}\bm{S}$ 指向外侧。
-无穷远衰减或相容的周期边界可消去表面项；这解释了后面轨道动能变分所需的条件。
-
-\subsection{Hermitian 矩阵和本征值问题}
-矩阵 $A$ 的 Hermitian 共轭 $A^\dag$ 是先复共轭再转置。
-若 $A=A^\dag$，则本征值为实数，并可选一组正交归一本征矢。
-对 $Ac=\lambda c$，左乘 $c^\dag$ 得 $\lambda=c^\dag Ac/(c^\dag c)$，
-分子等于其复共轭，故 $\lambda$ 为实数。
-不同本征值 $\lambda_a\ne\lambda_b$ 的本征矢满足
-\begin{equation}
-  (\lambda_b-\lambda_a)c_a^\dag c_b=0,
-\end{equation}
-所以正交；简并子空间内可再作正交化。
-酉矩阵满足 $U^\dag U=I$，表示保持内积的正交基变换。
-在非正交基中，归一化和本征方程都要引入重叠矩阵，第四章将从变分原理推导。
-
-\section{态、密度与期望值}
-\subsection{单粒子与多粒子描述}
-归一化单粒子态 $\Ket{\psi}$ 满足 $\Braket{\psi|\psi}=1$。
-在位置表象中，空间波函数记为 $\psi(\bm{r})$，无自旋自由度时的概率密度是 $|\psi(\bm{r})|^2$。
-算符 $\hat{A}$ 的期望值为
-\begin{equation}
-  \langle A\rangle=\Braket{\psi|\hat{A}|\psi}.
-\end{equation}
-算符是抽象对象，矩阵则依赖所选基底。选定正交基 $\{\Ket{a}\}$ 后才定义
-\begin{equation}
-  A_{ab}=\Braket{a|\hat{A}|b}.
-\end{equation}
-
-\subsection{空间轨道、自旋轨道与占据数}
-电子有两个独立自旋分量。选定量子化轴，以 $\Ket{\uparrow}$、$\Ket{\downarrow}$ 为一组自旋基。
-自旋是电子的内禀量子自由度，不是一个可以继续积分的空间坐标。
-一般单电子态有 $\psi_\uparrow(\bm{r})$ 和 $\psi_\downarrow(\bm{r})$ 两个复分量。
-只有在自旋与空间部分可分离时，才能写成 $\phi(\bm{r})\alpha(\sigma)$。
-
-空间轨道 $\phi(\bm{r})$ 不含自旋标签；自旋轨道 $\phi(\bm{r})\alpha(\sigma)$ 含有完整单电子标签。
-Pauli 原理规定每个正交自旋轨道至多占据一个电子。
-无磁自旋简并时，同一个空间轨道可分别容纳一个向上和一个向下自旋电子，故总占据可为二。
-后面出现占据数上限为一或二，来自这两种不同约定。
-
-对电子，把空间和自旋合写为 $x=(\bm{r},\sigma)$，并约定
-\begin{equation}
-  \int g(x)\,\mathrm{d}x\coloneqq\sum_{\sigma}\int g(\bm{r},\sigma)\,\mathrm{d}^3r.
-\end{equation}
-归一化 $N$ 电子波函数 $\Psi(x_1,\ldots,x_N)$ 满足
-\begin{equation}
-  \int |\Psi(x_1,\ldots,x_N)|^2\,\mathrm{d}x_1\cdots\mathrm{d}x_N=1.
-\end{equation}
-电子数密度是对其余粒子积分并对第一个电子的自旋求和：
-\begin{equation}
-  n(\bm{r})=N\sum_{\sigma_1}\int |\Psi(\bm{r},\sigma_1,x_2,\ldots,x_N)|^2\,\mathrm{d}x_2\cdots\mathrm{d}x_N.
-\end{equation}
-因此 $n\geq0$ 且 $\int n(\bm{r})\,\mathrm{d}^3r=N$。
-数密度的量纲是长度的负三次方，电荷密度则是 $-en$。
-密度不是多体波函数的模平方：二者分别定义在三维空间和多粒子构型空间。
-
-\subsection{Rayleigh--Ritz 变分原理}
-若哈密顿算符 $\hat{H}$ 自伴且有最低本征值 $E_0$，任意定义域内的归一化试探态都满足
-\begin{equation}
-  \Braket{\Psi|\hat{H}|\Psi}\geq E_0.
-\end{equation}
-对于离散谱，将 $\Ket{\Psi}=\sum_a c_a\Ket{\Psi_a}$ 展开在正交本征态上，便有
-\begin{align}
-  \Braket{\Psi|\hat{H}|\Psi}&=\sum_a |c_a|^2E_a,\\
-  \Braket{\Psi|\hat{H}|\Psi}-E_0&=\sum_a |c_a|^2(E_a-E_0)\geq0.
-\end{align}
-这里使用了归一化条件 $\sum_a|c_a|^2=1$。
-等号成立当且仅当试探态完全位于基态子空间；有简并时不要求它是某一个指定的基态矢量。
-限制试探态的形式会抬高最小能量，这正是许多近似方法的出发点。
-
-\section{泛函和带约束的变分}
-普通函数把数映射为数；泛函把整个函数映射为数。
-设 $E[n]$ 对允许的密度变化可微，定义泛函导数为
-\begin{equation}
-  E[n+\eta\delta n]-E[n]=\eta\int\frac{\delta E}{\delta n(\bm{r})}\delta n(\bm{r})\,\mathrm{d}^3r+o(\eta).
-\end{equation}
-其中 $\eta$ 为趋于零的实参数，$\delta n$ 是一条允许的变化方向。
-泛函导数本身通常是位置的函数。
-例如，外势能与局域幂次泛函分别满足
-\begin{align}
-  E_{\mathrm{ext}}[n]&=\int v(\bm{r})n(\bm{r})\,\mathrm{d}^3r,& \frac{\delta E_{\mathrm{ext}}}{\delta n(\bm{r})}&=v(\bm{r}),\\
-  A[n]&=C\int n(\bm{r})^p\,\mathrm{d}^3r,& \frac{\delta A}{\delta n(\bm{r})}&=Cp\,n(\bm{r})^{p-1}.
-\end{align}
-求第二式时把 $(n+\eta\delta n)^p$ 展开到 $\eta$ 的一阶，再与定义比较即可。
-
-如果要求粒子数固定，就不能独立改变所有密度值。
-引入 Lagrange 乘子 $\mu$，对
-\begin{equation}
-  \mathcal{L}[n]=E[n]-\mu\left(\int n(\bm{r})\,\mathrm{d}^3r-N\right)
-\end{equation}
-取驻值，在密度为正、变分可微的区域得到
+令 $\delta\mathcal{L}=0$，由 $\delta n(\bm{r})$ 的任意性，在 $n(\bm{r})>0$ 的区域得到 Euler--Lagrange 方程：
 \begin{equation}
   \frac{\delta E}{\delta n(\bm{r})}=\mu.
 \end{equation}
-$n\geq0$ 的边界还需满足相应不等式条件，不能把负密度当作合法解。
-这里 $\mu$ 在空间上为常数，物理上对应增添粒子的能量代价；
-有限体系整数粒子数处可能只有单侧导数，后文的光滑变分须在相应适用范围内理解。
+乘子 $\mu$ 为空间常数，物理上即体系的化学势。
 
-\section{把程序输出变成物理结论}
-程序并不是自动消除近似的装置。
-一次计算至少有模型、离散和求解三层：模型规定泛函、核电子处理和边界条件；
-离散规定基组、网格和 $k$ 点；求解规定迭代算法及终止阈值。
-在固定模型下把迭代误差降得很小，既不能证明基组足够，也不能证明模型适合材料。
-后续章节将逐层解释这些选择，使“运行成功”逐步成为“结论有依据”。
+\section{晶体结构与固体能带基础}
+晶体由周期性排列的原子构成，其平移对称性由三个原胞基矢 $\bm{a}_1,\bm{a}_2,\bm{a}_3$ 定义的 Bravais 格子描述（三维空间共有 7 大晶系、14 种 Bravais 格子；二维有 5 种）。格点平移矢量为 $\bm{R}_n=n_1\bm{a}_1+n_2\bm{a}_2+n_3\bm{a}_3$（$n_i\in\mathbb{Z}$），原胞体积为 $\Omega=|\bm{a}_1\cdot(\bm{a}_2\times\bm{a}_3)|$。以某格点为中心、由其与邻近格点连线的中垂面围成的最小对称原胞称为 Wigner--Seitz 原胞。晶面方向常用密勒指数 $(hkl)$ 标记。
+
+为描述晶体中的波，在波矢空间引入倒格子基矢 $\bm{b}_1,\bm{b}_2,\bm{b}_3$，满足 $\bm{a}_i\cdot\bm{b}_j=2\pi\delta_{ij}$：
+\begin{equation}
+  \bm{b}_1=2\pi\frac{\bm{a}_2\times\bm{a}_3}{\bm{a}_1\cdot(\bm{a}_2\times\bm{a}_3)},\qquad
+  \bm{b}_2=2\pi\frac{\bm{a}_3\times\bm{a}_1}{\bm{a}_1\cdot(\bm{a}_2\times\bm{a}_3)},\qquad
+  \bm{b}_3=2\pi\frac{\bm{a}_1\times\bm{a}_2}{\bm{a}_1\cdot(\bm{a}_2\times\bm{a}_3)}.
+\end{equation}
+任意倒格矢 $\bm{G}=m_1\bm{b}_1+m_2\bm{b}_2+m_3\bm{b}_3$ 满足 $\mathrm{e}^{\mathrm{i}\bm{G}\cdot\bm{R}_n}=1$。倒格子空间中的 Wigner--Seitz 原胞称为\textbf{第一布里渊区}（First Brillouin Zone, BZ），其体积为 $\Omega_{\mathrm{BZ}}=(2\pi)^3/\Omega$。常见二维与三维晶格（含体心立方、面心立方及二维六方石墨烯）的原胞基矢、倒格基矢与第一布里渊区速查见附录~\ref{chap:exam-ref}；以石墨烯为例的原胞作图、第一布里渊区与 $3\times 3\times 1$、$4\times 4\times 1$ Monkhorst--Pack $k$ 点取样完整计算（2018 年课程考试真题）见图~\ref{fig:graphene-bz} 与附录~\ref{chap:exercises} 第~\ref{prob:graphene-2018}~题。
+
+在周期势场 $V(\bm{r}+\bm{R}_n)=V(\bm{r})$ 中，单电子定态波函数服从 \textbf{Bloch 定理}：
+\begin{equation}
+  \psi_{n\bm{k}}(\bm{r})=\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{r}}u_{n\bm{k}}(\bm{r}),\qquad u_{n\bm{k}}(\bm{r}+\bm{R}_n)=u_{n\bm{k}}(\bm{r}),
+\end{equation}
+等价地满足平移关系 $\psi_{n\bm{k}}(\bm{r}+\bm{R}_n)=\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{R}_n}\psi_{n\bm{k}}(\bm{r})$。本征能量 $E_n(\bm{k})$ 随波矢 $\bm{k}$ 形成能带，并在相邻能带之间打开禁带（如 Kronig--Penney 模型所示）。费米能级 $E_F$ 位于能带内部时体系呈金属性，位于禁带中时则为半导体或绝缘体。第三章将在这一框架上展开周期体系的平面波计算。

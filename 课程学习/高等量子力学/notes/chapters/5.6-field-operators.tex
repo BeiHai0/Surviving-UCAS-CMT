@@ -1,120 +1,206 @@
 % 来源：高量讲义完整版.pdf，第 837--866 页。
 \section{场算符}
 
-\subsection{模展开、对易关系和多体算符}
-取正交完备单粒子基 $\Ket{a}$。对任意单粒子 ket $\Ket{v}$ 定义
-$\hat a^\dag\left(v\right)=\sum_a\Braket{a|v}\hat a_a^\dag$，湮灭算符为其伴随。
-在坐标广义基 $\Ket{q}$ 中取 $\Ket{v}=\Ket{q}$，得到场算符
+前两节所引入的模式产生、湮灭算符依赖于具体选定的单粒子正交基 $\left\{\Ket{\alpha}\right\}$。
+然而，在物理问题中，诸如粒子数密度、局域外势以及两体相互作用势（如库仑势或接触势）在坐标--自旋空间 $\xi=\left(\bm r,\sigma\right)$ 中最为自然。
+通过将模式算符变换到坐标基，我们得到\textbf{场算符}（field operators）。
+场算符不仅使二次量子化算符获得与单粒子基无关的局域积分形式，而且直接架起了 Fock 空间与第一量子化多体波函数之间的桥梁。
+
+\subsection{模展开、正则（反）对易关系与多体算符}
+选取任意一组单粒子正交完备基 $\left\{\Ket{\alpha}\right\}$。对任意单粒子态 $\Ket{v}$，对应的产生算符可按基底线性组合定义为 $\hat a^\dag\left(v\right)=\sum_\alpha\Braket{\alpha|v}\hat a_\alpha^\dag$。
+取 $\Ket{v}$ 为坐标--自旋广义本征态 $\Ket{\xi}$，便得到玻色系统的产生与湮灭场算符：
 \begin{equation}
-\hat\psi^\dag\left(q\right)=\sum_a\Braket{a|q}\hat a_a^\dag,\qquad
-\hat\psi\left(q\right)=\sum_a\Braket{q|a}\hat a_a .
+\hat\psi\left(\xi\right)=\sum_\alpha\Braket{\xi|\alpha}\hat a_\alpha,
+\qquad
+\hat\psi^\dag\left(\xi\right)=\sum_\alpha\Braket{\alpha|\xi}\hat a_\alpha^\dag.
 \end{equation}
-费米场定义相同，只需用 $\hat c_a^\dag,\hat c_a$ 替换对应的模算符。
-场是在连续坐标上的算符值分布，以下等式可在对坐标积分或作用于合适波包后理解。
-对 $\Ket{b}$ 插入坐标完备关系，得到反变换
+对于费米系统，场算符的定义形式完全相同，只需将 $\hat a_\alpha,\hat a_\alpha^\dag$ 替换为费米模式算符 $\hat c_\alpha,\hat c_\alpha^\dag$。
+严格来说，场算符是连续坐标上的算符值分布，以下各等式均在对坐标作适当积分或作用于平滑波包后成立。
+在 $\hat\psi\left(\xi\right)$ 两端乘以 $\Braket{\beta|\xi}$ 并对 $\xi$ 积分，利用单粒子基的正交归一性 $\int\Braket{\beta|\xi}\Braket{\xi|\alpha}\,\mathrm{d}\xi=\delta_{\beta\alpha}$，即得反变换：
 \begin{equation}
-\hat a_b=\int\Braket{b|q}\hat\psi\left(q\right)\,\mathrm{d}q,\qquad
-\hat a_b^\dag=\int\Braket{q|b}\hat\psi^\dag\left(q\right)\,\mathrm{d}q .
+\hat a_\beta=\int\Braket{\beta|\xi}\hat\psi\left(\xi\right)\,\mathrm{d}\xi,
+\qquad
+\hat a_\beta^\dag=\int\Braket{\xi|\beta}\hat\psi^\dag\left(\xi\right)\,\mathrm{d}\xi,
 \end{equation}
-对费米模也有同样的两个反变换。
+费米模式算符满足完全相同的反变换关系。
 
-玻色模的对易关系给出
+利用模式算符的正则对易关系与单粒子基的完备性 $\sum_\alpha\Braket{\xi|\alpha}\Braket{\alpha|\xi'}=\delta\left(\xi,\xi'\right)$，玻色场算符满足
 \begin{align}
-\left[\hat\psi\left(q\right),\hat\psi^\dag\left(q'\right)\right]
-&=\sum_{a,b}\Braket{q|a}\Braket{b|q'}\left[\hat a_a,\hat a_b^\dag\right]\\
-&=\sum_a\Braket{q|a}\Braket{a|q'}\hat I
-=\delta\left(q,q'\right)\hat I .
+\left[\hat\psi\left(\xi\right),\hat\psi^\dag\left(\xi'\right)\right]
+&=\sum_{\alpha,\beta}\Braket{\xi|\alpha}\Braket{\beta|\xi'}\left[\hat a_\alpha,\hat a_\beta^\dag\right]
+=\sum_\alpha\Braket{\xi|\alpha}\Braket{\alpha|\xi'}\hat I
+=\delta\left(\xi,\xi'\right)\hat I,\\
+\left[\hat\psi\left(\xi\right),\hat\psi\left(\xi'\right)\right]
+&=\left[\hat\psi^\dag\left(\xi\right),\hat\psi^\dag\left(\xi'\right)\right]=0.
 \end{align}
-最后一步由单粒子基的完备性得到。同为产生场或同为湮灭场时，对易子为零。
-对费米场，把上式的对易子换成反对易子，因 $\left\{\hat c_a,\hat c_b^\dag\right\}=\delta_{ab}\hat I$，
-同样得到 $\left\{\hat\psi\left(q\right),\hat\psi^\dag\left(q'\right)\right\}=\delta\left(q,q'\right)\hat I$；
-同为产生场或同为湮灭场的反对易子为零。
+对费米场算符，只需把上式中的对易子换成反对易子并代入 $\left\{\hat c_\alpha,\hat c_\beta^\dag\right\}=\delta_{\alpha\beta}\hat I$，立得
+\begin{equation}
+\left\{\hat\psi\left(\xi\right),\hat\psi^\dag\left(\xi'\right)\right\}=\delta\left(\xi,\xi'\right)\hat I,
+\qquad
+\left\{\hat\psi\left(\xi\right),\hat\psi\left(\xi'\right)\right\}
+=\left\{\hat\psi^\dag\left(\xi\right),\hat\psi^\dag\left(\xi'\right)\right\}=0.
+\end{equation}
 
-将一体矩阵元 $f_{ab}$ 的轨道积分代入粒子数表达式，再将对 $a,b$ 的求和各自并入场的模展开。
-对二体算符，将 $u_{ab;cd}$ 同样展开，并保持四个模算符的相对顺序。玻色、费米两种统计均得到
+现在将一体与二体算符的粒子数表示改写为场算符表示。
+以玻色算符为例（费米算符只需换写为 $\hat c_\alpha,\hat c_\alpha^\dag$，每一步算符次序完全不变）：代入单粒子矩阵元
+\begin{equation}
+f_{\alpha\beta}=\int\Braket{\alpha|\xi}\hat f\left(\xi\right)\Braket{\xi|\beta}\,\mathrm{d}\xi,
+\end{equation}
+将对 $\alpha,\beta$ 的求和并入场算符展开：
 \begin{align}
-\hat F^{(1)}&=\int\hat\psi^\dag\left(q\right)\hat f\left(q\right)\hat\psi\left(q\right)\,\mathrm{d}q,\\
-\hat F^{(2)}&=\frac12\int\hat\psi^\dag\left(q\right)\hat\psi^\dag\left(q'\right)
-\hat u\left(q,q'\right)\hat\psi\left(q'\right)\hat\psi\left(q\right)\,\mathrm{d}q\,\mathrm{d}q'.
+\hat F^{\left(1\right)}
+&=\sum_{\alpha,\beta}\left(\int\Braket{\alpha|\xi}\hat f\left(\xi\right)\Braket{\xi|\beta}\,\mathrm{d}\xi\right)\hat a_\alpha^\dag\hat a_\beta\\
+&=\int\left(\sum_\alpha\Braket{\alpha|\xi}\hat a_\alpha^\dag\right)\hat f\left(\xi\right)\left(\sum_\beta\Braket{\xi|\beta}\hat a_\beta\right)\,\mathrm{d}\xi
+=\int\hat\psi^\dag\left(\xi\right)\hat f\left(\xi\right)\hat\psi\left(\xi\right)\,\mathrm{d}\xi.
 \end{align}
-微分算符 $\hat f,\hat u$ 作用于右侧场的坐标依赖。总动能、总动量分别取
-$\hat f=-\hbar^2\nabla^2/\left(2m\right)$、$\hat f=-\mathrm{i}\hbar\nabla$。
-取 $\hat f$ 为 delta 核或恒等算符，分别有
-$\hat n\left(q\right)=\hat\psi^\dag\left(q\right)\hat\psi\left(q\right)$、
-$\hat N=\int\hat n\left(q\right)\,\mathrm{d}q$。
-库仑相互作用用 $u\left(q,q'\right)=e^2/\left|\bm r-\bm r'\right|$ 代入二体式，内部自旋按 $\mathrm{d}q$ 的约定求和。
+同理，将两体矩阵元
+$u_{\alpha\beta;\gamma\delta}=\iint\Braket{\alpha|\xi}\Braket{\beta|\xi'}\hat u\left(\xi,\xi'\right)\Braket{\xi'|\delta}\Braket{\xi|\gamma}\,\mathrm{d}\xi\,\mathrm{d}\xi'$
+代入第 5.3 节的二体算符式 \eqref{eq:boson-two-body}（$\hat F^{\left(2\right)}=\frac{1}{2}\sum_{\alpha,\beta,\gamma,\delta}u_{\alpha\beta;\gamma\delta}\hat a_\alpha^\dag\hat a_\beta^\dag\hat a_\delta\hat a_\gamma$），并严格保持四个模式算符的排列次序：
+\begin{align}
+\hat F^{\left(2\right)}
+&=\frac{1}{2}\iint\left(\sum_\alpha\Braket{\alpha|\xi}\hat a_\alpha^\dag\right)
+\left(\sum_\beta\Braket{\beta|\xi'}\hat a_\beta^\dag\right)\notag\\
+&\quad\times\hat u\left(\xi,\xi'\right)
+\left(\sum_\delta\Braket{\xi'|\delta}\hat a_\delta\right)
+\left(\sum_\gamma\Braket{\xi|\gamma}\hat a_\gamma\right)\,\mathrm{d}\xi\,\mathrm{d}\xi'\\
+&=\frac{1}{2}\iint\hat\psi^\dag\left(\xi\right)\hat\psi^\dag\left(\xi'\right)
+\hat u\left(\xi,\xi'\right)\hat\psi\left(\xi'\right)\hat\psi\left(\xi\right)\,\mathrm{d}\xi\,\mathrm{d}\xi'.
+\end{align}
+此处微分算符 $\hat f\left(\xi\right),\hat u\left(\xi,\xi'\right)$ 作用于其右侧场算符的坐标依赖。
+这两条场算符表达式对玻色子与费米子普遍成立，且不再显式依赖任何单粒子基的选择。
 
-第 25 次课还取周期盒中的接触势，展示从坐标核到动量模式的变换。
-记 $\mathcal V$ 为盒体积，$g$ 为耦合常数，$\Ket{\bm k}$ 为周期盒中归一化的平面波 ket。
-由接触势的坐标核把两个位置标签合并为同一个 $\bm r$，再插入动量 ket，有
+几种常见物理量的场算符形式极为简洁：
+\begin{align}
+\hat T&=\int\hat\psi^\dag\left(\xi\right)\left(-\frac{\hbar^2}{2m}\nabla^2\right)\hat\psi\left(\xi\right)\,\mathrm{d}\xi,
+& \hat{\bm P}&=\int\hat\psi^\dag\left(\xi\right)\left(-\mathrm{i}\hbar\nabla\right)\hat\psi\left(\xi\right)\,\mathrm{d}\xi,\\
+\hat\rho\left(\xi\right)&=\hat\psi^\dag\left(\xi\right)\hat\psi\left(\xi\right),
+& \hat N&=\int\hat\psi^\dag\left(\xi\right)\hat\psi\left(\xi\right)\,\mathrm{d}\xi,
+\end{align}
+而两体库仑排斥相互作用直接取 $u\left(\xi,\xi'\right)=e^2/\left|\bm r-\bm r'\right|$ 代入 $\hat F^{\left(2\right)}$（内部自旋自由度按 $\mathrm{d}\xi$ 约定自动求和）：
+\begin{equation}
+\hat V_{\mathrm C}=\frac{1}{2}\iint\hat\psi^\dag\left(\xi\right)\hat\psi^\dag\left(\xi'\right)
+\frac{e^2}{\left|\bm r-\bm r'\right|}\hat\psi\left(\xi'\right)\hat\psi\left(\xi\right)\,\mathrm{d}\xi\,\mathrm{d}\xi'.
+\end{equation}
+
+作为一个连接坐标空间与动量空间的典型示例，考虑体积为 $\mathcal V$ 的周期立方盒中的无自旋玻色子，取归一化平面波基 $\Braket{\bm r|\bm k}=\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}/\sqrt{\mathcal V}$。
+对于自由动能算符，将 $\hat\psi\left(\bm r\right)=\sum_{\bm k}\hat a_{\bm k}\Braket{\bm r|\bm k}$ 代入 $\hat T$，有
+\begin{align}
+\hat H_0
+&=\int_{\mathcal V}\hat\psi^\dag\left(\bm r\right)\left(-\frac{\hbar^2\nabla^2}{2m}\right)\hat\psi\left(\bm r\right)\,\mathrm{d}^3\bm r\notag\\
+&=\sum_{\bm k',\bm k}\frac{\hbar^2 k^2}{2m}\hat a_{\bm k'}^\dag\hat a_{\bm k}
+\int_{\mathcal V}\Braket{\bm k'|\bm r}\Braket{\bm r|\bm k}\,\mathrm{d}^3\bm r
+=\sum_{\bm k}\frac{\hbar^2 k^2}{2m}\hat a_{\bm k}^\dag\hat a_{\bm k}.
+\end{align}
+对于短程接触势 $u\left(\bm r-\bm r'\right)=g\,\delta_{\mathcal V}^{\left(3\right)}\left(\bm r-\bm r'\right)$（$g$ 为耦合常数，$\delta_{\mathcal V}^{\left(3\right)}$ 为周期 delta 函数），两粒子矩阵元把两个坐标合并为同一位置 $\bm r$：
 \begin{align}
 \Braket{\bm k_1,\bm k_2|\hat u|\bm k_3,\bm k_4}
-&=g\int_{\mathcal V}\mathrm{d}^3r\,
-\Braket{\bm k_1|\bm r}\Braket{\bm k_2|\bm r}
-\Braket{\bm r|\bm k_3}\Braket{\bm r|\bm k_4}\\
-&=\frac{g}{\mathcal V}\delta_{\bm k_1+\bm k_2,\bm k_3+\bm k_4}.
+&=g\int_{\mathcal V}\Braket{\bm k_1|\bm r}\Braket{\bm k_2|\bm r}
+\Braket{\bm r|\bm k_3}\Braket{\bm r|\bm k_4}\,\mathrm{d}^3\bm r\\
+&=\frac{g}{\mathcal V^2}\int_{\mathcal V}
+\mathrm{e}^{\mathrm{i}\left(\bm k_3+\bm k_4-\bm k_1-\bm k_2\right)\cdot\bm r}\,\mathrm{d}^3\bm r
+=\frac{g}{\mathcal V}\delta_{\bm k_1+\bm k_2,\bm k_3+\bm k_4}.
 \end{align}
-第二行中四个平面波重叠给出 $\mathcal V^{-2}$，盒积分给出 $\mathcal V$ 乘总动量的 Kronecker delta。
-代入式 \eqref{eq:boson-two-body} 就得到动量守恒的四算符相互作用，第 5.7 节据此计算能量修正。
+其中四个平面波各贡献因子 $\mathcal V^{-1/2}$，而盒内积分产生 $\mathcal V$ 乘以总动量守恒的 Kronecker delta。
+将结果代入式 \eqref{eq:boson-two-body} 即得动量表象中的四算符相互作用，第 5.7 节将据此讨论弱相互作用玻色气体。
 
-\subsection{对称化与反对称化的坐标态}
-玻色或费米坐标态的统一定义为
+\subsection{多体坐标态与粒子数态的联系}
+以下统一引入统计符号 $\eta=+1$（玻色子）和 $\eta=-1$（费米子）。
+借助产生场算符，可以在 Fock 空间中统一构造对称化（玻色）与反对称化（费米）的 $N$ 粒子坐标态：
 \begin{equation}
-\Ket{q_1,\ldots,q_N}=\frac1{\sqrt{N!}}
-\hat\psi^\dag\left(q_1\right)\cdots\hat\psi^\dag\left(q_N\right)\Ket{0}.
+\Ket{\xi_1,\ldots,\xi_N}_\eta
+=\frac{1}{\sqrt{N!}}\hat\psi^\dag\left(\xi_1\right)\cdots\hat\psi^\dag\left(\xi_N\right)\Ket{0}.
 \label{eq:field-coordinate-state}
 \end{equation}
-取 $\eta=+1$ 表示玻色，$\eta=-1$ 表示费米。每交换两个产生场，坐标态获得因子 $\eta$。
-把一项湮灭场逐次移过产生场时，和每个位置的场配对都得到一个 delta 函数；无法配对的末项湮灭真空。
-将真空矩阵元里的全部湮灭场依次作此计算，留下 $N!$ 种配对，得到
-\begin{equation}
-\Braket{q'_1,\ldots,q'_N|q_1,\ldots,q_N}
-=\frac1{N!}\sum_{P\in S_N}w_\eta\left(P\right)\prod_{j=1}^N\delta\left(q'_j,q_{P(j)}\right),
-\end{equation}
-其中 $w_+\left(P\right)=1$、$w_-\left(P\right)=\operatorname{sgn}\left(P\right)$。
-费米情形右边也是 delta 矩阵 $\left[\delta\left(q'_j,q_i\right)\right]$ 的行列式除以 $N!$。
-这个内积核是带标签坐标空间上的对称或反对称投影。在相应的物理子空间，置换符号与 ket 自身的交换符号相消，故在 $N$ 粒子物理扇区有
-\begin{equation}
-\int\Ket{q_1,\ldots,q_N}\Bra{q_1,\ldots,q_N}\prod_{j=1}^N\mathrm{d}q_j=\hat I_N .
-\end{equation}
-以两玻色子为例，内积核为直接、交换两项 delta 乘积之和再除以 $2$。
-用中间坐标卷积两份该核，四项中两项重现直接项、两项重现交换项，故核的平方等于自身。
+每互换两个相邻产生场算符，坐标态获得因子 $\eta$，故 $\Ket{\xi_1,\ldots,\xi_N}_\eta$ 自动处于相应的对称或反对称子空间中（具体讨论玻色或费米情形时分别记为 $\Ket{\xi_1,\ldots,\xi_N}_{\mathrm S}$ 与 $\Ket{\xi_1,\ldots,\xi_N}_{\mathrm A}$，以区别于第 5.4 节未经（反）对称化的直积坐标基 $\Bra{\xi_1,\ldots,\xi_N}$）。
 
-在式 \eqref{eq:field-coordinate-state} 取与粒子数态的重叠，得到
+计算两个 $N$ 粒子坐标态的内积 ${}_\eta\Braket{\xi'_1,\ldots,\xi'_N|\xi_1,\ldots,\xi_N}_\eta$ 时，把最右侧的湮灭场逐一向右移过所有产生场，利用 $\hat\psi\left(\xi'\right)\hat\psi^\dag\left(\xi\right)=\delta\left(\xi',\xi\right)\hat I+\eta\hat\psi^\dag\left(\xi\right)\hat\psi\left(\xi'\right)$ 与 $\hat\psi\left(\xi'\right)\Ket{0}=0$，所有完全配对的方式遍历 $N!$ 个置换 $P\in S_N$，得到
 \begin{equation}
-\Ket{\bm n}=\int\Ket{q_1,\ldots,q_N}
-\Braket{q_1,\ldots,q_N|\bm n}\prod_{j=1}^N\mathrm{d}q_j .
+{}_\eta\Braket{\xi'_1,\ldots,\xi'_N|\xi_1,\ldots,\xi_N}_\eta
+=\frac{1}{N!}\sum_{P\in S_N}w_\eta\left(P\right)\prod_{j=1}^N\delta\left(\xi'_j,\xi_{P\left(j\right)}\right),
 \end{equation}
-重叠由直积基投影到相应的对称态或反对称态计算，费米情形即 Slater 行列式。
-例如五玻色子的 $\Ket{3,2,0,\ldots}$，将其五个模产生算符换成场积分，
-得到坐标 ket 乘以 $\sqrt{5!/\left(3!2!\right)}$ 和一项轨道乘积。
-分别交换 $q_1$ 与 $q_4$ 或 $q_5$，以及作其余置换，都可在坐标 ket 不变的情况下得到不同轨道乘积。
-对 $5!/\left(3!2!\right)$ 种不同占据排列平均后，系数变成 $\sqrt{3!2!/5!}$，正是对称 ket 的归一化因子。
-逆向取内积时，对称投影在对称 ket 上给出原态。
-费米情形中，改换积分标签引入坐标 ket 的置换符号，因而相应求和成为行列式。
-
-\subsection{场算符作用与坐标本征值}
-定义式直接给出 $\hat\psi^\dag\left(q\right)\Ket{q_1,\ldots,q_N}
-=\sqrt{N+1}\Ket{q,q_1,\ldots,q_N}$。
-对湮灭场逐因子使用场的对易或反对易关系，得
+其中对玻色子取 $w_+\left(P\right)=1$，对费米子取 $w_-\left(P\right)=\operatorname{sgn}\left(P\right)$。
+在费米情形中，右端即 $N\times N$ 矩阵 $\left[\delta\left(\xi'_j,\xi_i\right)\right]$ 的行列式除以 $N!$。
+以 $N=2$ 玻色子为例，显式展开内积有
+\begin{align}
+{}_{\mathrm S}\Braket{\xi'_1,\xi'_2|\xi_1,\xi_2}_{\mathrm S}
+&=\frac{1}{2}\Braket{0|\hat\psi\left(\xi'_2\right)\hat\psi\left(\xi'_1\right)\hat\psi^\dag\left(\xi_1\right)\hat\psi^\dag\left(\xi_2\right)|0}\\
+&=\frac{1}{2}\delta\left(\xi'_1,\xi_1\right)\Braket{0|\hat\psi\left(\xi'_2\right)\hat\psi^\dag\left(\xi_2\right)|0}\notag\\
+&\quad+\frac{1}{2}\Braket{0|\hat\psi\left(\xi'_2\right)\hat\psi^\dag\left(\xi_1\right)\hat\psi\left(\xi'_1\right)\hat\psi^\dag\left(\xi_2\right)|0}\\
+&=\frac{1}{2}\left[\delta\left(\xi'_1,\xi_1\right)\delta\left(\xi'_2,\xi_2\right)
++\delta\left(\xi'_1,\xi_2\right)\delta\left(\xi'_2,\xi_1\right)\right].
+\end{align}
+这一内积核实质上是 $N$ 粒子坐标空间上的对称化或反对称化投影核。
+例如对上述两玻色子核作中间坐标卷积，四项乘积恰好合成两倍原核再乘 $1/4$，验证了投影核的幂等性：
 \begin{equation}
-\hat\psi\left(q\right)\Ket{q_1,\ldots,q_N}
-=\frac1{\sqrt{N}}\sum_{j=1}^N\eta^{j-1}\delta\left(q,q_j\right)
-\Ket{q_1,\ldots,q_{j-1},q_{j+1},\ldots,q_N},\qquad N\ge1 .
+\iint{}_{\mathrm S}\Braket{\xi'_1,\xi'_2|\xi_3,\xi_4}_{\mathrm S}
+\,{}_{\mathrm S}\Braket{\xi_3,\xi_4|\xi_1,\xi_2}_{\mathrm S}\,\mathrm{d}\xi_3\,\mathrm{d}\xi_4
+={}_{\mathrm S}\Braket{\xi'_1,\xi'_2|\xi_1,\xi_2}_{\mathrm S}.
 \end{equation}
-系数是 $\sqrt{\left(N-1\right)!/N!}$。余下的完全未配对项因 $\hat\psi\left(q\right)\Ket{0}=0$ 消失。
-例如对三个玻色子，产生场给出 $2\Ket{q,q_1,q_2,q_3}$，湮灭场给出
+在 $N$ 粒子对称或反对称物理扇区上，多体坐标态满足完备关系
 \begin{equation}
-\frac1{\sqrt3}\left[\delta\left(q,q_1\right)\Ket{q_2,q_3}
-+\delta\left(q,q_2\right)\Ket{q_1,q_3}
-+\delta\left(q,q_3\right)\Ket{q_1,q_2}\right].
+\int\Ket{\xi_1,\ldots,\xi_N}_\eta\,{}_\eta\Bra{\xi_1,\ldots,\xi_N}\prod_{j=1}^N\mathrm{d}\xi_j=\hat I_N.
 \end{equation}
 
-再作用产生场时，delta 函数把新坐标限制为刚去掉的 $q_j$。
-把该坐标由最前面放回原来的第 $j$ 位时，获得另一个 $\eta^{j-1}$，所以总符号为正。
-因此密度算符在坐标态上的广义本征值为 $\sum_{j=1}^N\delta\left(q,q_j\right)$。
-两个玻色子时，两项分别来自湮灭场与两个产生场中的一个配对。
-积分密度使每个 delta 贡献一，故 $\hat N\Ket{q_1,\ldots,q_N}=N\Ket{q_1,\ldots,q_N}$。
-将密度乘以空间位置再积分，得到总位置算符
-$\hat{\bm Q}=\int\bm r\,\hat n\left(q\right)\,\mathrm{d}q$，
-其坐标本征值是 $\sum_j\bm r_j$，对于两粒子就是 $\bm r_1+\bm r_2$。
+将上述完备关系插入粒子数态 $\Ket{\bm n}$，便把 Fock 空间中的抽象基矢与第一量子化的多体波函数精确对应起来：
+\begin{gather}
+\Ket{\bm n}=\int\Ket{\xi_1,\ldots,\xi_N}_\eta\,{}_\eta\Braket{\xi_1,\ldots,\xi_N|\bm n}\prod_{j=1}^N\mathrm{d}\xi_j,\\
+\Psi_{\bm n}\left(\xi_1,\ldots,\xi_N\right)={}_\eta\Braket{\xi_1,\ldots,\xi_N|\bm n},
+\end{gather}
+其中玻色情形下 $\Psi_{\bm n}$ 是第 5.2 节的归一化对称波函数，费米情形下则是第 5.4 节的 Slater 行列式。
+
+以五玻色子态 $\Ket{3,2,0,\ldots}=\frac{1}{\sqrt{3!\,2!}}\left(\hat a_1^\dag\right)^3\left(\hat a_2^\dag\right)^2\Ket{0}$ 为例加以直接验证。
+利用反变换 $\hat a_\beta^\dag=\int\phi_\beta\left(\xi\right)\hat\psi^\dag\left(\xi\right)\,\mathrm{d}\xi$（$\phi_\beta\left(\xi\right)=\Braket{\xi|\beta}$），有
+\begin{align}
+\Ket{3,2,0,\ldots}
+&=\frac{1}{\sqrt{3!\,2!}}\int\hat\psi^\dag\left(\xi_1\right)\cdots\hat\psi^\dag\left(\xi_5\right)\Ket{0}\,
+\phi_1\left(\xi_1\right)\phi_1\left(\xi_2\right)\phi_1\left(\xi_3\right)\phi_2\left(\xi_4\right)\phi_2\left(\xi_5\right)
+\,\mathrm{d}\xi_1\cdots\mathrm{d}\xi_5.
+\end{align}
+因为五个玻色产生场算符的乘积在任意重标号积分变量下保持不变，将轨道乘积对所有 $5!/\left(3!\,2!\right)$ 种相异排列取算术平均，积分值不变；再按式 \eqref{eq:field-coordinate-state} 抽出因子 $\sqrt{5!}$，即得
+\begin{align}
+\Ket{3,2,0,\ldots}
+&=\int\Ket{\xi_1,\ldots,\xi_5}_{\mathrm S}
+\left[\sqrt{\frac{3!\,2!}{5!}}\sum_{\left(\beta_1,\ldots,\beta_5\right)\in\mathcal C_{\left(3,2\right)}}
+\phi_{\beta_1}\left(\xi_1\right)\cdots\phi_{\beta_5}\left(\xi_5\right)\right]\,\mathrm{d}\xi_1\cdots\mathrm{d}\xi_5\\
+&=\int\Ket{\xi_1,\ldots,\xi_5}_{\mathrm S}\Psi_{\mathrm S;3,2}\left(\xi_1,\ldots,\xi_5\right)\,\mathrm{d}\xi_1\cdots\mathrm{d}\xi_5.
+\end{align}
+两端左乘 ${}_{\mathrm S}\Bra{\xi'_1,\ldots,\xi'_5}$ 并利用内积的对称投影性质，立即恢复 ${}_{\mathrm S}\Braket{\xi'_1,\ldots,\xi'_5|3,2,0,\ldots}=\Psi_{\mathrm S;3,2}\left(\xi'_1,\ldots,\xi'_5\right)$。
+对费米子作同样代换时，重标号积分变量会在产生场乘积中引入置换符号 $\operatorname{sgn}\left(P\right)$，自动合成 Slater 行列式。
+
+\subsection{场算符的作用与坐标本征值}
+最后考察场算符本身作用在多体坐标态 \eqref{eq:field-coordinate-state} 上的结果及其物理意义。
+将 $\hat\psi^\dag\left(\xi\right)$ 直接乘在式 \eqref{eq:field-coordinate-state} 左端，仅需调整阶乘因子：
+\begin{equation}
+\hat\psi^\dag\left(\xi\right)\Ket{\xi_1,\ldots,\xi_N}_\eta
+=\sqrt{N+1}\Ket{\xi,\xi_1,\ldots,\xi_N}_\eta.
+\end{equation}
+对于湮灭场 $\hat\psi\left(\xi\right)$，逐次向右越过第 $1,2,\ldots,N$ 个产生场算符，每配对一个因子就产生 $\eta^{j-1}\delta\left(\xi,\xi_j\right)$，剩余的 $N-1$ 个产生场化为 $\sqrt{\left(N-1\right)!}\Ket{\xi_1,\ldots,\xi_{j-1},\xi_{j+1},\ldots,\xi_N}_\eta$，而未配对项因 $\hat\psi\left(\xi\right)\Ket{0}=0$ 消失；结合系数 $\sqrt{\left(N-1\right)!/N!}=1/\sqrt{N}$，得到
+\begin{equation}
+\hat\psi\left(\xi\right)\Ket{\xi_1,\ldots,\xi_N}_\eta
+=\frac{1}{\sqrt{N}}\sum_{j=1}^N\eta^{j-1}\delta\left(\xi,\xi_j\right)
+\Ket{\xi_1,\ldots,\xi_{j-1},\xi_{j+1},\ldots,\xi_N}_\eta,
+\qquad N\ge 1.
+\end{equation}
+例如对三玻色子坐标态，有 $\hat\psi^\dag\left(\xi\right)\Ket{\xi_1,\xi_2,\xi_3}_{\mathrm S}=2\Ket{\xi,\xi_1,\xi_2,\xi_3}_{\mathrm S}$ 以及
+\begin{equation}
+\hat\psi\left(\xi\right)\Ket{\xi_1,\xi_2,\xi_3}_{\mathrm S}
+=\frac{1}{\sqrt{3}}\left[\delta\left(\xi,\xi_1\right)\Ket{\xi_2,\xi_3}_{\mathrm S}
++\delta\left(\xi,\xi_2\right)\Ket{\xi_1,\xi_3}_{\mathrm S}
++\delta\left(\xi,\xi_3\right)\Ket{\xi_1,\xi_2}_{\mathrm S}\right].
+\end{equation}
+
+在 $\hat\psi\left(\xi\right)\Ket{\xi_1,\ldots,\xi_N}_\eta$ 上再作用 $\hat\psi^\dag\left(\xi\right)$，因子 $\sqrt{N}$ 与 $1/\sqrt{N}$ 相消，且 delta 函数把新产生的坐标限制为被移去的 $\xi_j$；随后将 $\hat\psi^\dag\left(\xi_j\right)$ 从最前端移回原第 $j$ 位，再乘一次因子 $\eta^{j-1}$，与先前符号相乘得 $\eta^{2\left(j-1\right)}=+1$。
+因此，对玻色子与费米子均有如下本征值方程：
+\begin{align}
+\hat\rho\left(\xi\right)\Ket{\xi_1,\ldots,\xi_N}_\eta
+&=\hat\psi^\dag\left(\xi\right)\hat\psi\left(\xi\right)\Ket{\xi_1,\ldots,\xi_N}_\eta\notag\\
+&=\left[\sum_{j=1}^N\delta\left(\xi,\xi_j\right)\right]\Ket{\xi_1,\ldots,\xi_N}_\eta,\\
+\hat N\Ket{\xi_1,\ldots,\xi_N}_\eta
+&=\int\hat\rho\left(\xi\right)\,\mathrm{d}\xi\Ket{\xi_1,\ldots,\xi_N}_\eta
+=N\Ket{\xi_1,\ldots,\xi_N}_\eta,\\
+\hat{\bm Q}\Ket{\xi_1,\ldots,\xi_N}_\eta
+&=\int\bm r\,\hat\rho\left(\xi\right)\,\mathrm{d}\xi\Ket{\xi_1,\ldots,\xi_N}_\eta
+=\left(\sum_{j=1}^N\bm r_j\right)\Ket{\xi_1,\ldots,\xi_N}_\eta,
+\end{align}
+其中 $\hat{\bm Q}=\int\bm r\,\hat\psi^\dag\left(\xi\right)\hat\psi\left(\xi\right)\,\mathrm{d}\xi$ 为总位置算符（例如两粒子态上的本征值为 $\bm r_1+\bm r_2$）。
+特别地，取 $N=0$ 时的单粒子态 $\Ket{\xi}=\hat\psi^\dag\left(\xi\right)\Ket{0}$ 满足 $\hat N\Ket{\xi}=\Ket{\xi}$ 与 $\hat\rho\left(\xi'\right)\Ket{\xi}=\delta\left(\xi',\xi\right)\Ket{\xi}$，清晰地揭示了场算符的物理含义：$\hat\psi^\dag\left(\xi\right)$ 在坐标--自旋点 $\xi$ 处产生一个粒子，而 $\hat\psi\left(\xi\right)$ 在该处湮灭一个粒子。

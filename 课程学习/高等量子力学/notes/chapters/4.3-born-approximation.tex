@@ -1,123 +1,171 @@
 % 来源：高量讲义完整版.pdf，第 597--609 页。
 \section{散射振幅的 Born 近似}
 
-\subsection{一阶振幅与中心势}
-将式 \eqref{eq:scattering-amplitude-exact} 中的 $\psi^+$ 换成入射平面波，得到一阶 Born 振幅
+上一节导出的精确散射振幅 \eqref{eq:scattering-amplitude-exact} 依赖作用区内的未知散射波函数 $\psi^+\left(\bm r'\right)$。若将积分方程 \eqref{eq:scattering-outgoing} 作微扰迭代，最简单且应用最广的近似是在一阶上直接用入射平面波替换 $\psi^+$，这就是\textbf{一阶 Born 近似}。本节导出一般势与中心势的一阶 Born 振幅，以屏蔽库仑势（汤川势）与 Rutherford 散射为例考察其物理特征，并通过球形方势垒分析该近似的适用条件。
+
+\subsection{一阶 Born 振幅与中心势特性}
+在式 \eqref{eq:scattering-amplitude-exact} 中用入射平面波 $\mathrm{e}^{\mathrm{i}\bm k_{\mathrm i}\cdot\bm r'}$（其中 $\bm k_{\mathrm i}=k\bm e_z$）代替 $\psi^+\left(\bm r'\right)$，得到一阶 Born 散射振幅：
 \begin{align}
 f_{\mathrm B}\left(\theta,\varphi\right)
-&=-\frac{1}{4\pi}\int_{\mathbb R^3}
+&=-\frac{1}{4\pi}\int
 \mathrm{e}^{-\mathrm{i}\bm k_{\mathrm f}\cdot\bm r'}
 U\left(\bm r'\right)
-\mathrm{e}^{\mathrm{i}\bm k_{\mathrm i}\cdot\bm r'}\,\mathrm{d}^3r'\\
-&=-\frac{1}{4\pi}\int_{\mathbb R^3}
-\mathrm{e}^{-\mathrm{i}\bm K\cdot\bm r'}U\left(\bm r'\right)\,\mathrm{d}^3r',
+\mathrm{e}^{\mathrm{i}\bm k_{\mathrm i}\cdot\bm r'}\,\mathrm{d}^3\bm r'\nonumber\\
+&=-\frac{1}{4\pi}\int
+\mathrm{e}^{-\mathrm{i}\bm K\cdot\bm r'}U\left(\bm r'\right)\,\mathrm{d}^3\bm r'
+=-\frac{\mu}{2\pi\hbar^2}\int
+\mathrm{e}^{-\mathrm{i}\bm K\cdot\bm r'}V\left(\bm r'\right)\,\mathrm{d}^3\bm r',
 \end{align}
-其中 $\bm k_{\mathrm i}=k\hat{\bm z}$、$\bm k_{\mathrm f}=k\hat{\bm r}$，
-$\bm K=\bm k_{\mathrm f}-\bm k_{\mathrm i}$ 是波矢转移。
-两根长度为 $k$、夹角为 $\theta$ 的波矢形成等腰三角形，故
-$K=\left|\bm K\right|=2k\sin\left(\theta/2\right)$。动量转移为 $\hbar\bm K$。
+其中 $\bm k_{\mathrm f}=k\bm e_r$ 为出射波矢，而
+\begin{equation}
+\bm K=\bm k_{\mathrm f}-\bm k_{\mathrm i}
+\end{equation}
+称为\textbf{波矢转移}（相应动量转移为 $\hbar\bm K$）。可见，一阶 Born 振幅正比于散射势在波矢转移 $\bm K$ 处的三维 Fourier 变换。由于弹性散射中 $\left|\bm k_{\mathrm f}\right|=\left|\bm k_{\mathrm i}\right|=k$，两矢量夹角为散射角 $\theta$，故波矢转移的大小满足
+\begin{equation}
+K=\left|\bm k_{\mathrm f}-\bm k_{\mathrm i}\right|
+=\sqrt{k^2+k^2-2k^2\cos\theta}
+=2k\sin\left(\frac{\theta}{2}\right).
+\end{equation}
 
-对中心势 $U\left(\bm r'\right)=U\left(r'\right)$，选 $\bm K$ 为积分球坐标的极轴。
-方位角积分给出 $2\pi$，极角余弦 $x$ 从 $-1$ 积到 $1$，于是
+当散射势为中心势 $U\left(\bm r'\right)=U\left(r'\right)$ 时，可选取 $\bm K$ 的方向作为积分球坐标的极轴，记 $x=\cos\theta'$ 为 $\bm r'$ 与 $\bm K$ 夹角的余弦。方位角积分给出 $2\pi$，极角积分给出
+\begin{equation}
+\int_{-1}^{1}\mathrm{e}^{-\mathrm{i}Kr'x}\,\mathrm{d}x
+=\frac{\mathrm{e}^{\mathrm{i}Kr'}-\mathrm{e}^{-\mathrm{i}Kr'}}{\mathrm{i}Kr'}
+=\frac{2\sin\left(Kr'\right)}{Kr'}.
+\end{equation}
+由此中心势的一阶 Born 振幅与微分截面化为一维径向积分，且仅依赖散射极角 $\theta$：
 \begin{align}
 f_{\mathrm B}\left(\theta\right)
-&=-\frac12\int_0^\infty r'^2U\left(r'\right)\,\mathrm{d}r'
-\int_{-1}^1 \mathrm{e}^{-\mathrm{i}Kr'x}\,\mathrm{d}x\\
-&=-\frac{1}{K}\int_0^\infty r'U\left(r'\right)\sin\left(Kr'\right)\,\mathrm{d}r',\\
-\frac{\mathrm{d}\sigma_{\mathrm B}}{\mathrm{d}\Omega}
-&=\frac{1}{K^2}\left|\int_0^\infty r'U\left(r'\right)\sin\left(Kr'\right)\,\mathrm{d}r'\right|^2 .
+&=-\frac{1}{K}\int_0^\infty r'U\left(r'\right)\sin\left(Kr'\right)\,\mathrm{d}r'
+=-\frac{2\mu}{\hbar^2 K}\int_0^\infty r'V\left(r'\right)\sin\left(Kr'\right)\,\mathrm{d}r',\\
+\sigma_{\mathrm B}\left(\theta\right)
+&=\left|f_{\mathrm B}\left(\theta\right)\right|^2
+=\frac{1}{K^2}\left|\int_0^\infty r'U\left(r'\right)\sin\left(Kr'\right)\,\mathrm{d}r'\right|^2,
 \end{align}
-在 $K=0$ 处按连续极限理解。势整体反号会使一阶振幅反号，截面保持不变。
-势主要分布在半径 $r_0$ 以内时，$kr_0\ll1$ 意味着各角度上都可以用
-$\sin\left(Kr'\right)/K\simeq r'$，截面近似各向同性。
-在 $kr_0\gg1$ 时，若势的 Fourier 变换在大转移处衰减，显著散射通常集中于小角度。
-这些角分布结论都以一阶近似适用为前提。
+在前向 $\theta=0$（即 $K=0$）处按连续极限 $\sin\left(Kr'\right)/K\to r'$ 理解。
 
-\subsection{汤川势与 Rutherford 极限}
-以原子序数为 $Z'$ 的中性原子对电荷 $Ze$ 的入射粒子的屏蔽为例。
-记库仑势强度为 $g$，讲义采用 $g=ZZ'e^2$ 的单位约定。汤川势为
+在 Born 近似适用的条件下，中心势的一阶微分散射截面呈现出三条简明的物理特性：
+\begin{enumerate}
+\item \textbf{与势的符号无关}：若将势能整体反号 $V\left(r\right)\mapsto -V\left(r\right)$（吸引与排斥互换），$f_{\mathrm B}\left(\theta\right)$ 仅改变整体正负号，因而微分截面 $\sigma_{\mathrm B}\left(\theta\right)$ 保持不变。
+\item \textbf{低能近似各向同性}：设势场主要局域在半径 $r_0$ 之内。当 $kr_0\ll 1$ 时，对任意散射角都有 $Kr'\le 2kr_0\ll 1$，从而 $\sin\left(Kr'\right)/K\simeq r'$，散射振幅趋于与 $\theta$ 无关的常数 $-\int_0^\infty r'^2 U\left(r'\right)\,\mathrm{d}r'$，散射分布近似各向同性。
+\item \textbf{高能集中于前向小角度}：当 $kr_0\gg 1$ 时，除小角区域 $\theta\lesssim\left(kr_0\right)^{-1}$ 外，均有 $Kr_0\gg 1$，被积函数中的 $\sin\left(Kr'\right)$ 在势作用区内剧烈振荡而导致积分显著抵消，因此高能散射主要集中在小角度前向锥内。
+\end{enumerate}
+
+\subsection{汤川势与 Rutherford 散射极限}
+作为典型应用，考虑电荷为 $Ze$ 的粒子被原子序数为 $Z'$ 的中性原子（原子核电荷受电子云屏蔽）散射的问题，其有效相互作用可用\textbf{汤川势}（屏蔽库仑势）描述：
 \begin{equation}
 V\left(r\right)=g\frac{\mathrm{e}^{-r/r_0}}{r},
 \end{equation}
-其中 $r_0$ 是屏蔽长度。同一 $g$ 下，屏蔽势比 $g/r$ 多一个指数衰减因子，
-固定 $r>0$ 并令 $r_0\to\infty$ 时恢复库仑势。径向积分可先算复指数再取虚部：
+其中 $r_0>0$ 为屏蔽长度，$g$ 为库仑耦合常数（在高斯单位制下 $g=ZZ'e^2$）。固定 $r>0$ 并令屏蔽长度 $r_0\to\infty$，指数衰减因子趋于 $1$，即可恢复裸库仑势 $V\left(r\right)=g/r$。
+
+将 $V\left(r\right)$ 代入中心势的一阶 Born 振幅公式，需要计算如下径向积分。将其写为复指数积分的虚部即可直接求得：
 \begin{align}
-\int_0^\infty\mathrm{e}^{-r/r_0}\sin\left(Kr\right)\,\mathrm{d}r
-&=\operatorname{Im}\left(\int_0^\infty
-\mathrm{e}^{\left(\mathrm{i}K-r_0^{-1}\right)r}\,\mathrm{d}r\right)\\
-&=\operatorname{Im}\left(\frac{1}{r_0^{-1}-\mathrm{i}K}\right)
-=\frac{Kr_0^2}{1+K^2r_0^2}.
+\int_0^\infty \mathrm{e}^{-r/r_0}\sin\left(Kr\right)\,\mathrm{d}r
+&=\operatorname{Im}\int_0^\infty \mathrm{e}^{\left(\mathrm{i}K-r_0^{-1}\right)r}\,\mathrm{d}r
+=\operatorname{Im}\left(\frac{1}{r_0^{-1}-\mathrm{i}K}\right)\nonumber\\
+&=\operatorname{Im}\left(\frac{r_0^{-1}+\mathrm{i}K}{r_0^{-2}+K^2}\right)
+=\frac{Kr_0^2}{1+K^2 r_0^2}.
 \end{align}
-代入 $U=2\mu V/\hbar^2$，得到
+由此得到汤川势的一阶 Born 振幅与微分截面：
+\begin{align}
+f_{\mathrm B}\left(\theta\right)
+&=-\frac{2\mu g}{\hbar^2}\frac{r_0^2}{1+K^2 r_0^2}
+=-\frac{2\mu g}{\hbar^2}\frac{r_0^2}{1+4k^2 r_0^2\sin^2\left(\theta/2\right)},\\
+\sigma_{\mathrm B}\left(\theta\right)
+&=\left(\frac{2\mu g}{\hbar^2}\right)^2
+\frac{r_0^4}{\left[1+4k^2 r_0^2\sin^2\left(\theta/2\right)\right]^2}.
+\end{align}
+该结果直观印证了前述特性：在低能极限 $kr_0\ll 1$ 下，分母近似为 $1$，截面趋近各向同性常数 $\left(2\mu g r_0^2/\hbar^2\right)^2$；在高能极限 $kr_0\gg 1$ 下，分母在 $2kr_0\sin\left(\theta/2\right)\gtrsim 1$ 时急剧增大，形成明显的前向峰。
+
+进一步，固定任意非零散射角 $\theta\ne 0$，令屏蔽长度 $r_0\to\infty$，分母中的常数 $1$ 可忽略，$r_0^4$ 因子精确相消，得到纯库仑势的微分散射截面：
 \begin{equation}
-\frac{\mathrm{d}\sigma_{\mathrm B}}{\mathrm{d}\Omega}
-=\left(\frac{2\mu g}{\hbar^2}\right)^2
-\frac{r_0^4}{\left[1+4k^2r_0^2\sin^2\left(\theta/2\right)\right]^2}.
+\sigma_{\mathrm C}\left(\theta\right)
+=\left(\frac{2\mu g}{\hbar^2}\right)^2\frac{1}{16k^4\sin^4\left(\theta/2\right)}.
 \end{equation}
-对 $kr_0\ll1$，分母近似为一。对 $kr_0\gg1$，分母在
-$2kr_0\sin\left(\theta/2\right)$ 达到量级一时开始明显增大，形成前向峰。
-令 $r_0\to\infty$ 并保持 $\theta\ne0$，利用相对速率 $v=\hbar k/\mu$ 和能量 $E=\mu v^2/2$，得到
+引入相对速率 $v=\hbar k/\mu$ 及相对动能 $E=\hbar^2 k^2/\left(2\mu\right)=\mu v^2/2$，上式立即化为著名的\textbf{Rutherford 散射公式}：
 \begin{equation}
-\frac{\mathrm{d}\sigma_{\mathrm C}}{\mathrm{d}\Omega}
-=\left(\frac{2\mu g}{\hbar^2}\right)^2
-\frac{1}{16k^4\sin^4\left(\theta/2\right)}
+\sigma_{\mathrm C}\left(\theta\right)
 =\left(\frac{g}{2\mu v^2}\right)^2\frac{1}{\sin^4\left(\theta/2\right)}
-=\left(\frac{g}{4E}\right)^2\frac{1}{\sin^4\left(\theta/2\right)} .
+=\left(\frac{g}{4E}\right)^2\frac{1}{\sin^4\left(\theta/2\right)}.
 \end{equation}
-这一微分截面与经典 Rutherford 公式及严格库仑散射的截面相同。
-无屏蔽势是长程势，散射态相位须单独处理，前向截面也发散。
+值得注意的是，普朗克常数 $\hbar$ 在最终截面中完全消去：一阶 Born 近似对库仑势给出的微分截面，不仅与经典 Rutherford 公式一致，而且与严格量子力学库仑散射解的微分截面完全重合（严格解仅多出一个与散射角相关的相位因子，不影响模平方）。当然，纯库仑势属于长程势，散射态带有对数畸变相位，且前向总截面发散，因此必须通过先引入屏蔽再固定 $\theta\ne 0$ 取 $r_0\to\infty$ 极限的方式来获得这一结果。
 
-\subsection{适用条件与球形方势垒}
-一阶近似要求势作用显著的区域中，式 \eqref{eq:scattering-outgoing} 给出的一阶波函数修正相对入射波很小。
-入射波的模为一，故可比较
+\subsection{Born 近似的适用条件与球形方势垒}
+一阶 Born 近似成立的基本要求是：在势场作用显著的区域内，由式 \eqref{eq:scattering-outgoing} 给出的一阶散射波修正的振幅远小于入射平面波的振幅（其模为 $1$），即
 \begin{equation}
-\frac{\mu}{2\pi\hbar^2}\left|\int_{\mathbb R^3}
-\frac{\mathrm{e}^{\mathrm{i}k\left|\bm r-\bm r'\right|}}
-{\left|\bm r-\bm r'\right|} V\left(\bm r'\right)
-\mathrm{e}^{\mathrm{i}kz'}\,\mathrm{d}^3r'\right|\ll1 .
+\left|\psi_{\mathrm s}^{\left(1\right)}\left(\bm r\right)\right|
+=\frac{\mu}{2\pi\hbar^2}\left|\int
+\frac{\mathrm{e}^{\mathrm{i}k\left|\bm r-\bm r'\right|}}{\left|\bm r-\bm r'\right|}
+V\left(\bm r'\right)\mathrm{e}^{\mathrm{i}kz'}\,\mathrm{d}^3\bm r'\right|\ll 1.
 \end{equation}
-讲义用 $\bm r=\bm 0$ 处的数值估计量级，此时积分核中的距离为 $r'$。
-这个单点检验给出尺度估计。若要直接保证迭代收敛，可要求下列积分算符的一致范数上界小于一，
-其中上确界在势的支撑区域内取：
+若希望直接保证 Born 迭代级数一致收敛，可要求积分算符在势场支撑区域内的一致范数上界小于 $1$：
 \begin{equation}
-\frac{\mu}{2\pi\hbar^2}\sup_{\bm r}
-\int_{\mathbb R^3}\frac{\left|V\left(\bm r'\right)\right|}
-{\left|\bm r-\bm r'\right|}\,\mathrm{d}^3r' .
+\frac{\mu}{2\pi\hbar^2}\sup_{\bm r}\int
+\frac{\left|V\left(\bm r'\right)\right|}{\left|\bm r-\bm r'\right|}\,\mathrm{d}^3\bm r'<1.
+\end{equation}
+而在实际量级估计中，常在势中心 $\bm r=\bm 0$ 处检验一阶修正的模，此时 $\left|\bm r-\bm r'\right|=r'$，判据简化为
+\begin{equation}
+\frac{\mu}{2\pi\hbar^2}\left|\int
+\frac{\mathrm{e}^{\mathrm{i}kr'}}{r'}
+V\left(\bm r'\right)\mathrm{e}^{\mathrm{i}kz'}\,\mathrm{d}^3\bm r'\right|\ll 1.
 \end{equation}
 
-考虑半径 $r_0$、高度 $\left|V_0\right|$ 的球形方势垒
+下面以半径为 $r_0$、高度为 $\left|V_0\right|$ 的球形方势垒（或等强度方势阱）为例具体计算这一判据：
 \begin{equation}
 V\left(r\right)=\begin{cases}
 \left|V_0\right|, & r\le r_0,\\
-0, & r>r_0 .
+0, & r>r_0.
 \end{cases}
 \end{equation}
-在原点的检验中，以入射方向为极轴，角积分给出 $4\pi\sin\left(kr'\right)/\left(kr'\right)$。
-因此所需积分为
+取入射方向 $+z$ 为极轴，则 $z'=r'\cos\theta'$。角向积分给出
+\begin{equation}
+\int_0^{2\pi}\mathrm{d}\varphi'\int_{-1}^{1}\mathrm{e}^{\mathrm{i}kr'x}\,\mathrm{d}x
+=2\pi\cdot\frac{2\sin\left(kr'\right)}{kr'}=\frac{4\pi\sin\left(kr'\right)}{kr'}.
+\end{equation}
+代入径向积分，利用 $\mathrm{e}^{\mathrm{i}kr'}\sin\left(kr'\right)=\left(\mathrm{e}^{2\mathrm{i}kr'}-1\right)/\left(2\mathrm{i}\right)$，可直接积出：
 \begin{align}
-\int_{\mathbb R^3}\frac{\mathrm{e}^{\mathrm{i}kr'}}{r'}
-V\left(r'\right)\mathrm{e}^{\mathrm{i}kz'}\,\mathrm{d}^3r'
-&=\frac{4\pi\left|V_0\right|}{k}
-\int_0^{r_0}\mathrm{e}^{\mathrm{i}kr'}\sin\left(kr'\right)\,\mathrm{d}r'\\
-&=-\frac{4\pi\left|V_0\right|}{4k^2}
-\left(\mathrm{e}^{2\mathrm{i}kr_0}-1-2\mathrm{i}kr_0\right).
+\int\frac{\mathrm{e}^{\mathrm{i}kr'}}{r'}
+V\left(r'\right)\mathrm{e}^{\mathrm{i}kz'}\,\mathrm{d}^3\bm r'
+&=\frac{4\pi\left|V_0\right|}{k}\int_0^{r_0}
+\mathrm{e}^{\mathrm{i}kr'}\sin\left(kr'\right)\,\mathrm{d}r'\nonumber\\
+&=\frac{4\pi\left|V_0\right|}{2\mathrm{i}k}\int_0^{r_0}\left(\mathrm{e}^{2\mathrm{i}kr'}-1\right)\,\mathrm{d}r'\nonumber\\
+&=\frac{2\pi\left|V_0\right|}{\mathrm{i}k}
+\left(\frac{\mathrm{e}^{2\mathrm{i}kr_0}-1}{2\mathrm{i}k}-r_0\right)
+=-\frac{\pi\left|V_0\right|}{k^2}\left(\mathrm{e}^{2\mathrm{i}kr_0}-1-2\mathrm{i}kr_0\right).
 \end{align}
-最后一步使用 $\mathrm{e}^{\mathrm{i}kr'}\sin\left(kr'\right)
-=\left(\mathrm{e}^{2\mathrm{i}kr'}-1\right)/\left(2\mathrm{i}\right)$。
-由此得到原点判据
+乘以前因子 $\mu/\left(2\pi\hbar^2\right)$，得到原点处的一阶 Born 判据：
 \begin{equation}
 \frac{\mu\left|V_0\right|}{2\hbar^2 k^2}
-\left|\mathrm{e}^{2\mathrm{i}kr_0}-1-2\mathrm{i}kr_0\right|\ll1 .
+\left|\mathrm{e}^{2\mathrm{i}kr_0}-1-2\mathrm{i}kr_0\right|\ll 1.
 \end{equation}
-令 $a=kr_0$。当 $a\ll1$ 时，指数展开的常数项与线性项相消，模的领先项为 $2a^2$。
-当 $a\gg1$ 时，
+
+记无量纲参数 $\zeta=kr_0$，考察低能与高能两种极限：
+\begin{enumerate}
+\item \textbf{低能极限（$kr_0\ll 1$）}：将 $\mathrm{e}^{2\mathrm{i}\zeta}$ 按 $\zeta$ 展开至二阶，常数项与线性项恰好相消：
 \begin{equation}
-\left|\mathrm{e}^{2\mathrm{i}a}-1-2\mathrm{i}a\right|^2
-=4a^2-4a\sin\left(2a\right)+2-2\cos\left(2a\right)
+\mathrm{e}^{2\mathrm{i}\zeta}-1-2\mathrm{i}\zeta
+=\frac{1}{2}\left(2\mathrm{i}\zeta\right)^2+O\left(\zeta^3\right)
+=-2\zeta^2+O\left(\zeta^3\right).
 \end{equation}
-由 $4a^2$ 主导，模约为 $2a$。两种极限分别给出
+代入判据，因子 $k^2$ 消去，得到与入射能量无关的弱势条件：
+\begin{equation}
+\frac{\mu\left|V_0\right|r_0^2}{\hbar^2}\ll 1.
+\end{equation}
+物理上，这说明势阱（若为吸引势）远不足以束缚任何束缚态（三维球形方势阱出现第一个束缚态的阈值为 $\mu\left|V_0\right|r_0^2/\hbar^2=\pi^2/8$）。
+
+\item \textbf{高能极限（$kr_0\gg 1$）}：直接计算模平方：
 \begin{align}
-kr_0\ll1:\quad &\frac{\mu\left|V_0\right|r_0^2}{\hbar^2}\ll1,\\
-kr_0\gg1:\quad &\frac{\mu\left|V_0\right|r_0^2}{\hbar^2}\ll kr_0 .
+\left|\mathrm{e}^{2\mathrm{i}\zeta}-1-2\mathrm{i}\zeta\right|^2
+&=\left[\cos\left(2\zeta\right)-1\right]^2+\left[\sin\left(2\zeta\right)-2\zeta\right]^2\nonumber\\
+&=4\zeta^2-4\zeta\sin\left(2\zeta\right)+2-2\cos\left(2\zeta\right).
 \end{align}
-对同一个方势垒，若左侧已远小于一，则进入高能区后也满足第二条尺度条件。
+当 $\zeta\gg 1$ 时由 $4\zeta^2$ 主导，故 $\left|\mathrm{e}^{2\mathrm{i}\zeta}-1-2\mathrm{i}\zeta\right|\simeq 2\zeta=2kr_0$，判据化为
+\begin{equation}
+\frac{\mu\left|V_0\right|r_0}{\hbar^2 k}\ll 1,
+\qquad\text{等价地}\qquad
+\frac{\mu\left|V_0\right|r_0^2}{\hbar^2}\ll kr_0.
+\end{equation}
+用相对动能 $E=\hbar^2 k^2/\left(2\mu\right)$ 表达，该条件可写作 $\left|V_0\right|/E\ll 2/\left(kr_0\right)$。它表明即使势垒较强（低能不满足弱势条件），只要入射能量足够高，粒子穿过势区的时间极短，一阶 Born 近似依然有效。
+\end{enumerate}
+
+总结而言，一阶 Born 近似本质上是弱势或高能近似。对于一般强度的势场在低能区域的散射，Born 级数往往收敛缓慢甚至失效，我们需要采用非微扰的方法——这正是下一节分波法所要解决的问题。

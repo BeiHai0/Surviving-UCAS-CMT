@@ -1,0 +1,218 @@
+\chapter{开卷考试速查手册}
+\label{chap:exam-ref}
+
+本附录浓缩全书核心常数、积分恒等式、理论演进脉络、基组对比、晶格与布里渊区公式、标准计算流程图及主流软件特性，供开卷考试与科研查阅快速定位。
+
+\section{常用物理常数、单位换算与高频数学公式}
+
+\begin{table}[htbp]
+  \centering
+  \caption{原子单位与常用实验单位换算速查}
+  \begin{tabular}{L{0.20\textwidth}L{0.35\textwidth}L{0.34\textwidth}}
+    \toprule
+    物理量 & Hartree 原子单位（a.u.） & 常用换算关系 \\
+    \midrule
+    基本设定 & $\hbar=m_e=e=1/(4\pi\varepsilon_0)=1$ & 真空光速 $c=1/\alpha\approx 137.036\,\mathrm{a.u.}$ \\
+    长度 & $1\,a_0$（玻尔半径） & $1\,a_0=0.529177\,\text{\AA}$，$1\,\text{\AA}=1.88973\,a_0$ \\
+    能量 & $1\,E_h$（Hartree）$=2\,\mathrm{Ry}$ & $1\,E_h=27.2114\,\mathrm{eV}$，$1\,\mathrm{Ry}=13.6057\,\mathrm{eV}$ \\
+    热能 / 温度 & $k_B T$ & $T=300\,\mathrm{K}\implies k_B T\approx 25.85\,\mathrm{meV}$ \\
+    时间 & $\hbar/E_h=2.41888\times 10^{-2}\,\mathrm{fs}$ & $1\,\mathrm{fs}\approx 41.3414\,\mathrm{a.u.}$ \\
+    受力 & $1\,E_h/a_0$ & $1\,E_h/a_0=51.4221\,\mathrm{eV}/\text{\AA}$ \\
+    压强 / 应力 & $1\,E_h/a_0^3$ & $1\,E_h/a_0^3=29421.0\,\mathrm{GPa}$，$1\,\mathrm{eV}/\text{\AA}^3=160.218\,\mathrm{GPa}$ \\
+    二维面刚度 & $1\,E_h/a_0^2$ & $1\,\mathrm{eV}/\text{\AA}^2=16.0218\,\mathrm{N\cdot m^{-1}}$ \\
+    质子电子质量比 & $M_p/m_e$ & $M_p\approx 1836.15\,m_e$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent\textbf{手算高频积分与算符恒等式：}
+\begin{enumerate}
+  \item \textbf{指数径向积分}（$a>0$，非负整数 $k$）：
+  \begin{equation}
+    \int_0^\infty r^k\mathrm{e}^{-ar}\,\mathrm{d}r=\frac{k!}{a^{k+1}}\qquad
+    \left(k=0:\frac{1}{a};\quad k=1:\frac{1}{a^2};\quad k=2:\frac{2}{a^3};\quad k=3:\frac{6}{a^4}\right).
+  \end{equation}
+  \item \textbf{高斯积分}（$\alpha>0$）：
+  \begin{equation}
+    \int_{-\infty}^{\infty}\mathrm{e}^{-\alpha x^2}\,\mathrm{d}x=\sqrt{\frac{\pi}{\alpha}},\qquad
+    \int\mathrm{e}^{-\alpha|\bm{r}-\bm{R}|^2}\,\mathrm{d}^3\bm{r}=\left(\frac{\pi}{\alpha}\right)^{3/2},\qquad
+    \int_0^\infty r^2\mathrm{e}^{-\alpha r^2}\,\mathrm{d}r=\frac{\sqrt{\pi}}{4\alpha^{3/2}}.
+  \end{equation}
+  \item \textbf{球对称体系体积元、Laplacian 与 Gauss 定理静电势}：球对称函数 $f(r)$ 的三维积分为 $\int f(r)\,\mathrm{d}^3\bm{r}=4\pi\int_0^\infty r^2 f(r)\,\mathrm{d}r$；径向 Laplacian 为 $\nabla^2 f(r)=\frac{1}{r^2}\frac{\mathrm{d}}{\mathrm{d}r}\bigl(r^2\frac{\mathrm{d}f}{\mathrm{d}r}\bigr)=\frac{1}{r}\frac{\mathrm{d}^2(rf)}{\mathrm{d}r^2}$；球对称密度 $n(r)$ 产生的 Hartree 势为
+  \begin{equation}
+    v_H(r)=\frac{4\pi}{r}\int_0^r r'^2 n(r')\,\mathrm{d}r'+4\pi\int_r^\infty r' n(r')\,\mathrm{d}r'.
+  \end{equation}
+  \item \textbf{库仑核与误差函数小量展开}：
+  \begin{align}
+    \nabla^2\frac{1}{|\bm{r}-\bm{r}'|}&=-4\pi\delta^{(3)}(\bm{r}-\bm{r}'),\\
+    \operatorname{erf}(x)&=\frac{2}{\sqrt{\pi}}\left(x-\frac{x^3}{3}+\cdots\right),\qquad
+    \lim_{r\to 0}\frac{\operatorname{erf}(\alpha r)}{r}=\frac{2\alpha}{\sqrt{\pi}}.
+  \end{align}
+  \item \textbf{常用泛函导数速查}：
+  \begin{align}
+    \frac{\delta}{\delta n(\bm{r})}\int v(\bm{r}')n(\bm{r}')\,\mathrm{d}^3\bm{r}'&=v(\bm{r}),\\
+    \frac{\delta}{\delta n(\bm{r})}\left(C\int n(\bm{r}')^p\,\mathrm{d}^3\bm{r}'\right)&=Cp\,n(\bm{r})^{p-1},\\
+    \frac{\delta}{\delta n(\bm{r})}\left(\frac{1}{2}\iint\frac{n(\bm{r}_1)n(\bm{r}_2)}{|\bm{r}_1-\bm{r}_2|}\,\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2\right)&=\int\frac{n(\bm{r}')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}',\\
+    \frac{\delta A[n]}{\delta\phi_i^*(\bm{r})}&=\frac{\delta A[n]}{\delta n(\bm{r})}\phi_i(\bm{r}).
+  \end{align}
+\end{enumerate}
+
+\section{多电子理论演进与核心方程总表}
+
+\begin{table}[htbp]
+  \centering
+  \caption{从多粒子薛定谔方程到 Kohn--Sham DFT 的演进脉络}
+  \small
+  \begin{tabular}{L{0.14\textwidth}L{0.18\textwidth}L{0.31\textwidth}L{0.25\textwidth}}
+    \toprule
+    理论层次 & 基本变量 / 试探态 & 核心方程或能量泛函 & 计入的物理与主要局限 \\
+    \midrule
+    绝热（BO）近似 & $\Psi_e(\{\bm{r}_i\};\bm{R})\chi(\bm{R})$ & $\hat{H}_e\Psi_e=E_e(\bm{R})\Psi_e$；核势能面 $U=E_e+E_{nn}$ & 利用 $M_I\gg m_e$ 解耦核与电子；能级交叉/强非绝热时失效 \\
+    Hartree 近似 & 简单乘积 $\prod_i\phi_i(\bm{r}_i)$ & $[-\frac{1}{2}\nabla^2+v_{\mathrm{ext}}+\sum_{j\neq i}\hat{J}_j]\phi_i=\epsilon_i\phi_i$ & 平均静电势、无自相互作用；无反对称（违背 Pauli 原理）、无关联 \\
+    Hartree--Fock & 单 Slater 行列式 $\det[\phi_i(\bm{r}_j)]/\sqrt{N!}$ & $[-\frac{1}{2}\nabla^2+v_{\mathrm{ext}}+\sum_j(\hat{J}_j-\hat{K}_j)]\phi_i=\epsilon_i\phi_i$；$E_{\mathrm{HF}}=\sum_i\epsilon_i-\frac{1}{2}\sum_{ij}(J_{ij}-K_{ij})$ & 精确计入交换、无自相互作用、Koopmans $\mathrm{IP}=-\epsilon_a$；无动态关联、非局域交换 $O(N^4)$ \\
+    Thomas--Fermi (--Dirac) & 三维电子密度 $n(\bm{r})$ & $E_{\mathrm{TFD}}=C_F\int n^{5/3}+\int v_{\mathrm{ext}}n+E_H-C_x\int n^{4/3}$ & 首次降维至密度变量；局域动能误差巨大，无壳层与分子成键 \\
+    Hohenberg--Kohn & 基态密度 $n(\bm{r})$ & $E_v[n]=F_{\mathrm{HK}}[n]+\int v_{\mathrm{ext}}n\geq E_0$ & 严格证明 $n_0\leftrightarrow v_{\mathrm{ext}}$ 一一对应与密度变分原理；$F_{\mathrm{HK}}$ 形式未知 \\
+    Kohn--Sham DFT & 辅助轨道 $\{\phi_i\}$ 与密度 $n(\bm{r})$ & $[-\frac{1}{2}\nabla^2+v_{\mathrm{ext}}+v_H+v_{xc}]\phi_i=\epsilon_i\phi_i$；$U=\sum_i f_i\epsilon_i-E_H+E_{xc}-\int v_{xc}n+E_{nn}$ & 辅助轨道算准 $T_s$，原则上精确、标度 $O(N^3)$；精度受限于近似 $E_{xc}$（SIE、带隙低估、无长程 vdW） \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{三大电子结构基组路线全景对比}
+
+\begin{table}[htbp]
+  \centering
+  \caption{平面波赝势、局域原子轨道与全电子增广方法对比}
+  \small
+  \begin{tabular}{L{0.14\textwidth}L{0.24\textwidth}L{0.25\textwidth}L{0.25\textwidth}}
+    \toprule
+    比较维度 & 平面波 + 赝势（PP-PW） & 局域原子轨道（LCAO） & 全电子增广（FP-(L)APW+lo） \\
+    \midrule
+    基函数形式 & $\Omega^{-1/2}\mathrm{e}^{\mathrm{i}(\bm{k}+\bm{G})\cdot\bm{r}}$ & $R_{nl}(r_I)Y_{lm}(\hat{\bm{r}}_I)$（STO/GTO/NAO） & 球间平面波 + 球内径向解 $u_l,\dot{u}_l$（及 LO/lo） \\
+    基组正交性 & 天然正交（$S=I$，NCPP） & 非正交（重叠矩阵 $S\neq I$） & 非正交（重叠矩阵 $S\neq I$） \\
+    本征方程 & 标准本征方程（PAW/USPP 含 $\hat{S}$） & 广义本征方程 $HC=\epsilon SC$ & 广义本征方程 $HC=\epsilon SC$（原始 APW 非线性） \\
+    芯电子处理 & 赝势（NCPP / USPP）或 PAW & 全电子（GTO/STO）或赝势（NAO） & 全电子（芯态解 Dirac，半芯加 LO） \\
+    完备性控制 & 单一截断能 $E_{\mathrm{cut}}$ 系统收敛 & 多-$\zeta$、极化/弥散函数、轨道 $r_c$（非单一参数） & $R_{\mathrm{MT}}K_{\max}$、球内 $l_{\max}$、LO 设置 \\
+    非周期/真空代价 & 需超胞+真空层，$N_{\mathrm{PW}}\propto\Omega$ 代价高 & 真空无基函数，天然适合分子/团簇/大体系 & 需超胞（FLEUR 支持真二维薄膜） \\
+    原子受力修正 & 固定晶胞无 Pulay 力（变胞有 Pulay 应力） & 必须计入 Pulay 力，弱作用有 BSSE & 必须计入四项来源的 Pulay 力 \\
+    线性标度潜力 & 延展基组难直接稀疏截断 & 严格截断 NAO 天然稀疏，易实现 $O(N)$ & 增广基组稠密，计算最昂贵（精度金标准） \\
+    代表程序 & VASP, QE, ABINIT, PWmat & Gaussian, ORCA, SIESTA, OpenMX, ABACUS & WIEN2k, Elk, FLEUR, exciting \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{常见晶格、倒格子、布里渊区与不可约 \texorpdfstring{$k$}{k} 点速查}
+
+\begin{table}[htbp]
+  \centering
+  \caption{常见二维与三维 Bravais 晶格、倒格矢及 $k$ 网格选取速查}
+  \small
+  \begin{tabular}{L{0.14\textwidth}L{0.26\textwidth}L{0.26\textwidth}L{0.22\textwidth}}
+    \toprule
+    晶格类型 & 原胞基矢 $\bm{a}_i$ 与体积/面积 & 倒格基矢 $\bm{b}_i$（$\bm{a}_i\cdot\bm{b}_j=2\pi\delta_{ij}$） & 第一布里渊区与网格要求 \\
+    \midrule
+    二维正方 & $\bm{a}_1=(a,0)$，$\bm{a}_2=(0,a)$；$S=a^2$ & $\bm{b}_1=\frac{2\pi}{a}(1,0)$，$\bm{b}_2=\frac{2\pi}{a}(0,1)$ & 正方形；$\Gamma(0,0)$、$X(\frac{1}{2},0)$、$M(\frac{1}{2},\frac{1}{2})$；MP 或 $\Gamma$ 均可 \\
+    二维六方（$120^\circ$ 约定） & $\bm{a}_1=a(1,0)$，$\bm{a}_2=a(-\frac{1}{2},\frac{\sqrt{3}}{2})$；$S=\frac{\sqrt{3}}{2}a^2$ & $\bm{b}_1=\frac{2\pi}{a}(1,\frac{1}{\sqrt{3}})$，$\bm{b}_2=\frac{2\pi}{a}(0,\frac{2}{\sqrt{3}})$（夹角 $60^\circ$） & 正六边形；$\Gamma(0,0)$、$M(\frac{1}{2},0)$、$K(\frac{1}{3},\frac{1}{3})$；\textbf{必须用 $\Gamma$-中心} \\
+    二维六方（$60^\circ$ 约定） & $\bm{a}_1=a(1,0)$，$\bm{a}_2=a(\frac{1}{2},\frac{\sqrt{3}}{2})$；$S=\frac{\sqrt{3}}{2}a^2$ & $\bm{b}_1=\frac{2\pi}{a}(1,-\frac{1}{\sqrt{3}})$，$\bm{b}_2=\frac{2\pi}{a}(0,\frac{2}{\sqrt{3}})$（夹角 $120^\circ$） & 正六边形；$\Gamma(0,0)$、$M(\frac{1}{2},0)$、$K(\frac{1}{3},\frac{2}{3})$；\textbf{必须用 $\Gamma$-中心} \\
+    三维简立方（SC） & $a\hat{\bm{x}},a\hat{\bm{y}},a\hat{\bm{z}}$；$\Omega=a^3$ & $\frac{2\pi}{a}\hat{\bm{x}},\frac{2\pi}{a}\hat{\bm{y}},\frac{2\pi}{a}\hat{\bm{z}}$ & 立方体；$\Gamma,X,M,R$；MP 或 $\Gamma$ 均可 \\
+    体心立方（BCC） & $\frac{a}{2}(-1,1,1)$、$\frac{a}{2}(1,-1,1)$、$\frac{a}{2}(1,1,-1)$；$\Omega=a^3/2$ & $\frac{2\pi}{a}(0,1,1)$、$\frac{2\pi}{a}(1,0,1)$、$\frac{2\pi}{a}(1,1,0)$（呈 FCC） & 菱形十二面体；MP 或 $\Gamma$ 均可 \\
+    面心立方（FCC） & $\frac{a}{2}(0,1,1)$、$\frac{a}{2}(1,0,1)$、$\frac{a}{2}(1,1,0)$；$\Omega=a^3/4$ & $\frac{2\pi}{a}(-1,1,1)$、$\frac{2\pi}{a}(1,-1,1)$、$\frac{2\pi}{a}(1,1,-1)$（呈 BCC） & 截角八面体；\textbf{必须用 $\Gamma$-中心} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent\textbf{考试手算不可约 $k$ 点与权重的三步标准法：}
+\begin{enumerate}
+  \item \textbf{写出全部网格分数坐标 $(q_1,q_2)$}（折回 $(-\frac{1}{2},\frac{1}{2}]$ 区间，注意 $-\frac{1}{2}\equiv+\frac{1}{2}$）：
+  \begin{itemize}
+    \item MP 网格：$q_i=\frac{2n_i-N_i-1}{2N_i}$（$n_i=1,\ldots,N_i$）；
+    \item $\Gamma$-中心网格：$q_i=\frac{n_i}{N_i}$（$n_i=0,\ldots,N_i-1$，大于 $1/2$ 者减 $1$）。
+  \end{itemize}
+  \item \textbf{按模长不变量初筛分组，再用点群操作合并等价点}：
+  \begin{itemize}
+    \item \textbf{二维正方（$C_{4v}$，8 个操作）}：$|\bm{k}|^2\propto q_1^2+q_2^2$；一个点 $(q_1,q_2)$ 的全部对称像为 $(\pm q_1,\pm q_2)$ 与 $(\pm q_2,\pm q_1)$（注意 $q_i=\frac{1}{2}\equiv-\frac{1}{2}$ 只算一个坐标！）。
+    \item \textbf{二维六方（$\angle(\bm{b}_1,\bm{b}_2)=60^\circ$，$D_{6h}$，12 个平面操作）}：$|\bm{k}|^2\propto q_1^2+q_2^2+q_1q_2$；先对代表点连续作 6 次 $C_6$ 旋转 $(q_1,q_2)\mapsto(-q_2,q_1+q_2)\pmod{1}$，再作镜面交换 $(q_1,q_2)\mapsto(q_2,q_1)$ 生成至多 12 个像（若旋转后的点不在原网格内——如偶数 MP 网格——则只能用仍使网格封闭的镜面/反演操作合并！）。
+    \item \textbf{二维六方（$\angle(\bm{b}_1,\bm{b}_2)=120^\circ$ 约定）}：$|\bm{k}|^2\propto q_1^2+q_2^2-q_1q_2$，$C_6$ 旋转变为 $(q_1,q_2)\mapsto(q_1-q_2,q_1)\pmod{1}$。
+  \end{itemize}
+  \item \textbf{核对总权重}：每组等价点个数除以总点数 $N_1N_2N_3$ 即该不可约点权重 $w_{\bm{k}}$，务必核查 $\sum w_{\bm{k}}=1$（即各组等价点数之和等于 $N_1N_2N_3$）。完整手算与作图示例（石墨烯 $3\times 3\times 1$ 与 $4\times 4\times 1$ MP 取样对比）见附录~\ref{chap:exercises} 第~\ref{prob:graphene-2018}~题及图~\ref{fig:graphene-mp-3vs4}。
+\end{enumerate}
+
+\section{五大标准计算流程图}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.45cm and 0.9cm,
+    box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,inner sep=4pt,text width=5.1cm},
+    dec/.style={draw,rounded corners=2pt,fill=gray!12,align=center,font=\footnotesize,inner sep=4pt,text width=5.1cm},
+    >=Stealth
+  ]
+    % 左列：KS-SCF 与结构优化双循环
+    \node[box] (s1) {输入晶体结构 $\{\bm{R}_I\}$ 与初始密度 $n^{(0)}(\bm{r})$};
+    \node[box,below=of s1] (s2) {构造有效势 $v_{\mathrm{eff}}=v_{\mathrm{ext}}+v_H[n]+v_{xc}[n]$};
+    \node[box,below=of s2] (s3) {求解 KS 方程 $[-\frac{1}{2}\nabla^2+v_{\mathrm{eff}}]\phi_i=\epsilon_i\phi_i$};
+    \node[box,below=of s3] (s4) {按电子数定 $\mu$，生成 $n_{\mathrm{out}}=\sum_i f_i|\phi_i|^2$};
+    \node[dec,below=of s4] (s5) {电子自洽收敛？\\$\|n_{\mathrm{out}}-n\|<\delta_n,\ |\Delta U|<\delta_E$};
+    \node[box,below=0.55cm of s5] (s6) {计算总能量 $U$、原子受力 $\bm{F}_I$ 与应力 $\sigma$};
+    \node[dec,below=of s6] (s7) {结构弛豫收敛？ $\max|\bm{F}_I|<\eta_F$};
+    \node[box,below=0.55cm of s7] (s8) {输出平衡结构、能带、态密度等物性};
+
+    \draw[->] (s1) -- (s2);
+    \draw[->] (s2) -- (s3);
+    \draw[->] (s3) -- (s4);
+    \draw[->] (s4) -- (s5);
+    \draw[->] (s5) -- node[right,font=\scriptsize] {是} (s6);
+    \draw[->] (s5.west) -- ++(-0.75,0) node[above,rotate=90,yshift=1pt,font=\scriptsize] {否：电荷混合更新 $n$} |- (s2.west);
+    \draw[->] (s6) -- (s7);
+    \draw[->] (s7) -- node[right,font=\scriptsize] {是} (s8);
+    \draw[->] (s7.east) -- ++(0.75,0) node[above,rotate=-90,yshift=1pt,font=\scriptsize] {否：CG/BFGS 更新 $\{\bm{R}_I\}$} |- (s1.east);
+
+    % 右上：BOMD 流程
+    \node[box,text width=5.4cm,right=1.9cm of s1] (b1) {\textbf{BOMD}：给定初态 $\{\bm{R}_I(0),\dot{\bm{R}}_I(0)\}$};
+    \node[box,text width=5.4cm,below=of b1] (b2) {当前 $\{\bm{R}_I(t)\}$ 下执行完整 SCF 至电子基态};
+    \node[box,text width=5.4cm,below=of b2] (b3) {计算 Hellmann--Feynman（+Pulay）力 $\bm{F}_I$};
+    \node[box,text width=5.4cm,below=of b3] (b4) {Verlet 积分更新 $\{\bm{R}_I(t+\Delta t),\dot{\bm{R}}_I\}$（$\Delta t\sim 1\,\mathrm{fs}$）};
+    \draw[->] (b1) -- (b2);
+    \draw[->] (b2) -- (b3);
+    \draw[->] (b3) -- (b4);
+    \draw[->] (b4.east) -- ++(0.6,0) |- node[pos=0.25,right,font=\scriptsize] {下一时间步} (b2.east);
+
+    % 右下：CPMD 流程
+    \node[box,text width=5.4cm,below=0.75cm of b4] (c1) {\textbf{CPMD}：初态 $\{\bm{R}_I(0)\}$ 做一次 SCF 得 $\{\psi_i(0)\}$};
+    \node[box,text width=5.4cm,below=of c1] (c2) {同步计算核受力 $-\nabla_I U$ 与轨道力 $-\delta U/\delta\psi_i^*$};
+    \node[box,text width=5.4cm,below=of c2] (c3) {耦合方程同步推进 $\{\bm{R}_I,\psi_i\}$ 并施加 $\Lambda_{ij}$ 正交约束（免每步 SCF，虚拟质量 $\mu_{\mathrm{CP}}$，$\Delta t\sim 0.1\,\mathrm{fs}$）};
+    \draw[->] (c1) -- (c2);
+    \draw[->] (c2) -- (c3);
+    \draw[->] (c3.east) -- ++(0.6,0) |- node[pos=0.25,right,font=\scriptsize] {下一时间步} (c2.east);
+  \end{tikzpicture}%
+  }
+  \caption{（左）Kohn--Sham 自洽场（SCF）与几何结构优化双循环流程；（右上）Born--Oppenheimer 分子动力学（BOMD）流程；（右下）Car--Parrinello 分子动力学（CPMD）流程}
+  \label{fig:exam-flowcharts}
+\end{figure}
+
+\noindent\textbf{模守恒赝势生成五步流程：}
+选定元素参考组态与交换关联泛函 $\longrightarrow$ 求解全电子径向方程得 $\epsilon_l^{\mathrm{AE}},R_l^{\mathrm{AE}}(r)$ $\longrightarrow$ 选取 $r_c$，按 NCPP 四条件构造无节点光滑赝波函数 $R_l^{\mathrm{PS}}(r)$（如 Troullier--Martins 形式） $\longrightarrow$ 反解径向薛定谔方程得屏蔽赝势，扣除价电子 $v_H[\tilde{n}_v]+v_{xc}[\tilde{n}_v]$（必要时含 NLCC $\tilde{n}_c$）完成去屏蔽并化为 KB 可分离形式 $\longrightarrow$ 检验对数导数、无鬼态及多组态可迁移性。
+
+\section{主流第一性原理与分子模拟软件速查}
+
+\begin{table}[htbp]
+  \centering
+  \caption{常用电子结构与分子模拟软件方法与功能对照}
+  \small
+  \begin{tabular}{L{0.16\textwidth}L{0.21\textwidth}L{0.17\textwidth}L{0.34\textwidth}}
+    \toprule
+    软件名称 & 基组类型 & 芯电子处理 & 核心功能与应用场景 \\
+    \midrule
+    VASP & 平面波（PW） & PAW（及 USPP） & 固体/表面标准商业软件；结构弛豫、能带、BOMD、DFPT 声子、杂化泛函、$GW$/BSE、非共线磁 \\
+    Quantum ESPRESSO & 平面波（PW） & NCPP / USPP / PAW & 开源主力包；含 \texttt{PWscf}（BOMD）、\texttt{CP}（CPMD）、DFPT 声子与电声耦合、Wannier 接口 \\
+    ABINIT & 平面波（PW） & NCPP / PAW & 开源；系统完整的 DFPT 线性与非线性响应（介电、压电、拉曼）及 $GW$/DMFT \\
+    PWmat & 平面波（PW） & NCPP & GPU 原生加速，适合数千电子大体系与含时 rt-TDDFT \\
+    SIESTA / OpenMX & 严格截断数值原子轨道（NAO） & NCPP（KB 形式） & 稀疏矩阵与 $O(N)$ 算法，擅长数千原子大体系弛豫、MD 及非平衡格林函数（NEGF）量子输运 \\
+    ABACUS（原子算筹） & 双基组（PW + NAO） & NCPP & 国产开源；兼顾平面波与局域轨道，深度集成机器学习泛函/势/哈密顿量（DeePKS, DP, DeepH） \\
+    Gaussian / ORCA & 高斯型轨道（GTO） & 全电子（或有效芯势 ECP） & 量子化学主流；分子/团簇几何、振动光谱、激发态（TDDFT）与高精度 Post-HF（MP2, CCSD(T)） \\
+    WIEN2k / Elk & FP-(L)APW+lo / +LO & 全电子（芯态 Dirac） & 周期固体全电子精度金标准；磁性、强 SOC、XPS 芯能级位移、电场梯度与超精细场 \\
+    FHI-aims & 全电子数值原子轨道 & 全电子全势 & 统一高精度处理分子与周期固体，兼顾全电子精度与大体系并行扩展性 \\
+    LAMMPS / GROMACS & 无电子基组（经典力场/ML 势） & 原子整体作为质点 & 大规模经典/机器学习势分子动力学，模拟百万原子力学演化、相变与生物大分子体系 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

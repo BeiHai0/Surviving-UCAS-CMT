@@ -1,74 +1,122 @@
 % 来源：高量讲义完整版.pdf，第 591--598 页。
 \section{散射振幅的积分表示}
 
-\subsection{由微分方程到积分方程}
-设自由 Green 函数满足 $\left(\nabla^2+k^2\right)G_0^\pm\left(k,\bm r\right)=\delta^{\left(3\right)}\left(\bm r\right)$，
-上标 $\pm$ 分别表示出射、入射球面边界条件。相应的散射态满足
+上一节从定态 Schrödinger 方程的远场形式引出了散射振幅 $f\left(\theta,\varphi\right)$，但微分方程本身并不自动包含“散射波纯为出射球面波”的边界条件。为了将微分方程与渐近边界条件融为一体，并给出 $f\left(\theta,\varphi\right)$ 与势场 $V\left(\bm r\right)$ 之间的显式关系，本节引入自由 Helmholtz 方程的 Green 函数，把散射问题改写为等价的积分方程。
+
+\subsection{从微分方程到积分方程}
+将含短程势 $U\left(\bm r\right)=2\mu V\left(\bm r\right)/\hbar^2$ 的定态散射方程写作带源项的 Helmholtz 方程：
 \begin{equation}
-\psi^\pm\left(\bm r\right)=\mathrm{e}^{\mathrm{i}kz}+
-\int_{\mathbb R^3}G_0^\pm\left(k,\bm r-\bm r'\right)
-U\left(\bm r'\right)\psi^\pm\left(\bm r'\right)\,\mathrm{d}^3r'.
+\left(\nabla^2+k^2\right)\psi\left(\bm r\right)=U\left(\bm r\right)\psi\left(\bm r\right).
+\end{equation}
+这里 $k>0$ 是给定的入射波数（散射问题中为常数，不作为 Green 函数的自变量）。定义自由 Green 函数 $G_0^\pm\left(\bm r\right)$ 为满足点源方程
+\begin{equation}
+\left(\nabla^2+k^2\right)G_0^\pm\left(\bm r\right)=\delta^{\left(3\right)}\left(\bm r\right)
+\end{equation}
+的基本解，其中上标 $+$ 和 $-$ 分别对应远场出射球面波和入射球面波边界条件。借助 $G_0^\pm$，上述微分方程的散射解可写为积分方程
+\begin{equation}
+\psi^\pm\left(\bm r\right)=\mathrm{e}^{\mathrm{i}kz}
++\int G_0^\pm\left(\bm r-\bm r'\right)
+U\left(\bm r'\right)\psi^\pm\left(\bm r'\right)\,\mathrm{d}^3\bm r'.
 \label{eq:scattering-integral}
 \end{equation}
-对右侧作用 $\left(\nabla_{\bm r}^2+k^2\right)$，平面波项为零。
-核变成 $\delta^{\left(3\right)}\left(\bm r-\bm r'\right)$，抽样积分得到 $U\left(\bm r\right)\psi^\pm\left(\bm r\right)$。
-因此该式满足原方程，并通过 $G_0^\pm$ 选定散射部分的边界条件。
+直接验证即可看出其正确性：对式 \eqref{eq:scattering-integral} 两端作用算符 $\left(\nabla_{\bm r}^2+k^2\right)$，齐次项 $\mathrm{e}^{\mathrm{i}kz}$ 被湮灭，而积分核变为 $\delta^{\left(3\right)}\left(\bm r-\bm r'\right)$，从而
+\begin{align}
+\left(\nabla_{\bm r}^2+k^2\right)\psi^\pm\left(\bm r\right)
+&=\int\delta^{\left(3\right)}\left(\bm r-\bm r'\right)
+U\left(\bm r'\right)\psi^\pm\left(\bm r'\right)\,\mathrm{d}^3\bm r'\nonumber\\
+&=U\left(\bm r\right)\psi^\pm\left(\bm r\right).
+\end{align}
+更重要的是，只要 $G_0^+$ 在远场具有出射球面波行为，积分方程 \eqref{eq:scattering-integral} 就自动把散射态的出射边界条件内置于方程之中。
 
-\subsection{Green 函数的 Fourier 积分}
-用 $\bm q$ 作 Fourier 积分变量。由于
-$\nabla^2\mathrm{e}^{\mathrm{i}\bm q\cdot\bm r}=-q^2\mathrm{e}^{\mathrm{i}\bm q\cdot\bm r}$，
-而 $\delta^{\left(3\right)}$ 的 Fourier 系数为 $1$，故核的 Fourier 系数应满足
-$\left(k^2-q^2\right)\widetilde G_0=1$。在 $q=k$ 的极点附近还须选定边界值。
-令 $k_\pm=k\pm\mathrm{i}\eta$，其中 $\eta>0$，则
+\subsection{自由 Green 函数的 Fourier 积分求解}
+为求 $G_0^\pm\left(\bm r\right)$ 的显式表达式，作三维 Fourier 变换：
 \begin{equation}
-G_0^\pm\left(k,\bm r\right)=
-\lim_{\eta\downarrow0}\frac{1}{\left(2\pi\right)^3}
-\int_{\mathbb R^3}\frac{\mathrm{e}^{\mathrm{i}\bm q\cdot\bm r}}{k_\pm^2-q^2}\,\mathrm{d}^3q .
+G_0\left(\bm r\right)
+=\frac{1}{\left(2\pi\right)^3}\int
+\widetilde G_0\left(\bm q\right)\mathrm{e}^{\mathrm{i}\bm q\cdot\bm r}\,\mathrm{d}^3\bm q.
 \end{equation}
-取球坐标极轴沿 $\bm r$，令 $x$ 为 $\bm q$ 与 $\bm r$ 夹角的余弦。对 $r>0$，固定 $\eta$ 的积分化为
+利用 $\nabla^2\mathrm{e}^{\mathrm{i}\bm q\cdot\bm r}=-q^2\mathrm{e}^{\mathrm{i}\bm q\cdot\bm r}$ 以及三维 delta 函数的 Fourier 表示
+\begin{equation}
+\delta^{\left(3\right)}\left(\bm r\right)
+=\frac{1}{\left(2\pi\right)^3}\int\mathrm{e}^{\mathrm{i}\bm q\cdot\bm r}\,\mathrm{d}^3\bm q,
+\end{equation}
+代入点源方程得到动量空间代数方程 $\left(k^2-q^2\right)\widetilde G_0\left(\bm q\right)=1$。
+
+由于 $q=k$ 处存在实轴极点，积分路径的绕行方式决定解的渐近边界条件。引入正无穷小量 $\varepsilon>0$，将实波数微小地移离实轴，记 $k_\pm=k\pm\mathrm{i}\varepsilon$，并在积分后取 $\varepsilon\to 0^+$ 极限：
+\begin{equation}
+G_0^\pm\left(\bm r\right)
+=\lim_{\varepsilon\to 0^+}\frac{1}{\left(2\pi\right)^3}
+\int\frac{\mathrm{e}^{\mathrm{i}\bm q\cdot\bm r}}{k_\pm^2-q^2}\,\mathrm{d}^3\bm q.
+\end{equation}
+对 $r=\left|\bm r\right|>0$，在 $\bm q$ 空间取球坐标并选极轴沿 $\bm r$ 方向，令 $x=\cos\theta_q$ 为 $\bm q$ 与 $\bm r$ 夹角的余弦。方位角积分贡献 $2\pi$，极角积分可直接完成：
+\begin{equation}
+\int_{-1}^{1}\mathrm{e}^{\mathrm{i}qrx}\,\mathrm{d}x
+=\frac{\mathrm{e}^{\mathrm{i}qr}-\mathrm{e}^{-\mathrm{i}qr}}{\mathrm{i}qr}.
+\end{equation}
+固定 $\varepsilon>0$，代入三维积分后，对第二项作变量代换 $q\mapsto -q$，即可将半无穷积分合并为全实轴积分：
 \begin{align}
 \frac{1}{\left(2\pi\right)^2}\int_0^\infty\frac{q^2\,\mathrm{d}q}{k_\pm^2-q^2}
-\int_{-1}^{1}\mathrm{e}^{\mathrm{i}qrx}\,\mathrm{d}x
-&=\frac{1}{\left(2\pi\right)^2\mathrm{i}r}\int_{-\infty}^{\infty}
-\frac{q\,\mathrm{e}^{\mathrm{i}qr}}{k_\pm^2-q^2}\,\mathrm{d}q .
+\cdot\frac{\mathrm{e}^{\mathrm{i}qr}-\mathrm{e}^{-\mathrm{i}qr}}{\mathrm{i}qr}
+&=\frac{1}{\left(2\pi\right)^2\mathrm{i}r}
+\left(\int_0^\infty\frac{q\,\mathrm{e}^{\mathrm{i}qr}}{k_\pm^2-q^2}\,\mathrm{d}q
+-\int_0^\infty\frac{q\,\mathrm{e}^{-\mathrm{i}qr}}{k_\pm^2-q^2}\,\mathrm{d}q\right)\nonumber\\
+&=\frac{1}{\left(2\pi\right)^2\mathrm{i}r}
+\int_{-\infty}^{\infty}\frac{q\,\mathrm{e}^{\mathrm{i}qr}}{k_\pm^2-q^2}\,\mathrm{d}q.
 \end{align}
-这里角积分为 $\left(\mathrm{e}^{\mathrm{i}qr}-\mathrm{e}^{-\mathrm{i}qr}\right)/\left(\mathrm{i}qr\right)$，
-第二项以 $q\mapsto-q$ 并入负半轴。部分分式为
+对有理因子作部分分式分解：
 \begin{equation}
-\frac{q}{k_\pm^2-q^2}=-\frac12\left(\frac{1}{q-k_\pm}+\frac{1}{q+k_\pm}\right).
+\frac{q}{k_\pm^2-q^2}=-\frac{1}{2}\left(\frac{1}{q-k_\pm}+\frac{1}{q+k_\pm}\right).
 \end{equation}
-指数因子在上半平面衰减，故用上半圆闭合，弧上积分在半径趋于无穷时为零。
-正号情形只有极点 $q=k+\mathrm{i}\eta$ 被围入，负号情形只有 $q=-k+\mathrm{i}\eta$ 被围入。
-两种情形的留数系数均为 $-1/2$，乘上 $2\pi\mathrm{i}$ 与径向积分的前因子后，取 $\eta\downarrow0$ 得
-\begin{equation}
-G_0^\pm\left(k,\bm r\right)=-\frac{\mathrm{e}^{\pm\mathrm{i}kr}}{4\pi r}.
-\end{equation}
-此符号也可用 $\nabla^2\left(1/r\right)=-4\pi\delta^{\left(3\right)}\left(\bm r\right)$ 检查，因为核在原点的奇异部分为 $-1/\left(4\pi r\right)$。
-给定入射平面波与向外传播的散射波时选 $G_0^+$。$G_0^-$ 则用于入射球面边界条件。
+当 $r>0$ 时，对复变量 $q=q_1+\mathrm{i}q_2$，$\left|\mathrm{e}^{\mathrm{i}qr}\right|=\mathrm{e}^{-q_2 r}$ 在上半复平面指数衰减，因此由 Jordan 引理可将积分路径沿上半平面大圆弧逆时针闭合，圆弧贡献在半径趋于无穷时为零。观察两个单极点 $\pm k_\pm=\pm\left(k\pm\mathrm{i}\varepsilon\right)$ 的位置：
+\begin{itemize}
+\item 对 $G_0^+$（取 $k_+=k+\mathrm{i}\varepsilon$），位于上半平面的极点是 $q=k+\mathrm{i}\varepsilon$，留数为 $-\frac{1}{2}\mathrm{e}^{\mathrm{i}\left(k+\mathrm{i}\varepsilon\right)r}$；
+\item 对 $G_0^-$（取 $k_-=k-\mathrm{i}\varepsilon$），位于上半平面的极点是 $q=-k+\mathrm{i}\varepsilon$，留数为 $-\frac{1}{2}\mathrm{e}^{\mathrm{i}\left(-k+\mathrm{i}\varepsilon\right)r}$。
+\end{itemize}
+由留数定理乘以 $2\pi\mathrm{i}$ 并令 $\varepsilon\to 0^+$，立即得到自由 Green 函数的闭式解：
+\begin{align}
+G_0^\pm\left(\bm r\right)
+&=\lim_{\varepsilon\to 0^+}\frac{1}{\left(2\pi\right)^2\mathrm{i}r}
+\cdot 2\pi\mathrm{i}\cdot\left(-\frac{1}{2}\mathrm{e}^{\left(\pm\mathrm{i}k-\varepsilon\right)r}\right)\nonumber\\
+&=-\frac{\mathrm{e}^{\pm\mathrm{i}kr}}{4\pi r}.
+\end{align}
+我们可以立即检验原点附近的奇异行为与符号：当 $r\to 0$ 时，$G_0^\pm\left(\bm r\right)\sim -1/\left(4\pi r\right)$，配合静电学中的恒等式 $\nabla^2\left(1/r\right)=-4\pi\delta^{\left(3\right)}\left(\bm r\right)$，恰好满足 $\left(\nabla^2+k^2\right)G_0^\pm\left(\bm r\right)=\delta^{\left(3\right)}\left(\bm r\right)$。
 
-\subsection{远场展开与迭代}
-把核代入式 \eqref{eq:scattering-integral}，有
+物理上，$G_0^+$ 与 $G_0^-$ 都是自由 Helmholtz 方程的合法基本解，分别对应出射球面波与入射球面波。对于常规散射实验（给定入射平面波，散射波向无穷远辐射），边界条件唯一选出出射 Green 函数 $G_0^+$；而在第 4.5 节构建散射算符 $\hat S$ 时，对应“末态为平面波”的入射边界态 $\psi^-$ 则需要用到 $G_0^-$。
+
+\subsection{远场展开、精确散射振幅与迭代结构}
+将出射 Green 函数 $G_0^+$ 代入式 \eqref{eq:scattering-integral}，得到散射态满足的精确积分方程：
 \begin{equation}
 \psi^+\left(\bm r\right)=\mathrm{e}^{\mathrm{i}kz}
--\frac{1}{4\pi}\int_{\mathbb R^3}
+-\frac{1}{4\pi}\int
 \frac{\mathrm{e}^{\mathrm{i}k\left|\bm r-\bm r'\right|}}{\left|\bm r-\bm r'\right|}
-U\left(\bm r'\right)\psi^+\left(\bm r'\right)\,\mathrm{d}^3r'.
+U\left(\bm r'\right)\psi^+\left(\bm r'\right)\,\mathrm{d}^3\bm r'.
 \label{eq:scattering-outgoing}
 \end{equation}
-对局域于靶附近的源点 $\bm r'$，且 $r$ 远大于势的作用范围，有
-\begin{equation}
+这一方程具有清晰的波动光学（Huygens 原理）解释：总波函数等于入射平面波叠加势场区域内各源点 $\bm r'$ 辐射出的次级出射球面波，强度为 $-U\left(\bm r'\right)\psi^+\left(\bm r'\right)/\left(4\pi\right)$。
+
+对于短程势，积分中的有效源点 $\bm r'$ 局域在靶附近。当观测点距离 $r$ 远大于势的作用范围（$r'\ll r$）时，对距离 $\left|\bm r-\bm r'\right|$ 作大距离展开：
+\begin{align}
 \left|\bm r-\bm r'\right|
-=\sqrt{r^2+r'^2-2\bm r\cdot\bm r'}
-=r-\hat{\bm r}\cdot\bm r'+O\left(r'^2/r\right).
+&=\sqrt{r^2-2\bm r\cdot\bm r'+r'^2}
+=r\sqrt{1-\frac{2\bm e_r\cdot\bm r'}{r}+\frac{r'^2}{r^2}}\nonumber\\
+&=r-\bm e_r\cdot\bm r'+O\left(\frac{r'^2}{r}\right).
+\end{align}
+代入球面波核时需注意振幅与相位的不同阶次要求：在分母中保留领先项 $1/\left|\bm r-\bm r'\right|=r^{-1}\left[1+O\left(r'/r\right)\right]$ 即可；而在相位因子 $\mathrm{e}^{\mathrm{i}k\left|\bm r-\bm r'\right|}$ 中，$k\bm e_r\cdot\bm r'$ 为有限量（并不随 $r\to\infty$ 消失），必须保留，由此得到
+\begin{equation}
+\frac{\mathrm{e}^{\mathrm{i}k\left|\bm r-\bm r'\right|}}{\left|\bm r-\bm r'\right|}
+=\frac{\mathrm{e}^{\mathrm{i}kr}}{r}\mathrm{e}^{-\mathrm{i}k\bm e_r\cdot\bm r'}
+\left[1+O\left(\frac{r'}{r}\right)+O\left(\frac{kr'^2}{r}\right)\right].
 \end{equation}
-在核的分母中保留 $r$，在相位中还要保留有限的 $\hat{\bm r}\cdot\bm r'$ 项。
-与式 \eqref{eq:scattering-far-field} 比较得到精确散射振幅的源积分
+将其代入式 \eqref{eq:scattering-outgoing}，立即重现远场渐近式 \eqref{eq:scattering-far-field}，并直接读出\textbf{散射振幅的精确积分表示}：
 \begin{equation}
 f\left(\theta,\varphi\right)=-\frac{1}{4\pi}
-\int_{\mathbb R^3}\mathrm{e}^{-\mathrm{i}k\hat{\bm r}\cdot\bm r'}
-U\left(\bm r'\right)\psi^+\left(\bm r'\right)\,\mathrm{d}^3r'.
+\int\mathrm{e}^{-\mathrm{i}k\bm e_r\cdot\bm r'}
+U\left(\bm r'\right)\psi^+\left(\bm r'\right)\,\mathrm{d}^3\bm r'
+=-\frac{\mu}{2\pi\hbar^2}
+\int\mathrm{e}^{-\mathrm{i}\bm k_{\mathrm f}\cdot\bm r'}
+V\left(\bm r'\right)\psi^+\left(\bm r'\right)\,\mathrm{d}^3\bm r',
 \label{eq:scattering-amplitude-exact}
 \end{equation}
-有限程势的情形可在整个积分区域统一使用上述展开。迭代求解时，第一次用入射波
-$\mathrm{e}^{\mathrm{i}kz'}$ 代替积分中的 $\psi^+$，生成一个关于 $U$ 的一阶修正。
-将这一修正继续代回，则生成二阶以及更高阶项。
+其中 $\bm k_{\mathrm f}=k\bm e_r$ 为沿探测方向的出射波矢。
+
+式 \eqref{eq:scattering-amplitude-exact} 虽然精确，但右端仍包含未知的精确散射波函数 $\psi^+\left(\bm r'\right)$。当相互作用势较弱或入射能量较高时，散射波函数与入射平面波相差不大，可对积分方程 \eqref{eq:scattering-outgoing} 进行逐次迭代：先在积分中以零阶入射波 $\psi^{\left(0\right)}\left(\bm r'\right)=\mathrm{e}^{\mathrm{i}kz'}$ 替代 $\psi^+\left(\bm r'\right)$，得到关于势的一阶波函数修正；再将所得结果代回积分号内，便依次生成二阶及更高阶的微扰级数。这一系统展开正是下一节讨论的 Born 近似的基础。

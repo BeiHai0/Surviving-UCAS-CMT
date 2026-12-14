@@ -1,191 +1,271 @@
 \section{一维谐振子的代数解法与粒子数表象}
+
+一维线性谐振子是量子力学中最核心的精确可解模型之一。与在坐标表象中直接求解二阶微分方程不同，Dirac 发展的升降算符代数法仅依赖正则对易关系即可求得全部能级与本征态，并自然引出粒子数表象——这一框架正是后续研究晶格振动声子、量子电磁场以及多体二次量子化的基础。
+
 \subsection{升降算符与数算符}
-对式\eqref{eq:ho-hamiltonian}定义无量纲算符
+
+对于式\eqref{eq:ho-hamiltonian}给出的一维谐振子哈密顿量
+\begin{equation}
+\hat H=\frac{\hat p^2}{2m}+\frac{m\omega^2}{2}\hat x^2,
+\end{equation}
+将 $\hat x$ 与 $\hat p$ 无量纲化并作线性组合，定义一对互为厄米共轭的算符：
 \begin{equation}
 \hat a=\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x+\frac{\mathrm{i}}{m\omega}\hat p\right),\qquad
-\hat a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x-\frac{\mathrm{i}}{m\omega}\hat p\right).
+\hat a^\dag=\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x-\frac{\mathrm{i}}{m\omega}\hat p\right).
 \end{equation}
-它们互为伴随，但都不是厄米算符。由正则对易关系，
+因为 $\hat x^\dag=\hat x$、$\hat p^\dag=\hat p$，显然 $\hat a\neq\hat a^\dag$，故 $\hat a$ 与 $\hat a^\dag$ 均不是厄米算符。由正则对易关系 $\left[\hat x,\hat p\right]=\mathrm{i}\hbar\hat I$ 及 $\left[\hat x,\hat x\right]=\left[\hat p,\hat p\right]=0$，直接计算它们的对易子与乘积：
 \begin{align}
-\left[\hat a,\hat a^\dagger\right]
+\left[\hat a,\hat a^\dag\right]
 &=\frac{m\omega}{2\hbar}\left(-\frac{\mathrm{i}}{m\omega}\left[\hat x,\hat p\right]
 +\frac{\mathrm{i}}{m\omega}\left[\hat p,\hat x\right]\right)=\hat I,\\
-\hat a^\dagger\hat a
+\hat a^\dag\hat a
 &=\frac{m\omega}{2\hbar}\left(\hat x^2+\frac{\hat p^2}{m^2\omega^2}
 +\frac{\mathrm{i}}{m\omega}\left[\hat x,\hat p\right]\right)
 =\frac{\hat H}{\hbar\omega}-\frac12\hat I.
 \end{align}
-定义数算符 $\hat N=\hat a^\dagger\hat a$，便有
+将两式反解，可得坐标与动量算符用 $\hat a,\hat a^\dag$ 的表达：
+\begin{equation}
+\hat x=\sqrt{\frac{\hbar}{2m\omega}}\left(\hat a+\hat a^\dag\right),\qquad
+\hat p=\mathrm{i}\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dag-\hat a\right).
+\label{eq:xp-ladder}
+\end{equation}
+
+进一步定义粒子数算符（简称数算符）
+\begin{equation}
+\hat N\equiv\hat a^\dag\hat a,
+\end{equation}
+则哈密顿量可简明地写成
 \begin{equation}
 \boxed{\hat H=\hbar\omega\left(\hat N+\frac12\hat I\right).}
 \label{eq:H-N}
 \end{equation}
-逆变换为
-\begin{equation}
-\hat x=\sqrt{\frac{\hbar}{2m\omega}}\left(\hat a+\hat a^\dagger\right),\qquad
-\hat p=\mathrm{i}\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dagger-\hat a\right).
-\label{eq:xp-ladder}
-\end{equation}
-$\hat N$ 是正的自伴算符，且 $\left[\hat N,\hat H\right]=0$，二者具有共同本征态。
+容易检验 $\hat N^\dag=\left(\hat a^\dag\hat a\right)^\dag=\hat a^\dag\hat a=\hat N$，即 $\hat N$ 为厄米算符，且 $\left[\hat N,\hat H\right]=0$。因此 $\hat N$ 与 $\hat H$ 具有共同本征态，求 $\hat H$ 的本征值问题归结为求 $\hat N$ 的本征谱。
 
 \subsection{数算符谱的非负性与整数性}
-先把本征值记为尚未确定的实数 $\nu$：
+
+设 $\Ket{\nu}$ 为数算符 $\hat N$ 的归一化本征态，本征值为待定实数 $\nu$：
 \begin{equation}
 \hat N\Ket{\nu}=\nu\Ket{\nu},\qquad\Braket{\nu|\nu}=1.
 \end{equation}
-正性给出
+令 $\Ket{\psi_1}\equiv\hat a\Ket{\nu}$，则其范数平方给出
 \begin{equation}
-\nu=\Braket{\nu|\hat a^\dagger\hat a|\nu}
-=\left\|\hat a\Ket{\nu}\right\|^2\geq0.
+\nu=\Braket{\nu|\hat N|\nu}
+=\Braket{\nu|\hat a^\dag\hat a|\nu}
+=\Braket{\psi_1|\psi_1}=\left\|\hat a\Ket{\nu}\right\|^2\geq 0.
 \end{equation}
-利用 $\left[\hat A\hat B,\hat C\right]=\hat A\left[\hat B,\hat C\right]+\left[\hat A,\hat C\right]\hat B$，得到
-\begin{equation}
-\left[\hat N,\hat a\right]=-\hat a,\qquad \left[\hat N,\hat a^\dagger\right]=\hat a^\dagger.
-\label{eq:N-ladder}
-\end{equation}
-例如 $\hat N\hat a\Ket{\nu}=\left(\nu-1\right)\hat a\Ket{\nu}$，因此非零的 $\hat a\Ket{\nu}$ 是本征值降低一的态。
-
-照片通过范数的非负性逐步排除非整数谱。其一般形式为
-\begin{equation}
-\left(\hat a^\dagger\right)^k\hat a^k
-=\hat N\left(\hat N-\hat I\right)\cdots\left[\hat N-\left(k-1\right)\hat I\right].
-\label{eq:falling}
-\end{equation}
-这是 $k$ 的归纳式：$k=1$ 成立；由
-$\hat N\hat a^k=\hat a^k\left(\hat N-k\hat I\right)$，有
-\begin{equation}
-\left(\hat a^\dagger\right)^{k+1}\hat a^{k+1}
-=\left(\hat a^\dagger\right)^k\hat N\hat a^k
-=\left(\hat a^\dagger\right)^k\hat a^k\left(\hat N-k\hat I\right),
-\end{equation}
-故归纳完成。在谐振子本征态上上述各次作用有定义，因此
-\begin{equation}
-\left\|\hat a^k\Ket{\nu}\right\|^2=\nu\left(\nu-1\right)\cdots\left(\nu-k+1\right)\geq0.
-\end{equation}
-若 $r<\nu<r+1$，其中 $r$ 是非负整数，取 $k=r+2$，乘积前 $r+1$ 个因子为正、最后一个为负，与范数非负矛盾。因此只能有
-\begin{equation}
-\nu=n,\qquad n=0,1,2,\ldots.
-\end{equation}
-对 $n=0$，$\left\|\hat a\Ket{0}\right\|^2=0$，所以
+故 $\hat N$ 的本征值必为非负实数，且 $\nu=0$ 当且仅当 $\Ket{\psi_1}=\hat a\Ket{0}=0$：
 \begin{equation}
 \hat a\Ket{0}=0,\qquad \Braket{0|0}=1.
 \label{eq:vacuum}
 \end{equation}
-真空态本身不是零向量。其存在性也可由本节后面给出的归一化 Gaussian 波函数直接验证。
+此处 $\Ket{0}$ 表示 $\nu=0$ 对应的归一化基态（真空态），它是单位范数矢量；等式右端的 $0$ 表示零矢量。
+
+下面利用对易关系与范数非负性证明 $\nu$ 只能取非负整数。利用恒等式 $\left[\hat A\hat B,\hat C\right]=\hat A\left[\hat B,\hat C\right]+\left[\hat A,\hat C\right]\hat B$，有
+\begin{equation}
+\left[\hat N,\hat a\right]=\left[\hat a^\dag\hat a,\hat a\right]=-\hat a,\qquad
+\left[\hat N,\hat a^\dag\right]=\left[\hat a^\dag\hat a,\hat a^\dag\right]=\hat a^\dag,
+\label{eq:N-ladder}
+\end{equation}
+亦可写为 $\hat N\hat a=\hat a\left(\hat N-\hat I\right)$ 与 $\hat N\hat a^\dag=\hat a^\dag\left(\hat N+\hat I\right)$。由此可见，当 $\hat a\Ket{\nu}\neq 0$ 时，$\hat N\left(\hat a\Ket{\nu}\right)=\left(\nu-1\right)\left(\hat a\Ket{\nu}\right)$，即 $\hat a$ 使数算符本征值降低 $1$；同理 $\hat a^\dag$ 使本征值升高 $1$。
+
+先考察二次作用情形 $\Ket{\psi_2}\equiv\hat a^2\Ket{\nu}$。利用 $\hat a\hat a^\dag=\hat N+\hat I$，有
+\begin{equation}
+\left(\hat a^\dag\right)^2\hat a^2
+=\hat a^\dag\left(\hat a^\dag\hat a\right)\hat a
+=\hat a^\dag\left(\hat a\hat a^\dag-\hat I\right)\hat a
+=\hat N^2-\hat N=\hat N\left(\hat N-\hat I\right),
+\end{equation}
+从而 $\left\|\hat a^2\Ket{\nu}\right\|^2=\Braket{\nu|\left(\hat a^\dag\right)^2\hat a^2|\nu}=\nu\left(\nu-1\right)\geq 0$。结合 $\nu\geq 0$，立即排除了开区间 $0<\nu<1$。对一般正整数 $k$，我们归纳证明
+\begin{equation}
+\left(\hat a^\dag\right)^k\hat a^k
+=\hat N\left(\hat N-\hat I\right)\cdots\left[\hat N-\left(k-1\right)\hat I\right].
+\label{eq:falling}
+\end{equation}
+事实上，$k=1,2$ 已成立；若式\eqref{eq:falling}对 $k$ 成立，由 $\hat N\hat a=\hat a\left(\hat N-\hat I\right)$ 反复推进得 $\hat N\hat a^k=\hat a^k\left(\hat N-k\hat I\right)$，从而
+\begin{equation}
+\left(\hat a^\dag\right)^{k+1}\hat a^{k+1}
+=\left(\hat a^\dag\right)^k\hat N\hat a^k
+=\left(\hat a^\dag\right)^k\hat a^k\left(\hat N-k\hat I\right),
+\end{equation}
+归纳完成。将式\eqref{eq:falling}在谐振子本征态 $\Ket{\nu}$ 上取期望值，得到
+\begin{equation}
+\left\|\hat a^k\Ket{\nu}\right\|^2
+=\Braket{\nu|\left(\hat a^\dag\right)^k\hat a^k|\nu}
+=\nu\left(\nu-1\right)\cdots\left(\nu-k+1\right)\geq 0.
+\end{equation}
+倘若 $\nu$ 非整数，必存在非负整数 $r$ 使得 $r<\nu<r+1$；取 $k=r+2$，则上述乘积的前 $r+1$ 个因子均为正，而最后一个因子 $\nu-\left(r+1\right)<0$，导致范数平方为负，产生矛盾。因此 $\hat N$ 的本征值只能取全体非负整数：
+\begin{equation}
+\nu=n,\qquad n=0,1,2,\ldots.
+\end{equation}
+真空态 $\Ket{0}$ 的存在性将在第 1.4.5 节通过坐标表象中的显式归一化 Gaussian 波函数直接给出。
 
 \subsection{数态构造、升降关系与能谱}
-由式\eqref{eq:N-ladder}归纳得到
+
+为由真空态 $\Ket{0}$ 逐级构造全部本征态 $\Ket{n}$ 并简化对易子演算，先给出升降算符函数的一个常用形式求导法则。
+
+\begin{proposition}
+对任意固定次序展开的 $\hat a^\dag,\hat a$ 多项式（以及在适当收敛与定义域条件下的幂级数）$f\left(\hat a^\dag,\hat a\right)=\sum_{r,s}c_{rs}\left(\hat a^\dag\right)^r\hat a^s$，有
 \begin{equation}
-\left[\hat N,\left(\hat a^\dagger\right)^n\right]=n\left(\hat a^\dagger\right)^n,
+\left[\hat a,f\left(\hat a^\dag,\hat a\right)\right]=\frac{\partial f}{\partial\hat a^\dag},\qquad
+\left[\hat a^\dag,f\left(\hat a^\dag,\hat a\right)\right]=-\frac{\partial f}{\partial\hat a},
 \end{equation}
-故 $\left(\hat a^\dagger\right)^n\Ket{0}$ 是本征值为 $n$ 的态。由
+其中右端表示保持算符既定排列次序下的形式偏导数。
+\end{proposition}
+\begin{proof}
+由 $\left[\hat a,\hat a^\dag\right]=\hat I$ 及乘积对易法则归纳可得，对任意非负整数 $r$，
 \begin{equation}
-\left[\hat a,\left(\hat a^\dagger\right)^n\right]=n\left(\hat a^\dagger\right)^{n-1}
+\left[\hat a,\left(\hat a^\dag\right)^r\right]=r\left(\hat a^\dag\right)^{r-1},
+\qquad
+\left[\hat a^\dag,\hat a^s\right]=-s\hat a^{s-1}.
 \label{eq:ladder-power}
 \end{equation}
-及 $\hat a\Ket{0}=0$，可依次把湮灭算符向右移，得到
+对单项式 $\left(\hat a^\dag\right)^r\hat a^s$，因为 $\left[\hat a,\hat a^s\right]=0$，有
 \begin{equation}
-\hat a^n\left(\hat a^\dagger\right)^n\Ket{0}=n!\Ket{0}.
+\left[\hat a,\left(\hat a^\dag\right)^r\hat a^s\right]
+=\left[\hat a,\left(\hat a^\dag\right)^r\right]\hat a^s
+=r\left(\hat a^\dag\right)^{r-1}\hat a^s
+=\frac{\partial}{\partial\hat a^\dag}\left[\left(\hat a^\dag\right)^r\hat a^s\right],
 \end{equation}
-因此选择一致的相位后，归一化数态为
+逐项求和即证第一式；第二式同理可证。
+\end{proof}
+
+现在构造归一化数态 $\Ket{n}$。由 $\hat N\hat a^\dag=\hat a^\dag\left(\hat N+\hat I\right)$ 归纳得 $\hat N\left(\hat a^\dag\right)^n=\left(\hat a^\dag\right)^n\left(\hat N+n\hat I\right)$，作用于真空态 $\Ket{0}$ 上有
 \begin{equation}
-\boxed{\Ket{n}=\frac{\left(\hat a^\dagger\right)^n}{\sqrt{n!}}\Ket{0}.}
+\hat N\left(\hat a^\dag\right)^n\Ket{0}
+=\left(\hat a^\dag\right)^n\left(\hat N+n\hat I\right)\Ket{0}
+=n\left(\hat a^\dag\right)^n\Ket{0},
+\end{equation}
+因此 $\Ket{n}=A_n\left(\hat a^\dag\right)^n\Ket{0}$ 是本征值为 $n$ 的本征态。为确定归一化常数 $A_n$，反复应用式\eqref{eq:ladder-power}与 $\hat a\Ket{0}=0$：
+\begin{align}
+\hat a\left(\hat a^\dag\right)^n\Ket{0}
+&=\left[\left(\hat a^\dag\right)^n\hat a+n\left(\hat a^\dag\right)^{n-1}\right]\Ket{0}
+=n\left(\hat a^\dag\right)^{n-1}\Ket{0},\\
+\hat a^n\left(\hat a^\dag\right)^n\Ket{0}
+&=n\left(n-1\right)\cdots 1\Ket{0}=n!\Ket{0}.
+\end{align}
+于是
+\begin{equation}
+1=\Braket{n|n}=\left|A_n\right|^2\Braket{0|\hat a^n\left(\hat a^\dag\right)^n|0}
+=\left|A_n\right|^2 n!.
+\end{equation}
+选取相位约定使 $A_n$ 为正实数，得 $A_n=1/\sqrt{n!}$，从而得到归一化数态表达式：
+\begin{equation}
+\boxed{\Ket{n}=\frac{\left(\hat a^\dag\right)^n}{\sqrt{n!}}\Ket{0}\qquad\left(n=0,1,2,\ldots\right).}
 \label{eq:number-state}
 \end{equation}
-直接作用 $\hat a^\dagger$，并利用式\eqref{eq:ladder-power}作用 $\hat a$，得到
+
+将 $\hat a^\dag$ 与 $\hat a$ 直接作用在式\eqref{eq:number-state}上，利用式\eqref{eq:ladder-power}与 $\hat a\Ket{0}=0$，得升降关系：
+\begin{align}
+\hat a^\dag\Ket{n}&=\frac{\left(\hat a^\dag\right)^{n+1}}{\sqrt{n!}}\Ket{0}
+=\sqrt{n+1}\,\frac{\left(\hat a^\dag\right)^{n+1}}{\sqrt{\left(n+1\right)!}}\Ket{0}
+=\sqrt{n+1}\Ket{n+1},\\
+\hat a\Ket{n}&=\frac{\hat a\left(\hat a^\dag\right)^n}{\sqrt{n!}}\Ket{0}
+=\frac{n\left(\hat a^\dag\right)^{n-1}}{\sqrt{n!}}\Ket{0}
+=\sqrt{n}\Ket{n-1}\qquad\left(n\geq 1\right).
+\end{align}
+对 $n=0$ 则有 $\hat a\Ket{0}=0$。特别地，将 $\hat a$ 连续作用于 $\Ket{n}$ 可见
 \begin{equation}
-\hat a^\dagger\Ket{n}=\sqrt{n+1}\Ket{n+1},\qquad
-\hat a\Ket{n}=\sqrt n\Ket{n-1}\quad\left(n\geq1\right).
+\hat a^n\Ket{n}=\sqrt{n!}\Ket{0}\neq 0,\qquad
+\hat a^{n+1}\Ket{n}=\sqrt{n!}\,\hat a\Ket{0}=0.
 \end{equation}
-对 $n=0$ 使用式\eqref{eq:vacuum}，而不引入 $\Ket{-1}$。特别地，
+直接验证还可见 $\hat N\Ket{n}=\hat a^\dag\left(\hat a\Ket{n}\right)=\sqrt{n}\,\hat a^\dag\Ket{n-1}=n\Ket{n}$。
+
+作为厄米算符 $\hat N$ 对应不同非简并本征值的归一化本征态，数态系 $\left\{\Ket{n}\right\}_{n=0}^{\infty}$ 在 $L^2\left(\mathbb{R}\right)$ 中构成完备的正交归一基（与下文 Hermite 函数系的完备性等价）：
 \begin{equation}
-\hat a^n\Ket{n}=\sqrt{n!}\Ket{0}\neq0,\qquad
-\hat a^{n+1}\Ket{n}=0.
-\end{equation}
-数态满足
-\begin{equation}
-\Braket{m|n}=\delta_{mn},\qquad
+\Braket{n'|n}=\delta_{n'n},\qquad
 \sum_{n=0}^{\infty}\Ket{n}\Bra{n}=\hat I.
 \end{equation}
-这里完备性针对通常的一维谐振子空间 $L^2\left(\mathbb{R}\right)$，对应下文 Hermite 函数的完备性。
 
-由式\eqref{eq:H-N}得到
+由式\eqref{eq:H-N}立得一维谐振子的能谱：
 \begin{equation}
 \boxed{\hat H\Ket{n}=E_n\Ket{n},\qquad
-E_n=\hbar\omega\left(n+\frac12\right).}
+E_n=\hbar\omega\left(n+\frac12\right)\qquad\left(n=0,1,2,\ldots\right).}
 \end{equation}
-能级等间隔，相邻能级差为 $\hbar\omega$；基态仍有零点能 $E_0=\hbar\omega/2$。
-激发能 $E_n-E_0=n\hbar\omega$ 可解释为 $n$ 个能量为 $\hbar\omega$ 的激发量子。以 $\Ket{n}$ 为基的表示称为粒子数表象，$\hat a^\dagger$ 和 $\hat a$ 分别称为产生与湮灭算符。
+该能谱具有两个重要物理特征：
+\begin{enumerate}
+\item \textbf{零点能}：基态 $\Ket{0}$ 的能量 $E_0=\frac12\hbar\omega>0$ 非零，这是位置--动量不确定性关系的直接量子效应。
+\item \textbf{等间距能级与准粒子诠释}：相邻能级间隔恒为 $\hbar\omega$，第 $n$ 激发态相对于基态的激发能为 $E_n-E_0=n\hbar\omega$，可自然解释为系统中存在 $n$ 个能量均为 $\hbar\omega$ 的激发量子（准粒子）。
+\end{enumerate}
+在这种诠释下，$\Ket{n}$ 称为粒子数态（Fock 态），以 $\left\{\Ket{n}\right\}$ 为基的表象称为粒子数表象，$\hat a^\dag$、$\hat a$ 与 $\hat N$ 分别称为产生算符、湮灭算符和粒子数算符。
 
 \subsection{多个独立模式的粒子数表象}
-照片进一步把单振子推广到由指标 $k$ 标记的独立模式。相应算符满足
+
+上述单模谐振子的代数结构可直接推广至由量子数 $k$ 标记的多个独立简谐模式，这正是描述晶格振动声子、自由电磁场光子以及无相互作用玻色子体系的共同框架。不同模式的产生与湮灭算符满足玻色对易关系：
 \begin{equation}
-\left[\hat a_k,\hat a_{k'}^\dagger\right]=\delta_{kk'}\hat I,\qquad
-\left[\hat a_k,\hat a_{k'}\right]=\left[\hat a_k^\dagger,\hat a_{k'}^\dagger\right]=0.
+\left[\hat a_k,\hat a_{k'}^\dag\right]=\delta_{kk'}\hat I,\qquad
+\left[\hat a_k,\hat a_{k'}\right]=\left[\hat a_k^\dag,\hat a_{k'}^\dag\right]=0.
 \end{equation}
-令 $\hat N_k=\hat a_k^\dagger\hat a_k$，有
+引入各模式的粒子数算符 $\hat N_k=\hat a_k^\dag\hat a_k$，则不同模式的数算符彼此对易，$\left[\hat N_k,\hat N_{k'}\right]=0$，总哈密顿量分解为各独立模式之和：
 \begin{equation}
-\left[\hat N_k,\hat N_{k'}\right]=0,\qquad
-\hat H=\sum_k\hbar\omega_k\hat N_k+E_{\mathrm{vac}}\hat I.
+\hat H=\sum_k\hbar\omega_k\hat N_k+E_{\mathrm{vac}}\hat I,
 \end{equation}
-对于有限个独立谐振子，$E_{\mathrm{vac}}=\frac12\sum_k\hbar\omega_k$；也可通过选择能量零点把这个常数减去，但需明确约定。
-用 $\Ket{\mathrm{vac}}$ 表示满足所有 $\hat a_k\Ket{\mathrm{vac}}=0$ 的归一化真空态。共同本征态为
+其中对有限个独立模式，真空能常数为 $E_{\mathrm{vac}}=\frac12\sum_k\hbar\omega_k$。在仅关心激发能时，常以真空能作为能量零点，将哈密顿量简记为 $\hat H=\sum_k\hbar\omega_k\hat N_k$。
+
+记 $\Ket{\mathrm{vac}}$ 为对所有模式均满足 $\hat a_k\Ket{\mathrm{vac}}=0$ 的归一化真空态。全体 $\hat N_k$ 与 $\hat H$ 的共同归一化本征态（多模占据数态）为
 \begin{equation}
-\Ket{\left\{n_k\right\}}=\prod_k\frac{\left(\hat a_k^\dagger\right)^{n_k}}{\sqrt{n_k!}}\Ket{\mathrm{vac}},
+\Ket{\left\{n_k\right\}}=\prod_k\frac{\left(\hat a_k^\dag\right)^{n_k}}{\sqrt{n_k!}}\Ket{\mathrm{vac}},
 \qquad n_k=0,1,2,\ldots,
 \end{equation}
-并满足
+满足本征方程以及正交完备关系：
 \begin{align}
 \hat N_j\Ket{\left\{n_k\right\}}&=n_j\Ket{\left\{n_k\right\}},\\
-\hat H\Ket{\left\{n_k\right\}}&=\left(\sum_k\hbar\omega_kn_k+E_{\mathrm{vac}}\right)\Ket{\left\{n_k\right\}},\\
+\hat H\Ket{\left\{n_k\right\}}&=\left(\sum_k\hbar\omega_k n_k+E_{\mathrm{vac}}\right)\Ket{\left\{n_k\right\}},\\
 \Braket{\left\{n_k'\right\}|\left\{n_k\right\}}&=\prod_k\delta_{n_k'n_k},\qquad
 \sum_{\left\{n_k\right\}}\Ket{\left\{n_k\right\}}\Bra{\left\{n_k\right\}}=\hat I.
 \end{align}
-因此任意态可按占据数展开。此处只保留照片中的独立模式形式，不展开场的量子化问题。
+任意多模态矢量均可按占据数基展开为 $\Ket{\psi}=\sum_{\left\{n_k\right\}}\Ket{\left\{n_k\right\}}\Braket{\left\{n_k\right\}|\psi}$。这一粒子数表象将在第五章发展为完整的全同粒子二次量子化理论。
 
 \subsection{数态的坐标波函数}
-定义振子长度 $x_0=\sqrt{\hbar/\left(m\omega\right)}$ 与无量纲坐标 $\xi=x/x_0$。
-由 $\hat a\Ket{0}=0$ 取坐标表象，得到
-\begin{equation}
-\frac{1}{\sqrt2}\left(\xi+\frac{\mathrm{d}}{\mathrm{d}\xi}\right)\psi_0\left(x\right)=0.
-\end{equation}
-积分得 $\psi_0\left(x\right)=C\mathrm{e}^{-x^2/\left(2x_0^2\right)}$。由
-\begin{equation}
-1=\left|C\right|^2\int\mathrm{e}^{-x^2/x_0^2}\,\mathrm{d}x
-=\left|C\right|^2\sqrt\pi x_0,
-\end{equation}
-并取 $C$ 为正实数，得到
-\begin{equation}
-\psi_0\left(x\right)=\frac{1}{\pi^{1/4}\sqrt{x_0}}\mathrm{e}^{-\xi^2/2}.
-\end{equation}
-产生算符对应 $\left(\xi-\mathrm{d}/\mathrm{d}\xi\right)/\sqrt2$，于是
+
+利用升降算符在坐标表象中的微分表示，无需直接求解二阶微分方程，即可由 $\hat a\Ket{0}=0$ 和式\eqref{eq:number-state}一步步导出全部定态波函数 $\psi_n\left(x\right)\equiv\Braket{x|n}$。
+
+引入特征振子长度 $x_0\equiv\sqrt{\hbar/\left(m\omega\right)}$ 与无量纲坐标 $\xi\equiv x/x_0$。在坐标表象中，$\hat x\leftrightarrow x$、$\hat p\leftrightarrow -\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}x}$，故升降算符对应于
 \begin{align}
-\psi_n\left(x\right)&=\frac{1}{\sqrt{2^n n!}}
-\left(\xi-\frac{\mathrm{d}}{\mathrm{d}\xi}\right)^n\psi_0\left(x\right)\\
+\hat a&\longleftrightarrow\frac{1}{\sqrt2}\left(\xi+\frac{\mathrm{d}}{\mathrm{d}\xi}\right)
+=\frac{1}{\sqrt2\,x_0}\left(x+x_0^2\frac{\mathrm{d}}{\mathrm{d}x}\right),\\
+\hat a^\dag&\longleftrightarrow\frac{1}{\sqrt2}\left(\xi-\frac{\mathrm{d}}{\mathrm{d}\xi}\right)
+=\frac{1}{\sqrt2\,x_0}\left(x-x_0^2\frac{\mathrm{d}}{\mathrm{d}x}\right).
+\end{align}
+
+对基态条件 $\hat a\Ket{0}=0$ 左乘 $\Bra{x}$，得到一阶常微分方程
+\begin{equation}
+\left(\xi+\frac{\mathrm{d}}{\mathrm{d}\xi}\right)\psi_0\left(x\right)=0,
+\end{equation}
+分离变量积分即得 $\psi_0\left(x\right)=C\mathrm{e}^{-\xi^2/2}=C\mathrm{e}^{-x^2/\left(2x_0^2\right)}$。由归一化条件及附录\ref{app:gamma}中的 Gaussian 积分，
+\begin{equation}
+1=\int_{-\infty}^{\infty}\left|\psi_0\left(x\right)\right|^2\,\mathrm{d}x
+=\left|C\right|^2\int_{-\infty}^{\infty}\mathrm{e}^{-x^2/x_0^2}\,\mathrm{d}x
+=\left|C\right|^2\sqrt{\pi}\,x_0.
+\end{equation}
+选取整体相位使 $C$ 为正实数，即得归一化基态波函数：
+\begin{equation}
+\psi_0\left(x\right)=\frac{1}{\pi^{1/4}\sqrt{x_0}}\mathrm{e}^{-\xi^2/2}
+=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\mathrm{e}^{-m\omega x^2/\left(2\hbar\right)}.
+\end{equation}
+
+进一步对式\eqref{eq:number-state}左乘 $\Bra{x}$，将产生算符的微分形式反复作用于 $\psi_0\left(x\right)$，得到一般第 $n$ 态的坐标波函数：
+\begin{align}
+\psi_n\left(x\right)
+&=\Braket{x|\frac{\left(\hat a^\dag\right)^n}{\sqrt{n!}}|0}
+=\frac{1}{\sqrt{2^n n!}}\left(\xi-\frac{\mathrm{d}}{\mathrm{d}\xi}\right)^n\psi_0\left(x\right)\notag\\
 &=\boxed{\frac{1}{\pi^{1/4}\sqrt{x_0}}\frac{H_n\left(\xi\right)}{\sqrt{2^n n!}}
-\mathrm{e}^{-\xi^2/2}.}
+\mathrm{e}^{-\xi^2/2},}
 \label{eq:hermite-wavefunction}
 \end{align}
-此处 Hermite 多项式采用物理学约定
+其中物理学约定的 $n$ 阶 Hermite 多项式定义为
 \begin{equation}
-H_n\left(\xi\right)=\mathrm{e}^{\xi^2/2}
-\left(\xi-\frac{\mathrm{d}}{\mathrm{d}\xi}\right)^n\mathrm{e}^{-\xi^2/2},
+H_n\left(\xi\right)
+=\mathrm{e}^{\xi^2/2}\left(\xi-\frac{\mathrm{d}}{\mathrm{d}\xi}\right)^n\mathrm{e}^{-\xi^2/2}
+=\left(-1\right)^n\mathrm{e}^{\xi^2}\frac{\mathrm{d}^n}{\mathrm{d}\xi^n}\mathrm{e}^{-\xi^2},
 \end{equation}
 其生成函数为
 \begin{equation}
 \sum_{n=0}^{\infty}\frac{s^n}{n!}H_n\left(\xi\right)=\mathrm{e}^{2\xi s-s^2}.
 \label{eq:hermite-generating}
 \end{equation}
-例如 $H_0=1$、$H_1=2\xi$、$H_2=4\xi^2-2$，给出
+例如，由 $H_0\left(\xi\right)=1$、$H_1\left(\xi\right)=2\xi$、$H_2\left(\xi\right)=4\xi^2-2$，可直接写出第一、第二激发态波函数：
 \begin{equation}
-\psi_1\left(x\right)=\sqrt2\xi\psi_0\left(x\right),\qquad
+\psi_1\left(x\right)=\sqrt2\,\xi\psi_0\left(x\right),\qquad
 \psi_2\left(x\right)=\frac{2\xi^2-1}{\sqrt2}\psi_0\left(x\right).
 \end{equation}
-
-照片还使用算符函数的求导记法。对固定次序展开的多项式
-$f=\sum_{r,s}c_{rs}\left(\hat a^\dagger\right)^r\hat a^s$，由乘积对易公式逐项可得
-\begin{equation}
-\left[\hat a,f\right]=\frac{\partial f}{\partial\hat a^\dagger},\qquad
-\left[\hat a^\dagger,f\right]=-\frac{\partial f}{\partial\hat a}.
-\end{equation}
-右侧表示保持所定算符次序的形式求导；幂级数使用时还需保证收敛及定义域条件，不能把任意非交换算符直接当作普通数求导。
+Hermite 多项式的递推关系、正交性及 Mehler 公式等详细性质汇总于附录\ref{app:hermite}。

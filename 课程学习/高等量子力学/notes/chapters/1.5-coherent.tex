@@ -1,478 +1,705 @@
-\section{谐振子相干态}
-\subsection{定义与数态展开}
+\section{谐振子相干态、相干态表象与压缩态}
+
+谐振子的粒子数态 $\Ket{n}$ 具有确定的能量与粒子数，但处于定态时其位置与动量期望值恒为零，与经典谐振子的周期振荡图像截然不同。为建立量子谐振子与经典简谐运动（以及单色激光等相干电磁场）之间的直接桥梁，我们引入湮灭算符的本征态——相干态，并进一步发展相干态表象以及在量子精密测量中起关键作用的压缩相干态。
+
+\subsection{相干态的定义与数态展开}
+
 \begin{definition}
-谐振子湮灭算符的归一化本征态称为相干态：
+一维谐振子湮灭算符 $\hat a$ 的归一化本征态称为相干态（coherent state），记作 $\Ket{\alpha}$：
 \begin{equation}
 \hat a\Ket{\alpha}=\alpha\Ket{\alpha},\qquad
-\Braket{\alpha|\alpha}=1,\qquad\alpha\in\mathbb{C}.
+\Braket{\alpha|\alpha}=1,\qquad \alpha\in\mathbb{C}.
 \end{equation}
-$\hat a$ 非厄米，其本征值不要求为实数；实际由下述构造可知任意有限复数 $\alpha$ 都给出相干态。
 \end{definition}
-利用数态完备性与 $\Bra{n}=\Bra{0}\hat a^n/\sqrt{n!}$，
+
+由于 $\hat a$ 不是厄米算符，其本征值 $\alpha$ 一般为复数；下面的构造表明，复平面 $\mathbb{C}$ 中的任意有限复数 $\alpha$ 都对应一个唯一的归一化相干态（相差整体相位），因而 $\hat a$ 具有覆盖整个复平面的连续谱。
+
+利用数态的完备性与 $\Bra{n}=\Bra{0}\hat a^n/\sqrt{n!}$，将 $\Ket{\alpha}$ 按数态基展开：
 \begin{equation}
-\Braket{n|\alpha}=\frac{\alpha^n}{\sqrt{n!}}\Braket{0|\alpha},\qquad
-\Ket{\alpha}=\Braket{0|\alpha}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\Ket{n}.
+\Braket{n|\alpha}=\Braket{0|\frac{\hat a^n}{\sqrt{n!}}|\alpha}
+=\frac{\alpha^n}{\sqrt{n!}}\Braket{0|\alpha},
+\qquad
+\Ket{\alpha}=\sum_{n=0}^{\infty}\Ket{n}\Braket{n|\alpha}
+=\Braket{0|\alpha}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\Ket{n}.
 \end{equation}
-归一化给出
+由归一化条件 $\Braket{\alpha|\alpha}=1$ 及 $\Braket{n'|n}=\delta_{n'n}$，计算内积得
 \begin{equation}
-1=\left|\Braket{0|\alpha}\right|^2\sum_{n=0}^{\infty}\frac{\left|\alpha\right|^{2n}}{n!}
-=\left|\Braket{0|\alpha}\right|^2\mathrm{e}^{\left|\alpha\right|^2}.
+1=\Braket{\alpha|\alpha}
+=\left|\Braket{0|\alpha}\right|^2\sum_{n=0}^{\infty}\frac{\left(\alpha^*\alpha\right)^n}{n!}
+=\left|\Braket{0|\alpha}\right|^2\mathrm{e}^{\left|\alpha\right|^2},
 \end{equation}
-从此固定相位，使 $\Braket{0|\alpha}$ 为正实数，便有
+从而 $\left|\Braket{0|\alpha}\right|=\mathrm{e}^{-\left|\alpha\right|^2/2}$。选定整体相位使 $\Braket{0|\alpha}>0$，并代入 $\Ket{n}=\left(\hat a^\dag\right)^n\Ket{0}/\sqrt{n!}$，即得相干态的数态展开与指数表达：
 \begin{equation}
 \boxed{\Ket{\alpha}=\mathrm{e}^{-\left|\alpha\right|^2/2}
 \sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\Ket{n}
-=\mathrm{e}^{-\left|\alpha\right|^2/2}\mathrm{e}^{\alpha\hat a^\dagger}\Ket{0}.}
+=\mathrm{e}^{-\left|\alpha\right|^2/2}\mathrm{e}^{\alpha\hat a^\dag}\Ket{0}.}
 \label{eq:coherent-expansion}
 \end{equation}
-归一化本身只确定整体因子的模，不能单独确定其相位。
+
+自然会问：与 $\hat a$ 对称的产生算符 $\hat a^\dag$ 是否也存在本征态？下面的命题给出否定回答，这正说明为何相干态必须由湮灭算符而非产生算符定义。
+
+\begin{proposition}
+产生算符 $\hat a^\dag$ 在 Fock 空间中没有非零本征矢。
+\end{proposition}
+\begin{proof}
+设存在 $\Ket{\psi}=\sum_{n=0}^{\infty}c_n\Ket{n}$ 及 $\lambda\in\mathbb{C}$ 满足 $\hat a^\dag\Ket{\psi}=\lambda\Ket{\psi}$。由 $\hat a^\dag\Ket{n}=\sqrt{n+1}\Ket{n+1}$，将方程按数态基展开为
+\begin{equation}
+\sum_{n=0}^{\infty}\sqrt{n+1}\,c_n\Ket{n+1}
+=\lambda c_0\Ket{0}+\sum_{n=0}^{\infty}\lambda c_{n+1}\Ket{n+1}.
+\end{equation}
+逐项比较 $\Ket{0}$ 与 $\Ket{n+1}$ 的系数，得
+\begin{equation}
+\lambda c_0=0,\qquad \sqrt{n+1}\,c_n=\lambda c_{n+1}\quad\left(n\geq 0\right).
+\end{equation}
+若 $\lambda\neq 0$，则第一式给出 $c_0=0$，再由第二式递推得全部 $c_n=0$；若 $\lambda=0$，则第二式直接给出对所有 $n\geq 0$ 均有 $c_n=0$。因此仅有零解 $\Ket{\psi}=0$。
+\end{proof}
 
 \subsection{位移算符及其性质}
-定义
+
+为揭示相干态的几何与相空间意义，引入单参数位移算符（displacement operator）：
 \begin{equation}
-\hat D\left(\alpha\right)=\mathrm{e}^{\alpha\hat a^\dagger-\alpha^*\hat a}.
+\hat D\left(\alpha\right)\equiv\mathrm{e}^{\alpha\hat a^\dag-\alpha^*\hat a}
+\qquad\left(\alpha\in\mathbb{C}\right).
 \end{equation}
-其指数是反厄米算符，所以
+由于指数上的算符 $\hat G\equiv\alpha\hat a^\dag-\alpha^*\hat a$ 满足 $\hat G^\dag=-\hat G$（反厄米算符），$\hat D\left(\alpha\right)$ 为幺正算符，且满足
 \begin{equation}
-\hat D^\dagger\left(\alpha\right)=\hat D\left(-\alpha\right)=\hat D^{-1}\left(\alpha\right),\qquad
+\hat D^\dag\left(\alpha\right)=\hat D\left(-\alpha\right)=\hat D^{-1}\left(\alpha\right),\qquad
 \hat D\left(0\right)=\hat I.
 \end{equation}
-为了与式\eqref{eq:coherent-expansion}联系，使用照片中的指数拆分公式：若
-$\left[\hat A,\left[\hat A,\hat B\right]\right]=\left[\hat B,\left[\hat A,\hat B\right]\right]=0$，则
+
+为将 $\hat D\left(\alpha\right)$ 与式\eqref{eq:coherent-expansion}联系起来，先给出两条常用的算符指数恒等式。
+
+\begin{lemma}
+设 $\hat A,\hat B$ 为线性算符（在适当定义域上满足收敛条件）：
+\begin{enumerate}
+\item \textbf{Baker--Hausdorff 展开}：
+\begin{equation}
+\mathrm{e}^{\hat A}\hat B\mathrm{e}^{-\hat A}
+=\hat B+\left[\hat A,\hat B\right]
++\frac{1}{2!}\left[\hat A,\left[\hat A,\hat B\right]\right]+\cdots.
+\label{eq:bh-lemma}
+\end{equation}
+\item \textbf{Glauber 公式}：若 $\left[\hat A,\left[\hat A,\hat B\right]\right]=\left[\hat B,\left[\hat A,\hat B\right]\right]=0$，则
 \begin{equation}
 \mathrm{e}^{\hat A+\hat B}
-=\mathrm{e}^{\hat A}\mathrm{e}^{\hat B}\mathrm{e}^{-\left[\hat A,\hat B\right]/2}.
+=\mathrm{e}^{\hat A}\mathrm{e}^{\hat B}\mathrm{e}^{-\left[\hat A,\hat B\right]/2}
+=\mathrm{e}^{\hat B}\mathrm{e}^{\hat A}\mathrm{e}^{\left[\hat A,\hat B\right]/2}.
+\label{eq:glauber-formula}
 \end{equation}
-该式可由对 $\mathrm{e}^{t\hat A}\mathrm{e}^{t\hat B}$ 求导验证：其对数导数为
-$\hat A+\hat B+t\left[\hat A,\hat B\right]$，而对易子的嵌套项为零，积分即得此结果。
-取 $\hat A=\alpha\hat a^\dagger$、$\hat B=-\alpha^*\hat a$，则
-$\left[\hat A,\hat B\right]=\left|\alpha\right|^2\hat I$，故
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+对 $f\left(t\right)\equiv\mathrm{e}^{t\hat A}\hat B\mathrm{e}^{-t\hat A}$ 关于实参数 $t$ 反复求导，有 $f'\left(t\right)=\mathrm{e}^{t\hat A}\left[\hat A,\hat B\right]\mathrm{e}^{-t\hat A}$、$f''\left(t\right)=\mathrm{e}^{t\hat A}\left[\hat A,\left[\hat A,\hat B\right]\right]\mathrm{e}^{-t\hat A}$ 等，在 $t=0$ 处作 Taylor 展开并取 $t=1$ 即得式\eqref{eq:bh-lemma}。
+
+进而令 $g\left(t\right)\equiv\mathrm{e}^{t\hat A}\mathrm{e}^{t\hat B}$。利用式\eqref{eq:bh-lemma}及 $\left[\hat A,\left[\hat A,\hat B\right]\right]=0$，对 $t$ 求导得
 \begin{equation}
-\hat D\left(\alpha\right)=\mathrm{e}^{-\left|\alpha\right|^2/2}
-\mathrm{e}^{\alpha\hat a^\dagger}\mathrm{e}^{-\alpha^*\hat a}.
+g'\left(t\right)
+=\left(\hat A+\mathrm{e}^{t\hat A}\hat B\mathrm{e}^{-t\hat A}\right)g\left(t\right)
+=\left(\hat A+\hat B+t\left[\hat A,\hat B\right]\right)g\left(t\right).
 \end{equation}
-由 $\mathrm{e}^{-\alpha^*\hat a}\Ket{0}=\Ket{0}$，得到
+因 $\left[\hat A,\hat B\right]$ 与 $\hat A+\hat B$ 对易，直接积分并配初值 $g\left(0\right)=\hat I$，得 $g\left(t\right)=\mathrm{e}^{t\left(\hat A+\hat B\right)+\frac12 t^2\left[\hat A,\hat B\right]}$。取 $t=1$ 即得式\eqref{eq:glauber-formula}第一式；交换 $\hat A,\hat B$ 得第二式。
+\end{proof}
+
+在 Glauber 公式\eqref{eq:glauber-formula}中取 $\hat A=\alpha\hat a^\dag$、$\hat B=-\alpha^*\hat a$，由 $\left[\hat A,\hat B\right]=\left|\alpha\right|^2\hat I$ 与 $\hat A,\hat B$ 均对易，立得位移算符的正规排序形式：
+\begin{equation}
+\hat D\left(\alpha\right)
+=\mathrm{e}^{-\left|\alpha\right|^2/2}\mathrm{e}^{\alpha\hat a^\dag}\mathrm{e}^{-\alpha^*\hat a}.
+\end{equation}
+将其作用于真空态 $\Ket{0}$。由于 $\mathrm{e}^{-\alpha^*\hat a}\Ket{0}=\left(\hat I-\alpha^*\hat a+\cdots\right)\Ket{0}=\Ket{0}$，与式\eqref{eq:coherent-expansion}比较即得
 \begin{equation}
 \boxed{\Ket{\alpha}=\hat D\left(\alpha\right)\Ket{0}.}
 \end{equation}
-因此基态是 $\alpha=0$ 的相干态。
+特别地，取 $\alpha=0$ 有 $\Ket{\alpha=0}=\hat D\left(0\right)\Ket{0}=\Ket{0}$，说明谐振子基态本身就是本征值为零的相干态。
 
-设 $\hat G=\alpha\hat a^\dagger-\alpha^*\hat a$。因为
-$\left[\hat G,\hat a\right]=-\alpha\hat I$，更高阶嵌套对易子为零，故
+利用式\eqref{eq:bh-lemma}计算位移算符对 $\hat a$ 的共轭作用。记 $\hat G=\alpha\hat a^\dag-\alpha^*\hat a$，则 $\left[\hat G,\hat a\right]=-\alpha\hat I$，所有二阶及以上嵌套对易子为零，从而
 \begin{equation}
-\hat D\left(\alpha\right)\hat a\hat D^\dagger\left(\alpha\right)=\hat a-\alpha\hat I,\qquad
-\hat D^\dagger\left(\alpha\right)\hat a\hat D\left(\alpha\right)=\hat a+\alpha\hat I.
+\hat D\left(\alpha\right)\hat a\hat D^\dag\left(\alpha\right)=\hat a-\alpha\hat I,\qquad
+\hat D^\dag\left(\alpha\right)\hat a\hat D\left(\alpha\right)=\hat a+\alpha\hat I.
 \end{equation}
-定义实数
+结合式\eqref{eq:xp-ladder}，定义相空间中心坐标与动量：
 \begin{equation}
-\bar x_\alpha=\sqrt{\frac{2\hbar}{m\omega}}\operatorname{Re}\alpha,
+\bar x_\alpha\equiv\sqrt{\frac{2\hbar}{m\omega}}\operatorname{Re}\alpha,
 \qquad
-\bar p_\alpha=\sqrt{2m\hbar\omega}\operatorname{Im}\alpha.
+\bar p_\alpha\equiv\sqrt{2m\hbar\omega}\operatorname{Im}\alpha,
 \label{eq:coherent-centers}
 \end{equation}
-由式\eqref{eq:xp-ladder}可得
+则位移算符使坐标与动量算符作刚性平移：
 \begin{equation}
-\hat D\hat x\hat D^\dagger=\hat x-\bar x_\alpha\hat I,\qquad
-\hat D\hat p\hat D^\dagger=\hat p-\bar p_\alpha\hat I.
+\hat D\left(\alpha\right)\hat x\hat D^\dag\left(\alpha\right)=\hat x-\bar x_\alpha\hat I,\qquad
+\hat D\left(\alpha\right)\hat p\hat D^\dag\left(\alpha\right)=\hat p-\bar p_\alpha\hat I,
 \end{equation}
-反向共轭的位移为正号。特别是 $\Ket{\alpha}=\hat D\Ket{0}$ 中的位置、动量期望值正是 $\bar x_\alpha,\bar p_\alpha$。
+反向共轭 $\hat D^\dag\hat x\hat D=\hat x+\bar x_\alpha\hat I$、$\hat D^\dag\hat p\hat D=\hat p+\bar p_\alpha\hat I$。由此立得相干态中的坐标与动量期望值：
+\begin{equation}
+\Braket{\alpha|\hat x|\alpha}=\Braket{0|\hat D^\dag\hat x\hat D|0}=\bar x_\alpha,
+\qquad
+\Braket{\alpha|\hat p|\alpha}=\Braket{0|\hat D^\dag\hat p\hat D|0}=\bar p_\alpha.
+\end{equation}
+因此，$\hat D\left(\alpha\right)$ 的物理意义是将真空态在相空间中刚性平移至中心 $\left(\bar x_\alpha,\bar p_\alpha\right)$ 处，这正是“位移算符”名称的由来。
 
 \subsection{坐标波函数与相位约定}
-对定义方程取坐标表象，得到
+
+将定义方程 $\hat a\Ket{\alpha}=\alpha\Ket{\alpha}$ 投影到坐标基 $\Bra{x}$ 上，代入 $\hat a\leftrightarrow\frac{1}{\sqrt2\,x_0}\left(x+x_0^2\frac{\mathrm{d}}{\mathrm{d}x}\right)$（其中 $x_0=\sqrt{\hbar/\left(m\omega\right)}$），得到坐标波函数 $\psi_\alpha\left(x\right)\equiv\Braket{x|\alpha}$ 满足的一阶微分方程：
 \begin{equation}
-\left(x+x_0^2\frac{\mathrm{d}}{\mathrm{d}x}-\sqrt2x_0\alpha\right)\psi_\alpha\left(x\right)=0.
+\left(x+x_0^2\frac{\mathrm{d}}{\mathrm{d}x}-\sqrt2\,x_0\alpha\right)\psi_\alpha\left(x\right)=0.
 \end{equation}
-其一般解为 $C_\alpha\exp\left[-x^2/\left(2x_0^2\right)+\sqrt2\alpha x/x_0\right]$。
-为与式\eqref{eq:coherent-expansion}的相位一致，把式\eqref{eq:hermite-wavefunction}代入数态展开，并在式\eqref{eq:hermite-generating}中取 $s=\alpha/\sqrt2$，得到
+其一般解为 $C_\alpha\exp\left[-x^2/\left(2x_0^2\right)+\sqrt2\,\alpha x/x_0\right]$。
+
+为了使坐标波函数的整体相位与数态展开式\eqref{eq:coherent-expansion}及位移算符构造严格一致，直接将式\eqref{eq:hermite-wavefunction}代入式\eqref{eq:coherent-expansion}，并在 Hermite 多项式生成函数\eqref{eq:hermite-generating}中取 $s=\alpha/\sqrt2$（记 $\xi=x/x_0$）：
 \begin{align}
 \psi_\alpha\left(x\right)
-&=\frac{\mathrm{e}^{-\xi^2/2-\left|\alpha\right|^2/2}}{\pi^{1/4}\sqrt{x_0}}
-\sum_{n=0}^{\infty}\frac{\left(\alpha/\sqrt2\right)^n}{n!}H_n\left(\xi\right)\\
+&=\mathrm{e}^{-\left|\alpha\right|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\psi_n\left(x\right)
+=\frac{\mathrm{e}^{-\xi^2/2-\left|\alpha\right|^2/2}}{\pi^{1/4}\sqrt{x_0}}
+\sum_{n=0}^{\infty}\frac{\left(\alpha/\sqrt2\right)^n}{n!}H_n\left(\xi\right)\notag\\
 &=\frac{1}{\pi^{1/4}\sqrt{x_0}}
-\mathrm{e}^{-\xi^2/2+\sqrt2\alpha\xi-\alpha^2/2-\left|\alpha\right|^2/2}.
+\exp\left(-\frac{\xi^2}{2}+\sqrt2\,\alpha\xi-\frac{\alpha^2}{2}-\frac{\left|\alpha\right|^2}{2}\right).
 \end{align}
-用式\eqref{eq:coherent-centers}完成平方，得到
+将 $\alpha=\operatorname{Re}\alpha+\mathrm{i}\operatorname{Im}\alpha$ 代入指数并配平方，注意到
+\begin{equation}
+-\frac{\alpha^2}{2}-\frac{\left|\alpha\right|^2}{2}
+=-\left(\operatorname{Re}\alpha\right)^2-\mathrm{i}\left(\operatorname{Re}\alpha\right)\left(\operatorname{Im}\alpha\right)
+=-\frac{\bar x_\alpha^2}{2x_0^2}-\mathrm{i}\frac{\bar x_\alpha\bar p_\alpha}{2\hbar},
+\end{equation}
+再结合 $\sqrt2\,\alpha\xi=\frac{\bar x_\alpha x}{x_0^2}+\mathrm{i}\frac{\bar p_\alpha x}{\hbar}$，合并整理即得
 \begin{equation}
 \boxed{\psi_\alpha\left(x\right)=\frac{1}{\pi^{1/4}\sqrt{x_0}}
-\mathrm{e}^{-\left(x-\bar x_\alpha\right)^2/\left(2x_0^2\right)
-+\mathrm{i}\bar p_\alpha x/\hbar-\mathrm{i}\bar x_\alpha\bar p_\alpha/\left(2\hbar\right)}.}
+\exp\left[-\frac{\left(x-\bar x_\alpha\right)^2}{2x_0^2}
++\frac{\mathrm{i}\bar p_\alpha x}{\hbar}-\frac{\mathrm{i}\bar x_\alpha\bar p_\alpha}{2\hbar}\right].}
 \label{eq:coherent-wavefunction}
 \end{equation}
-最后一项是与相干态标签有关的整体相位。省去它不改变单个态的概率密度，但会改变此前约定的态矢量相位，故本章保留它。
-概率密度为
+指数中的末项 $-\mathrm{i}\bar x_\alpha\bar p_\alpha/\left(2\hbar\right)$ 是依赖于相干态参数 $\alpha$ 的整体相位，保留它可确保坐标波函数与数态展开式\eqref{eq:coherent-expansion}及 $\hat D\left(\alpha\right)\Ket{0}$ 保持精确的相位一致性。
+
+取模平方得位置概率密度：
 \begin{equation}
-\left|\psi_\alpha\left(x\right)\right|^2=\frac{1}{\sqrt\pi x_0}
-\mathrm{e}^{-\left(x-\bar x_\alpha\right)^2/x_0^2}.
+\left|\psi_\alpha\left(x\right)\right|^2=\frac{1}{\sqrt\pi\,x_0}
+\exp\left[-\frac{\left(x-\bar x_\alpha\right)^2}{x_0^2}\right].
 \end{equation}
-它是中心在 $\bar x_\alpha$、宽度与基态相同的 Gaussian 波包。
+它是中心位于 $\bar x_\alpha$、宽度与基态完全相同的 Gaussian 波包。
 
 \subsection{相干态的时间演化}
-设 $t=0$ 时的初态为 $\Ket{\alpha}$，Hamilton 算符不含时。逐项演化数态展开可得
+
+设 $t=0$ 时刻谐振子处于相干态 $\Ket{\alpha}$。在不含时哈密顿量 $\hat H=\hbar\omega\left(\hat N+\frac12\hat I\right)$ 的驱动下，逐项演化式\eqref{eq:coherent-expansion}：
 \begin{align}
 \Ket{\alpha;t}
-&=\mathrm{e}^{-\mathrm{i}\hat Ht/\hbar}\Ket{\alpha}\\
-&=\mathrm{e}^{-\mathrm{i}\omega t/2}\mathrm{e}^{-\left|\alpha\right|^2/2}
-\sum_{n=0}^{\infty}\frac{\left(\alpha\mathrm{e}^{-\mathrm{i}\omega t}\right)^n}{\sqrt{n!}}\Ket{n}\\
-&=\boxed{\mathrm{e}^{-\mathrm{i}\omega t/2}\Ket{\alpha\left(t\right)},\qquad
-\alpha\left(t\right)=\alpha\mathrm{e}^{-\mathrm{i}\omega t}.}
+&=\mathrm{e}^{-\mathrm{i}\hat Ht/\hbar}\Ket{\alpha}
+=\mathrm{e}^{-\mathrm{i}\omega t/2}\mathrm{e}^{-\left|\alpha\right|^2/2}
+\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\mathrm{e}^{-\mathrm{i}\hat N\omega t}\Ket{n}\notag\\
+&=\mathrm{e}^{-\mathrm{i}\omega t/2}\mathrm{e}^{-\left|\alpha\mathrm{e}^{-\mathrm{i}\omega t}\right|^2/2}
+\sum_{n=0}^{\infty}\frac{\left(\alpha\mathrm{e}^{-\mathrm{i}\omega t}\right)^n}{\sqrt{n!}}\Ket{n}\notag\\
+&=\boxed{\mathrm{e}^{-\mathrm{i}\omega t/2}\Ket{\alpha_t},\qquad
+\alpha_t\equiv\alpha\mathrm{e}^{-\mathrm{i}\omega t}.}
 \label{eq:coherent-time}
 \end{align}
-因此 $\hat a\Ket{\alpha;t}=\alpha\left(t\right)\Ket{\alpha;t}$：演化后的态仍为相干态，且保留零点能产生的整体相位。
+可见相干态在时间演化下保持为相干态，$\hat a\Ket{\alpha;t}=\alpha_t\Ket{\alpha;t}$，仅是复参数 $\alpha_t$ 在复平面上以角频率 $\omega$ 作顺时针匀速圆周运动，并附带零点能对应的整体相位因子 $\mathrm{e}^{-\mathrm{i}\omega t/2}$。
 
-写 $\alpha=\left|\alpha\right|\mathrm{e}^{\mathrm{i}\varphi}$，则
+记 $\alpha=\rho\mathrm{e}^{\mathrm{i}\varphi}$（$\rho=\left|\alpha\right|$），则任意时刻 $t$ 的波包中心位置与动量期望值为
 \begin{align}
-\bar x\left(t\right)&=\sqrt{\frac{2\hbar}{m\omega}}\operatorname{Re}\alpha\left(t\right)
-=\sqrt{\frac{2\hbar}{m\omega}}\left|\alpha\right|\cos\left(\omega t-\varphi\right),\\
-\bar p\left(t\right)&=\sqrt{2m\hbar\omega}\operatorname{Im}\alpha\left(t\right)
-=-\sqrt{2m\hbar\omega}\left|\alpha\right|\sin\left(\omega t-\varphi\right).
+\bar x\left(t\right)&=\sqrt{\frac{2\hbar}{m\omega}}\operatorname{Re}\alpha_t
+=\sqrt{\frac{2\hbar}{m\omega}}\rho\cos\left(\omega t-\varphi\right),\\
+\bar p\left(t\right)&=\sqrt{2m\hbar\omega}\operatorname{Im}\alpha_t
+=-\sqrt{2m\hbar\omega}\rho\sin\left(\omega t-\varphi\right),
 \end{align}
-概率密度保持
+概率密度随之演化为
 \begin{equation}
-\left|\psi_\alpha\left(x,t\right)\right|^2=\frac{1}{\sqrt\pi x_0}
-\mathrm{e}^{-\left[x-\bar x\left(t\right)\right]^2/x_0^2}.
+\left|\psi_\alpha\left(x,t\right)\right|^2=\frac{1}{\sqrt\pi\,x_0}
+\exp\left\{-\frac{\left[x-\bar x\left(t\right)\right]^2}{x_0^2}\right\}.
 \end{equation}
-波包宽度不变、中心作简谐振动，并满足
-$\dot{\bar x}=\bar p/m$、$\dot{\bar p}=-m\omega^2\bar x$。
+波包在演化过程中既不扩散也不畸变，其中心严格按照经典简谐规律 $\dot{\bar x}=\bar p/m$、$\dot{\bar p}=-m\omega^2\bar x$ 来回振荡。
 
-\subsection{数分布与涨落}
-由数态展开直接得到，在相干态中测得激发数 $n$ 的概率为
+\subsection{粒子数分布与涨落}
+
+由式\eqref{eq:coherent-expansion}与式\eqref{eq:coherent-time}，在相干态 $\Ket{\alpha;t}$ 中测量激发数（粒子数）得 $n$ 的概率为
 \begin{equation}
 P_n=\left|\Braket{n|\alpha;t}\right|^2
-=\mathrm{e}^{-\left|\alpha\right|^2}\frac{\left|\alpha\right|^{2n}}{n!}.
+=\mathrm{e}^{-\left|\alpha\right|^2}\frac{\left|\alpha\right|^{2n}}{n!}
+=\mathrm{e}^{-\bar n}\frac{\bar n^n}{n!},
+\qquad \bar n\equiv\left|\alpha\right|^2.
 \end{equation}
-这与时间无关，是均值 $\bar n=\left|\alpha\right|^2$ 的 Poisson 分布。
-也可以利用本征态定义计算
-\begin{equation}
-\Braket{\hat N}=\Braket{\alpha|\hat a^\dagger\hat a|\alpha}=\left|\alpha\right|^2.
-\end{equation}
-其中 $\Braket{\hat F}$ 表示当前归一化态的期望值。由
-\begin{equation}
-\hat N^2=\hat a^\dagger\hat a\hat a^\dagger\hat a
-=\left(\hat a^\dagger\right)^2\hat a^2+\hat N,
-\end{equation}
-得到
-\begin{equation}
-\Braket{\hat N^2}=\left|\alpha\right|^4+\left|\alpha\right|^2,\qquad
-\left(\Delta N\right)^2=\Braket{\hat N^2}-\Braket{\hat N}^2=\left|\alpha\right|^2.
-\end{equation}
-对 $\alpha\neq0$，相对涨落为
+该概率分布与时间无关，正是均值为 $\bar n=\left|\alpha\right|^2$ 的 Poisson 分布，在 $n\approx\left\lfloor\left|\alpha\right|^2\right\rfloor$ 附近取得极大值（单色激光场中的光子数即服从这一分布）。
+
+下文约定，在当前已明确的归一化态中，以 $\Braket{\hat F}$ 简记算符 $\hat F$ 的期望值。直接利用 $\hat a\Ket{\alpha;t}=\alpha_t\Ket{\alpha;t}$ 及 $\hat N^2=\hat a^\dag\hat a\hat a^\dag\hat a=\left(\hat a^\dag\right)^2\hat a^2+\hat N$，计算粒子数的均值与方差：
+\begin{align}
+\Braket{\hat N}&=\Braket{\hat a^\dag\hat a}=\left|\alpha\right|^2=\bar n,\\
+\Braket{\hat N^2}&=\Braket{\left(\hat a^\dag\right)^2\hat a^2+\hat N}
+=\left|\alpha\right|^4+\left|\alpha\right|^2,\\
+\left(\Delta N\right)^2&=\Braket{\hat N^2}-\Braket{\hat N}^2=\left|\alpha\right|^2=\bar n.
+\end{align}
+当 $\alpha\neq 0$（即 $\bar n>0$）时，粒子数的相对涨落为
 \begin{equation}
 \frac{\Delta N}{\bar n}=\frac{1}{\left|\alpha\right|}=\frac{1}{\sqrt{\bar n}}.
 \end{equation}
-在真空态 $\alpha=0$ 中，数目均值与方差都为零，相对涨落这一比值不定义。
+在宏观激发极限 $\bar n=\left|\alpha\right|^2\gg 1$ 下，相对涨落趋于零，粒子数分布相对集中在均值 $\bar n$ 附近。
 
 \subsection{最小不确定度与经典对应}
-先说明照片所用不确定性关系的依据。对归一化态，定义中心化算符
-$\delta\hat F=\hat F-\Braket{\hat F}\hat I$ 及
-$\delta\hat G=\hat G-\Braket{\hat G}\hat I$，方差为
-$\left(\Delta F\right)^2=\Braket{\left(\delta\hat F\right)^2}$。
-假设 $\hat F,\hat G$ 自伴且所需乘积在该态上有定义，对
-$\delta\hat F\Ket{\psi}$、$\delta\hat G\Ket{\psi}$ 使用 Schwarz 不等式：
+
+下面先导出一般厄米算符满足的不确定性关系，再检验相干态的坐标--动量涨落及经典对应。
+
+\begin{theorem}[Schr\"odinger--Robertson 与 Heisenberg 不确定性关系]
+设 $\hat F,\hat G$ 为厄米算符，在归一化态 $\Ket{\psi}$ 上所需算符乘积均有定义。引入中心化算符 $\delta\hat F\equiv\hat F-\Braket{\hat F}\hat I$、$\delta\hat G\equiv\hat G-\Braket{\hat G}\hat I$，定义方差 $\left(\Delta F\right)^2\equiv\Braket{\left(\delta\hat F\right)^2}$、$\left(\Delta G\right)^2\equiv\Braket{\left(\delta\hat G\right)^2}$ 及对称协方差
+\begin{equation}
+C_{FG}\equiv\frac12\Braket{\delta\hat F\,\delta\hat G+\delta\hat G\,\delta\hat F}.
+\end{equation}
+则有 Schr\"odinger--Robertson 不等式与 Robertson 不等式：
 \begin{equation}
 \left(\Delta F\right)^2\left(\Delta G\right)^2
+\geq C_{FG}^2+\frac14\left|\Braket{\left[\hat F,\hat G\right]}\right|^2
+\geq\frac14\left|\Braket{\left[\hat F,\hat G\right]}\right|^2.
+\label{eq:sr-uncertainty}
+\end{equation}
+\end{theorem}
+\begin{proof}
+对矢量 $\delta\hat F\Ket{\psi}$ 与 $\delta\hat G\Ket{\psi}$ 应用 Schwarz 不等式\eqref{eq:schwarz}，得
+\begin{equation}
+\left(\Delta F\right)^2\left(\Delta G\right)^2
+=\Braket{\psi|\left(\delta\hat F\right)^2|\psi}\Braket{\psi|\left(\delta\hat G\right)^2|\psi}
 \geq\left|\Braket{\delta\hat F\,\delta\hat G}\right|^2.
 \end{equation}
-由于 $\Braket{\delta\hat G\,\delta\hat F}$
-是 $\Braket{\delta\hat F\,\delta\hat G}$ 的复共轭，后者的虚部等于
-$\Braket{\left[\hat F,\hat G\right]}/\left(2\mathrm{i}\right)$。复数模平方不小于虚部平方，故
+将算符乘积分解为厄米部分与反厄米部分之和：
 \begin{equation}
-\left(\Delta F\right)^2\left(\Delta G\right)^2\geq
-\frac14\left|\Braket{\left[\hat F,\hat G\right]}\right|^2.
+\delta\hat F\,\delta\hat G
+=\frac12\left\{\delta\hat F,\delta\hat G\right\}+\frac12\left[\delta\hat F,\delta\hat G\right]
+=\frac12\left\{\delta\hat F,\delta\hat G\right\}+\frac12\left[\hat F,\hat G\right].
 \end{equation}
-特别地，若 $\left[\hat F,\hat G\right]=\mathrm{i}\kappa\hat I$，$\kappa\in\mathbb{R}$，右侧为 $\kappa^2/4$；位置和动量满足
-\begin{equation}
-\Delta x\,\Delta p\geq\frac{\hbar}{2}.
-\end{equation}
+其中 $\frac12\left\{\delta\hat F,\delta\hat G\right\}$ 厄米，期望值 $C_{FG}$ 为实数；$\frac12\left[\hat F,\hat G\right]$ 反厄米，期望值为纯虚数。实部与虚部平方相加即得 $\left|\Braket{\delta\hat F\,\delta\hat G}\right|^2=C_{FG}^2+\frac14\left|\Braket{\left[\hat F,\hat G\right]}\right|^2$，由此证毕。
+\end{proof}
 
-令 $\beta=\alpha\left(t\right)$。相干态中
-$\Braket{\hat a}=\beta$、$\Braket{\hat a^2}=\beta^2$、
-$\Braket{\hat a^\dagger\hat a}=\left|\beta\right|^2$、
-$\Braket{\hat a\hat a^\dagger}=\left|\beta\right|^2+1$。
-将它们代入式\eqref{eq:xp-ladder}，得到
+特别地，若 $\left[\hat F,\hat G\right]=\mathrm{i}\kappa\hat I$（$\kappa\in\mathbb{R}$），则 $\left(\Delta F\right)^2\left(\Delta G\right)^2\geq\kappa^2/4$；对坐标与动量算符即得 Heisenberg 不确定性关系 $\Delta x\,\Delta p\geq\hbar/2$。
+
+现在计算相干态 $\Ket{\alpha;t}$ 中的位置与动量涨落。利用 $\hat a\Ket{\alpha;t}=\alpha_t\Ket{\alpha;t}$，有 $\Braket{\hat a}=\alpha_t$、$\Braket{\hat a^2}=\alpha_t^2$、$\Braket{\hat a^\dag\hat a}=\left|\alpha_t\right|^2$、$\Braket{\hat a\hat a^\dag}=\left|\alpha_t\right|^2+1$。代入式\eqref{eq:xp-ladder}得
 \begin{align}
-\Braket{\hat x}&=\sqrt{\frac{\hbar}{2m\omega}}\left(\beta+\beta^*\right),\\
+\Braket{\hat x}&=\sqrt{\frac{\hbar}{2m\omega}}\left(\alpha_t+\alpha_t^*\right)
+=\sqrt{\frac{2\hbar}{m\omega}}\operatorname{Re}\alpha_t,\\
 \Braket{\hat x^2}&=\frac{\hbar}{2m\omega}
-\left(\beta^2+\beta^{*2}+2\left|\beta\right|^2+1\right)
-=\frac{\hbar}{2m\omega}\left[4\left(\operatorname{Re}\beta\right)^2+1\right],\\
-\Braket{\hat p}&=\sqrt{2m\hbar\omega}\operatorname{Im}\beta,\\
+\left(\alpha_t^2+\alpha_t^{*2}+2\left|\alpha_t\right|^2+1\right)
+=\frac{\hbar}{2m\omega}\left[4\left(\operatorname{Re}\alpha_t\right)^2+1\right],\\
+\Braket{\hat p}&=\mathrm{i}\sqrt{\frac{m\hbar\omega}{2}}\left(\alpha_t^*-\alpha_t\right)
+=\sqrt{2m\hbar\omega}\operatorname{Im}\alpha_t,\\
 \Braket{\hat p^2}&=\frac{m\hbar\omega}{2}
-\left(-\beta^2-\beta^{*2}+2\left|\beta\right|^2+1\right)
-=\frac{m\hbar\omega}{2}\left[4\left(\operatorname{Im}\beta\right)^2+1\right].
+\left(-\alpha_t^2-\alpha_t^{*2}+2\left|\alpha_t\right|^2+1\right)
+=\frac{m\hbar\omega}{2}\left[4\left(\operatorname{Im}\alpha_t\right)^2+1\right].
 \end{align}
-减去均值平方后，
+减去各自均值平方，即得
 \begin{equation}
 \boxed{\left(\Delta x\right)^2=\frac{\hbar}{2m\omega},\qquad
 \left(\Delta p\right)^2=\frac{m\hbar\omega}{2},\qquad
 \Delta x\,\Delta p=\frac{\hbar}{2}.}
 \end{equation}
-所以相干态是达到位置--动量不确定性下界的态，其涨落与真空态相同，且不随时间改变。
+可见相干态在演化全程均达到 Heisenberg 不确定性下界，且涨落大小恒等于真空态（$\alpha=0$）的零点涨落。
 
-为比较经典运动，设振幅
-$X_\alpha=\sqrt{2\hbar/\left(m\omega\right)}\left|\alpha\right|$。经典方程为
+进一步与经典谐振子对比。定义经典振幅 $X_\alpha\equiv\sqrt{2\hbar/\left(m\omega\right)}\left|\alpha\right|$，则质量为 $m$、角频率为 $\omega$ 的经典谐振子满足运动方程
 \begin{equation}
 \ddot x+\omega^2x=0,
 \qquad x\left(t\right)=X_\alpha\cos\left(\omega t-\varphi\right),
 \end{equation}
-与相干态中心的运动完全一致。能量期望值则为
+这与相干态波包中心 $\bar x\left(t\right)$ 的演化轨迹完全一致。相干态的能量期望值为
 \begin{equation}
 \Braket{\hat H}
 =\hbar\omega\left(\left|\alpha\right|^2+\frac12\right)
-=\frac12m\omega^2X_\alpha^2+\frac12\hbar\omega.
+=\frac12m\omega^2X_\alpha^2+\frac12\hbar\omega,
 \end{equation}
-它等于同振幅经典振子的能量加零点能。只有明确减去零点能，或在 $\left|\alpha\right|^2\gg1$ 时忽略其相对贡献，才能写成纯经典能量形式。
-
-\subsection{产生算符没有归一化本征态}
-与湮灭算符不同，产生算符 $\hat a^\dagger$ 在 Fock 空间中没有非零的归一化本征态。为证明这一点，反设
-\begin{equation}
-\hat a^\dagger\Ket{\psi}=\lambda\Ket{\psi},\qquad
-\Ket{\psi}=\sum_{n=0}^{\infty}c_n\Ket{n}.
-\end{equation}
-比较 $\Ket{0}$ 的系数立即得到 $\lambda c_0=0$。若 $\lambda\neq0$，则 $c_0=0$；再逐次比较 $\Ket{n}$ 的系数可得所有 $c_n=0$，只剩零向量。若 $\lambda=0$，由
-$\hat a^\dagger\Ket{\psi}=0$ 同样逐项得到所有 $c_n=0$。因此不存在非零本征矢，更不存在归一化本征态。
+恰好等于同振幅经典谐振子的总能量与量子零点能之和。当激发数极大（$\left|\alpha\right|^2\gg 1$）时，零点能的相对贡献趋于零，同时粒子数相对涨落与位置相对涨落 $\Delta x/X_\alpha=1/\left(2\left|\alpha\right|\right)$ 均趋于零。从这个意义上说，相干态是最接近经典谐振子运动的量子态。
 
 \subsection{相干态表象}
-\subsubsection{非正交性与完备性}
-由数态展开可得两个相干态的内积
+
+尽管相干态是连续的、非厄米算符的本征态族，它们仍可用来构造一种极为有用的表象——相干态表象（亦称 Bargmann 解析表示），在量子光学与多体路径积分中应用广泛。
+
+\subsubsection{非正交性与过完备性}
+
+由数态展开式\eqref{eq:coherent-expansion}直接计算任意两个相干态 $\Ket{\alpha}$ 与 $\Ket{\alpha'}$ 的内积：
 \begin{align}
 \Braket{\alpha'|\alpha}
-&=\mathrm{e}^{-\left|\alpha'\right|^2/2-\left|\alpha\right|^2/2}
+&=\mathrm{e}^{-\left(\left|\alpha'\right|^2+\left|\alpha\right|^2\right)/2}
 \sum_{n=0}^{\infty}\frac{\left(\alpha'^*\alpha\right)^n}{n!}\notag\\
-&=\mathrm{e}^{-\left(\left|\alpha'\right|^2+\left|\alpha\right|^2-2\alpha'^*\alpha\right)/2},
+&=\exp\left[-\frac12\left(\left|\alpha'\right|^2+\left|\alpha\right|^2-2\alpha'^*\alpha\right)\right]\neq 0.
 \end{align}
-从而
+其模平方为
 \begin{equation}
 \left|\Braket{\alpha'|\alpha}\right|^2
-=\mathrm{e}^{-\left|\alpha-\alpha'\right|^2}.
+=\exp\left(-\left|\alpha-\alpha'\right|^2\right).
 \end{equation}
-有限距离的两个相干态永不正交；只有当相空间距离很大时，重叠才指数衰减。
+因此任意两个不同相干态彼此不正交；只有当相空间距离 $\left|\alpha-\alpha'\right|\gg 1$ 时，二者重叠才指数衰减至近似正交。
 
-尽管不正交，相干态仍满足单位分解
+虽然不正交，全体相干态在复平面上仍满足完备性关系（单位分解）：
 \begin{equation}
 \boxed{\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Ket{\alpha}\Bra{\alpha}=\hat I,}
-\qquad \mathrm{d}^2\alpha=\mathrm{d}\left(\operatorname{Re}\alpha\right)\,
-\mathrm{d}\left(\operatorname{Im}\alpha\right).
+\qquad \mathrm{d}^2\alpha\equiv\mathrm{d}\left(\operatorname{Re}\alpha\right)\,\mathrm{d}\left(\operatorname{Im}\alpha\right).
 \label{eq:coherent-resolution}
 \end{equation}
-为验证它，令 $\alpha=r\mathrm{e}^{\mathrm{i}\phi}$ 并在数态基中取矩阵元：
+\begin{proof}
+采用极坐标 $\alpha=\rho\mathrm{e}^{\mathrm{i}\varphi}$（$\rho\in\left[0,\infty\right)$，$\varphi\in\left[0,2\pi\right)$，$\mathrm{d}^2\alpha=\rho\,\mathrm{d}\rho\,\mathrm{d}\varphi$），将式\eqref{eq:coherent-expansion}代入积分并在数态基中展开：
 \begin{align}
-\Braket{m|\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Ket{\alpha}\Bra{\alpha}|n}
-&=\frac{1}{\pi\sqrt{m!n!}}
-\int_0^{2\pi}\mathrm{e}^{\mathrm{i}\left(n-m\right)\phi}\,\mathrm{d}\phi
-\int_0^\infty r^{m+n+1}\mathrm{e}^{-r^2}\,\mathrm{d}r\notag\\
-&=\delta_{mn}\frac{2}{n!}\int_0^\infty r^{2n+1}\mathrm{e}^{-r^2}\,\mathrm{d}r
-=\delta_{mn}.
+\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Ket{\alpha}\Bra{\alpha}
+&=\sum_{n,n'=0}^{\infty}\frac{\Ket{n}\Bra{n'}}{\sqrt{n!n'!}}
+\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\mathrm{e}^{-\left|\alpha\right|^2}\alpha^n\left(\alpha^*\right)^{n'}\notag\\
+&=\sum_{n,n'=0}^{\infty}\frac{\Ket{n}\Bra{n'}}{\sqrt{n!n'!}}
+\cdot 2\int_0^{\infty}\rho^{n+n'+1}\mathrm{e}^{-\rho^2}\,\mathrm{d}\rho
+\left[\frac{1}{2\pi}\int_0^{2\pi}\mathrm{e}^{\mathrm{i}\left(n-n'\right)\varphi}\,\mathrm{d}\varphi\right].
 \end{align}
-这里最后一步使用 $u=r^2$ 与 $\Gamma\left(n+1\right)=n!$。相干态既完备又非正交，因此构成过完备的连续态族；特别地，任一相干态也能由全部相干态连续叠加得到。
-
-\subsubsection{态的解析表示}
-由式\eqref{eq:coherent-resolution}，任意态均可写成
+方括号内的角向积分给出 $\delta_{nn'}$；再令 $u=\rho^2$ 并利用附录\ref{app:gamma}中的公式 $\Gamma\left(n+1\right)=n!$，径向积分给出 $\int_0^{\infty}u^n\mathrm{e}^{-u}\,\mathrm{d}u=n!$。由此得
 \begin{equation}
-\Ket{\psi}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}
-\Ket{\alpha}\Braket{\alpha|\psi}.
+\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Ket{\alpha}\Bra{\alpha}
+=\sum_{n=0}^{\infty}\frac{n!}{n!}\Ket{n}\Bra{n}=\hat I.
 \end{equation}
-定义关于 $z=\alpha^*$ 的整函数
+\end{proof}
+
+将式\eqref{eq:coherent-resolution}作用于任一相干态 $\Ket{\alpha}$ 上，得到
+\begin{equation}
+\Ket{\alpha}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha'}{\pi}\Ket{\alpha'}\Braket{\alpha'|\alpha}
+=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha'}{\pi}
+\exp\left[-\frac12\left(\left|\alpha\right|^2+\left|\alpha'\right|^2-2\alpha'^*\alpha\right)\right]\Ket{\alpha'}.
+\end{equation}
+由于展开系数并非 $\delta$ 函数，这表明任一相干态都可表示为全体相干态的连续线性叠加，即相干态之间线性相关。因此 $\left\{\Ket{\alpha}\right\}$ 构成一个过完备（超完备）态族。
+
+\subsubsection{态、算符与迹的相干态表示}
+
+利用单位分解\eqref{eq:coherent-resolution}，任意态矢量 $\Ket{\psi}$ 可展开为
+\begin{equation}
+\Ket{\psi}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Ket{\alpha}\Braket{\alpha|\psi},
+\end{equation}
+其中 $\Braket{\alpha|\psi}$ 是态 $\Ket{\psi}$ 的相干态表象。插入数态完备性，分离出 Gaussian 因子后，定义关于复变量 $z=\alpha^*$ 的解析函数（Bargmann 整函数）
 \begin{equation}
 \psi_{\mathrm{B}}\left(z\right)
-=\sum_{n=0}^{\infty}\frac{z^n}{\sqrt{n!}}\Braket{n|\psi},
+\equiv\sum_{n=0}^{\infty}\frac{z^n}{\sqrt{n!}}\Braket{n|\psi},
 \end{equation}
-则
+便有
 \begin{equation}
-\Braket{\alpha|\psi}=\mathrm{e}^{-\left|\alpha\right|^2/2}
-\psi_{\mathrm{B}}\left(\alpha^*\right),
+\Braket{\alpha|\psi}=\mathrm{e}^{-\left|\alpha\right|^2/2}\psi_{\mathrm{B}}\left(\alpha^*\right),
 \qquad
 \Ket{\psi}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}
 \mathrm{e}^{-\left|\alpha\right|^2/2}\psi_{\mathrm{B}}\left(\alpha^*\right)\Ket{\alpha}.
 \end{equation}
-数态 $\Ket{n}$ 的解析代表为 $z^n/\sqrt{n!}$，真空态的解析代表为 $1$。内积写成
+例如，数态 $\Ket{n}$ 的解析代表为 $\psi_{\mathrm{B}}\left(\alpha^*\right)=\left(\alpha^*\right)^n/\sqrt{n!}$，真空态 $\Ket{0}$ 的解析代表为 $1$，对应的相干态展开为
 \begin{equation}
-\Braket{\phi|\psi}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}
-\mathrm{e}^{-\left|\alpha\right|^2}
-\left[\phi_{\mathrm{B}}\left(\alpha^*\right)\right]^*
-\psi_{\mathrm{B}}\left(\alpha^*\right).
-\end{equation}
-在这一 Bargmann 表示中，算符作用为
-\begin{equation}
-\hat a^\dagger\longleftrightarrow z,
+\Ket{n}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\mathrm{e}^{-\left|\alpha\right|^2/2}
+\frac{\left(\alpha^*\right)^n}{\sqrt{n!}}\Ket{\alpha},
 \qquad
-\hat a\longleftrightarrow\frac{\mathrm{d}}{\mathrm{d}z}.
-\label{eq:bargmann-ladder}
+\Ket{0}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\mathrm{e}^{-\left|\alpha\right|^2/2}\Ket{\alpha}.
 \end{equation}
-若直接作用在归一化相干态上，则 Gaussian 因子会带来半阶修正：
+两个态的内积在相干态表象中化为复平面上的带权二维积分：
 \begin{equation}
-\hat a^\dagger\Ket{\alpha}
-=\left(\frac{\partial}{\partial\alpha}+\frac{\alpha^*}{2}\right)\Ket{\alpha},
-\qquad
-\Bra{\alpha}\hat a
-=\left(\frac{\partial}{\partial\alpha^*}+\frac{\alpha}{2}\right)\Bra{\alpha}.
+\Braket{\phi|\psi}
+=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Braket{\phi|\alpha}\Braket{\alpha|\psi}
+=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\mathrm{e}^{-\left|\alpha\right|^2}
+\left[\phi_{\mathrm{B}}\left(\alpha^*\right)\right]^*\psi_{\mathrm{B}}\left(\alpha^*\right).
 \end{equation}
-因此对已经正规排序的算符 $\hat A_{\mathrm{N}}\left(\hat a^\dagger,\hat a\right)$，可在解析表示中依次作代换
-$\hat a^\dagger\mapsto z$、$\hat a\mapsto\mathrm{d}/\mathrm{d}z$；微分只作用于其右侧的解析态函数。
 
-对算符 $\hat A$，定义双解析核
+对任意算符 $\hat A$，两次插入单位分解\eqref{eq:coherent-resolution}，并引入双解析核
 \begin{equation}
 A_{\mathrm{B}}\left(\alpha^*,\alpha'\right)
-=\mathrm{e}^{\left(\left|\alpha\right|^2+\left|\alpha'\right|^2\right)/2}
+\equiv\mathrm{e}^{\left(\left|\alpha\right|^2+\left|\alpha'\right|^2\right)/2}
 \Braket{\alpha|\hat A|\alpha'}
-=\sum_{m,n=0}^{\infty}\frac{\left(\alpha^*\right)^m\left(\alpha'\right)^n}{\sqrt{m!n!}}
-\Braket{m|\hat A|n}.
+=\sum_{n,n'=0}^{\infty}\frac{\left(\alpha^*\right)^n\left(\alpha'\right)^{n'}}{\sqrt{n!n'!}}
+\Braket{n|\hat A|n'},
 \end{equation}
-两次使用单位分解得到
+可得算符的相干态展开：
 \begin{equation}
 \hat A=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}
 \int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha'}{\pi}
 \mathrm{e}^{-\left(\left|\alpha\right|^2+\left|\alpha'\right|^2\right)/2}
 \Ket{\alpha}A_{\mathrm{B}}\left(\alpha^*,\alpha'\right)\Bra{\alpha'}.
 \end{equation}
-迹则可用对角相干态矩阵元计算：
-\begin{equation}
-\mathrm{Tr}\,\hat A=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Braket{\alpha|\hat A|\alpha},
-\end{equation}
-其中要求 $\hat A$ 至少为迹类算符，使迹与积分有定义。
+对于迹类算符 $\hat A$，在其数态迹中插入式\eqref{eq:coherent-resolution}并交换求和与积分次序，得到迹的简洁对角积分公式：
+\begin{align}
+\mathrm{Tr}\,\hat A
+&=\sum_{n=0}^{\infty}\Braket{n|\hat A|n}
+=\sum_{n=0}^{\infty}\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Braket{n|\alpha}\Braket{\alpha|\hat A|n}\notag\\
+&=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}
+\sum_{n=0}^{\infty}\Braket{\alpha|\hat A|n}\Braket{n|\alpha}
+=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Braket{\alpha|\hat A|\alpha}.
+\end{align}
 
-\subsubsection{谐振子的相干态表象解}
-把式\eqref{eq:bargmann-ladder}代入
-$\hat H=\hbar\omega\left(\hat a^\dagger\hat a+1/2\right)$，能量本征方程化为
+下面考察产生、湮灭算符及正规乘积算符在相干态表象中的微分形式。将 $\alpha$ 与 $\alpha^*$ 视为独立复变量，对式\eqref{eq:coherent-expansion}中的 $\Ket{\alpha}=\mathrm{e}^{-\alpha^*\alpha/2}\mathrm{e}^{\alpha\hat a^\dag}\Ket{0}$ 关于 $\alpha$ 求偏导，得
 \begin{equation}
-\hbar\omega\left(z\frac{\mathrm{d}}{\mathrm{d}z}+\frac12\right)
-\psi_{\mathrm{B}}\left(z\right)=E\psi_{\mathrm{B}}\left(z\right).
+\frac{\partial}{\partial\alpha}\Ket{\alpha}=\left(-\frac{\alpha^*}{2}+\hat a^\dag\right)\Ket{\alpha},
 \end{equation}
-其非零解为 $\psi_{\mathrm{B}}\left(z\right)=Cz^\nu$，其中
-$\nu=E/\left(\hbar\omega\right)-1/2$。解析性和绕原点一周的单值性要求
-$\nu=n\in\left\{0,1,2,\ldots\right\}$，归一化并选定整体相位后得到
+整理并取厄米共轭，同时注意到 $\Bra{\alpha}\hat a^\dag=\alpha^*\Bra{\alpha}$，即得
 \begin{equation}
-E_n=\hbar\omega\left(n+\frac12\right),
+\hat a^\dag\Ket{\alpha}=\left(\frac{\partial}{\partial\alpha}+\frac{\alpha^*}{2}\right)\Ket{\alpha},
 \qquad
-\Braket{\alpha|E_n}=\mathrm{e}^{-\left|\alpha\right|^2/2}
-\frac{\left(\alpha^*\right)^n}{\sqrt{n!}}.
+\Bra{\alpha}\hat a=\left(\frac{\partial}{\partial\alpha^*}+\frac{\alpha}{2}\right)\Bra{\alpha},
+\qquad
+\Bra{\alpha}\hat a^\dag=\alpha^*\Bra{\alpha}.
+\label{eq:coherent-diff}
+\end{equation}
+若 $\hat A_{\mathrm{N}}\left(\hat a^\dag,\hat a\right)$ 为正规排序算符（即所有 $\hat a^\dag$ 均位于所有 $\hat a$ 之左侧，如 $\left(\hat a^\dag\right)^n\hat a^{n'}$ 及其线性组合），反复应用式\eqref{eq:coherent-diff}便有
+\begin{equation}
+\Bra{\alpha}\hat A_{\mathrm{N}}\left(\hat a^\dag,\hat a\right)
+=A_{\mathrm{N}}\left(\alpha^*,\frac{\partial}{\partial\alpha^*}+\frac{\alpha}{2}\right)\Bra{\alpha}.
+\end{equation}
+若消去公共的 Gaussian 因子 $\mathrm{e}^{-\left|\alpha\right|^2/2}$，直接作用于解析函数 $\psi_{\mathrm{B}}\left(z\right)$（$z=\alpha^*$），因为
+\begin{equation}
+\left(\frac{\partial}{\partial\alpha^*}+\frac{\alpha}{2}\right)
+\left[\mathrm{e}^{-\alpha^*\alpha/2}\psi_{\mathrm{B}}\left(\alpha^*\right)\right]
+=\mathrm{e}^{-\alpha^*\alpha/2}\frac{\mathrm{d}}{\mathrm{d}\alpha^*}\psi_{\mathrm{B}}\left(\alpha^*\right),
+\end{equation}
+升降算符在 Bargmann 解析表示中具有极为简洁的对应关系：
+\begin{equation}
+\hat a^\dag\longleftrightarrow z,
+\qquad
+\hat a\longleftrightarrow\frac{\mathrm{d}}{\mathrm{d}z}.
+\label{eq:bargmann-ladder}
 \end{equation}
 
-过完备性意味着同一态的相干态展开系数一般不唯一。式\eqref{eq:coherent-resolution}给出的是自然的标准系数 $\Braket{\alpha|\psi}$，但不能把任意连续展开中的系数都与它等同。解析函数满足再生公式
+\subsubsection{在相干态表象中求解一维谐振子}
+
+作为应用，我们在相干态表象中求解一维谐振子的能量本征方程 $\hat H\Ket{E}=E\Ket{E}$，其中 $\hat H=\hbar\omega\left(\hat a^\dag\hat a+\frac12\hat I\right)$ 已呈正规排序。方程左乘 $\Bra{\alpha}$ 并应用式\eqref{eq:coherent-diff}，得
 \begin{equation}
-\left(\alpha^*\right)^n
-=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha'}{\pi}
-\mathrm{e}^{-\left|\alpha'\right|^2+\alpha^*\alpha'}
-\left(\alpha'^*\right)^n,
+\hbar\omega\left[\alpha^*\left(\frac{\partial}{\partial\alpha^*}+\frac{\alpha}{2}\right)+\frac12\right]\Braket{\alpha|E}
+=E\Braket{\alpha|E}.
 \end{equation}
-这正是相干态非正交性与过完备性的一个具体表现。
+令 $\Braket{\alpha|E}=\mathrm{e}^{-\left|\alpha\right|^2/2}\psi_{\mathrm{B}}\left(z\right)$（$z=\alpha^*$），上式等价于 Bargmann 方程
+\begin{equation}
+\hbar\omega\left(z\frac{\mathrm{d}}{\mathrm{d}z}+\frac12\right)\psi_{\mathrm{B}}\left(z\right)
+=E\psi_{\mathrm{B}}\left(z\right).
+\end{equation}
+记 $\nu\equiv E/\left(\hbar\omega\right)-1/2$，其非零解为 $\psi_{\mathrm{B}}\left(z\right)=Cz^\nu$，即在极坐标 $\alpha=\rho\mathrm{e}^{\mathrm{i}\varphi}$（$\rho=\left|\alpha\right|$）下
+\begin{equation}
+\Braket{\alpha|E}=C\mathrm{e}^{-\left|\alpha\right|^2/2}\left(\alpha^*\right)^\nu
+=C\mathrm{e}^{-\rho^2/2}\rho^\nu\mathrm{e}^{-\mathrm{i}\nu\varphi}.
+\end{equation}
+由物理波函数的单值性与有界性确定 $\nu$：
+\begin{enumerate}
+\item \textbf{单值性}：当 $\varphi\to\varphi+2\pi$ 时 $\Braket{\alpha|E}$ 不变，要求 $\mathrm{e}^{-\mathrm{i}2\pi\nu}=1$，故 $\nu$ 必为整数；
+\item \textbf{原点有界性}：当 $\rho\to 0$ 时 $\Braket{\alpha|E}$ 有限（即 $\psi_{\mathrm{B}}\left(z\right)$ 在原点解析），要求 $\nu\geq 0$。
+\end{enumerate}
+综上，$\nu=n\in\left\{0,1,2,\ldots\right\}$。再利用归一化条件与附录\ref{app:gamma}中的复 Gaussian 积分式\eqref{eq:app-complex-gaussian}（$\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\mathrm{e}^{-\left|\alpha\right|^2}\alpha^n\left(\alpha^*\right)^{n'}=n!\,\delta_{nn'}$），
+\begin{equation}
+1=\Braket{E|E}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\left|\Braket{\alpha|E}\right|^2
+=\left|C\right|^2\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\mathrm{e}^{-\left|\alpha\right|^2}\left|\alpha\right|^{2n}
+=\left|C\right|^2 n!.
+\end{equation}
+选取整体相位约定使 $C$ 为正实数，即得 $C=1/\sqrt{n!}$，从而完整恢复能谱与数态的相干态表示：
+\begin{equation}
+E_n=\hbar\omega\left(n+\frac12\right),\qquad
+\Braket{\alpha|E_n}=\frac{1}{\sqrt{n!}}\mathrm{e}^{-\left|\alpha\right|^2/2}\left(\alpha^*\right)^n.
+\end{equation}
+
+\subsubsection{展开系数的非唯一性与正统展开的优越性}
+
+由于相干态族过完备，同一个态矢量按相干态展开的系数一般并不唯一。下面以真空态 $\Ket{0}$ 为例说明这一点。
+
+\begin{example}[真空态的多种相干态展开]
+一方面，利用单位分解\eqref{eq:coherent-resolution}给出的标准（正统）展开为
+\begin{equation}
+\Ket{0}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\mathrm{e}^{-\left|\alpha\right|^2/2}\Ket{\alpha}.
+\end{equation}
+另一方面，在极坐标 $\alpha=\rho\mathrm{e}^{\mathrm{i}\varphi}$ 中，考虑以仅依赖于模长 $\rho$ 的实函数 $C_1 \rho$ 作为展开系数，其中常数 $C_1\equiv\left(2\int_0^{\infty}\rho^2\mathrm{e}^{-\rho^2/2}\,\mathrm{d}\rho\right)^{-1}=\left(2\pi\right)^{-1/2}$。将 $\Ket{\alpha}$ 按数态展开并积分：
+\begin{align}
+\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Ket{\alpha}\,C_1 \rho
+&=\sum_{n=0}^{\infty}\frac{2C_1}{\sqrt{n!}}\Ket{n}
+\int_0^{\infty}\rho^{n+2}\mathrm{e}^{-\rho^2/2}\,\mathrm{d}\rho
+\left(\frac{1}{2\pi}\int_0^{2\pi}\mathrm{e}^{\mathrm{i}n\varphi}\,\mathrm{d}\varphi\right)\notag\\
+&=\left(2C_1\int_0^{\infty}\rho^2\mathrm{e}^{-\rho^2/2}\,\mathrm{d}\rho\right)\Ket{0}=\Ket{0}.
+\end{align}
+类似地，对任意整数 $k\geq 1$，取适当常数 $C_k$ 均可构造出 $\Ket{0}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\Ket{\alpha}\,C_k \rho^k$。然而，当用 $\Bra{\alpha'}$ 左乘上述非正统展开式时，所得内积仍为 $\Braket{\alpha'|0}=\mathrm{e}^{-\left|\alpha'\right|^2/2}$，它并不等于该展开式中的系数 $C_k\left|\alpha'\right|^k$。
+\end{example}
+
+相比之下，正统展开 $\Ket{\psi}=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha}{\pi}\mathrm{e}^{-\left|\alpha\right|^2/2}\psi_{\mathrm{B}}\left(\alpha^*\right)\Ket{\alpha}$ 的独特优越性在于：其展开系数恰好就等于态的相干态表象 $\Braket{\alpha|\psi}$（这一点与正交完备基下的展开系数保持一致）。其数学根源是 Bargmann 空间的再生核恒等式：对任意非负整数 $n$，将 $\mathrm{e}^{\alpha^*\alpha'}=\sum_{n'=0}^{\infty}\left(\alpha^*\alpha'\right)^{n'}/n'!$ 展开并利用附录\ref{app:gamma}式\eqref{eq:app-complex-gaussian}，有
+\begin{equation}
+\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha'}{\pi}\mathrm{e}^{-\left|\alpha'\right|^2+\alpha^*\alpha'}\left(\alpha'^*\right)^n
+=\sum_{n'=0}^{\infty}\frac{\left(\alpha^*\right)^{n'}}{n'!}
+\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha'}{\pi}\mathrm{e}^{-\left|\alpha'\right|^2}\left(\alpha'\right)^{n'}\left(\alpha'^*\right)^n
+=\left(\alpha^*\right)^n.
+\end{equation}
+对任意整函数 $\psi_{\mathrm{B}}\left(\alpha^*\right)$ 逐项叠加，立得再生公式
+\begin{equation}
+\Braket{\alpha|\psi}
+=\int_{\mathbb{C}}\frac{\mathrm{d}^2\alpha'}{\pi}\Braket{\alpha|\alpha'}
+\mathrm{e}^{-\left|\alpha'\right|^2/2}\psi_{\mathrm{B}}\left(\alpha'^*\right)
+=\mathrm{e}^{-\left|\alpha\right|^2/2}\psi_{\mathrm{B}}\left(\alpha^*\right).
+\end{equation}
 
 \subsection{压缩相干态}
-\subsubsection{压缩算符与 Bogoliubov 变换}
-真空态满足
+
+通常相干态在位置与动量两个方向上具有与真空态完全相同的量子涨落：
 \begin{equation}
 \left(\Delta x\right)_0^2=\frac{\hbar}{2m\omega},
 \qquad
 \left(\Delta p\right)_0^2=\frac{m\hbar\omega}{2}.
 \end{equation}
-若某一正交相位分量的方差低于相应真空涨落，同时共轭分量的涨落增大，则称该态为压缩态。定义
+在精密测量中，我们常希望在不违反不确定性原理的前提下，将某一正交相位分量（如位置 $\hat x$ 或电磁场的某一正交振幅）的量子噪声压低到真空涨落以下，代价则是共轭分量的涨落相应增大。满足这一特征的量子态称为压缩态（squeezed state）。
+
+\subsubsection{压缩算符与 Bogoliubov 变换}
+
+定义单模压缩算符（squeeze operator）：
 \begin{equation}
-\hat S\left(\xi\right)
-=\exp\left[\frac12\left(\xi^*\hat a^2-\xi\left(\hat a^\dagger\right)^2\right)\right],
-\qquad
-\xi=r\mathrm{e}^{\mathrm{i}\theta},\quad r\geq0.
+\boxed{\hat S\left(\zeta\right)\equiv\exp\left\{\frac12\left[\zeta^*\hat a^2-\zeta\left(\hat a^\dag\right)^2\right]\right\},}
+\qquad \zeta=r\mathrm{e}^{\mathrm{i}\theta},
 \end{equation}
-指数是反厄米算符，因此
+其中 $r=\left|\zeta\right|\geq 0$ 称为压缩因子，$\theta\in\left[0,2\pi\right)$ 称为压缩角。由于指数算符 $\hat K_\zeta\equiv\frac12\left[\zeta^*\hat a^2-\zeta\left(\hat a^\dag\right)^2\right]$ 是反厄米算符，$\hat S\left(\zeta\right)$ 为幺正算符：
 \begin{equation}
-\hat S^\dagger\left(\xi\right)=\hat S\left(-\xi\right)=\hat S^{-1}\left(\xi\right).
-\end{equation}
-定义新的阶梯算符
-\begin{align}
-\hat b&=\hat S\hat a\hat S^\dagger
-=\hat a\cosh r+\hat a^\dagger\mathrm{e}^{\mathrm{i}\theta}\sinh r,\\
-\hat b^\dagger&=\hat S\hat a^\dagger\hat S^\dagger
-=\hat a^\dagger\cosh r+\hat a\mathrm{e}^{-\mathrm{i}\theta}\sinh r.
-\end{align}
-它们满足 $\left[\hat b,\hat b^\dagger\right]=\hat I$。相应数算符为
-$\hat N_b=\hat b^\dagger\hat b=\hat S\hat N\hat S^\dagger$，其数态为
-\begin{equation}
-\Ket{n}_b=\hat S\left(\xi\right)\Ket{n},
-\qquad
-\hat b\Ket{0}_b=0,
-\end{equation}
-并具有升降关系
-\begin{equation}
-\hat b\Ket{n}_b=\sqrt{n}\Ket{n-1}_b,
-\qquad
-\hat b^\dagger\Ket{n}_b=\sqrt{n+1}\Ket{n+1}_b.
+\hat S^\dag\left(\zeta\right)=\hat S\left(-\zeta\right)=\hat S^{-1}\left(\zeta\right).
 \end{equation}
 
-\subsubsection{定义、期望值与涨落}
-本讲义采用先压缩、后位移的次序定义压缩相干态：
+利用压缩算符作幺正变换，引入新的湮灭与产生算符 $\hat b,\hat b^\dag$：
 \begin{equation}
-\boxed{\Ket{\alpha,\xi}_{\mathrm{s}}
-=\hat D\left(\alpha\right)\hat S\left(\xi\right)\Ket{0}.}
+\hat b\equiv\hat S\left(\zeta\right)\hat a\hat S^\dag\left(\zeta\right),
+\qquad
+\hat b^\dag\equiv\hat S\left(\zeta\right)\hat a^\dag\hat S^\dag\left(\zeta\right).
+\end{equation}
+借助 Baker--Hausdorff 展开式\eqref{eq:bh-lemma}，即
+\begin{equation}
+\mathrm{e}^{\hat A}\hat B\mathrm{e}^{-\hat A}
+=\hat B+\left[\hat A,\hat B\right]+\frac{1}{2!}\left[\hat A,\left[\hat A,\hat B\right]\right]+\cdots,
+\end{equation}
+计算 $\hat b$ 的显式形式。先求低阶嵌套对易子：
+\begin{equation}
+\left[\hat K_\zeta,\hat a\right]=\zeta\hat a^\dag,\qquad
+\left[\hat K_\zeta,\hat a^\dag\right]=\zeta^*\hat a,\qquad
+\left[\hat K_\zeta,\left[\hat K_\zeta,\hat a\right]\right]=\left|\zeta\right|^2\hat a=r^2\hat a.
+\end{equation}
+将偶数阶与奇数阶项分别求和，即得线性 Bogoliubov 变换：
+\begin{align}
+\hat b&=\sum_{k=0}^{\infty}\frac{r^{2k}}{\left(2k\right)!}\hat a
++\sum_{k=0}^{\infty}\frac{r^{2k}\zeta}{\left(2k+1\right)!}\hat a^\dag
+=\hat a\cosh r+\hat a^\dag\mathrm{e}^{\mathrm{i}\theta}\sinh r,\\
+\hat b^\dag&=\hat a^\dag\cosh r+\hat a\mathrm{e}^{-\mathrm{i}\theta}\sinh r.
+\end{align}
+将 $\zeta$ 换为 $-\zeta$（即 $r\to -r$）即得逆变换：
+\begin{equation}
+\hat a=\hat S^\dag\left(\zeta\right)\hat b\hat S\left(\zeta\right)
+=\hat b\cosh r-\hat b^\dag\mathrm{e}^{\mathrm{i}\theta}\sinh r,
+\qquad
+\hat a^\dag=\hat b^\dag\cosh r-\hat b\mathrm{e}^{-\mathrm{i}\theta}\sinh r.
+\label{eq:bogoliubov-inv}
+\end{equation}
+
+由于变换为幺正相似变换，新算符保持玻色对易关系：
+\begin{equation}
+\left[\hat b,\hat b^\dag\right]=\hat S\left[\hat a,\hat a^\dag\right]\hat S^\dag=\hat I.
+\end{equation}
+定义新的粒子数算符 $\hat N_b\equiv\hat b^\dag\hat b=\hat S\hat N\hat S^\dag$，其归一化本征态为
+\begin{equation}
+\Ket{n}_b\equiv\hat S\left(\zeta\right)\Ket{n}
+\qquad\left(n=0,1,2,\ldots\right),
+\end{equation}
+直接验证可得 $\hat N_b\Ket{n}_b=\hat S\hat N\hat S^\dag\hat S\Ket{n}=n\Ket{n}_b$，以及升降关系
+\begin{equation}
+\hat b\Ket{n}_b=\sqrt{n}\Ket{n-1}_b\quad\left(n\geq 1\right),\qquad
+\hat b^\dag\Ket{n}_b=\sqrt{n+1}\Ket{n+1}_b,\qquad
+\hat b\Ket{0}_b=0.
+\end{equation}
+态 $\Ket{0}_b=\hat S\left(\zeta\right)\Ket{0}$ 称为压缩真空态，它是新湮灭算符 $\hat b$ 的真空态。
+
+\subsubsection{压缩相干态的定义、期望值与涨落}
+
+采用先压缩、后位移的标准次序，定义压缩相干态（squeezed coherent state）：
+\begin{equation}
+\boxed{\Ket{\alpha,\zeta}_{\mathrm{s}}
+\equiv\hat D\left(\alpha\right)\hat S\left(\zeta\right)\Ket{0}
+=\hat D\left(\alpha\right)\Ket{0}_b.}
 \label{eq:squeezed-coherent}
 \end{equation}
-利用
-$\hat a=\hat b\cosh r-\hat b^\dagger\mathrm{e}^{\mathrm{i}\theta}\sinh r$，位移算符也可写成
-\begin{equation}
-\hat D\left(\alpha\right)=\hat D_b\left(\beta\right)
-=\exp\left(\beta\hat b^\dagger-\beta^*\hat b\right),
-\qquad
-\beta=\alpha\cosh r+\alpha^*\mathrm{e}^{\mathrm{i}\theta}\sinh r.
-\end{equation}
-这里
-\begin{equation}
-\hat D_b\left(\beta\right)\hat b\hat D_b^\dagger\left(\beta\right)=\hat b-\beta,
-\qquad
-\hat D_b\left(\beta\right)\hat b^\dagger\hat D_b^\dagger\left(\beta\right)=\hat b^\dagger-\beta^*.
-\end{equation}
-因此 $\Ket{\alpha,\xi}_{\mathrm{s}}$ 是 $\hat b$ 的归一化相干态：
-\begin{equation}
-\hat b\Ket{\alpha,\xi}_{\mathrm{s}}
-=\beta\Ket{\alpha,\xi}_{\mathrm{s}},
-\qquad
-{}_{\mathrm{s}}\Braket{\alpha,\xi|\alpha,\xi}_{\mathrm{s}}=1.
-\end{equation}
 
-由位移与压缩变换可得
+将逆变换\eqref{eq:bogoliubov-inv}代入位移算符 $\hat D\left(\alpha\right)$ 的指数，整理可得
 \begin{align}
-\Braket{\hat a}&=\alpha,
-&\Braket{\hat a^\dagger}&=\alpha^*,\\
-\Braket{\hat a^\dagger\hat a}&=\left|\alpha\right|^2+\sinh^2r,
-&\Braket{\hat a^2}&=\alpha^2-\mathrm{e}^{\mathrm{i}\theta}\sinh r\cosh r.
+\alpha\hat a^\dag-\alpha^*\hat a
+&=\alpha\left(\hat b^\dag\cosh r-\hat b\mathrm{e}^{-\mathrm{i}\theta}\sinh r\right)
+-\alpha^*\left(\hat b\cosh r-\hat b^\dag\mathrm{e}^{\mathrm{i}\theta}\sinh r\right)\notag\\
+&=\beta\hat b^\dag-\beta^*\hat b,
+\qquad
+\beta\equiv\alpha\cosh r+\alpha^*\mathrm{e}^{\mathrm{i}\theta}\sinh r.
 \end{align}
-这里以及下文的期望值均在式\eqref{eq:squeezed-coherent}的态中计算。位置、动量方差为
+因此原位移算符恰好等价于 $\hat b$ 模式的位移算符 $\hat D_b\left(\beta\right)\equiv\exp\left(\beta\hat b^\dag-\beta^*\hat b\right)$：
+\begin{equation}
+\hat D\left(\alpha\right)=\hat D_b\left(\beta\right),\qquad
+\Ket{\alpha,\zeta}_{\mathrm{s}}=\hat D_b\left(\beta\right)\Ket{0}_b\equiv\Ket{\beta}_b.
+\end{equation}
+利用 $\hat D_b^\dag\left(\beta\right)\hat b\hat D_b\left(\beta\right)=\hat b+\beta\hat I$ 与 $\hat b\Ket{0}_b=0$，立得
+\begin{equation}
+\hat b\Ket{\alpha,\zeta}_{\mathrm{s}}
+=\hat D_b\left(\beta\right)\left[\hat D_b^\dag\left(\beta\right)\hat b\hat D_b\left(\beta\right)\right]\Ket{0}_b
+=\hat D_b\left(\beta\right)\left(\hat b+\beta\hat I\right)\Ket{0}_b
+=\beta\Ket{\alpha,\zeta}_{\mathrm{s}},
+\end{equation}
+且 ${}_{\mathrm{s}}\Braket{\alpha,\zeta|\alpha,\zeta}_{\mathrm{s}}={}_b\Braket{0|\hat D_b^\dag\left(\beta\right)\hat D_b\left(\beta\right)|0}_b=1$。也就是说，压缩相干态 $\Ket{\alpha,\zeta}_{\mathrm{s}}$ 正是新湮灭算符 $\hat b$ 对应于本征值 $\beta$ 的归一化相干态。
+
+下面在压缩相干态\eqref{eq:squeezed-coherent}中计算 $\hat a,\hat a^\dag$ 的低阶期望值。由相似变换
+\begin{equation}
+\hat S^\dag\hat D^\dag\hat a\hat D\hat S
+=\hat S^\dag\left(\hat a+\alpha\hat I\right)\hat S
+=\hat a\cosh r-\hat a^\dag\mathrm{e}^{\mathrm{i}\theta}\sinh r+\alpha\hat I
+\end{equation}
+及其共轭，作用于真空态 $\Ket{0}$ 上（利用 $\hat a\Ket{0}=0$、$\Bra{0}\hat a^\dag=0$ 以及 $\Braket{0|\hat a\hat a^\dag|0}=1$），依次得到：
+\begin{align}
+\Braket{\hat a}&=\alpha,\qquad \Braket{\hat a^\dag}=\alpha^*,\\
+\Braket{\hat a^\dag\hat a}
+&=\Bra{0}\left(\hat a^\dag\cosh r-\hat a\mathrm{e}^{-\mathrm{i}\theta}\sinh r+\alpha^*\hat I\right)\notag\\
+&\quad\times\left(\hat a\cosh r-\hat a^\dag\mathrm{e}^{\mathrm{i}\theta}\sinh r+\alpha\hat I\right)\Ket{0}
+=\left|\alpha\right|^2+\sinh^2 r,\\
+\Braket{\hat a^2}
+&=\Braket{0|\left(\hat a\cosh r-\hat a^\dag\mathrm{e}^{\mathrm{i}\theta}\sinh r+\alpha\hat I\right)^2|0}
+=\alpha^2-\mathrm{e}^{\mathrm{i}\theta}\sinh r\cosh r.
+\end{align}
+可见压缩不仅改变了高阶关联，还在真空中激发出平均数目为 $\sinh^2 r$ 的成对量子。
+
+进一步求坐标与动量的方差及协方差。记 $\delta\hat a=\hat a-\alpha\hat I$，由上式立即读出
+\begin{equation}
+\Braket{\delta\hat a^\dag\,\delta\hat a}=\sinh^2 r,\qquad
+\Braket{\delta\hat a\,\delta\hat a^\dag}=\cosh^2 r,\qquad
+\Braket{\left(\delta\hat a\right)^2}=-\mathrm{e}^{\mathrm{i}\theta}\sinh r\cosh r.
+\end{equation}
+代入 $\delta\hat x=\sqrt{\hbar/\left(2m\omega\right)}\left(\delta\hat a+\delta\hat a^\dag\right)$ 与 $\delta\hat p=\mathrm{i}\sqrt{m\hbar\omega/2}\left(\delta\hat a^\dag-\delta\hat a\right)$，利用 $\cosh^2 r+\sinh^2 r=\cosh\left(2r\right)$ 及 $2\sinh r\cosh r=\sinh\left(2r\right)$，计算得
 \begin{align}
 \left(\Delta x\right)^2
+&=\frac{\hbar}{2m\omega}\left[\cosh\left(2r\right)-\sinh\left(2r\right)\cos\theta\right]\notag\\
 &=\frac{\hbar}{2m\omega}\left[
 \mathrm{e}^{-2r}\cos^2\left(\frac{\theta}{2}\right)
 +\mathrm{e}^{2r}\sin^2\left(\frac{\theta}{2}\right)\right],\\
 \left(\Delta p\right)^2
+&=\frac{m\hbar\omega}{2}\left[\cosh\left(2r\right)+\sinh\left(2r\right)\cos\theta\right]\notag\\
 &=\frac{m\hbar\omega}{2}\left[
 \mathrm{e}^{-2r}\sin^2\left(\frac{\theta}{2}\right)
 +\mathrm{e}^{2r}\cos^2\left(\frac{\theta}{2}\right)\right].
 \end{align}
-一般 $\theta$ 下，$\hat x$ 与 $\hat p$ 的对称协方差不为零：
+由此可直接判断沿坐标轴或动量轴发生压缩的条件（设 $r>0$）：
+\begin{align}
+\left(\Delta x\right)^2<\frac{\hbar}{2m\omega}
+&\iff \cos\theta>\frac{\cosh\left(2r\right)-1}{\sinh\left(2r\right)}=\tanh r,\\
+\left(\Delta p\right)^2<\frac{m\hbar\omega}{2}
+&\iff \cos\theta<-\tanh r.
+\end{align}
+
+对于一般压缩角 $\theta$，坐标与动量存在非零的对称协方差：
 \begin{equation}
 C_{xp}=\frac12\Braket{\delta\hat x\,\delta\hat p+\delta\hat p\,\delta\hat x}
+=\frac{\mathrm{i}\hbar}{2}\Braket{\left(\delta\hat a^\dag\right)^2-\left(\delta\hat a\right)^2}
 =-\frac{\hbar}{2}\sinh\left(2r\right)\sin\theta.
 \end{equation}
-因此正确的关系是
+将上述方差与协方差合并，得到
 \begin{align}
 \left(\Delta x\right)^2\left(\Delta p\right)^2
-&=\frac{\hbar^2}{4}\left[1+\sinh^2\left(2r\right)\sin^2\theta\right],\\
+&=\frac{\hbar^2}{4}\left[\cosh^2\left(2r\right)-\sinh^2\left(2r\right)\cos^2\theta\right]
+=\frac{\hbar^2}{4}\left[1+\sinh^2\left(2r\right)\sin^2\theta\right],\\
 \left(\Delta x\right)^2\left(\Delta p\right)^2-C_{xp}^2
 &=\frac{\hbar^2}{4}.
 \end{align}
-也就是说，压缩相干态总是使 Schr\"odinger--Robertson 不等式取等号；只有
-$\sin\theta=0$ 时，固定的 $x,p$ 轴也使 Heisenberg 乘积等于 $\hbar^2/4$。
-当 $\theta=0$ 时 $x$ 被压缩而 $p$ 被反压缩；当 $\theta=\pi$ 时情形相反。一般 $\theta$ 对应压缩椭圆在相空间中旋转。
+这表明压缩相干态对任意压缩角 $\theta$ 均精确取到 Schr\"odinger--Robertson 不等式\eqref{eq:sr-uncertainty}的等号，其相空间不确定度区域是一个面积不变（等于真空圆面积）、主轴方向随 $\theta/2$ 旋转的椭圆。特别地，当主轴与 $x,p$ 轴重合时（$\sin\theta=0$），协方差 $C_{xp}=0$，同时满足 Heisenberg 最小不确定度等式 $\Delta x\,\Delta p=\hbar/2$：
+\begin{itemize}
+\item $\theta=0$ 时，坐标涨落被指数压缩而动量涨落被等比放大：
+\begin{equation}
+\left(\Delta x\right)^2=\frac{\hbar}{2m\omega}\mathrm{e}^{-2r}<\frac{\hbar}{2m\omega},\qquad
+\left(\Delta p\right)^2=\frac{m\hbar\omega}{2}\mathrm{e}^{2r}>\frac{m\hbar\omega}{2}.
+\end{equation}
+\item $\theta=\pi$ 时，动量涨落被指数压缩而坐标涨落被等比放大：
+\begin{equation}
+\left(\Delta x\right)^2=\frac{\hbar}{2m\omega}\mathrm{e}^{2r}>\frac{\hbar}{2m\omega},\qquad
+\left(\Delta p\right)^2=\frac{m\hbar\omega}{2}\mathrm{e}^{-2r}<\frac{m\hbar\omega}{2}.
+\end{equation}
+\end{itemize}
 
-\subsubsection{数态展开}
-压缩相干态在原数态基中的系数可写成 Hermite 多项式：
+\subsubsection{数态展开与物理应用}
+
+将压缩相干态按原粒子数基 $\left\{\Ket{n}\right\}$ 展开为 $\Ket{\alpha,\zeta}_{\mathrm{s}}=\sum_{n=0}^{\infty}\Ket{n}\Braket{n|\alpha,\zeta}_{\mathrm{s}}$，其展开系数可用 Hermite 多项式精确表出：
 \begin{align}
-\Braket{n|\alpha,\xi}_{\mathrm{s}}
+\Braket{n|\alpha,\zeta}_{\mathrm{s}}
 &=\frac{1}{\sqrt{n!\cosh r}}
 \exp\left[-\frac{\left|\alpha\right|^2}{2}
 -\frac{\alpha^{*2}\mathrm{e}^{\mathrm{i}\theta}}{2}\tanh r\right]
 \left(\frac{\mathrm{e}^{\mathrm{i}\theta}\tanh r}{2}\right)^{n/2}\notag\\
 &\quad\times H_n\left(\frac{\beta}{\sqrt{\mathrm{e}^{\mathrm{i}\theta}\sinh\left(2r\right)}}\right),
 \qquad
-\beta=\alpha\cosh r+\alpha^*\mathrm{e}^{\mathrm{i}\theta}\sinh r.
+\beta=\alpha\cosh r+\alpha^*\mathrm{e}^{\mathrm{i}\theta}\sinh r,
 \end{align}
-式中平方根与幂须采用一致的分支。取 $r\to0$ 的连续极限可回到通常相干态系数
-\begin{equation}
-\mathrm{e}^{-\left|\alpha\right|^2/2}\frac{\alpha^n}{\sqrt{n!}}.
-\end{equation}
+其中平方根与幂次采用一致的复解析分支。利用大宗量渐近行为 $H_n\left(z\right)\sim\left(2z\right)^n$，取 $r\to 0$ 极限即连续回到通常相干态的数态展开系数 $\mathrm{e}^{-\left|\alpha\right|^2/2}\alpha^n/\sqrt{n!}$；而取 $\alpha=0$ 时，由于 $H_n\left(0\right)$ 仅在偶数 $n$ 非零，可见压缩真空态 $\hat S\left(\zeta\right)\Ket{0}$ 仅由偶数粒子数态叠加而成。
 
-压缩光能够把某一相位分量的量子噪声降到真空噪声以下，因此可用于光学通信、光子探测和引力波干涉测量。课堂照片还提到，非线性光学介质是实验制备压缩态的重要手段，并以 1985 年 Bell Labs 的相关实验为例。
+由于压缩态能够把特定正交相位分量的量子噪声压低至标准量子极限（真空噪声）以下，它在现代物理与精密测量中具有重要应用，包括低噪声光通信、高灵敏度光子探测以及引力波激光干涉测量。实验上，电磁场的相干压缩态通常利用非线性光学介质中的参量过程制备，例如 1985 年 Bell 实验室利用四波混频首次实现了电磁场压缩态的实验观测。

@@ -1,80 +1,132 @@
 % 来源：高量讲义完整版.pdf，第 725--730 页。
 \section{非弹性散射}
 
-靶的内部状态可以在散射中改变。设 $\bm r$ 为相对位置，$\xi$ 为靶的内部坐标，Hamilton 算符为
+前文讨论的散射过程均假定靶粒子没有内部结构变化，相对动能前后守恒。然而在原子、分子与原子核碰撞中，靶往往具有内部能级，入射粒子在碰撞中可以激发靶的内部状态（或反过来使受激靶退激），这就是\textbf{非弹性散射}。本节将第 4.5 节的 Lippmann--Schwinger 方程推广到含靶内部自由度的多通道散射，导出各通道的散射振幅、一阶 Born 近似及包含速率比因子的非弹性微分散射截面。
+
+\subsection{多通道自由态与 Lippmann--Schwinger 方程}
+设 $\bm r$ 为入射粒子与靶之间的相对位置坐标，$\xi$ 代表靶的全部内部坐标。复合体系的总 Hamilton 算符写作
 \begin{equation}
-\hat H=\hat H_0+\hat V,\qquad
-\hat H_0=\frac{\hat{\bm p}^{\,2}}{2\mu}+\hat H_{\mathrm{int}},\qquad
-\hat V=V\left(\bm r,\xi\right).
+\hat H=\hat H_0+\hat V,
+\qquad
+\hat H_0=\frac{\hat{\bm p}^{\,2}}{2\mu}+\hat H_{\mathrm{int}},
+\qquad
+\hat V=V\left(\bm r,\xi\right),
 \end{equation}
-考虑 $\hat H_{\mathrm{int}}$ 具有一组完备离散本征态 $\Ket{n}$ 的情况。
-记 $\hat H_{\mathrm{int}}\Ket{n}=\varepsilon_n\Ket{n}$、$\chi_n\left(\xi\right)=\Braket{\xi|n}$。
-未扰动的通道基 $\Ket{\bm q,n}=\Ket{\bm q}\otimes\Ket{n}$ 具有总能量
-$E_q+\varepsilon_n$，$E_q=\hbar^2q^2/\left(2\mu\right)$。其正交和完备关系为
+其中 $\hat H_{\mathrm{int}}$ 是靶的内部 Hamilton 算符，假定它具有一组完备正交的离散本征态 $\left\{\Ket{n}\right\}$：
+\begin{equation}
+\hat H_{\mathrm{int}}\Ket{n}=\epsilon_n\Ket{n},
+\qquad
+\Braket{n'|n}=\delta_{n'n},
+\qquad
+\chi_n\left(\xi\right)=\Braket{\xi|n}.
+\end{equation}
+相互作用关闭时，$\hat H_0$ 的未扰动\textbf{通道基}由自由相对波矢态与靶内部本征态的直积构成：$\Ket{\bm q,n}=\Ket{\bm q}\otimes\Ket{n}$，其总能量为 $E_q+\epsilon_n$（其中 $E_q=\hbar^2 q^2/\left(2\mu\right)$）。通道基的正交归一与完备关系为
 \begin{align}
 \Braket{\bm q',n'|\bm q,n}&=\delta^{\left(3\right)}\left(\bm q'-\bm q\right)\delta_{n'n},\\
-\sum_n\int_{\mathbb R^3}\Ket{\bm q,n}\Bra{\bm q,n}\,\mathrm{d}^3q&=\hat I.
+\sum_n\int\Ket{\bm q,n}\Bra{\bm q,n}\,\mathrm{d}^3\bm q&=\hat I.
 \end{align}
-对坐标基 $\Ket{\bm r,\xi}$，内积为相对位置和内部坐标的两个 delta 函数之积，
-并用 $\mathrm{d}^3r\,\mathrm{d}\xi$ 积分实现完备。这里 $\mathrm{d}\xi$ 表示相应的内部坐标测度。
+相应地，联合坐标基 $\Ket{\bm r,\xi}$ 满足正交与完备关系（$\mathrm{d}\xi$ 表示内部自由度的积分测度）：
+\begin{align}
+\Braket{\bm r',\xi'|\bm r,\xi}&=\delta^{\left(3\right)}\left(\bm r'-\bm r\right)\delta\left(\xi'-\xi\right),\\
+\int\Ket{\bm r,\xi}\Bra{\bm r,\xi}\,\mathrm{d}^3\bm r\,\mathrm{d}\xi&=\hat I,
+\end{align}
 通道波函数为
 \begin{equation}
 \Braket{\bm r,\xi|\bm q,n}
-=\left(2\pi\right)^{-3/2}\mathrm{e}^{\mathrm{i}\bm q\cdot\bm r}\chi_n\left(\xi\right).
+=\frac{\mathrm{e}^{\mathrm{i}\bm q\cdot\bm r}}{\left(2\pi\right)^{3/2}}\chi_n\left(\xi\right).
 \end{equation}
 
-设入射通道为 $\Ket{\bm k_{\mathrm i},0}$，内部态 $0$ 是基态，守恒的总能量为
-$E_{\mathrm{tot}}=\hbar^2 k_{\mathrm i}^2/\left(2\mu\right)+\varepsilon_0$。
-相互作用后的出射边界态 $\Ket{\Psi^+}$ 满足 $\hat H\Ket{\Psi^+}=E_{\mathrm{tot}}\Ket{\Psi^+}$，
-且 $\Ket{\Psi^+}=\Ket{\bm k_{\mathrm i},0}+\hat G_0^+\left(E_{\mathrm{tot}}\right)\hat V\Ket{\Psi^+}$。
-取位置表象并插入位置完备关系，
-\begin{align}
-\Psi^+\left(\bm r,\xi\right)
-&=\frac{\mathrm{e}^{\mathrm{i}\bm k_{\mathrm i}\cdot\bm r}\chi_0\left(\xi\right)}{\left(2\pi\right)^{3/2}}\\
-&\quad+\int G_0^+\left(\bm r,\xi;\bm r',\xi'\right)
-V\left(\bm r',\xi'\right)\Psi^+\left(\bm r',\xi'\right)
-\,\mathrm{d}^3r'\,\mathrm{d}\xi'.
-\end{align}
-这里 $G_0^+\left(\bm r,\xi;\bm r',\xi'\right)$ 是 $\hat G_0^+\left(E_{\mathrm{tot}}\right)$ 的坐标核。
-在核中插入通道完备关系，能量分母成为 $E_{\mathrm{tot}}-\varepsilon_n-\hbar^2q^2/\left(2\mu\right)+\mathrm{i}0$。
-令
+设碰撞前入射粒子的波矢为 $\bm k_{\mathrm i}$，靶处于基态 $\Ket{0}$（能量 $\epsilon_0$），则体系守恒的总能量为
 \begin{equation}
-k_n^2=k_{\mathrm i}^2-\frac{2\mu}{\hbar^2}\left(\varepsilon_n-\varepsilon_0\right).
+E_{\mathrm{tot}}=\frac{\hbar^2 k_{\mathrm i}^2}{2\mu}+\epsilon_0.
 \end{equation}
-对开通道取 $k_n>0$，对闭通道取 $k_n=\mathrm{i}\kappa_n$、$\kappa_n>0$。
-各通道的 $\bm q$ 积分就是自由出射 Green 函数的积分，因此
+出射边界条件下的精确散射态 $\Ket{\Psi^+}$ 满足定态 Schrödinger 方程 $\hat H\Ket{\Psi^+}=E_{\mathrm{tot}}\Ket{\Psi^+}$，以及多通道 Lippmann--Schwinger 方程
+\begin{equation}
+\Ket{\Psi^+}=\Ket{\bm k_{\mathrm i},0}
++\hat G_0^+\left(E_{\mathrm{tot}}\right)\hat V\Ket{\Psi^+},
+\qquad
+\hat G_0^+\left(E_{\mathrm{tot}}\right)=\left(E_{\mathrm{tot}}-\hat H_0+\mathrm{i}\varepsilon\right)^{-1}.
+\end{equation}
+左乘 $\Bra{\bm r,\xi}$ 并插入联合坐标完备关系，写为坐标表象积分方程：
+\begin{equation}
+\Psi^+\left(\bm r,\xi\right)
+=\frac{\mathrm{e}^{\mathrm{i}\bm k_{\mathrm i}\cdot\bm r}}{\left(2\pi\right)^{3/2}}\chi_0\left(\xi\right)
++\int G_0^+\left(\bm r,\xi;\bm r',\xi'\right)
+V\left(\bm r',\xi'\right)\Psi^+\left(\bm r',\xi'\right)\,\mathrm{d}^3\bm r'\,\mathrm{d}\xi',
+\end{equation}
+其中 $G_0^+\left(\bm r,\xi;\bm r',\xi'\right)=\Braket{\bm r,\xi|\hat G_0^+\left(E_{\mathrm{tot}}\right)|\bm r',\xi'}$ 是多通道自由出射 Green 函数的坐标核，即预解算符的矩阵元（已含因子 $2\mu/\hbar^2$）；式中 $\varepsilon>0$，最终取 $\varepsilon\to 0^+$。对每个开通道，它约化为 $\frac{2\mu}{\hbar^2}G_0^+$ 型的出射球面波核（波数取 $k_n$，见下）。
+
+\subsection{多通道自由 Green 函数与远场散射振幅}
+在 $G_0^+\left(\bm r,\xi;\bm r',\xi'\right)$ 中插入通道完备关系 $\sum_n\int\Ket{\bm q,n}\Bra{\bm q,n}\,\mathrm{d}^3\bm q=\hat I$，可将内部态与相对运动分离：
+\begin{align}
+G_0^+\left(\bm r,\xi;\bm r',\xi'\right)
+&=\sum_n\int
+\frac{\Braket{\bm r,\xi|\bm q,n}\Braket{\bm q,n|\bm r',\xi'}}
+{E_{\mathrm{tot}}-\epsilon_n-\hbar^2 q^2/\left(2\mu\right)+\mathrm{i}\varepsilon}\,\mathrm{d}^3\bm q\nonumber\\
+&=\frac{2\mu}{\hbar^2}\sum_n\chi_n\left(\xi\right)\chi_n^*\left(\xi'\right)
+\frac{1}{\left(2\pi\right)^3}\int
+\frac{\mathrm{e}^{\mathrm{i}\bm q\cdot\left(\bm r-\bm r'\right)}}{k_n^2-q^2+\mathrm{i}\varepsilon}\,\mathrm{d}^3\bm q,
+\end{align}
+这里对每个内部通道 $n$ 定义了出射波数平方
+\begin{equation}
+k_n^2=\frac{2\mu}{\hbar^2}\left(E_{\mathrm{tot}}-\epsilon_n\right)
+=k_{\mathrm i}^2-\frac{2\mu}{\hbar^2}\left(\epsilon_n-\epsilon_0\right).
+\end{equation}
+根据入射动能与激发能 $\epsilon_n-\epsilon_0$ 的大小关系，各内部通道分为两类：
+\begin{itemize}
+\item \textbf{开通道}（$E_{\mathrm{tot}}>\epsilon_n$，即 $k_n^2>0$）：取正实根 $k_n>0$，由第 4.2 节的自由 Green 函数积分立得传播的出射球面波核 $-\mathrm{e}^{\mathrm{i}k_n\left|\bm r-\bm r'\right|}/\left(4\pi\left|\bm r-\bm r'\right|\right)$；
+\item \textbf{闭通道}（$E_{\mathrm{tot}}<\epsilon_n$，即 $k_n^2<0$）：取上半平面的正虚根 $k_n=\mathrm{i}\kappa_n$（$\kappa_n=\sqrt{-k_n^2}>0$），积分核化为随距离指数衰减的消逝波 $-\mathrm{e}^{-\kappa_n\left|\bm r-\bm r'\right|}/\left(4\pi\left|\bm r-\bm r'\right|\right)$。
+\end{itemize}
+将两类通道统一记为复数波数 $k_n$（开通道为实、闭通道为纯虚），即得多通道自由出射 Green 核：
 \begin{equation}
 G_0^+\left(\bm r,\xi;\bm r',\xi'\right)
 =-\frac{\mu}{2\pi\hbar^2}\sum_n\chi_n\left(\xi\right)\chi_n^*\left(\xi'\right)
 \frac{\mathrm{e}^{\mathrm{i}k_n\left|\bm r-\bm r'\right|}}{\left|\bm r-\bm r'\right|}.
 \end{equation}
 
-取势作用区外的远场。对开通道，展开距离得到相位
-$\mathrm{e}^{\mathrm{i}k_nr}\mathrm{e}^{-\mathrm{i}k_n\hat{\bm r}\cdot\bm r'}$，并在分母保留 $r$。
-采用与入射波相同的外部因子 $\left(2\pi\right)^{-3/2}$，领先散射波写成
+在远离靶的远场区域（$r\to\infty$），所有闭通道呈指数衰减，对渐近波函数与远场通量均无贡献；只有开通道（$k_n>0$）产生出射球面波。对开通道作远场展开 $\left|\bm r-\bm r'\right|=r-\bm e_r\cdot\bm r'+O\left(r'^2/r\right)$，并记通道出射波矢 $\bm k_n=k_n\bm e_r$，得到散射态的渐近形式：
 \begin{equation}
-\frac{1}{\left(2\pi\right)^{3/2}}\sum_{n\,:\,k_n>0}
-f_{n0}\left(\hat{\bm r}\right)\frac{\mathrm{e}^{\mathrm{i}k_nr}}r\,\chi_n\left(\xi\right).
+\Psi^+\left(\bm r,\xi\right)
+=\frac{1}{\left(2\pi\right)^{3/2}}\left[
+\mathrm{e}^{\mathrm{i}\bm k_{\mathrm i}\cdot\bm r}\chi_0\left(\xi\right)
++\sum_{n\,:\,k_n>0}f_{n0}\left(\bm e_r\right)
+\frac{\mathrm{e}^{\mathrm{i}k_n r}}{r}\chi_n\left(\xi\right)
+\right]+o\left(r^{-1}\right).
 \end{equation}
-这里求和表示有非零远场通量的通道，在阈值恰好达到的情形可从开通道侧取极限。
-令 $\bm k_n=k_n\hat{\bm r}$，用通道波函数吸收入射与出射的 Fourier 因子，得到
+对比积分核并利用 $\left(2\pi\right)^{-3/2}\mathrm{e}^{-\mathrm{i}\bm k_n\cdot\bm r'}\chi_n^*\left(\xi'\right)=\Braket{\bm k_n,n|\bm r',\xi'}$，直接读出由基态 $0$ 跃迁至末态 $n$ 的精确\textbf{非弹性散射振幅}：
 \begin{align}
-f_{n0}\left(\hat{\bm r}\right)
-&=-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_n,n|\hat V|\Psi^+},\\
-f_{n0}^{\mathrm B}\left(\hat{\bm r}\right)
-&=-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_n,n|\hat V|\bm k_{\mathrm i},0}.
+f_{n0}\left(\bm e_r\right)
+&=-\frac{\mu}{2\pi\hbar^2}\left(2\pi\right)^{3/2}
+\int\mathrm{e}^{-\mathrm{i}\bm k_n\cdot\bm r'}\chi_n^*\left(\xi'\right)
+V\left(\bm r',\xi'\right)\Psi^+\left(\bm r',\xi'\right)\,\mathrm{d}^3\bm r'\,\mathrm{d}\xi'\nonumber\\
+&=-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_n,n|\hat V|\Psi^+}.
 \end{align}
-第二式把散射态换成入射通道，即讲义的一阶 Born 结果。
-出射到某一末通道时，对内部坐标积分后，其径向流含速度因子 $\hbar k_n/\mu$，
-入射流则含 $\hbar k_{\mathrm i}/\mu$。不同 $n$ 的交叉项因内部本征态正交而消失。
-因此
+以入射态 $\Ket{\bm k_{\mathrm i},0}$ 代替精确散射态 $\Ket{\Psi^+}$，即得非弹性散射的一阶 Born 振幅：
+\begin{align}
+f_{n0}^{\mathrm B}\left(\bm e_r\right)
+&=-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_n,n|\hat V|\bm k_{\mathrm i},0}\notag\\
+&=-\frac{\mu}{2\pi\hbar^2}\int\mathrm{e}^{-\mathrm{i}\left(\bm k_n-\bm k_{\mathrm i}\right)\cdot\bm r'}
+\chi_n^*\left(\xi'\right)V\left(\bm r',\xi'\right)\chi_0\left(\xi'\right)\,\mathrm{d}^3\bm r'\,\mathrm{d}\xi'.
+\end{align}
+
+\subsection{非弹性微分散射截面与激发阈值}
+为计算由初态 $0$ 散射至指定末通道 $n$（$k_n>0$）的微分散射截面，需对靶的内部坐标 $\xi$ 积分以得到相对运动的径向概率流。由内部本征态的正交归一性 $\int\chi_{n'}^*\left(\xi\right)\chi_n\left(\xi\right)\,\mathrm{d}\xi=\delta_{n'n}$，不同末通道之间没有径向流交叉项。在采用 $\left(2\pi\right)^{-3/2}$ 归一化的渐近波函数中，入射流强度为
 \begin{equation}
-\frac{\mathrm{d}\sigma_{n0}}{\mathrm{d}\Omega}
-=\frac{k_n}{k_{\mathrm i}}\left|f_{n0}\left(\hat{\bm r}\right)\right|^2,\qquad
-\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}
-=\sum_{n\,:\,k_n>0}\frac{\mathrm{d}\sigma_{n0}}{\mathrm{d}\Omega}.
+J_{\mathrm{in}}=\frac{1}{\left(2\pi\right)^3}\frac{\hbar k_{\mathrm i}}{\mu},
 \end{equation}
-末态可分辨时使用单通道截面，未分辨时求和。对 $n=0$ 的弹性通道，$k_n=k_{\mathrm i}$。
-由基态激发到较高能级且通道开放时，$0<k_n<k_{\mathrm i}$。
-若激发能超过入射动能，出射球面因子变为 $\mathrm{e}^{-\kappa_n r}/r$，不携带远场散射通量。
-入射动能给出可供内部激发的能量上界，具体可达末态还取决于靶的能级与跃迁矩阵元。
+而第 $n$ 个开通道在远场的径向出射流密度为
+\begin{equation}
+J_{\mathrm s,r}^{\left(n\right)}
+=\frac{1}{\left(2\pi\right)^3}\frac{\hbar k_n}{\mu r^2}\left|f_{n0}\left(\bm e_r\right)\right|^2.
+\end{equation}
+按截面定义取 $\sigma_{n0}\left(\bm e_r\right)=\lim_{r\to\infty}\left(J_{\mathrm s,r}^{\left(n\right)}r^2\right)/J_{\mathrm{in}}$，由此得到\textbf{单通道非弹性微分散射截面}及末态未分辨时的\textbf{总微分散射截面}：
+\begin{equation}
+\sigma_{n0}\left(\bm e_r\right)
+=\frac{k_n}{k_{\mathrm i}}\left|f_{n0}\left(\bm e_r\right)\right|^2,
+\qquad
+\sigma\left(\bm e_r\right)
+=\sum_{n\,:\,k_n>0}\sigma_{n0}\left(\bm e_r\right)
+=\sum_{n\,:\,k_n>0}\frac{k_n}{k_{\mathrm i}}\left|f_{n0}\left(\bm e_r\right)\right|^2.
+\end{equation}
+
+与第 4.1 节的弹性散射截面相比，非弹性通道的截面多出了显式的\textbf{出、入射速率比因子} $k_n/k_{\mathrm i}=v_n/v_{\mathrm i}$。对 $n=0$ 的弹性通道，有 $k_0=k_{\mathrm i}$，自然退化为 $\left|f_{00}\right|^2$；对由基态激发的开通道，部分相对动能转化为靶的内部激发能，故 $0<k_n<k_{\mathrm i}$。能量守恒要求开放通道满足 $\epsilon_n-\epsilon_0<\hbar^2 k_{\mathrm i}^2/\left(2\mu\right)$，因此入射粒子的相对动能给出了靶所能被激发的能量上界（具体哪些能级能被有效激发，还取决于靶的能谱结构与跃迁矩阵元）。

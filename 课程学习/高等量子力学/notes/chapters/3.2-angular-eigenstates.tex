@@ -6,12 +6,11 @@
 \hat J^2\Ket{\lambda,m}=\lambda\Ket{\lambda,m},\qquad
 \hat J_z\Ket{\lambda,m}=m\Ket{\lambda,m},
 \end{equation}
-其中 $\lambda,m$ 均为实数。在没有额外重数的角动量空间中，基矢满足
+其中 $\lambda,m$ 均为实数。若同一角动量表示出现多次，需补充区分各副本的额外量子数；下文先考虑无额外重数的角动量空间（或固定其余量子数并省略其标签），基矢满足
 \begin{equation}
 \Braket{\lambda',m'|\lambda,m}=\delta_{\lambda'\lambda}\delta_{m'm},\qquad
 \sum_{\lambda,m}\Ket{\lambda,m}\Bra{\lambda,m}=\hat I.
 \end{equation}
-若同一角动量表示出现多次，还需补充区分这些副本的量子数；以下省略该指标。涉及无穷维算符时，以下乘积与对易关系均在共同不变定义域上使用。
 
 \subsection{两个不等式}
 首先有 $\lambda\geq0$。利用各分量的厄米性，
@@ -78,11 +77,11 @@ $C_m\hat J_+\Ket{\lambda,m}=\Ket{\lambda,m+1}$。归一化要求
 \Braket{\lambda,m|\hat J^2-\hat J_z\left(\hat J_z+1\right)|\lambda,m}\notag\\
 &=\left|C_m\right|^2\left[\lambda-m\left(m+1\right)\right].
 \end{align}
-选择同一阶梯内的相对相位，使 $C_m$ 为正实数，便有
+归一化确定系数模长为 $\left|C_m\right|^{-1}=\sqrt{\lambda-m\left(m+1\right)}$。按标准的 Condon--Shortley 相位约定，选取同一阶梯内各本征态的相对相位使 $C_m$ 为正实数，便有
 \begin{equation}
 \frac1{C_m}=\sqrt{\lambda-m\left(m+1\right)}.
 \end{equation}
-这里选择正号使用了相位约定，而非仅由归一化推出。取 $\lambda=j\left(j+1\right)$ 并选 $j\geq0$，把态改记为 $\Ket{j,m}$，则
+将 $\lambda$ 参数化为 $\lambda=j\left(j+1\right)$（取 $j\geq0$），并把共同本征态改记为 $\Ket{j,m}$，则
 \begin{equation}
 \boxed{\hat J_+\Ket{j,m}=\sqrt{\left(j-m\right)\left(j+m+1\right)}\Ket{j,m+1}.}
 \label{eq:angular-raising-action}
@@ -99,25 +98,25 @@ $C_m\hat J_+\Ket{\lambda,m}=\Ket{\lambda,m+1}$。归一化要求
 \boxed{\hat J_-\Ket{j,m}=\sqrt{\left(j+m\right)\left(j-m+1\right)}\Ket{j,m-1}.}
 \label{eq:angular-lowering-action}
 \end{equation}
-在端点处直接用零系数理解作用结果，不再定义发散的归一化常数。特别地，$\hat J_+\Ket{j,j}=0$、$\hat J_-\Ket{j,-j}=0$。式\eqref{eq:angular-eigenvalue-bound}也变为 $m^2\leq j\left(j+1\right)$。
+在上下端点 $m=\pm j$ 处，式 \eqref{eq:angular-raising-action} 与 \eqref{eq:angular-lowering-action} 中的根式系数自动为零，分别给出 $\hat J_+\Ket{j,j}=0$ 与 $\hat J_-\Ket{j,-j}=0$（此处 $0$ 表示零向量）。不等式 \eqref{eq:angular-eigenvalue-bound} 也写为 $m^2\leq j\left(j+1\right)$。
 
 \subsection{用 Schwinger 方法确定量子数的取值}
 引入两套彼此独立的玻色型产生、湮灭算符
 $\hat a_1,\hat a_1^\dag$ 和 $\hat a_2,\hat a_2^\dag$，满足
 \begin{equation}
-\left[\hat a_i,\hat a_j^\dag\right]=\delta_{ij},\qquad
-\left[\hat a_i,\hat a_j\right]=0,\qquad
-\left[\hat a_i^\dag,\hat a_j^\dag\right]=0,\qquad i,j=1,2.
+\left[\hat a_a,\hat a_b^\dag\right]=\delta_{ab},\qquad
+\left[\hat a_a,\hat a_b\right]=0,\qquad
+\left[\hat a_a^\dag,\hat a_b^\dag\right]=0,\qquad a,b=1,2.
 \end{equation}
-引入归一化双模真空 $\Ket{0}$，$\hat a_i\Ket{0}=0$。粒子数算符
-$\hat N_i=\hat a_i^\dag\hat a_i$ 为厄米算符，其单模数态满足
+引入归一化双模真空 $\Ket{0}$，$\hat a_a\Ket{0}=0$。粒子数算符
+$\hat N_a=\hat a_a^\dag\hat a_a$ 为厄米算符，其单模数态满足
 \begin{equation}
-\hat N_i\Ket{n_i}=n_i\Ket{n_i},\qquad
-\Ket{n_i}=\frac{\left(\hat a_i^\dag\right)^{n_i}}{\sqrt{n_i!}}\Ket{0}_i,
-\qquad n_i=0,1,2,\ldots.
+\hat N_a\Ket{n_a}=n_a\Ket{n_a},\qquad
+\Ket{n_a}=\frac{\left(\hat a_a^\dag\right)^{n_a}}{\sqrt{n_a!}}\Ket{0}_a,
+\qquad n_a=0,1,2,\ldots.
 \end{equation}
-其中单模真空记为 $\Ket{0}_i$，双模真空为二者的直积。每个单模基满足
-$\Braket{n_i'|n_i}=\delta_{n_i'n_i}$、$\sum_{n_i}\Ket{n_i}\Bra{n_i}=\hat I_i$。
+其中单模真空记为 $\Ket{0}_a$，双模真空为二者的直积。每个单模基满足
+$\Braket{n_a'|n_a}=\delta_{n_a'n_a}$、$\sum_{n_a}\Ket{n_a}\Bra{n_a}=\hat I^{\left(a\right)}$。
 由于 $\left[\hat N_1,\hat N_2\right]=0$，共同本征态为
 \begin{equation}
 \Ket{n_1,n_2}=\Ket{n_1}\otimes\Ket{n_2}
@@ -156,8 +155,8 @@ $\Braket{n_i'|n_i}=\delta_{n_i'n_i}$、$\sum_{n_i}\Ket{n_i}\Bra{n_i}=\hat I_i$�
 &=\hat N_1\left(\hat N_2+1\right)-\hat N_2\left(\hat N_1+1\right)
 =2\hat J_z.
 \end{align}
-再由 $\left[\hat N_i,\hat a_j^\dag\right]=\delta_{ij}\hat a_j^\dag$ 和
-$\left[\hat N_i,\hat a_j\right]=-\delta_{ij}\hat a_j$，得到 $\left[\hat J_z,\hat J_\pm\right]=\pm\hat J_\pm$。
+再由 $\left[\hat N_a,\hat a_b^\dag\right]=\delta_{ab}\hat a_b^\dag$ 和
+$\left[\hat N_a,\hat a_b\right]=-\delta_{ab}\hat a_b$，得到 $\left[\hat J_z,\hat J_\pm\right]=\pm\hat J_\pm$。
 
 令总粒子数算符为 $\hat N=\hat N_1+\hat N_2$，则
 \begin{align}
@@ -193,11 +192,11 @@ $n_1=j+m$ 是非负整数要求 $m=-j,-j+1,-j+2,\ldots$，
 共有 $2j+1$ 个取值。例如 $j=1$ 时，允许的占据数对为
 $\left(n_1,n_2\right)=\left(0,2\right),\left(1,1\right),\left(2,0\right)$，对应 $m=-1,0,1$；$m=\pm2$ 不满足非负占据数要求。
 
-Schwinger 构造给出每个允许 $j$ 的一个表示。一般角动量阶梯的取值也可由前面的范数关系确认：固定 $\lambda$ 时 $m$ 有界，阶梯必有上下端点；在上端点 $M$ 与下端点 $m_0$，分别有
+以上构造给出了全部允许的 $j,m$ 取值；下面也直接从抽象角动量代数出发加以确认。固定 $\lambda$ 时，由 $\lambda\geq m^2$ 可知 $m$ 有上下界，因此阶梯作用必须在某个上端点 $M$ 与下端点 $m_0$ 处终止，即 $\hat J_+\Ket{\lambda,M}=0$ 且 $\hat J_-\Ket{\lambda,m_0}=0$。由式 \eqref{eq:angular-ladder-products} 得
 \begin{equation}
 \lambda=M\left(M+1\right)=m_0\left(m_0-1\right).
 \end{equation}
-两式相减得 $\left(M+m_0\right)\left(M-m_0+1\right)=0$。由于 $M\geq m_0$，第二因子非零，故 $m_0=-M$。端点相差非负整数步，所以 $2M$ 是非负整数，令 $j=M$ 即得到同样的取值范围。
+两式相减得 $\left(M+m_0\right)\left(M-m_0+1\right)=0$。由于 $M\geq m_0$，第二因子严格为正，故 $m_0=-M$。又因 $M$ 与 $m_0$ 相差非负整数步，所以 $M-m_0=2M$ 为非负整数。令 $j=M$，即知 $j=0,1/2,1,3/2,\ldots$ 且 $m=-j,-j+1,\ldots,j$，与 Schwinger 构造完全一致。
 
 \subsection{本征态的显式构造与端点态}
 把 $n_1=j+m$、$n_2=j-m$ 代回数态，得到

@@ -1,45 +1,101 @@
 % 来源：高量讲义完整版.pdf，第 751--756、760 页。
 \section{全同粒子系统的 Hamilton 算符与量子态}
 
-设系统由 $N$ 个全同粒子组成。用 $q_i=\left(\bm r_i,\sigma_i\right)$ 统一表示第 $i$ 个粒子的空间坐标和自旋标记，并约定 $\int\mathrm{d}q_i$ 包括空间积分和离散自旋求和。
-态满足 $\mathrm{i}\hbar\,\mathrm{d}\Ket{\Psi\left(t\right)}/\mathrm{d}t=\hat H\Ket{\Psi\left(t\right)}$，
-定态满足 $\hat H\Ket{\Psi}=E\Ket{\Psi}$。
+在多体量子力学中，如果体系由多个内禀属性（质量、电荷、自旋等）完全相同的全同粒子构成，粒子之间的不可分辨性会深刻地制约多体波函数的结构。
+在通常的坐标表象中，显式构造满足交换对称性的多体波函数会迅速遇到组合复杂度爆炸的问题；二次量子化方法正是为此而建立的代数框架。
+本章先从全同粒子的交换对称性与对称化公设出发，分别在坐标表象与粒子数表象中系统讨论玻色子与费米子，再通过场算符统一两种统计语言，最后将其应用于弱相互作用玻色气体、均匀电子气与 Hubbard 模型三个典型的凝聚态多体问题。
 
-定义交换算符 $\hat P_{ij}$，它在直积 ket 上互换第 $i,j$ 个张量因子。
-对两粒子，$\hat P_{12}\Ket{a,b}=\Ket{b,a}$。由直积内积的因子化，
+\subsection{多体状态与交换算符}
+考虑由 $N$ 个全同粒子组成的系统。用 $\xi_i=\left(\bm r_i,\sigma_i\right)$ 统一记第 $i$ 个粒子的空间坐标与自旋指标，并约定广义积分 $\int\mathrm{d}\xi_i$ 同时表示对连续空间坐标的积分与对离散自旋指标的求和。
+系统的含时演化与定态本征方程分别为
 \begin{equation}
-\Braket{a,b|\hat P_{12}|c,d}
-=\Braket{a|d}\Braket{b|c}
-=\Braket{b,a|c,d}.
+\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}t}\Ket{\Psi\left(t\right)}=\hat H\Ket{\Psi\left(t\right)},
+\qquad
+\hat H\Ket{\Psi}=E\Ket{\Psi}.
 \end{equation}
-由乘积基的完备性，$\hat P_{12}^\dag=\hat P_{12}$。互换两次为恒等，所以
-$\hat P_{ij}^{-1}=\hat P_{ij}^\dag=\hat P_{ij}$。
-全同粒子的 Hamilton 算符在粒子重标号下保持不变，即 $\hat P_{ij}\hat H\hat P_{ij}^{-1}=\hat H$，
-其中微分算符和坐标要一起交换。于是
-$\left[\hat H,\hat P_{ij}\right]=0$。若 $\hat H\Ket{\Psi}=E\Ket{\Psi}$，
-则 $\hat H\hat P_{ij}\Ket{\Psi}=E\hat P_{ij}\Ket{\Psi}$。
-这说明交换保持能量子空间。若两个交换相关态线性独立，它们在带标签的张量积空间中形成同能态。
-对单个 $\hat P_{ij}$，可在固定能量子空间选共同本征态，交换对称性随时间演化保持。
+在 $N$ 粒子坐标表象中，定态方程写作
+$\hat H\left(\xi_1,\ldots,\xi_N\right)\Psi\left(\xi_1,\ldots,\xi_N\right)=E\Psi\left(\xi_1,\ldots,\xi_N\right)$。
 
-以固定核的氦原子为例，核电荷为 $+2e$，两个电子电荷均为 $-e$，质量均为 $m_{\mathrm e}$。
-令 $\bm r_i$ 为各电子相对原子核的位置。采用省去库仑常数的单位约定，则
+为刻画粒子标号的互换，在 $N$ 粒子张量积空间中定义两粒子交换算符 $\hat P_{ij}$（$i\ne j$），它互换第 $i$ 与第 $j$ 个张量因子。
+对两粒子直积态，有 $\hat P_{12}\Ket{\alpha,\beta}=\Ket{\beta,\alpha}$；相应地，作用在坐标波函数上时互换第 $i$ 与第 $j$ 个粒子的坐标与自旋变量：
 \begin{equation}
-\hat H=-\frac{\hbar^2}{2m_{\mathrm e}}\left(\nabla_1^2+\nabla_2^2\right)
--\frac{2e^2}{\left|\bm r_1\right|}-\frac{2e^2}{\left|\bm r_2\right|}
+\hat P_{ij}\Psi\left(\xi_1,\ldots,\xi_i,\ldots,\xi_j,\ldots,\xi_N\right)
+=\Psi\left(\xi_1,\ldots,\xi_j,\ldots,\xi_i,\ldots,\xi_N\right).
+\end{equation}
+利用直积内积的因子化性质，对任意单粒子基矢 $\Ket{\alpha},\Ket{\beta},\Ket{\gamma},\Ket{\delta}$ 有
+\begin{equation}
+\Braket{\alpha,\beta|\hat P_{12}|\gamma,\delta}
+=\Braket{\alpha,\beta|\delta,\gamma}
+=\Braket{\alpha|\delta}\Braket{\beta|\gamma}
+=\Braket{\beta,\alpha|\gamma,\delta}
+=\Braket{\hat P_{12}\left(\alpha,\beta\right)|\gamma,\delta}.
+\end{equation}
+（在坐标表象中，令积分变量 $\xi_1\leftrightarrow\xi_2$ 亦可直接验得同一结论。）
+由乘积基的完备性即知 $\hat P_{12}^\dag=\hat P_{12}$；对一般粒子对 $\left(i,j\right)$ 同样成立。
+此外，交换同一对粒子两次回到原态，即 $\hat P_{ij}^2=\hat I$，故交换算符既是厄米算符又是幺正算符：
+\begin{equation}
+\hat P_{ij}^\dag=\hat P_{ij}^{-1}=\hat P_{ij}.
+\end{equation}
+
+\subsection{Hamilton 算符的交换不变性与氦原子例}
+因为全同粒子彼此不可区分，系统的物理 Hamilton 算符在任意两个粒子标号互换下必须保持不变，即
+$\hat H\left(\xi_1,\ldots,\xi_j,\ldots,\xi_i,\ldots,\xi_N\right)=\hat H\left(\xi_1,\ldots,\xi_i,\ldots,\xi_j,\ldots,\xi_N\right)$
+（其中微分算符与相应坐标一并互换）。
+将 $\hat P_{ij}$ 作用在 $\hat H\Psi$ 上，把所有粒子坐标的标号 $i,j$ 整体互换，即得
+\begin{align}
+&\hat P_{ij}\left[\hat H\left(\ldots,\xi_i,\ldots,\xi_j,\ldots\right)\Psi\left(\ldots,\xi_i,\ldots,\xi_j,\ldots\right)\right]\notag\\
+&\qquad=\hat H\left(\ldots,\xi_j,\ldots,\xi_i,\ldots\right)\Psi\left(\ldots,\xi_j,\ldots,\xi_i,\ldots\right)\notag\\
+&\qquad=\hat H\left(\ldots,\xi_i,\ldots,\xi_j,\ldots\right)\hat P_{ij}\Psi\left(\ldots,\xi_i,\ldots,\xi_j,\ldots\right).
+\end{align}
+用算符语言表述，即
+\begin{equation}
+\hat P_{ij}\hat H\hat P_{ij}^{-1}=\hat H,
+\qquad
+\left[\hat H,\hat P_{ij}\right]=0.
+\end{equation}
+由于 $\hat P_{ij}$ 为厄米守恒量，其本征值为实数，且交换对称性在时间演化中严格守恒。
+
+以固定原子核近似下的氦原子为例：原子核带电荷 $+2e$，两个电子具有相同质量 $m_{\mathrm e}$ 与电荷 $-e$，相对原子核的位置分别为 $\bm r_1,\bm r_2$。
+采用高斯静电单位制，体系的 Hamilton 算符为
+\begin{equation}
+\hat H\left(\bm r_1,\bm r_2\right)
+=-\frac{\hbar^2}{2m_{\mathrm e}}\left(\nabla_1^2+\nabla_2^2\right)
+-\frac{2e^2}{\left|\bm r_1\right|}
+-\frac{2e^2}{\left|\bm r_2\right|}
 +\frac{e^2}{\left|\bm r_1-\bm r_2\right|}.
 \end{equation}
-两个动能项、两个吸引势项分别互换，电子间距离保持不变，因而该算符具有交换对称性。
+互换 $\bm r_1\leftrightarrow\bm r_2$ 时，两个电子的动能项与核吸引势项各自对调，电子间排斥势仅依赖距离 $\left|\bm r_1-\bm r_2\right|$ 而不变，因此 $\hat H\left(\bm r_2,\bm r_1\right)=\hat H\left(\bm r_1,\bm r_2\right)$，满足 $\left[\hat H,\hat P_{12}\right]=0$。
 
-对于通常的玻色子和费米子，物理态按对称化公设选在完全对称或完全反对称子空间。
-其交换本征值的取值也可由 $\hat P_{ij}\Ket{\Psi}=\lambda\Ket{\Psi}$ 再作用一次交换算符得到，
-即 $\lambda^2=1$。玻色子对任一交换取 $\lambda=1$，费米子取 $\lambda=-1$。
-交换不变的 $\hat H$ 保持这两个子空间。不同的两两交换算符在一般张量积空间中未必对易，
-物理态为所有交换的共同本征态源自上述公设。
-
-若只含相同的一体项和对称的二体相互作用，Hamilton 算符可写为
+\subsection{交换简并、对称化公设与多体 Hamilton 算符结构}
+设 $\hat H\Ket{\Psi}=E\Ket{\Psi}$，令 $\Ket{\Psi'}=\hat P_{ij}\Ket{\Psi}$。由 $\left[\hat H,\hat P_{ij}\right]=0$ 立得
 \begin{equation}
-\hat H=\hat H_0+\hat V,\qquad
-\hat H_0=\sum_{i=1}^N\hat h\left(q_i\right),\qquad
-\hat V=\frac12\sum_{i\ne j}\hat v\left(q_i,q_j\right).
+\hat H\Ket{\Psi'}=\hat H\hat P_{ij}\Ket{\Psi}=\hat P_{ij}\hat H\Ket{\Psi}=E\Ket{\Psi'}.
 \end{equation}
-$\hat h$ 是单粒子 Hamilton 算符，$\hat v$ 作用于粒子对，$1/2$ 补偿对有序粒子对的重复计数。
+可见交换算符保持每一个能量本征子空间不变；在带粒子标号的完整张量积空间中，只要 $\Ket{\Psi'}$ 与 $\Ket{\Psi}$ 线性无关，便会产生所谓的交换简并。
+
+然而，对于真实的全同粒子系统，交换两个粒子后所得到的态在物理上不可区分，必须表示同一个量子态，因而只能相差一个常数因子：$\hat P_{ij}\Ket{\Psi}=\lambda\Ket{\Psi}$。
+在两边再左乘一次 $\hat P_{ij}$ 并利用 $\hat P_{ij}^2=\hat I$，有
+\begin{equation}
+\Ket{\Psi}=\hat P_{ij}^2\Ket{\Psi}=\lambda\hat P_{ij}\Ket{\Psi}=\lambda^2\Ket{\Psi}
+\implies \lambda^2=1
+\implies \lambda=\pm 1.
+\end{equation}
+当 $N\ge 3$ 时，不同的两两交换算符在一般张量积空间中彼此不对易（例如 $\hat P_{12}\hat P_{23}\ne\hat P_{23}\hat P_{12}$），单纯的对易关系 $\left[\hat H,\hat P_{ij}\right]=0$ 不足以排除混合对称态。
+全同粒子体系的\textbf{对称化公设}进一步规定：自然界中全同玻色子与全同费米子的物理态分别局限于完全对称子空间与完全反对称子空间，对任意粒子对 $\left(i,j\right)$ 均满足
+\begin{equation}
+\hat P_{ij}\Ket{\Psi_{\mathrm S}}=+\Ket{\Psi_{\mathrm S}}\quad\text{（玻色子）},
+\qquad
+\hat P_{ij}\Ket{\Psi_{\mathrm A}}=-\Ket{\Psi_{\mathrm A}}\quad\text{（费米子）}.
+\end{equation}
+因为 $\hat H$ 与所有 $\hat P_{ij}$ 对易，时间演化严格保持这两个物理子空间各自不变。
+
+在绝大多数非相对论多体问题中，相互作用以两体形式为主。具有交换对称性的多体 Hamilton 算符通常可以分解为一体项与二体项之和：
+\begin{equation}
+\hat H=\hat H_0+\hat V,
+\qquad
+\hat H_0=\sum_{i=1}^N\hat h\left(\xi_i\right),
+\qquad
+\hat V=\frac{1}{2}\sum_{i\ne j}\hat v\left(\xi_i,\xi_j\right),
+\end{equation}
+其中 $\hat h\left(\xi_i\right)$ 是作用于单个粒子的单粒子 Hamilton 算符，$\hat v\left(\xi_i,\xi_j\right)=\hat v\left(\xi_j,\xi_i\right)$ 为对称的两体相互作用势，因子 $1/2$ 用来消除对有序粒子对 $\left(i,j\right)$ 求和时的重复计数。
+下面先分别在玻色子与费米子扇区构造无相互作用 Hamilton 算符 $\hat H_0$ 的对称化与反对称化本征基，再由此自然过渡到二次量子化的粒子数表象。

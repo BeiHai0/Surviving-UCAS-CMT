@@ -1,184 +1,245 @@
 \section{Dirac 记号与算符的基本性质}
+
+量子力学的基本原理以抽象 Hilbert 空间中的矢量和算符表述，与具体坐标系或矩阵基矢的选择无关。Dirac 记号提供了一套简洁而统一的代数语言，使态矢量、内积、线性泛函及算符运算均可在无表象形式下自然进行。
+
 \subsection{右矢、左矢与内积}
-复 Hilbert 空间 $\mathcal{H} $ 中的矢量 $\Ket{\psi } $ 也称为右矢。
 
-复 Hilbert 空间 $\mathcal{H} $ 的连续对偶空间 $\mathcal{H}^* $ 定义为 $\mathcal{H}$ 上所有连续线性泛函\footnote{所谓复矢量空间上的线性泛函，就是把每个矢量都映射为一个复数，并满足线性关系的映射。}组成的复线性空间。
+复 Hilbert 空间 $\mathcal{H}$ 中的矢量记为 $\Ket{\psi}$，称为右矢（ket）。它既可以表示一般含时态矢量 $\Ket{\psi\left(t\right)}$、$\Ket{\phi\left(t\right)}$，也可以表示各类力学量的本征态，如 $\Ket{a_i}$、$\Ket{\bm x}$、$\Ket{\bm p}$、$\Ket{l,m}$ 等。
 
-$\mathcal{H} $ 中任意两个矢量 $\Ket{\psi } $ 与 $\Ket{\phi } $ 的内积记为 $\Braket{\psi|\phi } $。内积这种二元运算输入两个右矢，输出一个复数，并且应当满足如下三个条件：
+任意两个右矢 $\Ket{\phi},\Ket{\psi}\in\mathcal{H}$ 的内积（inner product）记为 $\Braket{\phi|\psi}\in\mathbb{C}$。这一二元运算满足三条公理：
+\begin{enumerate}
+\item 对右侧变量线性：对任意 $\Ket{\psi},\Ket{\phi},\Ket{\chi}\in\mathcal{H}$ 及 $a,b\in\mathbb{C}$，
+\begin{equation}
+\Braket{\psi|a\phi+b\chi}=a\Braket{\psi|\phi}+b\Braket{\psi|\chi},
+\end{equation}
+其中约定 $\Ket{a\phi+b\chi}\equiv a\Ket{\phi}+b\Ket{\chi}$。
+\item 共轭对称性：
+\begin{equation}
+\Braket{\phi|\psi}=\Braket{\psi|\phi}^*.
+\end{equation}
+\item 正定性：
+\begin{equation}
+\Braket{\psi|\psi}\geq 0,\qquad
+\Braket{\psi|\psi}=0\ \Longleftrightarrow\ \Ket{\psi}=0.
+\end{equation}
+\end{enumerate}
+此处以裸符号 $0$ 表示零矢量，以免与后文谐振子真空态 $\Ket{0}$ 混淆。由共轭对称性与右侧线性立即推出内积对左侧变量反线性：
+\begin{equation}
+\Braket{a\phi+b\chi|\psi}=a^*\Braket{\phi|\psi}+b^*\Braket{\chi|\psi},
+\end{equation}
+且取 $\Ket{\phi}=\Ket{\psi}$ 得 $\Braket{\psi|\psi}=\Braket{\psi|\psi}^*$，故 $\Braket{\psi|\psi}$ 为非负实数。由此定义态矢量的范数（模）为
+\begin{equation}
+\left\|\psi\right\|\equiv\sqrt{\Braket{\psi|\psi}}.
+\end{equation}
+两个非零态矢量 $\Ket{\phi}$ 与 $\Ket{\psi}$ 正交是指 $\Braket{\phi|\psi}=0$；态矢量的归一化条件为 $\Braket{\psi|\psi}=1$。
 
-\begin{itemize}
-    \item 对第二个变量线性
-    \begin{equation}
-        \Braket{\psi|a\phi+b\chi }
-        =a\Braket{\psi|\phi } + b\Braket{\psi|\chi },\quad
-        \forall \Ket{\psi },\Ket{\phi },\Ket{\chi }\in \mathcal{H},\quad
-        \forall a,b\in \mathbb{C}.
-    \end{equation}
-    其中
-    \begin{equation}
-        \Ket{a\phi+b\chi }
-        \equiv a\Ket{\phi } + b\Ket{\chi }.
-    \end{equation}
-    \item 共轭对称性
-    \begin{equation}
-        \Braket{\psi|\phi }
-        =\Braket{\phi|\psi }^*,
-    \end{equation}
-    \item 正定性
-    \begin{equation}
-        \Braket{\psi|\psi } \geqslant 0,\qquad
-        \Braket{\psi|\psi } = 0 \Longleftrightarrow \Ket{\psi }=0.
-    \end{equation}
-\end{itemize}
+为了将内积分解为“行矢量与列矢量相乘”的对称结构，引入 $\mathcal{H}$ 的连续对偶空间 $\mathcal{H}^*$，即 $\mathcal{H}$ 上所有连续线性泛函\footnote{复线性空间上的线性泛函是将每个矢量映射为复数且保持线性组合的映射。}组成的复线性空间。下述定理在 $\mathcal{H}$ 与 $\mathcal{H}^*$ 之间建立了典范对应。
 
-\begin{theorem}[Riesz表示定理]
-    设 $\mathcal{H} $ 是个复 Hilbert 空间，则对于$\mathcal{H} $ 上的任意连续线性泛函 $f:\mathcal{H}\to \mathbb{C} $，存在唯一的 $v_f\in \mathcal{H} $ 使得
-    \begin{equation}
-        f(h) = \Braket{v_f,h },\qquad \forall h\in \mathcal{H},
-    \end{equation}
-    其中 $\Braket{\cdot,\cdot } $ 为 $\mathcal{H} $ 上的内积。
+\begin{theorem}[Riesz 表示定理]
+设 $\mathcal{H}$ 为复 Hilbert 空间，则对 $\mathcal{H}$ 上任意连续线性泛函 $f:\mathcal{H}\to\mathbb{C}$，存在唯一的右矢 $\Ket{v_f}\in\mathcal{H}$，使得
+\begin{equation}
+f\left(\Ket{\psi}\right)=\Braket{v_f|\psi},\qquad \forall\Ket{\psi}\in\mathcal{H}.
+\end{equation}
 \end{theorem}
 
-对应的左矢 $\Bra{\psi}$ 是作用在右矢上的连续线性泛函。右矢与左矢的对应是反线性的：
+借助 Riesz 表示定理，每个右矢 $\Ket{\phi}\in\mathcal{H}$ 唯一对应一个连续线性泛函，记为左矢（bra）$\Bra{\phi}\in\mathcal{H}^*$，其作用在右矢 $\Ket{\psi}$ 上恰好给出内积 $\Braket{\phi|\psi}$。由内积对左侧变量的反线性可知，右矢与左矢之间的一一对应是反线性的：
 \begin{equation}
-\left(c\Ket{\psi}+d\Ket{\phi}\right)^\dagger
-=c^*\Bra{\psi}+d^*\Bra{\phi}.
+\left(c\Ket{\psi}+d\Ket{\phi}\right)^\dag=c^*\Bra{\psi}+d^*\Bra{\phi},
+\qquad c,d\in\mathbb{C}.
 \end{equation}
-内积 $\Braket{\phi|\psi}\in\mathbb{C}$ 对右边的态线性、对左边的态反线性，满足
-\begin{align}
-\Braket{\phi|\psi}&=\Braket{\psi|\phi}^*,\\
-\Braket{\psi|\psi}&\geqslant 0,\qquad
-\Braket{\psi|\psi}=0\ \Longleftrightarrow\ \Ket{\psi}=0.
-\end{align}
-范数为 $\left\|\psi\right\|=\sqrt{\Braket{\psi|\psi}}$。两个非零态正交是指内积为零；归一化是指范数为一。
+特别地，零右矢 $0$ 对应零左矢 $0$。
+
+内积的正定性直接导出 Hilbert 空间中的两条基本不等式。
 
 \begin{theorem}[Schwarz 不等式]
-任意两个态矢量满足
+任意两个态矢量 $\Ket{\phi},\Ket{\psi}\in\mathcal{H}$ 满足
 \begin{equation}
 \left|\Braket{\phi|\psi}\right|^2\leq
 \Braket{\phi|\phi}\Braket{\psi|\psi}.
 \label{eq:schwarz}
 \end{equation}
-对于非零态，等号成立当且仅当两态线性相关。
+对非零态矢量，等号成立当且仅当 $\Ket{\phi}$ 与 $\Ket{\psi}$ 线性相关。
 \end{theorem}
 \begin{proof}
-若 $\Ket{\phi}=0$ 则结论成立。否则令
+若 $\Ket{\phi}=0$，不等式两端均为零，结论显然成立。当 $\Ket{\phi}\neq 0$ 时，构造正交于 $\Ket{\phi}$ 的辅助矢量
 \begin{equation}
 \Ket{\eta}=\Ket{\psi}-\frac{\Braket{\phi|\psi}}{\Braket{\phi|\phi}}\Ket{\phi}.
 \end{equation}
-展开非负数 $\Braket{\eta|\eta}$，得到
+利用内积的线性与正定性展开 $\Braket{\eta|\eta}\geq 0$，得
 \begin{equation}
 0\leq\Braket{\eta|\eta}
 =\Braket{\psi|\psi}-\frac{\left|\Braket{\phi|\psi}\right|^2}{\Braket{\phi|\phi}}.
 \end{equation}
-乘以正数 $\Braket{\phi|\phi}$ 即得结论；等号对应 $\Ket{\eta}=0$。
+两端同乘正数 $\Braket{\phi|\phi}$ 即得式\eqref{eq:schwarz}。等号成立当且仅当 $\Ket{\eta}=0$，即 $\Ket{\psi}$ 为 $\Ket{\phi}$ 的标量倍。
 \end{proof}
-由此还得到三角不等式：
+
+由 Schwarz 不等式立即推出范数的三角不等式：
 \begin{align}
 \left\|\phi+\psi\right\|^2
-&=\left\|\phi\right\|^2+\left\|\psi\right\|^2+2\operatorname{Re}\Braket{\phi|\psi}\\
-&\leq\left(\left\|\phi\right\|+\left\|\psi\right\|\right)^2.
+&=\Braket{\phi+\psi|\phi+\psi}
+=\left\|\phi\right\|^2+\left\|\psi\right\|^2+2\operatorname{Re}\Braket{\phi|\psi}\notag\\
+&\leq\left\|\phi\right\|^2+\left\|\psi\right\|^2+2\left|\Braket{\phi|\psi}\right|
+\leq\left(\left\|\phi\right\|+\left\|\psi\right\|\right)^2,
 \end{align}
-
-\subsection{外积、投影与算符相等}
-内积是复数，外积 $\Ket{\phi}\Bra{\psi}$ 是算符，其定义由作用方式确定：
+开方即得
 \begin{equation}
-\left(\Ket{\phi}\Bra{\psi}\right)\Ket{u}
-=\Braket{\psi|u}\Ket{\phi}.
+\left\|\phi+\psi\right\|\leq\left\|\phi\right\|+\left\|\psi\right\|.
 \end{equation}
-所以
+对非零态矢量，等号成立当且仅当 $\operatorname{Re}\Braket{\phi|\psi}=\left\|\phi\right\|\left\|\psi\right\|$，即二者相差一个正实系数。
+
+\subsection{外积、投影算符与算符相等}
+
+内积 $\Braket{\phi|\psi}$ 是复数，而将右矢与左矢按相反次序并列得到的外积（outer product）$\Ket{\phi}\Bra{\psi}$ 则定义了一个线性算符，其对任意右矢 $\Ket{u}$ 与左矢 $\Bra{v}$ 的作用分别为
+\begin{equation}
+\left(\Ket{\phi}\Bra{\psi}\right)\Ket{u}=\Braket{\psi|u}\Ket{\phi},
+\qquad
+\Bra{v}\left(\Ket{\phi}\Bra{\psi}\right)=\Braket{v|\phi}\Bra{\psi}.
+\end{equation}
+由结合律可知，两个外积算符的乘积仍为外积算符：
 \begin{equation}
 \left(\Ket{\phi}\Bra{\psi}\right)\left(\Ket{u}\Bra{v}\right)
 =\Braket{\psi|u}\Ket{\phi}\Bra{v}.
 \end{equation}
-若 $\Braket{\phi|\phi}=1$，则
+
+当 $\Ket{\phi}$ 归一化（$\Braket{\phi|\phi}=1$）时，外积
 \begin{equation}
-\hat P_\phi=\Ket{\phi}\Bra{\phi},\qquad
-\hat P_\phi^2=\hat P_\phi=\hat P_\phi^\dagger
+\hat P_\phi\equiv\Ket{\phi}\Bra{\phi}
 \end{equation}
-是向 $\Ket{\phi}$ 所张成的一维子空间的正交投影。若未归一化，应改为
-$\hat P_\phi=\Ket{\phi}\Bra{\phi}/\Braket{\phi|\phi}$。一般外积不一定是投影算符。
+称为向 $\Ket{\phi}$ 所张成一维子空间的正交投影算符。直接检验可见它满足幂等性与厄米性：
+\begin{equation}
+\hat P_\phi^2=\Ket{\phi}\Braket{\phi|\phi}\Bra{\phi}=\hat P_\phi,
+\qquad
+\hat P_\phi^\dag=\hat P_\phi.
+\end{equation}
+作用在任意态矢量 $\Ket{u}$ 上时，$\hat P_\phi\Ket{u}=\Braket{\phi|u}\Ket{\phi}$ 恰好提取出 $\Ket{u}$ 沿 $\Ket{\phi}$ 方向的分量。若 $\Ket{\phi}$ 未归一化，相应的一维正交投影算符应写为 $\hat P_\phi=\Ket{\phi}\Bra{\phi}/\Braket{\phi|\phi}$。
 
-两个算符相等，是指它们具有相同定义域，且对该定义域中所有态的作用相同。零算符将任意态映到零向量，单位算符满足 $\hat I\Ket{\psi}=\Ket{\psi}$。
+两个算符 $\hat A$ 与 $\hat B$ 相等（记作 $\hat A=\hat B$），是指它们具有相同的定义域，且对定义域内任意态矢量 $\Ket{u}$ 均有 $\hat A\Ket{u}=\hat B\Ket{u}$。特别地，零算符 $\hat 0$ 将任意态矢量映为零矢量，$\hat 0\Ket{u}=0$；单位算符 $\hat I$ 保持任意态矢量不变，$\hat I\Ket{u}=\Ket{u}$。
 
-\subsection{线性、反线性与厄米共轭}
-线性算符 $\hat A$ 与反线性算符 $\hat C$ 分别满足
+\subsection{线性算符、反线性算符与厄米共轭}
+
+设 $c,d\in\mathbb{C}$。算符 $\hat A$ 称为线性算符，算符 $\hat C$ 称为反线性算符，若它们分别满足
 \begin{align}
 \hat A\left(c\Ket{\psi}+d\Ket{\phi}\right)&=c\hat A\Ket{\psi}+d\hat A\Ket{\phi},\\
 \hat C\left(c\Ket{\psi}+d\Ket{\phi}\right)&=c^*\hat C\Ket{\psi}+d^*\hat C\Ket{\phi}.
 \end{align}
-对于线性算符，其伴随（厄米共轭）由
+量子力学中的大多数算符为线性算符；反线性算符则在时间反演等对称操作中起关键作用。
+
+对线性算符 $\hat A$，记 $\Ket{\psi'}=\hat A\Ket{\psi}$，将其对应的左矢记作 $\Bra{\psi'}=\Bra{\psi}\hat A^\dag$，由此引入 $\hat A$ 的厄米共轭算符（伴随算符）$\hat A^\dag$。利用内积的共轭对称性，对任意 $\Ket{\psi},\Ket{\phi}$ 有
 \begin{equation}
-\Braket{\psi|\hat A^\dagger|\phi}
-=\Braket{\phi|\hat A|\psi}^*
+\Braket{\psi'|\phi}=\Braket{\psi|\hat A^\dag|\phi},
+\qquad
+\Braket{\psi'|\phi}=\Braket{\phi|\psi'}^*=\Braket{\phi|\hat A|\psi}^*,
+\end{equation}
+从而得到厄米共轭的等价定义式：
+\begin{equation}
+\Braket{\psi|\hat A^\dag|\phi}=\Braket{\phi|\hat A|\psi}^*.
 \label{eq:adjoint}
 \end{equation}
-定义；因此 $\Ket{\psi'}=\hat A\Ket{\psi}$ 对应
-$\Bra{\psi'}=\Bra{\psi}\hat A^\dagger$。有限维或相关运算均有定义时，
+在有限维空间或相关算符乘积均有定义的情形下，由式\eqref{eq:adjoint}可直接推得厄米共轭的基本运算法则：
 \begin{align}
-\left(c\hat A+d\hat B\right)^\dagger&=c^*\hat A^\dagger+d^*\hat B^\dagger,\\
-\left(\hat A\hat B\right)^\dagger&=\hat B^\dagger\hat A^\dagger,\qquad
-\left(\hat A^\dagger\right)^\dagger=\hat A,\\
-\left(\Ket{\psi}\Bra{\phi}\right)^\dagger&=\Ket{\phi}\Bra{\psi}.
+\left(c\hat A+d\hat B\right)^\dag&=c^*\hat A^\dag+d^*\hat B^\dag,\\
+\left(\hat A\hat B\right)^\dag&=\hat B^\dag\hat A^\dag,\qquad
+\left(\hat A^\dag\right)^\dag=\hat A,\\
+\left(\Ket{\psi}\Bra{\phi}\right)^\dag&=\Ket{\phi}\Bra{\psi},\qquad
+\left(c\hat I\right)^\dag=c^*\hat I.
 \end{align}
-例如，乘积伴随的次序反转来自
-$\left(\hat A\hat B\Ket{\psi}\right)^\dagger=\Bra{\psi}\hat B^\dagger\hat A^\dagger$。
+以乘积次序反转为示例：对任意 $\Ket{\psi},\Ket{\phi}$，两次应用式\eqref{eq:adjoint}有
+\begin{equation}
+\Braket{\psi|\left(\hat A\hat B\right)^\dag|\phi}
+=\Braket{\phi|\hat A\hat B|\psi}^*
+=\Braket{\hat A^\dag\phi|\hat B|\psi}^*
+=\Braket{\psi|\hat B^\dag\hat A^\dag|\phi},
+\end{equation}
+故 $\left(\hat A\hat B\right)^\dag=\hat B^\dag\hat A^\dag$。同样地，由 $\Braket{u|\left(\Ket{\psi}\Bra{\phi}\right)^\dag|v}=\Braket{v|\psi}^*\Braket{\phi|u}^*=\Braket{u|\phi}\Braket{\psi|v}$ 可见 $\left(\Ket{\psi}\Bra{\phi}\right)^\dag=\Ket{\phi}\Bra{\psi}$。
 
 \subsection{厄米算符、反厄米算符与正规算符}
+
 \begin{definition}
-满足 $\hat A^\dagger=\hat A$ 的算符称为厄米（本章按自伴理解）算符；满足 $\hat C^\dagger=-\hat C$ 的算符称为反厄米算符。满足
+线性算符 $\hat A$ 若满足 $\hat A^\dag=\hat A$，称为厄米算符（本章在自伴意义下理解）；若满足 $\hat A^\dag=-\hat A$，称为反厄米算符；若满足
 \begin{equation}
-\left[\hat N,\hat N^\dagger\right]=0
+\left[\hat A,\hat A^\dag\right]=0,
 \end{equation}
-的算符称为正规算符。无穷维时这些等式还包含定义域要求。
+称为正规算符（normal operator）。在无穷维空间中，上述等式同时包含相应定义域一致的要求。
 \end{definition}
-任意有限维线性算符可唯一分解为厄米部分与反厄米部分之和：
-\begin{equation}
-\hat A=\frac{\hat A+\hat A^\dagger}{2}
-+\frac{\hat A-\hat A^\dagger}{2}.
-\end{equation}
 
-厄米算符的本征值为实数。设 $\hat A\Ket{a}=a\Ket{a}$ 且 $\Ket{a}\neq0$，则
+任意具有良好定义伴随的线性算符 $\hat A$ 均可唯一分解为一个厄米算符与一个反厄米算符之和：
 \begin{equation}
-a\Braket{a|a}=\Braket{a|\hat A|a}=a^*\Braket{a|a},
+\hat A=\frac12\left(\hat A+\hat A^\dag\right)
++\frac12\left(\hat A-\hat A^\dag\right),
 \end{equation}
-所以 $a=a^*$。若 $a\neq b$，则
-\begin{equation}
-b\Braket{a|b}=\Braket{a|\hat A|b}=a\Braket{a|b},
-\end{equation}
-从而 $\Braket{a|b}=0$。简并子空间内部可以选取正交归一基，但任意选取的简并本征矢并不自动正交。
+其中第一项满足厄米条件，第二项满足反厄米条件。
 
-有限维谱定理保证正规矩阵具有完备正交归一本征基。若已选定这样的基，则
+厄米算符在量子力学中代表可观测物理量，其本征值与本征态具有下述基本性质：
+\begin{enumerate}
+\item \textbf{本征值为实数}。设 $\hat A\Ket{a}=a\Ket{a}$ 且 $\Ket{a}\neq 0$，利用 $\hat A^\dag=\hat A$ 及式\eqref{eq:adjoint}，有
 \begin{equation}
-\hat N=\sum_n\lambda_n\Ket{\lambda_n}\Bra{\lambda_n},\qquad
+a\Braket{a|a}=\Braket{a|\hat A|a}=\Braket{a|\hat A^\dag|a}^*=\left(a\Braket{a|a}\right)^*=a^*\Braket{a|a}.
+\end{equation}
+因 $\Braket{a|a}>0$，故 $a=a^*\in\mathbb{R}$。
+\item \textbf{不同本征值的本征态正交}。设 $\hat A\Ket{a}=a\Ket{a}$、$\hat A\Ket{b}=b\Ket{b}$ 且 $a\neq b$，则
+\begin{equation}
+b\Braket{a|b}=\Braket{a|\hat A|b}=\Braket{b|\hat A|a}^*=a^*\Braket{a|b}=a\Braket{a|b},
+\end{equation}
+即 $\left(a-b\right)\Braket{a|b}=0$，从而 $\Braket{a|b}=0$。对于简并本征值，可在对应的本征子空间内（例如经由 Gram--Schmidt 正交化）选取正交归一基。
+\end{enumerate}
+
+更一般地，厄米算符、反厄米算符以及下文介绍的幺正算符均为正规算符。对正规算符 $\hat N$ 的任意本征态 $\hat N\Ket{\lambda}=\lambda\Ket{\lambda}$，由 $\left[\hat N,\hat N^\dag\right]=0$ 可得
+\begin{equation}
+\left\|\left(\hat N^\dag-\lambda^*\hat I\right)\Ket{\lambda}\right\|^2
+=\Braket{\lambda|\left(\hat N-\lambda\hat I\right)\left(\hat N^\dag-\lambda^*\hat I\right)|\lambda}
+=\left\|\left(\hat N-\lambda\hat I\right)\Ket{\lambda}\right\|^2=0,
+\end{equation}
+从而 $\hat N^\dag\Ket{\lambda}=\lambda^*\Ket{\lambda}$。由此立即推出：正规算符对应不同本征值的本征态相互正交；反厄米算符的本征值满足 $\lambda^*=-\lambda$（为纯虚数或零）；幺正算符的本征值满足 $\left|\lambda\right|^2=1$（为模为一的复数）。
+
+在有限维空间中，谱定理保证正规算符存在完备的正交归一本征基 $\left\{\Ket{\lambda_n}\right\}$，从而具有谱分解
+\begin{equation}
+\hat N=\sum_n\lambda_n\Ket{\lambda_n}\Bra{\lambda_n},
+\qquad
 \sum_n\Ket{\lambda_n}\Bra{\lambda_n}=\hat I.
 \end{equation}
-厄米、反厄米与幺正算符都是正规算符；其本征值分别为实数、纯虚数（含零）与模为一的复数。无穷维自伴算符可能具有连续谱，不能无条件使用仅含可归一化本征矢的离散求和式。
+在无穷维空间中，具有纯分立谱的自伴算符（如后文的谐振子哈密顿量）满足同样形式的谱展开；而存在连续谱的算符（如位置与动量算符）则需引入广义本征态与积分形式的完备关系，这将在下一节具体讨论。
 
 \subsection{幺正算符与反幺正算符}
+
+对称变换与封闭系统的时间演化保持量子态的跃迁概率不变，在数学上分别由幺正算符和反幺正算符描述。
+
 \begin{definition}
 线性算符 $\hat U$ 若满足
 \begin{equation}
-\hat U^\dagger\hat U=\hat U\hat U^\dagger=\hat I,
-\qquad\hat U^{-1}=\hat U^\dagger,
+\hat U^\dag\hat U=\hat U\hat U^\dag=\hat I,
+\qquad\text{即}\quad \hat U^{-1}=\hat U^\dag,
 \end{equation}
-则称为幺正算符。
+则称为幺正算符（unitary operator）。
 \end{definition}
-令 $\Ket{\psi'}=\hat U\Ket{\psi}$、$\Ket{\phi'}=\hat U\Ket{\phi}$，有
-\begin{equation}
-\Braket{\phi'|\psi'}=\Braket{\phi|\hat U^\dagger\hat U|\psi}
-=\Braket{\phi|\psi}.
-\end{equation}
-因此幺正变换保持内积、范数、正交关系和跃迁概率。若
-$\hat U\Ket{u}=u\Ket{u}$，范数不变给出 $\left|u\right|=1$，故可写成 $u=\mathrm{e}^{\mathrm{i}\theta}$。
 
-反幺正算符 $\hat\Theta$ 是满射的反线性映射，并满足
+对任意态矢量 $\Ket{\psi},\Ket{\phi}$，令 $\Ket{\psi'}=\hat U\Ket{\psi}$、$\Ket{\phi'}=\hat U\Ket{\phi}$，则
 \begin{equation}
-\Braket{\Theta\phi|\Theta\psi}
-=\Braket{\phi|\psi}^*=\Braket{\psi|\phi}.
+\Braket{\phi'|\psi'}=\Braket{\phi|\hat U^\dag\hat U|\psi}=\Braket{\phi|\psi}.
 \end{equation}
-它使内积复共轭，但仍保持范数及跃迁概率。在固定正交归一基中定义复共轭算符
+因此幺正变换保持内积、态的归一化（范数）、正交关系以及跃迁概率 $\left|\Braket{\phi'|\psi'}\right|^2=\left|\Braket{\phi|\psi}\right|^2$ 均不变。若 $\hat U\Ket{u}=u\Ket{u}$（$\Ket{u}\neq 0$），则由 $\left|u\right|^2\Braket{u|u}=\Braket{u|\hat U^\dag\hat U|u}=\Braket{u|u}$ 得 $\left|u\right|=1$，故幺正算符的本征值总可表为纯相位 $u=\mathrm{e}^{\mathrm{i}\theta}$（$\theta\in\mathbb{R}$）。
+
+\begin{definition}
+满射的反线性算符 $\hat\Theta$ 若对任意 $\Ket{\psi},\Ket{\phi}\in\mathcal{H}$ 满足
 \begin{equation}
-\hat K\sum_n c_n\Ket{n}=\sum_n c_n^*\Ket{n},
+\Braket{\hat\Theta\phi|\hat\Theta\psi}=\Braket{\phi|\psi}^*=\Braket{\psi|\phi},
 \end{equation}
-则反幺正算符可写成 $\hat\Theta=\hat U\hat K$，其中 $\hat U=\hat\Theta\hat K$ 为幺正算符。此处 $\hat K$ 依赖所选基底。
+则称为反幺正算符（antiunitary operator）。
+\end{definition}
+
+反幺正算符使内积变为其复共轭，但仍保持范数与跃迁概率不变：
+\begin{equation}
+\left|\Braket{\hat\Theta\phi|\hat\Theta\psi}\right|^2
+=\Braket{\psi|\phi}\Braket{\psi|\phi}^*
+=\left|\Braket{\phi|\psi}\right|^2,
+\qquad
+\Braket{\hat\Theta\psi|\hat\Theta\psi}=\Braket{\psi|\psi}.
+\end{equation}
+在一组选定的正交归一基 $\left\{\Ket{n}\right\}$ 中，定义复共轭算符 $\hat K$ 为
+\begin{equation}
+\hat K\left(\sum_n c_n\Ket{n}\right)=\sum_n c_n^*\Ket{n}.
+\end{equation}
+容易验证 $\hat K$ 是满足 $\hat K^2=\hat I$ 的反幺正算符。令 $\hat U=\hat\Theta\hat K$，则 $\hat U$ 为线性且保持内积的满射，即幺正算符，于是任意反幺正算符均可分解为
+\begin{equation}
+\hat\Theta=\hat U\hat K.
+\end{equation}
+其中 $\hat K$ 的具体形式依赖于所选正交归一基。反幺正算符最重要的物理实例是时间反演算符，将在第三章系统研究。

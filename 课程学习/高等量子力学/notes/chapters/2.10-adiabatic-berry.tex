@@ -1,140 +1,154 @@
-% 来源：1015-11.pdf 第 14--48 页。
 \section{绝热近似与 Berry 相位}
-\subsection{瞬时本征态中的精确演化方程}
-若一维无限深势阱的右壁从 $a$ 缓慢移到 $2a$，初始基态可近似跟随瞬时基态演化；波函数形状随阱宽改变，而非保持初始形状。对宽度 $L$，瞬时本征函数为
-\begin{equation}
-\phi_n\left(x;L\right)=\sqrt{\frac2L}\sin\left(\frac{n\pi x}{L}\right),\qquad
-E_n\left(L\right)=\frac{n^2\pi^2\hbar^2}{2mL^2},\qquad 0<x<L.
-\end{equation}
-“缓慢”的含义应相对于能级间隔决定的时间尺度判断。下面推导一般形式，假设 $\hat H\left(t\right)$ 光滑依赖时间，具有可选为光滑函数的完整瞬时正交归一本征基，且所关注能级沿路径非简并并与其他能级保持非零能隙：
-\begin{equation}
-\hat H\left(t\right)\Ket{n,t}=E_n\left(t\right)\Ket{n,t},\quad
-\Braket{m,t|n,t}=\delta_{mn},\quad\sum_n\Ket{n,t}\Bra{n,t}=\hat I.
-\end{equation}
-以下以有限维或离散谱情形说明；移动硬壁涉及随时间改变的定义域，宜先映射至固定区间再应用一般论证。
+本章最后一节回到纯态的含时演化，研究当体系 Hamilton 算符随外参量极其缓慢地变化时呈现的普适动力学规律：若能级始终保持有限能隙，系统将近似停留在对应的瞬时本征态分支上（绝热定理），并在参量沿闭合回路演化一周后获得一个仅由路径几何决定的规范不变相位——Berry 相位。
 
-把动力学相位从系数中提出，定义
+\subsection{瞬时本征态中的精确演化方程}
+先从一维无限深势阱建立物理图像。对宽度为 $L$ 的势阱，质量为 $m_0$ 的粒子的定态波函数与能级为
+\begin{equation}
+\phi_n\left(x;L\right)=\sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right),\qquad
+E_n\left(L\right)=\frac{n^2\pi^2\hbar^2}{2m_0L^2},\qquad 0<x<L.
+\end{equation}
+设粒子初始处于宽度 $L=a$ 势阱的基态 $\phi_1\left(x;a\right)\propto\sin\left(\frac{\pi x}{a}\right)$。若将右壁极其缓慢地移至 $L=2a$，波函数会随之连续展宽并近似保持在新的瞬时基态 $\phi_1\left(x;2a\right)\propto\sin\left(\frac{\pi x}{2a}\right)$ 上，而不向激发态跃迁。衡量变化是否“缓慢”的标准，取决于演化时间尺度与能级间隔所决定的内禀时间尺度之比。
+
+下面在一般离散谱框架下展开推导。设含时 Hamilton 算符 $\hat H\left(t\right)$ 光滑依赖时间，在每一时刻均存在可光滑选取的正交完备瞬时本征基 $\left\{\Ket{n,t}\right\}$，且所关注能级沿演化路径非简并并与其余能级保持有限能隙：
+\begin{equation}
+\hat H\left(t\right)\Ket{n,t}=E_n\left(t\right)\Ket{n,t},\qquad
+\Braket{m,t|n,t}=\delta_{mn},\qquad
+\sum_n\Ket{n,t}\Bra{n,t}=\hat I.
+\end{equation}
+将任意时刻的态矢量在瞬时本征基中展开，并预先提出动力学相位因子 $\mathrm{e}^{\mathrm{i}\vartheta_n\left(t\right)}$：
 \begin{equation}
 \Ket{\psi\left(t\right)}=\sum_n c_n\left(t\right)
 \mathrm{e}^{\mathrm{i}\vartheta_n\left(t\right)}\Ket{n,t},\qquad
-\vartheta_n\left(t\right)=-\frac1\hbar\int_0^t E_n\left(t'\right)\,\mathrm{d}t'.
+\vartheta_n\left(t\right)=-\frac{1}{\hbar}\int_0^t E_n\left(t'\right)\,\mathrm{d}t'.
 \end{equation}
-代入 Schr\"odinger 方程，利用 $-\hbar\dot\vartheta_n=E_n$ 消去能量项，剩下
+代入含时 Schr\"odinger 方程 $\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}t}\Ket{\psi\left(t\right)}=\hat H\left(t\right)\Ket{\psi\left(t\right)}$，由于 $\mathrm{i}\hbar\left(\mathrm{i}\dot\vartheta_n\right)=E_n\left(t\right)$，两侧的能量项 $\sum_n c_n E_n\mathrm{e}^{\mathrm{i}\vartheta_n}\Ket{n,t}$ 精确抵消，余下
 \begin{equation}
-\sum_n\mathrm{e}^{\mathrm{i}\vartheta_n}
+\sum_n\mathrm{e}^{\mathrm{i}\vartheta_n\left(t\right)}
 \left(\dot c_n\Ket{n,t}+c_n\frac{\partial}{\partial t}\Ket{n,t}\right)=0.
 \end{equation}
-左乘 $\Bra{m,t}$，得到精确的系数方程
+左乘 $\Bra{m,t}$ 并利用正交归一性，即得展开系数满足的精确微分方程组：
 \begin{equation}
-\boxed{\dot c_m=-\sum_n c_n\mathrm{e}^{\mathrm{i}\left(\vartheta_n-\vartheta_m\right)}
-\Braket{m,t|\partial_t|n,t}.}
+\boxed{\dot c_m\left(t\right)=-\sum_n c_n\left(t\right)
+\mathrm{e}^{\mathrm{i}\left[\vartheta_n\left(t\right)-\vartheta_m\left(t\right)\right]}
+\Braket{m,t|\partial_t|n,t},}
 \label{eq:instantaneous-coefficients}
 \end{equation}
-这里 $\Braket{m,t|\partial_t|n,t}$ 表示 $\Bra{m,t}\partial_t\Ket{n,t}$，导数只作用于右侧瞬时本征矢。
+其中简记 $\Braket{m,t|\partial_t|n,t}\equiv\Bra{m,t}\left(\frac{\partial}{\partial t}\Ket{n,t}\right)$。
 
-对瞬时本征方程求导，并在左侧取 $\Bra{m,t}$，得到
+为了将非对角耦合项（$m\neq n$）与 $\hat H\left(t\right)$ 的变化速率直接联系起来，对瞬时本征方程 $\hat H\left(t\right)\Ket{n,t}=E_n\left(t\right)\Ket{n,t}$ 求时间导数，得
+\begin{equation}
+\dot{\hat H}\Ket{n,t}+\hat H\frac{\partial}{\partial t}\Ket{n,t}
+=\dot E_n\Ket{n,t}+E_n\frac{\partial}{\partial t}\Ket{n,t}.
+\end{equation}
+左乘 $\Bra{m,t}$ 并利用 $\Bra{m,t}\hat H=E_m\Bra{m,t}$，有
 \begin{equation}
 \Braket{m,t|\dot{\hat H}|n,t}+E_m\Braket{m,t|\partial_t|n,t}
 =\dot E_n\delta_{mn}+E_n\Braket{m,t|\partial_t|n,t}.
 \end{equation}
-因此当 $m\neq n$ 时，
+因此对任意 $m\neq n$（由非简并假设 $E_n\neq E_m$），可得
 \begin{equation}
 \boxed{\Braket{m,t|\partial_t|n,t}
-=\frac{\Braket{m,t|\dot{\hat H}|n,t}}{E_n-E_m}.}
+=\frac{\Braket{m,t|\dot{\hat H}\left(t\right)|n,t}}{E_n\left(t\right)-E_m\left(t\right)}.}
 \label{eq:offdiagonal-adiabatic-coupling}
 \end{equation}
-式\eqref{eq:instantaneous-coefficients}中的非对角项正是瞬时能级间的跃迁耦合。
+式\eqref{eq:instantaneous-coefficients}中的非对角项正是引起不同瞬时能级之间跃迁的耦合项。
 
-\subsection{绝热近似、相位与适用条件}
-若可忽略非对角耦合，则
+\subsection{绝热近似、几何相位与绝热条件}
+当 Hamilton 算符变化足够缓慢使得非对角跃迁耦合可忽略时，式\eqref{eq:instantaneous-coefficients}解耦为对角方程
 \begin{equation}
-\dot c_m\simeq-c_m\Braket{m,t|\partial_t|m,t},\qquad
-c_m\left(t\right)\simeq c_m\left(0\right)\mathrm{e}^{\mathrm{i}\gamma_m\left(t\right)},
+\dot c_m\left(t\right)\simeq -c_m\left(t\right)\Braket{m,t|\partial_t|m,t},
 \end{equation}
-其中
+直接积分得
 \begin{equation}
+c_m\left(t\right)\simeq c_m\left(0\right)\mathrm{e}^{\mathrm{i}\gamma_m\left(t\right)},\qquad
 \gamma_m\left(t\right)=\mathrm{i}\int_0^t
 \Braket{m,t'|\partial_{t'}|m,t'}\,\mathrm{d}t'.
 \label{eq:adiabatic-geometric-phase}
 \end{equation}
-由归一化的导数
+对归一化条件 $\Braket{m,t|m,t}=1$ 求时间导数：
 \begin{equation}
-0=\partial_t\Braket{m,t|m,t}
-=2\operatorname{Re}\Braket{m,t|\partial_t|m,t}
+0=\frac{\partial}{\partial t}\Braket{m,t|m,t}
+=\left(\partial_t\Bra{m,t}\right)\Ket{m,t}+\Braket{m,t|\partial_t|m,t}
+=2\operatorname{Re}\Braket{m,t|\partial_t|m,t},
 \end{equation}
-可知该矩阵元为纯虚数，所以 $\gamma_m$ 为实数。若初态是 $\Ket{n,0}$，则
+故 $\Braket{m,t|\partial_t|m,t}$ 为纯虚数，从而 $\gamma_m\left(t\right)$ 必为实相位。特别地，若系统在 $t=0$ 时处于单一瞬时本征态 $\Ket{n,0}$，则在绝热近似下保持在瞬时本征态分支 $\Ket{n,t}$ 上演化：
 \begin{equation}
 \boxed{\Ket{\psi\left(t\right)}\simeq
 \mathrm{e}^{\mathrm{i}\vartheta_n\left(t\right)}
 \mathrm{e}^{\mathrm{i}\gamma_n\left(t\right)}\Ket{n,t}.}
 \label{eq:adiabatic-state}
 \end{equation}
-系统近似保持在同一瞬时本征态分支上，另积累动力学相位与几何相位；这不是说态矢量不随时间变化。
+态矢量不仅随瞬时本征态 $\Ket{n,t}$ 演变，还同时积累了动力学相位 $\vartheta_n\left(t\right)$ 与额外相位 $\gamma_n\left(t\right)$。
 
-为估计忽略跃迁的条件，可先沿各分支选取平行输运规范，使对角耦合为零。初态为 $\Ket{k,0}$ 时，一阶跃迁振幅为
+为定量估计绝热近似的适用尺度，设初态为 $\Ket{k,0}$（即 $c_k\left(0\right)=1$，$c_{m\neq k}\left(0\right)=0$），并沿各分支取平行输运相位使对角项 $\Braket{n,t|\partial_t|n,t}=0$。将零阶解 $c_n\left(t\right)\simeq\delta_{nk}$ 代入式\eqref{eq:instantaneous-coefficients}与式\eqref{eq:offdiagonal-adiabatic-coupling}右侧，得到向其他能级 $m\neq k$ 的一阶跃迁振幅：
 \begin{equation}
-c_m\left(t\right)\simeq-\int_0^t
+c_m\left(t\right)\simeq -\int_0^t
 \frac{\Braket{m,t'|\dot{\hat H}\left(t'\right)|k,t'}}{E_k\left(t'\right)-E_m\left(t'\right)}
-\mathrm{e}^{-\frac{\mathrm{i}}\hbar\int_0^{t'}\left[E_k\left(\tau\right)-E_m\left(\tau\right)\right]\mathrm{d}\tau}
-\,\mathrm{d}t',\qquad m\neq k.
+\exp\left\{-\frac{\mathrm{i}}{\hbar}\int_0^{t'}\left[E_k\left(\tau\right)-E_m\left(\tau\right)\right]\,\mathrm{d}\tau\right\}
+\,\mathrm{d}t'.
 \end{equation}
-若短区间内能隙 $\Delta_{km}=E_k-E_m$ 与分子 $h_{mk}=\Braket{m|\dot{\hat H}|k}$ 近似不变，则
+当能隙 $\Delta_{km}=E_k-E_m$ 与矩阵元 $h_{mk}=\Braket{m,t|\dot{\hat H}|k,t}$ 在振荡周期 $\hbar/\left|\Delta_{km}\right|$ 内变化缓慢时，将其提到积分号外，得
 \begin{equation}
 c_m\left(t\right)\simeq
 \frac{\mathrm{i}\hbar h_{mk}}{\Delta_{km}^2}
 \left(1-\mathrm{e}^{-\mathrm{i}\Delta_{km}t/\hbar}\right).
 \end{equation}
-于是常用的局域小参数为
+由此要求 $\left|c_m\left(t\right)\right|\ll 1$ 导出经典的局域绝热条件：
 \begin{equation}
 \boxed{\epsilon_{mk}\left(t\right)=
-\frac{\hbar\left|\Braket{m,t|\dot{\hat H}|k,t}\right|}
-{\left|E_k-E_m\right|^2}\ll1.}
+\frac{\hbar\left|\Braket{m,t|\dot{\hat H}\left(t\right)|k,t}\right|}
+{\left|E_k\left(t\right)-E_m\left(t\right)\right|^2}\ll 1,\qquad m\neq k.}
 \end{equation}
-这个估计说明小能隙附近更难绝热，但它本身不是任意长时间、任意驱动下的充分条件。标准绝热极限是固定一条光滑且有隙的路径 $\hat H\left(s\right)$，令 $s=t/T$，再使总时间 $T$ 增大；还需控制端点与导数，使整个跃迁积分保持小量。能级简并时不能在式\eqref{eq:offdiagonal-adiabatic-coupling}中除以零，需另行处理简并子空间的演化。
+其物理意义直观明了：外场驱动所引起的瞬时态变化速率须远小于相邻能级间的 Bohr 跃迁频率 $\left|E_k-E_m\right|/\hbar$；形式上对应于沿固定光滑有隙路径 $\hat H\left(s\right)$（$s=t/T\in\left[0,1\right]$）取总演化时间 $T\to\infty$ 的标准绝热极限。
 
 \subsection{旋转磁场中的自旋：精确解与绝热极限}
-考虑质量为 $m_{\mathrm e}$、电荷为 $-e$ 的电子，$e>0$。忽略轨道运动并采用 $g=2$ 的自旋磁矩，令
+下面通过一个可精确求解的模型具体检验绝热近似与几何相位。
+
+\begin{example}[旋转磁场中的电子自旋]
+考虑质量为 $m_{\mathrm e}$、电荷为 $-e$（$e>0$）、自旋 $g$ 因子为 $2$ 的静止电子，置于绕 $z$ 轴以角频率 $\omega$ 进动、与 $z$ 轴夹角为 $\alpha$ 的恒定大小磁场中：
 \begin{equation}
-\bm B\left(t\right)=B_0\left(\sin\alpha\cos\omega t,\sin\alpha\sin\omega t,\cos\alpha\right),\qquad
+\bm B\left(t\right)=B_0\left(\sin\alpha\cos\left(\omega t\right),\,\sin\alpha\sin\left(\omega t\right),\,\cos\alpha\right),\qquad
 \omega_0=\frac{eB_0}{m_{\mathrm e}}.
 \end{equation}
-Hamilton 算符是 $\hat H=e\bm B\cdot\hat{\bm S}/m_{\mathrm e}$。在 $S_z$ 基底中，
+体系 Hamilton 算符为 $\hat H\left(t\right)=\frac{e}{m_{\mathrm e}}\bm B\left(t\right)\cdot\hat{\bm S}$。在 $S_z$ 表象中写为 $2\times 2$ 矩阵：
 \begin{equation}
 H\left(t\right)=\frac{\hbar\omega_0}{2}
 \left(\begin{matrix}\cos\alpha&\mathrm{e}^{-\mathrm{i}\omega t}\sin\alpha\\
 \mathrm{e}^{\mathrm{i}\omega t}\sin\alpha&-\cos\alpha\end{matrix}\right).
 \end{equation}
-取瞬时本征态的列向量
+它的两个瞬时本征能量为 $E_\pm=\pm\frac{\hbar\omega_0}{2}$，对应的归一化瞬时本征态列向量取为
 \begin{equation}
 \chi_+\left(t\right)=\left(\begin{matrix}\cos\left(\alpha/2\right)\\
-\mathrm{e}^{\mathrm{i}\omega t}\sin\left(\alpha/2\right)\end{matrix}\right),\quad
+\mathrm{e}^{\mathrm{i}\omega t}\sin\left(\alpha/2\right)\end{matrix}\right),\qquad
 \chi_-\left(t\right)=\left(\begin{matrix}\mathrm{e}^{-\mathrm{i}\omega t}\sin\left(\alpha/2\right)\\
--\cos\left(\alpha/2\right)\end{matrix}\right),
+-\cos\left(\alpha/2\right)\end{matrix}\right).
 \end{equation}
-对应 $E_\pm=\pm\hbar\omega_0/2$，初态取 $\psi\left(0\right)=\chi_+\left(0\right)$。
-为求精确解，令
+设初态为 $\psi\left(0\right)=\chi_+\left(0\right)$。
+
+\textbf{精确解。}作进入旋转参考系的幺正变换 $\psi\left(t\right)=U_{\mathrm{rot}}\left(t\right)\psi_{\mathrm{rot}}\left(t\right)$，其中 $U_{\mathrm{rot}}\left(t\right)=\mathrm{e}^{-\mathrm{i}\omega t\sigma_z/2}$。代入 Schr\"odinger 方程 $\mathrm{i}\hbar\dot\psi=H\left(t\right)\psi$，利用
 \begin{equation}
-R\left(t\right)=\mathrm{e}^{-\mathrm{i}\omega t\sigma_z/2},\qquad
-\psi\left(t\right)=R\left(t\right)\varphi\left(t\right).
+U_{\mathrm{rot}}^\dag H\left(t\right)U_{\mathrm{rot}}=\frac{\hbar\omega_0}{2}\left(\sin\alpha\,\sigma_x+\cos\alpha\,\sigma_z\right),\qquad
+\mathrm{i}\hbar U_{\mathrm{rot}}^\dag\dot U_{\mathrm{rot}}=\frac{\hbar\omega}{2}\sigma_z,
 \end{equation}
-代入方程可得旋转系中的常矩阵
+得到不含时的旋转系方程：
 \begin{equation}
-\mathrm{i}\hbar\dot\varphi=H_{\mathrm{rot}}\varphi,\qquad
-H_{\mathrm{rot}}=\frac\hbar2\left[\omega_0\sin\alpha\,\sigma_x+
+\mathrm{i}\hbar\dot\psi_{\mathrm{rot}}=H_{\mathrm{rot}}\psi_{\mathrm{rot}},\qquad
+H_{\mathrm{rot}}=\frac{\hbar}{2}\left[\omega_0\sin\alpha\,\sigma_x+
 \left(\omega_0\cos\alpha-\omega\right)\sigma_z\right].
 \end{equation}
-定义
-\begin{equation}
-\lambda=\sqrt{\omega_0^2+\omega^2-2\omega\omega_0\cos\alpha}.
-\end{equation}
-由于 $H_{\mathrm{rot}}^2=\hbar^2\lambda^2I/4$，矩阵指数化为
+定义有效进动频率 $\lambda=\sqrt{\omega_0^2+\omega^2-2\omega\omega_0\cos\alpha}$。由于 $H_{\mathrm{rot}}^2=\frac{\hbar^2\lambda^2}{4}I$，指数演化矩阵可直接写成解析闭式：
 \begin{equation}
 \mathrm{e}^{-\mathrm{i}H_{\mathrm{rot}}t/\hbar}
 =I\cos\left(\frac{\lambda t}{2}\right)
 -\frac{2\mathrm{i}H_{\mathrm{rot}}}{\hbar\lambda}\sin\left(\frac{\lambda t}{2}\right).
 \end{equation}
-将精确解写成 $\psi=c_+\mathrm{e}^{-\mathrm{i}\omega_0t/2}\chi_+
-+c_-\mathrm{e}^{\mathrm{i}\omega_0t/2}\chi_-$，投影到这两个瞬时态，得到
+将精确解 $\psi\left(t\right)=U_{\mathrm{rot}}\left(t\right)\mathrm{e}^{-\mathrm{i}H_{\mathrm{rot}}t/\hbar}\chi_+\left(0\right)$ 展开在瞬时本征基中：
+\begin{equation}
+\psi\left(t\right)
+=c_+\left(t\right)\mathrm{e}^{-\mathrm{i}\omega_0t/2}\chi_+\left(t\right)
++c_-\left(t\right)\mathrm{e}^{\mathrm{i}\omega_0t/2}\chi_-\left(t\right).
+\end{equation}
+利用 $\chi_\pm\left(t\right)=\mathrm{e}^{\pm\mathrm{i}\omega t/2}U_{\mathrm{rot}}\left(t\right)\chi_\pm\left(0\right)$ 投影，可得精确振幅：
 \begin{align}
 c_+\left(t\right)&=\left[\cos\left(\frac{\lambda t}{2}\right)
 -\mathrm{i}\frac{\omega_0-\omega\cos\alpha}{\lambda}\sin\left(\frac{\lambda t}{2}\right)\right]
@@ -143,92 +157,103 @@ c_-\left(t\right)&=\mathrm{i}\frac{\omega\sin\alpha}{\lambda}
 \sin\left(\frac{\lambda t}{2}\right)
 \mathrm{e}^{\mathrm{i}\left(\omega-\omega_0\right)t/2}.
 \end{align}
-例如 $\left|c_-\right|^2\leq\omega^2\sin^2\alpha/\lambda^2$ 直接量化了跃迁。
-局域绝热参数为 $\left|\omega\sin\alpha\right|/\left(2\omega_0\right)$，故 $\left|\omega\right|\ll\omega_0$ 是简单的充分尺度要求。在该极限下
+
+\textbf{绝热极限与几何相位验证。}向另一能级的跃迁概率严格受限于 $\left|c_-\left(t\right)\right|^2\leq\frac{\omega^2\sin^2\alpha}{\lambda^2}$；直接计算本模型的局域绝热参数为 $\epsilon_{-+}=\frac{\left|\omega\sin\alpha\right|}{2\omega_0}$。在慢旋转条件 $\left|\omega\right|\ll\omega_0$ 下，展开 $\lambda=\omega_0-\omega\cos\alpha+O\left(\omega^2/\omega_0\right)$ 且 $\frac{\omega_0-\omega\cos\alpha}{\lambda}=1+O\left(\omega^2/\omega_0^2\right)$，从而
 \begin{equation}
-\lambda=\omega_0-\omega\cos\alpha+O\left(\omega^2/\omega_0\right),\quad
-c_-\simeq0,\quad
-c_+\simeq\mathrm{e}^{\mathrm{i}\left(\cos\alpha-1\right)\omega t/2}.
+c_-\left(t\right)\simeq 0,\qquad
+c_+\left(t\right)\simeq\mathrm{e}^{-\mathrm{i}\lambda t/2}\mathrm{e}^{-\mathrm{i}\left(\omega-\omega_0\right)t/2}
+\simeq\mathrm{e}^{\mathrm{i}\left(\cos\alpha-1\right)\omega t/2}.
 \end{equation}
-独立地，从瞬时本征态计算可得
+另一方面，直接由式\eqref{eq:adiabatic-geometric-phase}计算瞬时态 $\chi_+\left(t\right)$ 积累的相位：
 \begin{equation}
-\gamma_+\left(t\right)=\mathrm{i}\int_0^t\chi_+^\dagger\dot\chi_+\,\mathrm{d}t'
-=-\omega t\sin^2\left(\frac\alpha2\right)
+\gamma_+\left(t\right)=\mathrm{i}\int_0^t\chi_+^\dag\left(t'\right)\dot\chi_+\left(t'\right)\,\mathrm{d}t'
+=\mathrm{i}\int_0^t\mathrm{i}\omega\sin^2\left(\frac{\alpha}{2}\right)\,\mathrm{d}t'
+=-\omega t\sin^2\left(\frac{\alpha}{2}\right)
 =\frac{\cos\alpha-1}{2}\omega t,
 \end{equation}
-与精确解的绝热极限一致；动力学相位为 $\vartheta_+=-\omega_0t/2$。近似的相位展开也有时间范围：忽略的高阶能量修正不能在任意长时间内无限积累。
+连同动力学相位 $\vartheta_+\left(t\right)=-\frac{\omega_0 t}{2}$，与精确解在绝热极限下的结果完全一致。
+\end{example}
 
 \subsection{相位规范与闭合路径的 Berry 相位}
-瞬时本征矢可作相位变换 $\Ket{n,t}'=\mathrm{e}^{\mathrm{i}\eta_n\left(t\right)}\Ket{n,t}$。直接求导，
+瞬时本征态的选取具有局域 $\mathrm{U}\left(1\right)$ 相位自由度。作光滑相位规范变换
 \begin{equation}
-\Braket{n,t|\partial_t|n,t}'=
-\mathrm{i}\dot\eta_n+\Braket{n,t|\partial_t|n,t},\qquad
-\gamma_n'\left(t\right)=\gamma_n\left(t\right)-\eta_n\left(t\right)+\eta_n\left(0\right).
+\Ket{n,t}'=\mathrm{e}^{\mathrm{i}\eta_n\left(t\right)}\Ket{n,t},
 \end{equation}
-所以开路径的积分 $\gamma_n$ 本身依赖规范，沿一条时间路径甚至可以选规范使其为零；相应本征矢的端点相位会补偿这一改变。
+直接求导可得
+\begin{equation}
+\Braket{n,t|\partial_t|n,t}'
+=\mathrm{i}\dot\eta_n\left(t\right)+\Braket{n,t|\partial_t|n,t},\qquad
+\gamma_n'\left(t\right)=\gamma_n\left(t\right)-\left[\eta_n\left(t\right)-\eta_n\left(0\right)\right].
+\end{equation}
+对开放演化路径，始终可以选取规范 $\eta_n\left(t\right)-\eta_n\left(0\right)=\gamma_n\left(t\right)$ 使 $\gamma_n'\left(t\right)=0$（其变化由本征矢端点相位补偿）。因此直到 1984 年之前，人们普遍认为 $\gamma_n\left(t\right)$ 只是可消去的规范相位。
 
-设 $\hat H=\hat H\left(\bm R\right)$，外参量沿闭合曲线 $C$ 缓慢演化，$\bm R\left(T\right)=\bm R\left(0\right)$，所关注能级沿曲线非简并。在沿曲线光滑且周期的本征矢规范中，定义 Berry 联络及 Berry 相位
+1984 年，M. V. Berry 指出，当 Hamilton 算符通过一组外参量 $\bm R\left(t\right)$ 依赖时间且参量沿参数空间中的闭合回路 $C$ 缓慢演化一周（$\bm R\left(T\right)=\bm R\left(0\right)$）时，情况发生了本质变化。在沿曲线光滑且单值周期的本征基规范（$\Ket{n,\bm R\left(T\right)}=\Ket{n,\bm R\left(0\right)}$）下，定义参数空间中的 Berry 联络（Berry 势）与闭合回路的 Berry 相位：
 \begin{equation}
 \bm{\mathcal A}_n\left(\bm R\right)=\mathrm{i}\Braket{n,\bm R|\nabla_{\bm R}|n,\bm R},\qquad
-\boxed{\gamma_n\left(C\right)=\oint_C\bm{\mathcal A}_n\cdot\mathrm{d}\bm R
-\pmod{2\pi}.}
+\boxed{\gamma_n\left(C\right)=\oint_C\bm{\mathcal A}_n\left(\bm R\right)\cdot\mathrm{d}\bm R\pmod{2\pi}.}
 \end{equation}
-这里 $\nabla_{\bm R}$ 作用于右侧本征矢的参数依赖。由链式法则，这个线积分等于式\eqref{eq:adiabatic-geometric-phase}的闭合周期积分。它取决于有向路径，重新参数化路径的运动速度不改变其值，只要仍满足绝热条件。
+这里 $\nabla_{\bm R}$ 作用于右侧本征矢对参量的依赖；由链式法则 $\frac{\partial}{\partial t}=\dot{\bm R}\cdot\nabla_{\bm R}$，上述环路积分恰好等于式\eqref{eq:adiabatic-geometric-phase}在一个周期内的积分。它只依赖于有向闭合路径 $C$ 的几何形状，而在绝热范围内与遍历该路径的快慢无关。
 
-规范变换 $\Ket{n,\bm R}'=\mathrm{e}^{\mathrm{i}\eta_n\left(\bm R\right)}\Ket{n,\bm R}$ 导致
+在参数空间的局域 $\mathrm{U}\left(1\right)$ 规范变换 $\Ket{n,\bm R}'=\mathrm{e}^{\mathrm{i}\eta_n\left(\bm R\right)}\Ket{n,\bm R}$ 下，Berry 联络按电磁学矢势的方式变换：
 \begin{equation}
-\bm{\mathcal A}_n'=\bm{\mathcal A}_n-\nabla_{\bm R}\eta_n.
+\bm{\mathcal A}_n'\left(\bm R\right)=\bm{\mathcal A}_n\left(\bm R\right)-\nabla_{\bm R}\eta_n\left(\bm R\right).
 \end{equation}
-对沿闭合曲线单值的相位因子，端点的 $\eta_n$ 只可相差 $2\pi$ 的整数倍，故 $\mathrm{e}^{\mathrm{i}\gamma_n\left(C\right)}$ 规范不变。若没有采用周期规范，一般的规范不变写法是
+保持本征矢单值周期性的规范变换要求 $\mathrm{e}^{\mathrm{i}\eta_n\left(\bm R\left(T\right)\right)}=\mathrm{e}^{\mathrm{i}\eta_n\left(\bm R\left(0\right)\right)}$，即 $\eta_n\left(\bm R\left(T\right)\right)-\eta_n\left(\bm R\left(0\right)\right)=2\pi l$（$l\in\mathbb{Z}$）。因此闭合回路上的相位因子 $\mathrm{e}^{\mathrm{i}\gamma_n\left(C\right)}$ 严格规范不变，是可以通过量子干涉实验直接观测的物理量。若未采用周期规范，包含端点重叠相位的一般规范不变表达式为
 \begin{equation}
 \gamma_n\left(C\right)=\mathrm{i}\int_0^T\Braket{n,t|\partial_t|n,t}\,\mathrm{d}t
 +\arg\Braket{n,0|n,T}\pmod{2\pi}.
 \end{equation}
-端点重叠的相位恰好抵消积分的规范变化。因此不能同时要求任意相位规范和 $\Ket{n,T}=\Ket{n,0}$。
 
-在三维参数空间中，定义 Berry 曲率向量
+在三维参数空间中，类比磁场由矢势取旋度得到，定义实值规范不变的 Berry 曲率：
 \begin{equation}
-\bm{\mathcal B}_n=\nabla_{\bm R}\times\bm{\mathcal A}_n.
+\bm{\mathcal B}_n\left(\bm R\right)=\nabla_{\bm R}\times\bm{\mathcal A}_n\left(\bm R\right).
 \end{equation}
-它在光滑规范变换下不变，联络与曲率均为实量。如果 $C=\partial\Sigma$，且曲面上可选光滑规范并避开简并点，Stokes 定理给出
+若闭合回路 $C=\partial\Sigma$ 包围一块无简并点且可选光滑规范的曲面 $\Sigma$，由 Stokes 定理可将线积分化为曲面积分：
 \begin{equation}
-\gamma_n\left(C\right)=\int_\Sigma\bm{\mathcal B}_n\cdot\mathrm{d}\bm\Sigma\pmod{2\pi}.
+\gamma_n\left(C\right)=\iint_\Sigma\bm{\mathcal B}_n\left(\bm R\right)\cdot\mathrm{d}\bm\Sigma\pmod{2\pi}.
 \end{equation}
-若需多个规范片，应计入片间相位变换，不能跨越规范奇点直接使用单片公式。Berry 相位因而可类比为参数空间的“磁通量”。物理上可通过与参考路径比较的干涉相位检测它，而非测量孤立态的整体相位。
+由此 Berry 相位可以直观地理解为参数空间中穿过曲面 $\Sigma$ 的有效“磁通量”。
 
-对前述旋转磁场，取 $\omega>0$、$T=2\pi/\omega$，有
+回到旋转磁场中的自旋例题，取 $\omega>0$、周期 $T=\frac{2\pi}{\omega}$，此时 $\chi_+\left(T\right)=\chi_+\left(0\right)$ 满足周期规范，故
 \begin{equation}
-\gamma_+\left(C\right)=\pi\left(\cos\alpha-1\right)=-\frac\Omega2,\qquad
-\Omega=\int_0^{2\pi}\!\mathrm{d}\varphi\int_0^\alpha\sin\theta\,\mathrm{d}\theta
-=2\pi\left(1-\cos\alpha\right).
+\gamma_+\left(C\right)=\pi\left(\cos\alpha-1\right)=-\frac{\Omega}{2},\qquad
+\Omega=\int_0^{2\pi}\mathrm{d}\varphi\int_0^\alpha\sin\theta\,\mathrm{d}\theta
+=2\pi\left(1-\cos\alpha\right),
 \end{equation}
-$\Omega$ 是磁场方向围成的有向立体角。绝热范围内，改变 $B_0$ 或遍历速度不改变该几何相位；反向遍历会改变它的符号。
+其中 $\Omega$ 是磁场方向矢量在单位球面上扫出的立体角。只要处于绝热极限，改变磁场大小 $B_0$ 或进动速率 $\omega$ 均不改变 $\gamma_+\left(C\right)$，而反向旋转则使其反号，充分体现了 Berry 相位的几何本质。
 
-\subsection{用 Hamilton 算符的导数表示 Berry 曲率}
-以下在光滑、非简并区域推导。省略参数标记，记 $\Ket{n}=\Ket{n,\bm R}$。联络的旋度可写成
+\subsection{用 Hamilton 算符导数表示 Berry 曲率}
+为了避免直接求取本征态的规范依赖导数并显式揭示曲率与能级简并的关系，可将 $\bm{\mathcal B}_n\left(\bm R\right)$ 改写为 Hamilton 算符梯度的求和形式。在光滑非简并区域内，简记 $\Ket{n}=\Ket{n,\bm R}$ 与 $\nabla=\nabla_{\bm R}$。对 $\bm{\mathcal A}_n=\mathrm{i}\Braket{n|\nabla|n}$ 取旋度，因混合偏导对称性使 $\Bra{n}\nabla\times\nabla\Ket{n}=0$，插入瞬时本征基完备性得
 \begin{equation}
 \bm{\mathcal B}_n=\mathrm{i}\left(\nabla\Bra{n}\right)\times\left(\nabla\Ket{n}\right)
 =\mathrm{i}\sum_m\left[\left(\nabla\Bra{n}\right)\Ket{m}\right]
-\times\left[\Bra{m}\nabla\Ket{n}\right].
+\times\left[\Bra{m}\left(\nabla\Ket{n}\right)\right],
 \end{equation}
-这里叉乘作用在参数空间的分量上；混合偏导交换使 $\Bra{n}\nabla\times\nabla\Ket{n}$ 为零。由本征方程求参数导数，并在左侧取 $\Bra{m}$，当 $m\neq n$ 时有
+其中叉乘作用于参数空间的梯度分量。对本征方程 $\hat H\Ket{n}=E_n\Ket{n}$ 取梯度后左乘 $\Bra{m}$（$m\neq n$），与式\eqref{eq:offdiagonal-adiabatic-coupling}的推导完全平行，可得
 \begin{equation}
-\Braket{m|\nabla\hat H|n}=\left(E_n-E_m\right)\Bra{m}\nabla\Ket{n}.
+\Bra{m}\left(\nabla\Ket{n}\right)=\frac{\Braket{m|\left(\nabla\hat H\right)|n}}{E_n-E_m}.
 \end{equation}
-另一方面，对 $\Braket{n|m}=0$ 求导，得到
+再对正交条件 $\Braket{n|m}=0$（$m\neq n$）取梯度，得
 \begin{equation}
-\left(\nabla\Bra{n}\right)\Ket{m}=-\Bra{n}\nabla\Ket{m}
-=\frac{\Braket{n|\nabla\hat H|m}}{E_n-E_m}.
+\left(\nabla\Bra{n}\right)\Ket{m}=-\Bra{n}\left(\nabla\Ket{m}\right)
+=-\frac{\Braket{n|\left(\nabla\hat H\right)|m}}{E_m-E_n}
+=\frac{\Braket{n|\left(\nabla\hat H\right)|m}}{E_n-E_m}.
 \end{equation}
-当 $m=n$ 时，归一化导数给出 $\left(\nabla\Bra{n}\right)\Ket{n}=-\Bra{n}\nabla\Ket{n}$，该项是同一向量与自身的叉乘，故为零。将非对角项代回即得
+对于 $m=n$ 项，由归一化导数知 $\left(\nabla\Bra{n}\right)\Ket{n}=-\Bra{n}\left(\nabla\Ket{n}\right)$，同一矢量与自身叉乘为零。将非对角项代回即得 Berry 曲率的规范不变公式：
 \begin{equation}
 \boxed{\bm{\mathcal B}_n\left(\bm R\right)=\mathrm{i}\sum_{m\neq n}
-\frac{\Braket{n,\bm R|\nabla_{\bm R}\hat H|m,\bm R}
-\times\Braket{m,\bm R|\nabla_{\bm R}\hat H|n,\bm R}}
+\frac{\Braket{n,\bm R|\left(\nabla_{\bm R}\hat H\right)|m,\bm R}
+\times\Braket{m,\bm R|\left(\nabla_{\bm R}\hat H\right)|n,\bm R}}
 {\left[E_n\left(\bm R\right)-E_m\left(\bm R\right)\right]^2}.}
 \end{equation}
-分子中两个向量由厄米性互为复共轭，叉乘为纯虚量，乘以 $\mathrm{i}$ 后为实量。此式使曲率可直接由能量与 Hamilton 算符的导数计算，也显示能级简并附近可能出现曲率奇点。对磁场参数 $\bm R=\bm B$，有 $\nabla_{\bm B}\hat H=e\hat{\bm S}/m_{\mathrm e}$。
+由于 $\nabla_{\bm R}\hat H$ 是厄米算符，分子中两个矢量的各分量互为复共轭，其叉乘为纯虚矢量，乘以 $\mathrm{i}$ 后确保 $\bm{\mathcal B}_n$ 为实矢量。该式不显含本征态的导数，因而显然规范不变，并且清楚表明参数空间中的能级简并点正是 Berry 曲率的奇点（源）。
 
-\begin{remark}[课堂延伸阅读]
-照片列出 Berry 相位的实验文献线索：\emph{Physical Review Letters} \textbf{59}, 251--254（1987）和 \textbf{61}, 2030--2033（1988），以及 David Vanderbilt 的专著 \emph{Berry Phases in Electronic Structure Theory}（Cambridge University Press, 2018）。此处仅保留课堂提供的阅读线索，不以这些文献代替本节推导。
+以磁场中的自旋 $1/2$ 为例，取参量 $\bm R=\bm B$，则 $\nabla_{\bm B}\hat H=\frac{e}{m_{\mathrm e}}\hat{\bm S}$。利用转动对称性在 $\bm B=\left(0,0,B\right)$（$B>0$）处计算，代入 $\Braket{\uparrow|\hat{\bm S}|\downarrow}=\frac{\hbar}{2}\left(1,-\mathrm{i},0\right)$ 与 $E_+-E_-=\frac{e\hbar B}{m_{\mathrm e}}$，立即可得
+\begin{equation}
+\bm{\mathcal B}_+\left(\bm B\right)=-\frac{\bm B}{2B^3}.
+\end{equation}
+这正对应位于简并点 $\bm B=\bm 0$ 处、荷为 $-\frac{1}{2}$ 的 Dirac 磁单极场；穿过任意闭合回路所张曲面的通量直接给出 $\gamma_+\left(C\right)=-\frac{\Omega}{2}$，与前文由精确解及线积分得到的结果完全吻合。
+
+\begin{remark}[延伸阅读]
+关于 Berry 相位的早期实验观测，可参阅 \emph{Physical Review Letters} \textbf{59}, 251--254（1987）与 \textbf{61}, 2030--2033（1988）；凝聚态电子结构理论中的 Berry 相位、极化与拓扑能带系统论述，可参阅 David Vanderbilt, \emph{Berry Phases in Electronic Structure Theory}（Cambridge University Press, 2018）。
 \end{remark}

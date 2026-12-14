@@ -1,97 +1,145 @@
 \section{时间演化算符}
+由于含时 Schr\"odinger 方程对态矢量是线性一阶方程，系统在任意时刻的态矢量必然由初态矢量经由一个线性算符映射得到。将该映射抽象为时间演化算符，可以将动力学规律与具体初态分离，并为建立不同动力学绘景与路径积分奠定基础。
+
 \subsection{定义与基本性质}
-把初态到任意时刻的线性映射记为
+定义时间演化算符 $\hat U\left(t,t_0\right)$ 为将初态 $\Ket{\psi\left(t_0\right)}$ 映射到 $t$ 时刻态 $\Ket{\psi\left(t\right)}$ 的线性算符：
 \begin{equation}
-\Ket{\psi\left(t\right)}=\hat U\left(t,t_0\right)\Ket{\psi\left(t_0\right)}.
+\boxed{\Ket{\psi\left(t\right)}=\hat U\left(t,t_0\right)\Ket{\psi\left(t_0\right)}.}
 \label{eq:evolution-definition}
 \end{equation}
-概率守恒要求内积保持不变，故
+结合初值唯一性与概率守恒，可立即推出 $\hat U\left(t,t_0\right)$ 的以下基本性质：
+
+\begin{enumerate}
+\item \textbf{等时单位性。}令 $t=t_0$，由于 $\Ket{\psi\left(t_0\right)}$ 任意，有
 \begin{equation}
-\hat U^\dagger\left(t,t_0\right)\hat U\left(t,t_0\right)=\hat I,
+\hat U\left(t_0,t_0\right)=\hat I.
 \end{equation}
-即 $\hat U\left(t,t_0\right)$ 是酉算符。唯一性与连续演化还给出
-\begin{align}
-\hat U\left(t_0,t_0\right)&=\hat I,\\
-\hat U\left(t_2,t_0\right)&=\hat U\left(t_2,t_1\right)\hat U\left(t_1,t_0\right),\\
-\hat U^{-1}\left(t,t_0\right)&=\hat U\left(t_0,t\right)=\hat U^\dagger\left(t,t_0\right).
-\end{align}
-把式\eqref{eq:evolution-definition}代入 Schr\"odinger 方程，得到演化算符满足
+
+\item \textbf{传递性（合成律）。}对任意三个时刻 $t_0,t_1,t_2$，一方面 $\Ket{\psi\left(t_2\right)}=\hat U\left(t_2,t_0\right)\Ket{\psi\left(t_0\right)}$，另一方面分两步演化给出 $\Ket{\psi\left(t_2\right)}=\hat U\left(t_2,t_1\right)\Ket{\psi\left(t_1\right)}=\hat U\left(t_2,t_1\right)\hat U\left(t_1,t_0\right)\Ket{\psi\left(t_0\right)}$。因 $\Ket{\psi\left(t_0\right)}$ 任意，故
+\begin{equation}
+\hat U\left(t_2,t_0\right)=\hat U\left(t_2,t_1\right)\hat U\left(t_1,t_0\right).
+\end{equation}
+
+\item \textbf{可逆性与幺正性。}在传递性中取 $t_2=t_0$ 并令 $t_1=t$，得 $\hat U\left(t_0,t\right)\hat U\left(t,t_0\right)=\hat I$；同理交换 $t,t_0$ 得 $\hat U\left(t,t_0\right)\hat U\left(t_0,t\right)=\hat I$，故 $\hat U^{-1}\left(t,t_0\right)=\hat U\left(t_0,t\right)$。另一方面，归一化守恒要求对任意初态均有
+\begin{equation}
+\Braket{\psi\left(t_0\right)|\hat U^\dag\left(t,t_0\right)\hat U\left(t,t_0\right)|\psi\left(t_0\right)}
+=\Braket{\psi\left(t\right)|\psi\left(t\right)}
+=\Braket{\psi\left(t_0\right)|\psi\left(t_0\right)},
+\end{equation}
+因此 $\hat U^\dag\left(t,t_0\right)\hat U\left(t,t_0\right)=\hat I$。结合可逆性可知 $\hat U\left(t,t_0\right)$ 是幺正算符：
+\begin{equation}
+\hat U^{-1}\left(t,t_0\right)=\hat U\left(t_0,t\right)=\hat U^\dag\left(t,t_0\right),
+\qquad
+\hat U^\dag\left(t,t_0\right)\hat U\left(t,t_0\right)
+=\hat U\left(t,t_0\right)\hat U^\dag\left(t,t_0\right)=\hat I.
+\end{equation}
+\end{enumerate}
+
+将式\eqref{eq:evolution-definition}代入含时 Schr\"odinger 方程\eqref{eq:tdse-ket}，由于初态 $\Ket{\psi\left(t_0\right)}$ 任意，便得到时间演化算符满足的微分方程与初值条件：
 \begin{equation}
 \boxed{\mathrm{i}\hbar\frac{\partial}{\partial t}\hat U\left(t,t_0\right)
 =\hat H\left(t\right)\hat U\left(t,t_0\right),
 \qquad \hat U\left(t_0,t_0\right)=\hat I.}
 \label{eq:evolution-equation}
 \end{equation}
-对第二个时间变量求导则有
+若对第二个时间变量 $t_0$ 求导，可利用 $\hat U\left(t,t_0\right)=\hat U^\dag\left(t_0,t\right)$ 对式\eqref{eq:evolution-equation}（交换 $t$ 与 $t_0$ 后）取厄米共轭，得到
 \begin{equation}
 \mathrm{i}\hbar\frac{\partial}{\partial t_0}\hat U\left(t,t_0\right)
 =-\hat U\left(t,t_0\right)\hat H\left(t_0\right).
 \end{equation}
+这组方程说明 $\hat U\left(t,t_0\right)$ 在终时刻 $t$ 受左乘的 $\hat H\left(t\right)$ 驱动，而在初时刻 $t_0$ 受右乘的 $-\hat H\left(t_0\right)$ 驱动。
 
 \subsection{Dyson 级数与时间排序}
-对式\eqref{eq:evolution-equation}从 $t_0$ 到 $t$ 积分，得到积分方程
+对式\eqref{eq:evolution-equation}两端从 $t_0$ 积分到 $t$，并利用 $\hat U\left(t_0,t_0\right)=\hat I$，可将微分方程改写为等价的积分方程：
 \begin{equation}
 \hat U\left(t,t_0\right)=\hat I-\frac{\mathrm{i}}{\hbar}
 \int_{t_0}^{t}\hat H\left(t_1\right)\hat U\left(t_1,t_0\right)\,\mathrm{d}t_1.
 \end{equation}
-逐次代入右侧的 $\hat U$，得到 Dyson 级数
+将此式反复代回右侧的 $\hat U\left(t_1,t_0\right)$，依次展开便得到 Dyson 级数：
 \begin{align}
 \hat U\left(t,t_0\right)
+&=\hat I+\left(-\frac{\mathrm{i}}{\hbar}\right)\int_{t_0}^{t}\mathrm{d}t_1\,\hat H\left(t_1\right)
++\left(-\frac{\mathrm{i}}{\hbar}\right)^2\int_{t_0}^{t}\mathrm{d}t_1\int_{t_0}^{t_1}\mathrm{d}t_2\,
+\hat H\left(t_1\right)\hat H\left(t_2\right)+\cdots\notag\\
 &=\hat I+\sum_{n=1}^{\infty}\left(-\frac{\mathrm{i}}{\hbar}\right)^n
 \int_{t_0}^{t}\mathrm{d}t_1\int_{t_0}^{t_1}\mathrm{d}t_2\cdots
-\int_{t_0}^{t_{n-1}}\mathrm{d}t_n
+\int_{t_0}^{t_{n-1}}\mathrm{d}t_n\,
 \hat H\left(t_1\right)\hat H\left(t_2\right)\cdots\hat H\left(t_n\right).
 \label{eq:dyson-series}
 \end{align}
-积分区域自动满足 $t_1\geq t_2\geq\cdots\geq t_n$，即较晚时刻的算符位于左侧。
+在每一项的多重积分中，积分上限自动保证 $t\geq t_1\geq t_2\geq\cdots\geq t_n\geq t_0$，即较晚时刻的 Hamilton 算符始终排在较早时刻算符的左侧。
 
-定义时间排序算符 $\mathcal T$：对两个算符，
+为了将各重积分的上限都统一扩展到 $t$，引入时间排序算符 $\mathcal T$，它将其后的含时算符乘积按时间参数从右到左递增（晚者在左、早者在右）排列。以二阶项为例，利用阶跃函数 $\theta\left(\tau\right)$（$\tau>0$ 时为 $1$，$\tau<0$ 时为 $0$），交换哑变量 $t_1\leftrightarrow t_2$ 可得
+\begin{align}
+\int_{t_0}^{t}\mathrm{d}t_1\int_{t_0}^{t_1}\mathrm{d}t_2\,\hat H\left(t_1\right)\hat H\left(t_2\right)
+&=\frac{1}{2}\left[\int_{t_0}^{t}\mathrm{d}t_1\int_{t_0}^{t}\mathrm{d}t_2\,
+\theta\left(t_1-t_2\right)\hat H\left(t_1\right)\hat H\left(t_2\right)\right.\notag\\
+&\qquad\left.{}+\int_{t_0}^{t}\mathrm{d}t_1\int_{t_0}^{t}\mathrm{d}t_2\,
+\theta\left(t_2-t_1\right)\hat H\left(t_2\right)\hat H\left(t_1\right)\right]\notag\\
+&=\frac{1}{2!}\int_{t_0}^{t}\mathrm{d}t_1\int_{t_0}^{t}\mathrm{d}t_2\,
+\mathcal T\left[\hat H\left(t_1\right)\hat H\left(t_2\right)\right],
+\end{align}
+其中
 \begin{equation}
 \mathcal T\left[\hat H\left(t_1\right)\hat H\left(t_2\right)\right]
 =\theta\left(t_1-t_2\right)\hat H\left(t_1\right)\hat H\left(t_2\right)
 +\theta\left(t_2-t_1\right)\hat H\left(t_2\right)\hat H\left(t_1\right).
 \end{equation}
-于是式\eqref{eq:dyson-series}可简写为
-\begin{equation}
-\boxed{\hat U\left(t,t_0\right)=
-\mathcal T\exp\left[-\frac{\mathrm{i}}{\hbar}
+一般地，超立方体 $\left[t_0,t\right]^n$ 除去测度为零的等时超平面后，可划分为 $n!$ 个互不相交的时间有序单形，每个单形在重新标记积分变量后都给出完全相同的积分值。因此式\eqref{eq:dyson-series}可改写为对称的编时指数形式：
+\begin{align}
+\hat U\left(t,t_0\right)
+&=\hat I+\sum_{n=1}^{\infty}\frac{1}{n!}\left(-\frac{\mathrm{i}}{\hbar}\right)^n
+\int_{t_0}^{t}\mathrm{d}t_1\cdots\int_{t_0}^{t}\mathrm{d}t_n\,
+\mathcal T\left[\hat H\left(t_1\right)\cdots\hat H\left(t_n\right)\right]\notag\\
+&=\boxed{\mathcal T\exp\left[-\frac{\mathrm{i}}{\hbar}
 \int_{t_0}^{t}\hat H\left(t'\right)\,\mathrm{d}t'\right].}
 \label{eq:time-ordered-U}
-\end{equation}
-时间排序不能一般地省略，因为不同时刻的 Hamilton 算符可能不对易。
+\end{align}
+这里编时指数记号的定义正是其展开级数。当不同时刻的 Hamilton 算符不对易时，时间排序符号 $\mathcal T$ 不可省略。
 
-\begin{example}
-考虑
+\begin{example}[不同时刻 Hamilton 算符不对易]
+考虑处于含时交变均匀外力场中的一维粒子，其 Hamilton 算符为
 \begin{equation}
-\hat H\left(t\right)=\frac{\hat p^2}{2m}-A\sin\left(\omega t\right)\hat x.
+\hat H\left(t\right)=\frac{\hat p^2}{2m}-F_0\sin\left(\omega t\right)\hat x,
 \end{equation}
-利用 $\left[\hat x,\hat p^2\right]=2\mathrm{i}\hbar\hat p$，可得
-\begin{equation}
+其中 $F_0,\omega$ 为实常数。利用正则对易关系推出 $\left[\hat p^2,\hat x\right]=\hat p\left[\hat p,\hat x\right]+\left[\hat p,\hat x\right]\hat p=-2\mathrm{i}\hbar\hat p$，于是任意两时刻 Hamilton 算符的对易子为
+\begin{align}
 \left[\hat H\left(t_1\right),\hat H\left(t_2\right)\right]
-=\frac{\mathrm{i}\hbar A}{m}
+&=\left[\frac{\hat p^2}{2m}-F_0\sin\left(\omega t_1\right)\hat x,\,
+\frac{\hat p^2}{2m}-F_0\sin\left(\omega t_2\right)\hat x\right]\notag\\
+&=-F_0\sin\left(\omega t_2\right)\left[\frac{\hat p^2}{2m},\hat x\right]
+-F_0\sin\left(\omega t_1\right)\left[\hat x,\frac{\hat p^2}{2m}\right]\notag\\
+&=-\frac{F_0}{2m}\left[\sin\left(\omega t_2\right)-\sin\left(\omega t_1\right)\right]
+\left[\hat p^2,\hat x\right]\notag\\
+&=\frac{\mathrm{i}\hbar F_0}{m}
 \left[\sin\left(\omega t_2\right)-\sin\left(\omega t_1\right)\right]\hat p.
-\end{equation}
-一般情形下该对易子不为零，所以不能把 $\hat U$ 当作普通指数直接计算。
+\end{align}
+对一般时刻 $t_1,t_2$ 该对易子不为零，因此演化算符不能简化为普通的无序指数，必须保留时间排序。
 \end{example}
 
 \subsection{可去掉时间排序的情形}
-若任意 $t_1,t_2$ 都满足
+在以下两类常见情形中，时间排序算符自动退化，演化算符可直接写为普通算符指数：
+
+\begin{enumerate}
+\item \textbf{不同时刻的 Hamilton 算符彼此对易。}若对任意 $t_1,t_2\in\left[t_0,t\right]$ 均有
 \begin{equation}
 \left[\hat H\left(t_1\right),\hat H\left(t_2\right)\right]=0,
 \end{equation}
-则各时刻算符的次序无关，从而
+则 $\mathcal T\left[\hat H\left(t_1\right)\cdots\hat H\left(t_k\right)\right]=\hat H\left(t_1\right)\cdots\hat H\left(t_k\right)$，各重积分完全解耦，从而
 \begin{equation}
 \hat U\left(t,t_0\right)=
 \exp\left[-\frac{\mathrm{i}}{\hbar}\int_{t_0}^{t}\hat H\left(t'\right)\,\mathrm{d}t'\right].
 \end{equation}
-特别地，若 $\hat H$ 不含时，
+
+\item \textbf{Hamilton 算符不显含时间。}当 $\hat H$ 为常算符时，上述积分直接给出
 \begin{equation}
 \boxed{\hat U\left(t,t_0\right)=
 \mathrm{e}^{-\mathrm{i}\hat H\left(t-t_0\right)/\hbar}.}
 \end{equation}
-若 $\hat H=\sum_n E_n\Ket{n}\Bra{n}$，则
+此时演化算符仅依赖时间差 $t-t_0$，体现了时间平移不变性。若 $\hat H$ 具有离散正交完备本征基 $\left\{\Ket{n}\right\}$（$\hat H\Ket{n}=E_n\Ket{n}$），则插入完备性关系 $\sum_n\Ket{n}\Bra{n}=\hat I$ 立即得到谱分解
 \begin{equation}
 \hat U\left(t,t_0\right)=
 \sum_n\mathrm{e}^{-\mathrm{i}E_n\left(t-t_0\right)/\hbar}\Ket{n}\Bra{n},
 \end{equation}
-连续谱部分应相应改为积分。
+作用在初态 $\Ket{\psi\left(t_0\right)}$ 上便直接恢复第 2.1 节的定态展开式；存在连续谱时，对连续谱部分将求和替换为积分。
+\end{enumerate}

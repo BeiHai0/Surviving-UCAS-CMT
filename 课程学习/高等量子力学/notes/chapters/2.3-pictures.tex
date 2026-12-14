@@ -1,46 +1,42 @@
 \section{三种动力学绘景}
-\subsection{连续表象中的算符核}
-在进入三种绘景之前，先整理照片中的连续表象例题。算符 $\hat F$ 在坐标表象中的核为
-\begin{equation}
-F\left(x,x'\right)=\Braket{x|\hat F|x'},
-\qquad
-\left(\hat F\psi\right)\left(x\right)
-=\int F\left(x,x'\right)\psi\left(x'\right)\,\mathrm{d}x'.
-\end{equation}
-必须保留算符次序，并明确导数作用于哪个变量。例如
-\begin{equation}
-\Braket{x|\hat x\hat p\hat x|x'}
-=-\mathrm{i}\hbar xx'\frac{\partial}{\partial x}\delta\left(x-x'\right).
-\end{equation}
-这里左侧的 $\hat x$ 给出 $x$，右侧的 $\hat x$ 给出 $x'$；不能在导数尚未说明作用范围时把二者都直接写成同一个 $x$。
-
-再以 $\hat F=\hat x^2\hat p$ 为例。在坐标表象与动量表象中分别有
-\begin{align}
-\Braket{x|\hat F|x'}
-&=-\mathrm{i}\hbar x^2\frac{\partial}{\partial x}\delta\left(x-x'\right),\\
-\Braket{p|\hat F|p'}
-&=-\hbar^2p'\frac{\partial^2}{\partial p^2}\delta\left(p-p'\right).
-\end{align}
-第二式使用 $\Braket{p|\hat x|p'}=\mathrm{i}\hbar\partial_p\delta\left(p-p'\right)$，而最右侧的 $\hat p$ 作用在 $\Ket{p'}$ 上产生本征值 $p'$。这些核应作为分布理解，只有放入对测试波函数的积分后，分部积分等操作才具有明确意义。
+在量子力学中，所有可观测的物理预言都归结为概率幅与算符矩阵元。由于时间演化算符 $\hat U\left(t,t_0\right)$ 是幺正的，我们可以将时间依赖性全部放在态矢量上、全部转移到算符上，或者在两者之间分配，而保持一切物理预言不变。这三种分配方式分别对应 Schr\"odinger 绘景、Heisenberg 绘景与相互作用绘景（Dirac 绘景）。本节固定共同的参考时刻 $t_0$，使三种绘景在 $t=t_0$ 时完全重合。
 
 \subsection{Schr\"odinger 绘景}
-Schr\"odinger 绘景中，体系物理态按 Schr\"odinger 方程随时间演化，而没有显含时间的算符保持不变：
+前两节所采用的描述方式即 Schr\"odinger 绘景（下标 $\mathrm{S}$）：体系物理态随时间演化，而无显含时间外参量的力学量算符保持不变，
 \begin{equation}
 \Ket{\psi_{\mathrm{S}}\left(t\right)}=\hat U\left(t,t_0\right)
 \Ket{\psi_{\mathrm{S}}\left(t_0\right)},
 \qquad \hat A_{\mathrm{S}}=\hat A.
 \end{equation}
-对可能显含时间的 $\hat A_{\mathrm{S}}\left(t\right)$，期望值的导数为
+对不显含时间的厄米算符 $\hat A$，其正交完备本征基 $\left\{\Ket{a_i}\right\}$（$\hat A\Ket{a_i}=a_i\Ket{a_i}$）同样不随时间变化；态矢量的展开式
+\begin{equation}
+\Ket{\psi_{\mathrm{S}}\left(t\right)}
+=\sum_i\Ket{a_i}\Braket{a_i|\psi_{\mathrm{S}}\left(t\right)}
+\end{equation}
+中，时间依赖性完全落在展开系数 $\Braket{a_i|\psi_{\mathrm{S}}\left(t\right)}$ 上。
+
+对于一般可能显含时间的可观测量 $\hat A_{\mathrm{S}}\left(t\right)$，记其在归一化态 $\Ket{\psi_{\mathrm{S}}\left(t\right)}$ 中的期望值为 $\Braket{\hat A}_{\mathrm{S}}\equiv\Braket{\psi_{\mathrm{S}}\left(t\right)|\hat A_{\mathrm{S}}\left(t\right)|\psi_{\mathrm{S}}\left(t\right)}$。对其求时间全导数并代入 Schr\"odinger 方程，得
+\begin{align}
+\frac{\mathrm{d}}{\mathrm{d}t}\Braket{\hat A}_{\mathrm{S}}
+&=\left(\frac{\mathrm{d}}{\mathrm{d}t}\Bra{\psi_{\mathrm{S}}\left(t\right)}\right)\hat A_{\mathrm{S}}\Ket{\psi_{\mathrm{S}}\left(t\right)}
++\Bra{\psi_{\mathrm{S}}\left(t\right)}\frac{\partial\hat A_{\mathrm{S}}}{\partial t}\Ket{\psi_{\mathrm{S}}\left(t\right)}
++\Bra{\psi_{\mathrm{S}}\left(t\right)}\hat A_{\mathrm{S}}\left(\frac{\mathrm{d}}{\mathrm{d}t}\Ket{\psi_{\mathrm{S}}\left(t\right)}\right)\notag\\
+&=\frac{1}{\mathrm{i}\hbar}\Braket{\psi_{\mathrm{S}}\left(t\right)|
+\left[\hat A_{\mathrm{S}},\hat H_{\mathrm{S}}\right]|\psi_{\mathrm{S}}\left(t\right)}
++\Braket{\psi_{\mathrm{S}}\left(t\right)|
+\frac{\partial\hat A_{\mathrm{S}}}{\partial t}|\psi_{\mathrm{S}}\left(t\right)},
+\end{align}
+即
 \begin{equation}
 \frac{\mathrm{d}}{\mathrm{d}t}\Braket{\hat A}_{\mathrm{S}}
 =\frac{1}{\mathrm{i}\hbar}\Braket{\left[\hat A_{\mathrm{S}},\hat H_{\mathrm{S}}\right]}_{\mathrm{S}}
 +\Braket{\frac{\partial\hat A_{\mathrm{S}}}{\partial t}}_{\mathrm{S}}.
 \label{eq:expectation-evolution}
 \end{equation}
-因此，若算符不显含时间且与 Hamilton 算符对易，它所代表的物理量守恒。
+特别地，若 $\hat A_{\mathrm{S}}$ 不显含时间且满足 $\left[\hat A_{\mathrm{S}},\hat H_{\mathrm{S}}\left(t\right)\right]=0$，则其期望值及任意函数 $f\left(\hat A_{\mathrm{S}}\right)$ 的期望值均不随时间改变，从而 $\hat A$ 在任意态下的测量概率分布保持不变，称其为守恒量。
 
 \subsection{Heisenberg 绘景}
-先定义统一的绘景变换，再区分体系物理态与算符本征态。取 $t_0$ 为绘景参考时刻，令 $\hat U\left(t,t_0\right)$ 为体系 Hamilton 算符生成的演化算符，且 $\hat U\left(t_0,t_0\right)=\hat I$。任意态矢量及算符在两种绘景之间按如下规则对应：
+在参考时刻 $t_0$ 下，利用体系总演化算符 $\hat U\left(t,t_0\right)$ 定义从 Schr\"odinger 绘景到 Heisenberg 绘景（下标 $\mathrm{H}$）的幺正变换：对任意态矢量 $\Ket{\phi_{\mathrm{S}}\left(t\right)}$ 及算符 $\hat A_{\mathrm{S}}\left(t\right)$，令
 \begin{align}
 \Ket{\phi_{\mathrm{H}}\left(t\right)}
 &=\hat U^\dag\left(t,t_0\right)\Ket{\phi_{\mathrm{S}}\left(t\right)},\\
@@ -48,181 +44,276 @@ Schr\"odinger 绘景中，体系物理态按 Schr\"odinger 方程随时间演化
 &=\hat U^\dag\left(t,t_0\right)\hat A_{\mathrm{S}}\left(t\right)
 \hat U\left(t,t_0\right).
 \end{align}
-第一式是态矢量的绘景变换，不要求任意给定的态矢量族都满足体系的 Schr\"odinger 方程。因此，“态不随时间变化”不是这个定义本身的结论，而是将它用于体系实际演化的物理态后得到的动力学结果。具体地，若
-\begin{equation}
-\Ket{\psi_{\mathrm{S}}\left(t\right)}
-=\hat U\left(t,t_0\right)\Ket{\psi_{\mathrm{S}}\left(t_0\right)},
-\end{equation}
-则
+在 $t=t_0$ 处，因 $\hat U\left(t_0,t_0\right)=\hat I$，两种绘景重合。
+
+将上述变换分别作用于体系物理态与算符本征基，呈现出清晰的分工：
+\begin{enumerate}
+\item \textbf{体系物理态静止。}物理态 $\Ket{\psi_{\mathrm{S}}\left(t\right)}=\hat U\left(t,t_0\right)\Ket{\psi_{\mathrm{S}}\left(t_0\right)}$ 经变换后成为
 \begin{equation}
 \Ket{\psi_{\mathrm{H}}\left(t\right)}
 =\hat U^\dag\left(t,t_0\right)\hat U\left(t,t_0\right)
 \Ket{\psi_{\mathrm{S}}\left(t_0\right)}
 =\Ket{\psi_{\mathrm{S}}\left(t_0\right)}
-\equiv\Ket{\psi_{\mathrm{H}}}.
+\equiv\Ket{\psi_{\mathrm{H}}},
 \end{equation}
-这说明体系物理态在海森堡绘景中固定，而不意味着该绘景中的每一个 ket 都与时间无关。
+与时间 $t$ 无关。
 
-对算符本征态也使用同一个变换。设不显含时间的 $\hat A$ 有一组离散正交完备本征态，满足 $\hat A\Ket{a_i}=a_i\Ket{a_i}$，选定其相位后定义
+\item \textbf{算符本征基随时间演化。}对不显含时间的算符 $\hat A$ 及其固定本征基 $\hat A\Ket{a_i}=a_i\Ket{a_i}$，定义 Heisenberg 绘景中的本征基
 \begin{equation}
 \Ket{a_i,t}_{\mathrm{H}}
 =\hat U^\dag\left(t,t_0\right)\Ket{a_i}.
 \end{equation}
-由此可验证
+直接验证可知
 \begin{equation}
 \hat A_{\mathrm{H}}\left(t\right)\Ket{a_i,t}_{\mathrm{H}}
-=\hat U^\dag\left(t,t_0\right)\hat A\Ket{a_i}
+=\hat U^\dag\left(t,t_0\right)\hat A\hat U\left(t,t_0\right)
+\hat U^\dag\left(t,t_0\right)\Ket{a_i}
 =a_i\Ket{a_i,t}_{\mathrm{H}}.
 \end{equation}
-幺正变换保持正交性与完备性，故固定的体系物理态可在这组随时间变化的基中展开：
+由于幺正变换保持正交完备性，$\left\{\Ket{a_i,t}_{\mathrm{H}}\right\}$ 构成每个时刻的正交完备基，固定的物理态可展开为
 \begin{equation}
 \Ket{\psi_{\mathrm{H}}}
-=\sum_i\Ket{a_i,t}_{\mathrm{H}}
-\,{}_{\mathrm{H}}\Braket{a_i,t|\psi_{\mathrm{H}}}.
+=\sum_i\Ket{a_i,t}_{\mathrm{H}}\,{}_{\mathrm{H}}\Braket{a_i,t|\psi_{\mathrm{H}}},
 \end{equation}
-基矢和展开系数一般都随时间变化，它们的变化共同保证左侧态矢量不变。这里的本征态族并非同一个初态按体系 Hamilton 算符正向演化所得的物理态族，因此不适用上面的时间不变结论。这与课堂照片中先定义海森堡态矢量、再讨论 $A$ 表象的顺序一致。
-
-连续位置基按同样方式处理，所有等式按广义本征态的意义理解：
+其中展开系数 ${}_{\mathrm{H}}\Braket{a_i,t|\psi_{\mathrm{H}}}=\Braket{a_i|\hat U\left(t,t_0\right)|\psi_{\mathrm{S}}\left(t_0\right)}=\Braket{a_i|\psi_{\mathrm{S}}\left(t\right)}$ 与 Schr\"odinger 绘景中的概率幅完全一致。连续位置基同理，记
 \begin{equation}
 \Ket{x,t}_{\mathrm{H}}=\hat U^\dag\left(t,t_0\right)\Ket{x},
 \qquad
-\hat x_{\mathrm{H}}\left(t\right)\Ket{x,t}_{\mathrm{H}}
-=x\Ket{x,t}_{\mathrm{H}}.
+\hat x_{\mathrm{H}}\left(t\right)\Ket{x,t}_{\mathrm{H}}=x\Ket{x,t}_{\mathrm{H}},
 \end{equation}
-在参考时刻，由于 $\hat U\left(t_0,t_0\right)=\hat I$，有
-\begin{equation}
-\Ket{x_0,t_0}_{\mathrm{H}}=\Ket{x_0}.
-\end{equation}
-这个等式来自共同的参考时刻和上述相位约定；仅凭本征方程不能固定本征态的相位。位置波函数是固定物理态在变化的位置基中的分量：
+则在参考时刻 $\Ket{x_0,t_0}_{\mathrm{H}}=\Ket{x_0}$，且坐标波函数可表示为固定物理态在运动位置基上的投影：
 \begin{equation}
 \psi\left(x,t\right)
 ={}_{\mathrm{H}}\Braket{x,t|\psi_{\mathrm{H}}}
 =\Braket{x|\hat U\left(t,t_0\right)|\psi_{\mathrm{S}}\left(t_0\right)}.
 \end{equation}
-两种绘景给出相同的物理预言：
+\end{enumerate}
+
+两种绘景中任意观测量的期望值严格相等：
 \begin{equation}
 \Braket{\psi_{\mathrm{S}}\left(t\right)|\hat A_{\mathrm{S}}\left(t\right)|
 \psi_{\mathrm{S}}\left(t\right)}
 =\Braket{\psi_{\mathrm{H}}|\hat A_{\mathrm{H}}\left(t\right)|\psi_{\mathrm{H}}}.
 \end{equation}
-对定义式求导，得到 Heisenberg 运动方程
+对 $\hat A_{\mathrm{H}}\left(t\right)=\hat U^\dag\hat A_{\mathrm{S}}\hat U$ 求时间导数，并代入 $\frac{\partial\hat U}{\partial t}=\frac{1}{\mathrm{i}\hbar}\hat H_{\mathrm{S}}\hat U$ 与 $\frac{\partial\hat U^\dag}{\partial t}=-\frac{1}{\mathrm{i}\hbar}\hat U^\dag\hat H_{\mathrm{S}}$，得
+\begin{align}
+\frac{\mathrm{d}\hat A_{\mathrm{H}}}{\mathrm{d}t}
+&=\frac{\partial\hat U^\dag}{\partial t}\hat A_{\mathrm{S}}\hat U
++\hat U^\dag\frac{\partial\hat A_{\mathrm{S}}}{\partial t}\hat U
++\hat U^\dag\hat A_{\mathrm{S}}\frac{\partial\hat U}{\partial t}\notag\\
+&=\frac{1}{\mathrm{i}\hbar}\left(
+\hat U^\dag\hat A_{\mathrm{S}}\hat U\hat U^\dag\hat H_{\mathrm{S}}\hat U
+-\hat U^\dag\hat H_{\mathrm{S}}\hat U\hat U^\dag\hat A_{\mathrm{S}}\hat U\right)
++\hat U^\dag\frac{\partial\hat A_{\mathrm{S}}}{\partial t}\hat U,
+\end{align}
+由此得到 Heisenberg 运动方程：
 \begin{equation}
 \boxed{\frac{\mathrm{d}\hat A_{\mathrm{H}}}{\mathrm{d}t}
 =\frac{1}{\mathrm{i}\hbar}\left[\hat A_{\mathrm{H}},\hat H_{\mathrm{H}}\right]
-+\left(\frac{\partial\hat A}{\partial t}\right)_{\mathrm{H}}.}
++\left(\frac{\partial\hat A}{\partial t}\right)_{\mathrm{H}},}
 \label{eq:heisenberg-equation}
 \end{equation}
 其中
 \begin{equation}
-\hat H_{\mathrm{H}}\left(t\right)=\hat U^\dagger\left(t,t_0\right)
-\hat H_{\mathrm{S}}\left(t\right)\hat U\left(t,t_0\right).
-\end{equation}
-若 $\hat H$ 不含时，则它与自身生成的 $\hat U$ 对易，故 $\hat H_{\mathrm{H}}=\hat H$。
-
-\begin{example}[一维谐振子]
-对
-\begin{equation}
-\hat H=\frac{\hat p^2}{2m}+\frac12m\omega^2\hat x^2,
-\end{equation}
-式\eqref{eq:heisenberg-equation}给出
-\begin{equation}
-\dot{\hat x}_{\mathrm{H}}=\frac{\hat p_{\mathrm{H}}}{m},
+\hat H_{\mathrm{H}}\left(t\right)=\hat U^\dag\left(t,t_0\right)
+\hat H_{\mathrm{S}}\left(t\right)\hat U\left(t,t_0\right),
 \qquad
-\dot{\hat p}_{\mathrm{H}}=-m\omega^2\hat x_{\mathrm{H}}.
+\left(\frac{\partial\hat A}{\partial t}\right)_{\mathrm{H}}
+=\hat U^\dag\left(t,t_0\right)\frac{\partial\hat A_{\mathrm{S}}\left(t\right)}{\partial t}
+\hat U\left(t,t_0\right).
 \end{equation}
-所以算符本身满足经典形式的振动方程，解为
+当 $\hat H_{\mathrm{S}}$ 不含时，它与自身生成的 $\hat U$ 对易，因而 $\hat H_{\mathrm{H}}=\hat H_{\mathrm{S}}=\hat H$。进一步，由于幺正相似变换保持对易子结构，
+\begin{equation}
+\left[\hat A_{\mathrm{H}}\left(t\right),\hat H_{\mathrm{H}}\left(t\right)\right]
+=\hat U^\dag\left(t,t_0\right)
+\left[\hat A_{\mathrm{S}}\left(t\right),\hat H_{\mathrm{S}}\left(t\right)\right]
+\hat U\left(t,t_0\right),
+\end{equation}
+故 $\left[\hat A_{\mathrm{H}}\left(t\right),\hat H_{\mathrm{H}}\left(t\right)\right]=0$ 与 $\left[\hat A_{\mathrm{S}}\left(t\right),\hat H_{\mathrm{S}}\left(t\right)\right]=0$ 完全等价，两种绘景对守恒量的判据完全一致。Heisenberg 方程在形式上与经典力学中的 Poisson 括号方程直接对应，非常适合求解线性算符方程。
+
+\begin{example}[一维谐振子与相干态的位置期望值]
+设一维谐振子的 Hamilton 算符为
+\begin{equation}
+\hat H=\frac{\hat p^2}{2m}+\frac{1}{2}m\omega^2\hat x^2
+=\hbar\omega\left(\hat a^\dag\hat a+\frac{1}{2}\right),
+\end{equation}
+取参考时刻 $t_0=0$，初态为相干态 $\Ket{\psi_{\mathrm{H}}}=\Ket{\alpha}$（$\hat a\Ket{\alpha}=\alpha\Ket{\alpha}$，记 $\alpha=\left|\alpha\right|\mathrm{e}^{\mathrm{i}\varphi}$）。下面用两种方式在 Heisenberg 绘景中求位置期望值 $\overline{x}\left(t\right)=\Braket{\alpha|\hat x_{\mathrm{H}}\left(t\right)|\alpha}$。
+
+\textbf{解法一（坐标与动量算符）。}由式\eqref{eq:heisenberg-equation}及正则对易关系 $\left[\hat x_{\mathrm{H}},\hat p_{\mathrm{H}}\right]=\mathrm{i}\hbar\hat I$，得
+\begin{equation}
+\frac{\mathrm{d}\hat x_{\mathrm{H}}}{\mathrm{d}t}
+=\frac{1}{\mathrm{i}\hbar}\left[\hat x_{\mathrm{H}},\hat H\right]
+=\frac{\hat p_{\mathrm{H}}}{m},
+\qquad
+\frac{\mathrm{d}\hat p_{\mathrm{H}}}{\mathrm{d}t}
+=\frac{1}{\mathrm{i}\hbar}\left[\hat p_{\mathrm{H}},\hat H\right]
+=-m\omega^2\hat x_{\mathrm{H}},
+\end{equation}
+满足初值条件 $\hat x_{\mathrm{H}}\left(0\right)=\hat x$、$\hat p_{\mathrm{H}}\left(0\right)=\hat p$。这与经典谐振子方程同形，直接解得
 \begin{align}
 \hat x_{\mathrm{H}}\left(t\right)
-&=\hat x\cos\left[\omega\left(t-t_0\right)\right]
-+\frac{\hat p}{m\omega}\sin\left[\omega\left(t-t_0\right)\right],\\
+&=\hat x\cos\left(\omega t\right)
++\frac{\hat p}{m\omega}\sin\left(\omega t\right),\\
 \hat p_{\mathrm{H}}\left(t\right)
-&=\hat p\cos\left[\omega\left(t-t_0\right)\right]
--m\omega\hat x\sin\left[\omega\left(t-t_0\right)\right].
+&=\hat p\cos\left(\omega t\right)
+-m\omega\hat x\sin\left(\omega t\right).
 \end{align}
-等价地，利用 $\left[\hat H,\hat a\right]=-\hbar\omega\hat a$，
+利用 $\hat x=\sqrt{\frac{\hbar}{2m\omega}}\left(\hat a^\dag+\hat a\right)$ 与 $\hat p=\mathrm{i}\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dag-\hat a\right)$，在相干态 $\Ket{\alpha}$ 中取期望值：
+\begin{align}
+\overline{x}\left(t\right)
+&=\sqrt{\frac{\hbar}{2m\omega}}\cos\left(\omega t\right)
+\Braket{\alpha|\left(\hat a^\dag+\hat a\right)|\alpha}
++\mathrm{i}\sqrt{\frac{\hbar}{2m\omega}}\sin\left(\omega t\right)
+\Braket{\alpha|\left(\hat a^\dag-\hat a\right)|\alpha}\notag\\
+&=\left|\alpha\right|\sqrt{\frac{\hbar}{2m\omega}}
+\left[\left(\mathrm{e}^{-\mathrm{i}\varphi}+\mathrm{e}^{\mathrm{i}\varphi}\right)\cos\left(\omega t\right)
++\mathrm{i}\left(\mathrm{e}^{-\mathrm{i}\varphi}-\mathrm{e}^{\mathrm{i}\varphi}\right)\sin\left(\omega t\right)\right]\notag\\
+&=\left|\alpha\right|\sqrt{\frac{2\hbar}{m\omega}}
+\left[\cos\left(\omega t\right)\cos\varphi+\sin\left(\omega t\right)\sin\varphi\right]
+=\left|\alpha\right|\sqrt{\frac{2\hbar}{m\omega}}\cos\left(\omega t-\varphi\right).
+\end{align}
+
+\textbf{解法二（升降算符）。}由 $\left[\hat a,\hat H\right]=\hbar\omega\hat a$，式\eqref{eq:heisenberg-equation}直接给出解耦的一阶方程
 \begin{equation}
-\hat a_{\mathrm{H}}\left(t\right)=
-\mathrm{e}^{-\mathrm{i}\omega\left(t-t_0\right)}\hat a,
-\qquad
-\hat a_{\mathrm{H}}^\dagger\left(t\right)=
-\mathrm{e}^{\mathrm{i}\omega\left(t-t_0\right)}\hat a^\dagger.
+\frac{\mathrm{d}\hat a_{\mathrm{H}}}{\mathrm{d}t}
+=\frac{1}{\mathrm{i}\hbar}\mathrm{e}^{\mathrm{i}\hat Ht/\hbar}
+\left[\hat a,\hat H\right]\mathrm{e}^{-\mathrm{i}\hat Ht/\hbar}
+=-\mathrm{i}\omega\hat a_{\mathrm{H}}\left(t\right),
 \end{equation}
+结合初值 $\hat a_{\mathrm{H}}\left(0\right)=\hat a$ 得
+\begin{equation}
+\hat a_{\mathrm{H}}\left(t\right)=\mathrm{e}^{-\mathrm{i}\omega t}\hat a,
+\qquad
+\hat a_{\mathrm{H}}^\dag\left(t\right)=\mathrm{e}^{\mathrm{i}\omega t}\hat a^\dag.
+\end{equation}
+因此
+\begin{align}
+\overline{x}\left(t\right)
+&=\sqrt{\frac{\hbar}{2m\omega}}
+\Braket{\alpha|\left[\hat a_{\mathrm{H}}^\dag\left(t\right)+\hat a_{\mathrm{H}}\left(t\right)\right]|\alpha}\notag\\
+&=\sqrt{\frac{\hbar}{2m\omega}}
+\left(\alpha^*\mathrm{e}^{\mathrm{i}\omega t}+\alpha\mathrm{e}^{-\mathrm{i}\omega t}\right)
+=\left|\alpha\right|\sqrt{\frac{2\hbar}{m\omega}}\cos\left(\omega t-\varphi\right).
+\end{align}
+两种解法所得结果一致，并与第一章在 Schr\"odinger 绘景中得到的相干态经典简谐运动完全吻合。
 \end{example}
 
-\subsection{相互作用绘景}
-设 Hamilton 算符分解为
+\subsection{相互作用绘景（Dirac 绘景）}
+在微扰论与多体散射问题中，Hamilton 算符常分解为两部分：
 \begin{equation}
 \hat H\left(t\right)=\hat H_0+\hat V\left(t\right),
 \end{equation}
-其中 $\hat H_0$ 不含时且其演化可精确求解。令
+其中自由部分 $\hat H_0$ 不含时且其本征问题与演化算符
 \begin{equation}
 \hat U_0\left(t,t_0\right)=
-\mathrm{e}^{-\mathrm{i}\hat H_0\left(t-t_0\right)/\hbar},
+\mathrm{e}^{-\mathrm{i}\hat H_0\left(t-t_0\right)/\hbar}
 \end{equation}
-并定义
+已知，而 $\hat V\left(t\right)$ 代表相互作用或外场微扰。为了分离已知的自由演化、突出 $\hat V\left(t\right)$ 引起的动力学，定义相互作用绘景（下标 $\mathrm{I}$）中的态矢量与算符：
 \begin{align}
 \Ket{\psi_{\mathrm{I}}\left(t\right)}
-&=\hat U_0^\dagger\left(t,t_0\right)\Ket{\psi_{\mathrm{S}}\left(t\right)},\\
+&=\hat U_0^\dag\left(t,t_0\right)\Ket{\psi_{\mathrm{S}}\left(t\right)},\\
 \hat A_{\mathrm{I}}\left(t\right)
-&=\hat U_0^\dagger\left(t,t_0\right)\hat A_{\mathrm{S}}\left(t\right)
+&=\hat U_0^\dag\left(t,t_0\right)\hat A_{\mathrm{S}}\left(t\right)
 \hat U_0\left(t,t_0\right),\\
 \hat V_{\mathrm{I}}\left(t\right)
-&=\hat U_0^\dagger\left(t,t_0\right)\hat V\left(t\right)
+&=\hat U_0^\dag\left(t,t_0\right)\hat V\left(t\right)
 \hat U_0\left(t,t_0\right).
 \end{align}
-直接求导可得
+在参考时刻 $t=t_0$，有 $\Ket{\psi_{\mathrm{I}}\left(t_0\right)}=\Ket{\psi_{\mathrm{S}}\left(t_0\right)}=\Ket{\psi_{\mathrm{H}}}$ 以及 $\hat A_{\mathrm{I}}\left(t_0\right)=\hat A_{\mathrm{S}}\left(t_0\right)=\hat A_{\mathrm{H}}\left(t_0\right)$，三种绘景重合。
+
+对 $\Ket{\psi_{\mathrm{I}}\left(t\right)}$ 求导并代入 Schr\"odinger 方程：
 \begin{align}
 \mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}t}\Ket{\psi_{\mathrm{I}}\left(t\right)}
-&=\hat V_{\mathrm{I}}\left(t\right)\Ket{\psi_{\mathrm{I}}\left(t\right)},
+&=-\hat U_0^\dag\hat H_0\Ket{\psi_{\mathrm{S}}\left(t\right)}
++\hat U_0^\dag\left[\hat H_0+\hat V\left(t\right)\right]\Ket{\psi_{\mathrm{S}}\left(t\right)}\notag\\
+&=\hat U_0^\dag\hat V\left(t\right)\hat U_0\hat U_0^\dag\Ket{\psi_{\mathrm{S}}\left(t\right)}
+=\hat V_{\mathrm{I}}\left(t\right)\Ket{\psi_{\mathrm{I}}\left(t\right)}.
+\end{align}
+类似地，对 $\hat A_{\mathrm{I}}\left(t\right)$ 求导可得算符演化方程。汇总相互作用绘景的两条基本运动方程：
+\begin{gather}
+\boxed{\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}t}\Ket{\psi_{\mathrm{I}}\left(t\right)}
+=\hat V_{\mathrm{I}}\left(t\right)\Ket{\psi_{\mathrm{I}}\left(t\right)},}
 \label{eq:interaction-state}\\
-\frac{\mathrm{d}\hat A_{\mathrm{I}}}{\mathrm{d}t}
-&=\frac{1}{\mathrm{i}\hbar}\left[\hat A_{\mathrm{I}},\hat H_0\right]
-+\left(\frac{\partial\hat A}{\partial t}\right)_{\mathrm{I}}.
+\boxed{\frac{\mathrm{d}\hat A_{\mathrm{I}}}{\mathrm{d}t}
+=\frac{1}{\mathrm{i}\hbar}\left[\hat A_{\mathrm{I}},\hat H_0\right]
++\left(\frac{\partial\hat A}{\partial t}\right)_{\mathrm{I}}.}
 \label{eq:interaction-operator}
-\end{align}
-因此态由相互作用项 $\hat V_{\mathrm{I}}$ 驱动，算符的隐含时间演化由自由部分 $\hat H_0$ 驱动。期望值仍不变：
-\begin{equation}
-\Braket{\psi_{\mathrm{I}}\left(t\right)|\hat A_{\mathrm{I}}\left(t\right)|
-\psi_{\mathrm{I}}\left(t\right)}
-=\Braket{\psi_{\mathrm{S}}\left(t\right)|\hat A_{\mathrm{S}}\left(t\right)|
-\psi_{\mathrm{S}}\left(t\right)}.
-\end{equation}
-
-定义相互作用绘景演化算符
-\begin{equation}
-\Ket{\psi_{\mathrm{I}}\left(t\right)}=\hat U_{\mathrm{I}}\left(t,t_0\right)
-\Ket{\psi_{\mathrm{I}}\left(t_0\right)}.
-\end{equation}
-由式\eqref{eq:interaction-state}，
+\end{gather}
+可见在相互作用绘景中，物理态的时间演化完全由相互作用项 $\hat V_{\mathrm{I}}\left(t\right)$ 驱动，而算符（以及相应的 $A$-表象基矢 $\Ket{a_i,t}_{\mathrm{I}}=\hat U_0^\dag\left(t,t_0\right)\Ket{a_i}$，满足 $\hat A_{\mathrm{I}}\left(t\right)\Ket{a_i,t}_{\mathrm{I}}=a_i\Ket{a_i,t}_{\mathrm{I}}$）按自由 Hamilton 算符 $\hat H_0$ 演化。由此也可直接检验期望值的守恒条件：对不显含时间的 $\hat A_{\mathrm{S}}$，
 \begin{align}
-\hat U_{\mathrm{I}}\left(t,t_0\right)
-&=\mathcal T\exp\left[-\frac{\mathrm{i}}{\hbar}
-\int_{t_0}^{t}\hat V_{\mathrm{I}}\left(t'\right)\,\mathrm{d}t'\right],
-\label{eq:interaction-U}\\
-\hat U_{\mathrm{I}}\left(t,t_0\right)
-&=\hat U_0^\dagger\left(t,t_0\right)\hat U\left(t,t_0\right).
+\frac{\mathrm{d}}{\mathrm{d}t}\Braket{\psi_{\mathrm{I}}\left(t\right)|\hat A_{\mathrm{I}}\left(t\right)|\psi_{\mathrm{I}}\left(t\right)}
+&=\frac{1}{\mathrm{i}\hbar}\Braket{\psi_{\mathrm{I}}\left(t\right)|\left[\hat A_{\mathrm{I}}\left(t\right),\hat V_{\mathrm{I}}\left(t\right)\right]|\psi_{\mathrm{I}}\left(t\right)}\notag\\
+&\quad+\frac{1}{\mathrm{i}\hbar}\Braket{\psi_{\mathrm{I}}\left(t\right)|\left[\hat A_{\mathrm{I}}\left(t\right),\hat H_0\right]|\psi_{\mathrm{I}}\left(t\right)}\notag\\
+&=\frac{1}{\mathrm{i}\hbar}\Braket{\psi_{\mathrm{I}}\left(t\right)|\left[\hat A_{\mathrm{I}}\left(t\right),\hat H_{\mathrm{I}}\left(t\right)\right]|\psi_{\mathrm{I}}\left(t\right)},
 \end{align}
-更一般地，
+其中 $\hat H_{\mathrm{I}}\left(t\right)=\hat H_0+\hat V_{\mathrm{I}}\left(t\right)=\hat U_0^\dag\hat H\left(t\right)\hat U_0$。这再次回到守恒判据 $\left[\hat A,\hat H\left(t\right)\right]=0$。
+
+相应地，引入相互作用绘景中的时间演化算符 $\hat U_{\mathrm{I}}\left(t,t_0\right)$，使其满足
+\begin{equation}
+\Ket{\psi_{\mathrm{I}}\left(t\right)}=\hat U_{\mathrm{I}}\left(t,t_0\right)\Ket{\psi_{\mathrm{I}}\left(t_0\right)}.
+\end{equation}
+由式\eqref{eq:interaction-state}与第 2.2 节的 Dyson 级数，立即可得
+\begin{equation}
+\boxed{\hat U_{\mathrm{I}}\left(t,t_0\right)
+=\mathcal T\exp\left[-\frac{\mathrm{i}}{\hbar}
+\int_{t_0}^{t}\hat V_{\mathrm{I}}\left(t'\right)\,\mathrm{d}t'\right].}
+\label{eq:interaction-U}
+\end{equation}
+对照定义可知它与总演化算符之间的关系为
+\begin{equation}
+\hat U_{\mathrm{I}}\left(t,t_0\right)
+=\hat U_0^\dag\left(t,t_0\right)\hat U\left(t,t_0\right),
+\end{equation}
+更一般地，对任意两个时刻 $t,t'$，
 \begin{equation}
 \hat U_{\mathrm{I}}\left(t,t'\right)
-=\hat U_0^\dagger\left(t,t_0\right)\hat U\left(t,t'\right)
+=\hat U_{\mathrm{I}}\left(t,t_0\right)\hat U_{\mathrm{I}}^\dag\left(t',t_0\right)
+=\hat U_0^\dag\left(t,t_0\right)\hat U\left(t,t'\right)
 \hat U_0\left(t',t_0\right).
 \end{equation}
 
 \subsection{一阶微扰与线性响应}
-把式\eqref{eq:interaction-U}保留到 $\hat V$ 的一阶：
+相互作用绘景是计算弱外场响应的天然工具。设系统在 $t\leq t_0$ 时由 $\hat H_0$ 描述，于 $t_0$ 时刻起施加微扰 $\hat V\left(t\right)$，即
+\begin{equation}
+\hat H\left(t\right)=\hat H_0+\theta\left(t-t_0\right)\hat V\left(t\right).
+\end{equation}
+将式\eqref{eq:interaction-U}展开并保留至 $\hat V$ 的一阶：
 \begin{equation}
 \hat U_{\mathrm{I}}\left(t,t_0\right)
 =\hat I-\frac{\mathrm{i}}{\hbar}\int_{t_0}^{t}
 \hat V_{\mathrm{I}}\left(t'\right)\,\mathrm{d}t'+O\left(\hat V^2\right).
 \end{equation}
-若初态密度算符为 $\hat\rho_0$，则观测量的期望值到一阶为
+设初态为 $\Ket{\psi_{\mathrm{I}}\left(t_0\right)}$，则任意可观测量 $\hat A$ 在 $t>t_0$ 时刻的期望值为
 \begin{align}
 \Braket{\hat A\left(t\right)}
-&=\mathrm{Tr}\left[\hat\rho_0\hat A_{\mathrm{I}}\left(t\right)\right]
-+\frac{\mathrm{i}}{\hbar}\int_{t_0}^{t}\mathrm{d}t'
-\mathrm{Tr}\left\{\hat\rho_0
-\left[\hat V_{\mathrm{I}}\left(t'\right),\hat A_{\mathrm{I}}\left(t\right)\right]\right\}
-+O\left(\hat V^2\right).
+&=\Braket{\psi_{\mathrm{I}}\left(t\right)|\hat A_{\mathrm{I}}\left(t\right)|\psi_{\mathrm{I}}\left(t\right)}\notag\\
+&=\Bra{\psi_{\mathrm{I}}\left(t_0\right)}
+\left[\hat I+\frac{\mathrm{i}}{\hbar}\int_{t_0}^{t}\hat V_{\mathrm{I}}\left(t'\right)\,\mathrm{d}t'\right]
+\hat A_{\mathrm{I}}\left(t\right)\notag\\
+&\quad\times\left[\hat I-\frac{\mathrm{i}}{\hbar}\int_{t_0}^{t}\hat V_{\mathrm{I}}\left(t''\right)\,\mathrm{d}t''\right]
+\Ket{\psi_{\mathrm{I}}\left(t_0\right)}+O\left(\hat V^2\right)\notag\\
+&=\Braket{\psi_{\mathrm{I}}\left(t_0\right)|\hat A_{\mathrm{I}}\left(t\right)|\psi_{\mathrm{I}}\left(t_0\right)}\notag\\
+&\quad+\frac{\mathrm{i}}{\hbar}\int_{t_0}^{t}\mathrm{d}t'\,
+\Braket{\psi_{\mathrm{I}}\left(t_0\right)|
+\left[\hat V_{\mathrm{I}}\left(t'\right),\hat A_{\mathrm{I}}\left(t\right)\right]
+|\psi_{\mathrm{I}}\left(t_0\right)}+O\left(\hat V^2\right).
 \end{align}
-这一对易子形式是一阶线性响应理论的出发点。
+右端第一项是未加微扰时的自由演化期望值，第二项是外场引起的一阶修正，其积分核为相互作用绘景中的推迟对易子。这一关系正是凝聚态与多体物理中线性响应理论（Kubo 公式）的出发点；当系统处于一般热平衡或统计系综时（见第 2.6 节），只需将初态纯态期望值替换为对初始密度算符 $\hat\rho_0$ 的系综迹即可。
+
+表\ref{tab:three-pictures}汇总了三种动力学绘景中态、算符与本征基矢的时间依赖特征。
+
+\begin{table}[htbp]
+\centering
+\caption{三种动力学绘景的比较（不显含时间算符 $\hat A$ 及参考时刻 $t_0$）。}
+\label{tab:three-pictures}
+\begin{tabular}{llll}
+\toprule
+项目 & Schr\"odinger 绘景 & Heisenberg 绘景 & 相互作用绘景 \\
+\midrule
+物理态 & 随 $\hat H$ 演化 & 不变 & 随 $\hat V_{\mathrm{I}}$ 演化 \\
+算符 $\hat A$ & 不变 & 随 $\hat H_{\mathrm{H}}$ 演化 & 随 $\hat H_0$ 演化 \\
+$\hat A$ 的本征基 & 不变 & 随 $\hat U^\dag$ 演化 & 随 $\hat U_0^\dag$ 演化 \\
+适用场景 & 定态与波动力学 & 算符代数与经典对应 & 含时微扰与散射理论 \\
+\bottomrule
+\end{tabular}
+\end{table}

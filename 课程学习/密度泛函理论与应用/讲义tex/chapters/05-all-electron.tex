@@ -1,96 +1,134 @@
 \chapter{全电子与增广方法}
 \label{chap:all-electron}
 
-\section{全电子方法改变了哪一层近似}
-全电子方法显式处理核附近的电子结构，避免用普通赝势完全替代核区行为。
-它仍可能使用交换关联近似、有限基组和特定相对论处理；“全电子”不等于“无近似”。
-重元素的芯态常需相对论描述，价态也可能需要标量相对论和自旋轨道耦合。
-这与是否选择全电子基组是相互关联但不同的建模问题。
+\section{基本思想、空间划分与三类电子态}
+赝势方法极大降低了计算代价，但在三类场景中仍需要显式处理全部电子与真实库仑势 $-Z_I/|\bm{r}-\bm{R}_I|$ 的\textbf{全电子（All-Electron, AE）方法}：
+\begin{enumerate}
+  \item 为赝势和 PAW 数据集提供无冻结芯误差的精度基准（如国际 $\Delta$-gauge 基准测试）；
+  \item 计算依赖核附近波函数与电子密度的实验观测量，如芯能级 X 射线光电子能谱（XPS）化学位移、核处电场梯度（EFG）、超精细磁场与 M\"ossbauer 同质异能移；
+  \item 处理过渡金属 $3s/3p$、稀土 $4f/5s/5p$ 等浅芯（半芯）态与价态强杂化体系，避免芯价划分误差。
+\end{enumerate}
 
-核附近波函数近似原子型，原子之间较平滑。
-增广方法据此把空间分成不重叠的原子球 $S_I$ 和球间区域 $\mathcal{I}$，
-球内用径向函数乘球谐函数，球间使用平面波等平滑基函数。
-空间划分只是基函数构造手段，并不要求真实电荷只能位于原子球内。
+全电子计算的核心矛盾在于双尺度特征：核附近（$\sim 0.01\,\text{\AA}$）波函数剧烈振荡且呈原子型，而原子间隙区（$\sim 1\,\text{\AA}$）势场平缓、波函数近自由电子型。\textbf{增广（augmentation）方法}据此将晶胞划分为互不重叠的\textbf{原子球（Muffin-Tin 球）}$\Omega_I=\{\bm{r}:r_I=|\bm{r}-\bm{R}_I|<R_{\mathrm{MT},I}\}$（满足 $R_{\mathrm{MT},I}+R_{\mathrm{MT},J}\leq|\bm{R}_I-\bm{R}_J|$）和\textbf{球间区域}$\Omega_{\mathrm{int}}$：球内采用径向函数与球谐函数的乘积，球间采用平面波等光滑基函数，并在球面 $r_I=R_{\mathrm{MT},I}$ 处匹配连接。
 
-\section{APW：在核附近接上径向解}
-暂取球内参考势 $V_I^{\mathrm{sph}}(r)$，定义径向函数 $u_l(r,E)$ 满足
-\begin{equation}
-  \left[-\frac{1}{2r^2}\frac{\mathrm{d}}{\mathrm{d}r}\left(r^2\frac{\mathrm{d}}{\mathrm{d}r}\right)+\frac{l(l+1)}{2r^2}+V_I^{\mathrm{sph}}(r)\right]u_l(r,E)=Eu_l(r,E).
-\end{equation}
-这里 $u_l$ 是直接乘球谐函数的径向部分，没有额外除以 $r$。
-为避免把分段定义挤在同一行，分别写出 APW 基函数在两个区域的形式：
-\begin{align}
-  \varphi_{\bm{k}+\bm{G}}(\bm{r},E)\big|_{\mathcal{I}}&=\Omega^{-1/2}\mathrm{e}^{\mathrm{i}(\bm{k}+\bm{G})\cdot\bm{r}},\\
-  \varphi_{\bm{k}+\bm{G}}(\bm{r},E)\big|_{S_I}&=\sum_{lm}A_{lm}^{I}(\bm{k}+\bm{G},E)u_l(r_I,E)Y_{lm}(\widehat{\bm{r}_I}).
-\end{align}
-其中 $\bm{r}_I=\bm{r}-\bm{R}_I$。
-球面上的平面波可以展开到球谐基，选择 $A_{lm}^{I}$ 使函数值连续。
-原始 APW 一般不同时强制径向一阶导数连续，需在相应变分形式中正确处理边界。
-基函数依赖待求能量 $E$，因此原始 APW 形成能量相关的非线性本征问题，逐能搜索不便。
+按能量与局域化程度，全电子体系将电子密度分为三部分：$n(\bm{r})=n_c(\bm{r})+n_{sc}(\bm{r})+n_v(\bm{r})$，三者共享同一套自洽有效势 $v_{\mathrm{eff}}[n]$：
+\begin{itemize}
+  \item \textbf{芯态（core）}：深束缚（$-10^2\text{--}10^3\,\mathrm{eV}$），完全局域在原子球内，仅在径向网格上求解，通常要求球外漏泄电荷 $q_I^{\mathrm{leak}}=\int_{r_I>R_{\mathrm{MT},I}}n_c(\bm{r})\,\mathrm{d}^3\bm{r}<10^{-3}e$；
+  \item \textbf{半芯态（semicore）}：位于主价带下方但球外尾部不可忽略（如过渡金属 $3s/3p$、碱金属/碱土金属次外层 $np$），需作为能带态并配合局域轨道（LO）处理；
+  \item \textbf{价态（valence）}：靠近费米能级、主导成键，用增广基组展开。
+\end{itemize}
 
-\section{LAPW：把能量依赖线性化}
-选每个角动量通道的参考能量 $E_l$，在其附近展开
-\begin{equation}
-  u_l(r,E)=u_l(r,E_l)+(E-E_l)\dot{u}_l(r,E_l)+O\bigl((E-E_l)^2\bigr),\qquad\dot{u}_l=\frac{\partial u_l}{\partial E}.
-\end{equation}
-LAPW 在球内以两个能量无关函数组合：
-\begin{equation}
-  \varphi_{\bm{k}+\bm{G}}(\bm{r})\big|_{S_I}=\sum_{lm}\left[A_{lm}^{I}u_l(r_I,E_l)+B_{lm}^{I}\dot{u}_l(r_I,E_l)\right]Y_{lm}(\widehat{\bm{r}_I}).
-\end{equation}
-两个系数可同时匹配球面上的函数值与径向导数。
-待求能量不再进入基函数，恢复通常的广义线性本征问题。
-线性化思想把能量相关的基函数构造转化为固定基组中的本征值问题。
+讨论全电子方法时，应清晰区分三个彼此独立的设计维度：（1）核区处理（全电子 vs.\ 赝势/PAW）；（2）基组形式（APW/LAPW/APW+lo vs.\ 平面波/原子轨道）；（3）势场形状近似（早期球对称 Muffin-Tin 势 vs.\ 现代\textbf{全势 Full-Potential}）。
 
-如果目标态的能量离 $E_l$ 太远，Taylor 余项不能忽略。
-半芯态和高能未占据态因此常需额外局域轨道或不同参考能量，不能只提高球间平面波截断。
-收敛参数还包括球半径、球内角动量展开、径向表示和球间截断。
-球半径不应相互重叠，结构优化时尤其要避免不恰当的空间划分。
+\section{缀加平面波（APW）方法}
+J.~C.~Slater（1937）最早提出\textbf{缀加平面波（Augmented Plane Wave, APW）}方法。取球内有效势的球对称平均部分 $v_I(r_I)$，定义径向函数 $u_{Il}(r_I,E)=r_I R_{Il}(r_I,E)$，满足径向薛定谔方程：
+\begin{equation}
+  \left[-\frac{1}{2}\frac{\mathrm{d}^2}{\mathrm{d}r_I^2}+\frac{l(l+1)}{2r_I^2}+v_I(r_I)\right]u_{Il}(r_I,E)=E\,u_{Il}(r_I,E),\qquad 0<r_I<R_{\mathrm{MT},I}.
+\end{equation}
+与孤立原子不同，此处只在原点要求正则（$u_{Il}\propto r_I^{l+1}$）而不施加无穷远衰减条件，故对任意连续能量参数 $E$ 均存在唯一（至多差常数因子）的正则径向解。
 
-历史上的 muffin-tin 近似把势在球内取球对称、球间取常数。
-全势 LAPW 则保留势与密度的非球对称分量。
-“球内用球谐展开”不等于“势必然采用 muffin-tin 近似”，两者应明确区分。
-WIEN2k 是这一类全势增广方法的常见实现之一。
+记 $\bm{q}=\bm{k}+\bm{G}$，APW 基函数分段定义为
+\begin{equation}
+  \chi_{\bm{G}}^{\bm{k}}(\bm{r};E)=
+  \begin{cases}
+    \dfrac{1}{\sqrt{\Omega}}\mathrm{e}^{\mathrm{i}\bm{q}\cdot\bm{r}}, & \bm{r}\in\Omega_{\mathrm{int}},\\[0.9em]
+    \displaystyle\sum_{l,m}A_{lm}^I(\bm{q};E)\frac{u_{Il}(r_I,E)}{r_I}Y_{lm}(\hat{\bm{r}}_I), & \bm{r}\in\Omega_I.
+  \end{cases}
+\end{equation}
+利用 Rayleigh 平面波展开 $\mathrm{e}^{\mathrm{i}\bm{q}\cdot\bm{r}}=4\pi\mathrm{e}^{\mathrm{i}\bm{q}\cdot\bm{R}_I}\sum_{lm}\mathrm{i}^l j_l(qr_I)Y_{lm}^*(\hat{\bm{q}})Y_{lm}(\hat{\bm{r}}_I)$，令球面 $r_I=R_{\mathrm{MT},I}$ 处函数值连续，唯一确定匹配系数：
+\begin{equation}
+  A_{lm}^I(\bm{q};E)=\frac{4\pi\mathrm{i}^l R_{\mathrm{MT},I}}{\sqrt{\Omega}\,u_{Il}(R_{\mathrm{MT},I},E)}\mathrm{e}^{\mathrm{i}\bm{q}\cdot\bm{R}_I}j_l(qR_{\mathrm{MT},I})Y_{lm}^*(\hat{\bm{q}}).
+\end{equation}
 
-\section{KKR：把晶体看成多重散射问题}
-Korringa--Kohn--Rostoker 方法以散射和 Green 算符为语言。
-给定复能量 $z$，定义
-\begin{equation}
-  \hat{G}(z)=(z-\hat{h}_s)^{-1}.
-\end{equation}
-一个原子附近的入射部分波经单站点散射矩阵 $t_I(z)$ 变成出射波；
-出射波传播到其他站点，再次散射。
-在选定站点--角动量基中，结构传播矩阵记为 $g(z,\bm{k})$，散射路径算符满足
-\begin{equation}
-  \tau(z,\bm{k})=\left[t(z)^{-1}-g(z,\bm{k})\right]^{-1}.
-\end{equation}
-实能量处相应的久期条件可写为 $\det[t(E)^{-1}-g(E,\bm{k})]=0$，
-具体归一化与边界约定可能改变矩阵的写法，但物理是多重散射的自洽叠加。
-单粒子占据子空间可由 Green 算符沿能量积分获得，故该语言也便于处理杂质和无序散射。
-为理解它与占据轨道的联系，在完整单粒子本征基中展开
-\begin{equation}
-  G(\bm{r},\bm{r}';z)=\sum_a\frac{\psi_a(\bm{r})\psi_a^*(\bm{r}')}{z-\epsilon_a}.
-\end{equation}
-若有连续谱，求和还应包含相应积分；周期固体则包含 $\bm{k}$ 积分。
-对延迟极限 $z=E+\mathrm{i}0^+$，利用分布恒等式
-\begin{equation}
-  \operatorname{Im}\frac{1}{E-\epsilon_a+\mathrm{i}0^+}=-\pi\delta(E-\epsilon_a).
-\end{equation}
-因此负虚部按能量积分能挑选本征态：积分到费米能恰好保留占据态。
-自旋简并情况下，数密度可形式地写为
-\begin{equation}
-  n(\bm{r})=-\frac{2}{\pi}\int_{-\infty}^{E_F}\operatorname{Im}G(\bm{r},\bm{r};E+\mathrm{i}0^+)\,\mathrm{d}E.
-\end{equation}
-$G(\bm{r},\bm{r}')$ 是 Green 算符的位置核，$E_F$ 为零温费米能。
-在 $\bm{r}'=\bm{r}$ 时，谱展开分子变为轨道模平方，故该式正好重建占据轨道的密度和。
+原始 APW 有两项主要缺点：（1）球面处只保证了函数值连续，径向一阶导数存在跳变，变分泛函中必须加入球面积分表面项 $-\frac{1}{2}\int_{\text{spheres}}\phi^*(\partial_r\phi_{\mathrm{int}}-\partial_r\phi_{\mathrm{MT}})\,\mathrm{d}S$；（2）基函数显式依赖待求能量 $E$，导致久期方程 $\det[\mathbf{H}(\bm{k};E)-E\mathbf{S}(\bm{k};E)]=0$ 是高度非线性的，必须对每个 $\bm{k}$ 点逐一扫描试探能量寻根，计算极为繁琐。
 
-\section{LMTO 与方法之间的联系}
-线性 muffin-tin 轨道（LMTO）用原子球内的径向部分波和球外尾部组成局域轨道，
-再对能量依赖作线性化，以较少轨道构成低能电子结构表示。
-它与 LAPW 都利用核附近原子型解，但球外表示和基组组织不同。
-传统实现可能使用原子球近似，现代构造也有更一般形式；不能仅由 LMTO 名称判断势的近似。
+\section{线性化 LAPW、LAPW+LO 与 APW+lo}
+O.~K.~Andersen（1975）通过能量线性化彻底解决了 APW 的非线性困难，提出了\textbf{线性缀加平面波（LAPW）}方法。对每个原子和角动量通道选定一个固定的参考能量 $E_{Il}$（通常取对应能带中心），将径向解在 $E_{Il}$ 附近作一阶 Taylor 展开：
+\begin{equation}
+  u_{Il}(r_I,E)=u_{Il}(r_I,E_{Il})+(E-E_{Il})\dot{u}_{Il}(r_I,E_{Il})+O\bigl((E-E_{Il})^2\bigr),\qquad \dot{u}_{Il}=\left.\frac{\partial u_{Il}}{\partial E}\right|_{E_{Il}}.
+\end{equation}
+LAPW 基函数在球内取 $u_{Il}$ 与 $\dot{u}_{Il}$ 的线性组合：
+\begin{equation}
+  \chi_{\bm{G}}^{\bm{k}}(\bm{r})\big|_{\Omega_I}=\sum_{l,m}\left[A_{lm}^I(\bm{q})\frac{u_{Il}(r_I,E_{Il})}{r_I}+B_{lm}^I(\bm{q})\frac{\dot{u}_{Il}(r_I,E_{Il})}{r_I}\right]Y_{lm}(\hat{\bm{r}}_I).
+\end{equation}
+两个系数 $A_{lm}^I, B_{lm}^I$ 同时满足球面处\textbf{函数值与径向一阶导数连续}，既消除了导数跳变表面项，又使基函数彻底独立于待求能量 $E$，一次性对角化广义线性本征方程 $\mathbf{H}(\bm{k})\mathbf{C}_{n\bm{k}}=\epsilon_{n\bm{k}}\mathbf{S}(\bm{k})\mathbf{C}_{n\bm{k}}$ 即可求出全部能带。
 
-APW/LAPW 从增广基函数入手，KKR 从多重散射入手，LMTO 从紧凑局域表示入手。
-它们解决的仍是自洽单粒子问题。
-不同数值表示在同一泛函和充分收敛条件下应趋向一致；
-如果全电子与赝势结果不同，应分别检查芯态处理、价电子选择、相对论效应和基组收敛。
-LMTART 等历史程序可帮助理解 LMTO 路线，具体使用时仍需查看对应实现的理论约定。
+当同一角动量通道同时存在半芯态和价态（能量远离 $E_{Il}$）时，一阶 Taylor 线性化误差不可忽略，甚至会破坏芯价正交性并引发鬼态。为此发展出两种加入局域轨道的改进方案：
+\begin{itemize}
+  \item \textbf{LAPW+LO}：在 LAPW 基组外，对需要精确描述的通道额外加入仅在原子球 $\Omega_I$ 内非零、球外严格为零的局域轨道（LO）：
+  \begin{equation}
+    \chi_{Ilm}^{\mathrm{LO}}(\bm{r})=\left[A_{Il}^{\mathrm{LO}}\frac{u_{Il}(r_I,E_{1,Il})}{r_I}+B_{Il}^{\mathrm{LO}}\frac{\dot{u}_{Il}(r_I,E_{1,Il})}{r_I}+C_{Il}^{\mathrm{LO}}\frac{u_{Il}(r_I,E_{2,Il})}{r_I}\right]Y_{lm}(\hat{\bm{r}}_I),
+  \end{equation}
+  其中 $E_{2,Il}$ 取在半芯态或高能带中心，三个系数由球面值与导数均为零及归一化唯一确定。
+  \item \textbf{APW+lo（Sj\"ostedt--Nordstr\"om--Singh, 2000）}：主基组采用固定参考能量 $E_{Il}$ 的 APW（仅匹配球面函数值），再为每个 $(I,l)$ 通道补充二项局域轨道
+  \begin{equation}
+    \zeta_{Ilm}^{\mathrm{lo}}(\bm{r})=\frac{\alpha_{Il}u_{Il}(r_I,E_{Il})+\beta_{Il}\dot{u}_{Il}(r_I,E_{Il})}{r_I}Y_{lm}(\hat{\bm{r}}_I)\qquad (\bm{r}\in\Omega_I),
+  \end{equation}
+  由球面函数值为零和归一化定出 $\alpha_{Il},\beta_{Il}$（球面斜率不为零）。APW+lo 以明显低于传统 LAPW 的截断 $K_{\max}$ 即可达到相同精度，已成为 WIEN2k 的主流选择（表~\ref{tab:apw-family}）。
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{APW 家族基组对比}
+  \label{tab:apw-family}
+  \begin{tabular}{L{0.15\textwidth}L{0.23\textwidth}L{0.23\textwidth}L{0.28\textwidth}}
+    \toprule
+    方法 & 球内径向函数 & 球面匹配条件 & 主要特点 \\
+    \midrule
+    APW & $u_l(r,E)$ & 仅值连续 & 非线性本征问题、含表面项 \\
+    LAPW & $u_l(r,E_l), \dot{u}_l(r,E_l)$ & 值与导数均连续 & 线性广义本征问题、无表面项 \\
+    LAPW+LO & 另加三项 LO（含 $E_{2,l}$） & LO 值与导数为零 & 精准处理半芯态、消除鬼态 \\
+    APW+lo & 固定 $E_l$ 的 APW + 二项 lo & lo 值为零、斜率非零 & 收敛更快、所需 $K_{\max}$ 显著降低 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{全势表示、总能量与原子受力}
+早期的 Muffin-Tin（MT）近似假设球内势严格球对称、球间势为常数，对密排简单金属尚可，却无法准确描述定向 $sp^3$ 共价键、八面体晶体场中 $d$ 轨道的 $t_{2g}/e_g$ 劈裂（需 $l=4$ 非球对称分量）以及表面和缺陷体系。现代全电子方法均采用\textbf{全势（Full-Potential, FP）}表示，对有效势 $v_{\mathrm{eff}}(\bm{r})$ 与密度 $n(\bm{r})$ 不作任何形状近似：
+\begin{equation}
+  f(\bm{r})=
+  \begin{cases}
+    \displaystyle\sum_{l,m}f_{I,lm}(r_I)Y_{lm}(\hat{\bm{r}}_I), & \bm{r}\in\Omega_I,\\[0.9em]
+    \displaystyle\sum_{\bm{G}}f_{\bm{G}}\mathrm{e}^{\mathrm{i}\bm{G}\cdot\bm{r}}, & \bm{r}\in\Omega_{\mathrm{int}}.
+  \end{cases}
+\end{equation}
+在广义本征方程 $\mathbf{H}(\bm{k})\mathbf{C}_{n\bm{k}}=\epsilon_{n\bm{k}}\mathbf{S}(\bm{k})\mathbf{C}_{n\bm{k}}$ 中，矩阵元由球内与球间积分相加给出；全电子总能量同时计入芯态与能带态本征值：
+\begin{equation}
+  U=\sum_c f_c\epsilon_c+\sum_{n\bm{k}}w_{\bm{k}}f_{n\bm{k}}\epsilon_{n\bm{k}}-E_H[n]+E_{xc}[n]-\int v_{xc}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}+E_{nn}.
+\end{equation}
+
+在 APW/LAPW 中计算原子受力时，基函数通过四个途径显式依赖核位置 $\bm{R}_I$：（1）球内径向函数以 $\bm{R}_I$ 为中心；（2）匹配系数含相位 $\mathrm{e}^{\mathrm{i}\bm{q}\cdot\bm{R}_I}$；（3）原子球积分边界随 $\bm{R}_I$ 移动；（4）球间阶跃函数 $\Theta_{\mathrm{int}}$ 依赖 $\bm{R}_I$。因此总受力必须包含 Hellmann--Feynman 力与完整的 \textbf{Pulay 力}（由第四章的本征值导数 $\partial_{\bm{R}_I}\epsilon_{n\bm{k}}=C_{n\bm{k}}^\dag(\partial_{\bm{R}_I}H-\epsilon_{n\bm{k}}\partial_{\bm{R}_I}S)C_{n\bm{k}}$ 导出）。实际做 FP-LAPW 结构优化时须保持比较体系使用相同的 $R_{\mathrm{MT}}$ 并留出足够余量防止原子球重叠；典型收敛参数为无量纲截断 $R_{\mathrm{MT}}K_{\max}=7\text{--}9$、波函数 $l_{\max}=10$、势与密度 $l_{\max}=4\text{--}6$、球间 $G_{\max}=12\text{--}20\,a_0^{-1}$ 以及径向网格 $500\text{--}1000$ 点，并可用中心有限差分验证能量与受力的一致性。
+
+\section{相对论效应与自旋轨道耦合}
+相对论动能展开 $T_{\mathrm{rel}}=\sqrt{p^2c^2+m^2c^4}-mc^2=\frac{p^2}{2m}-\frac{p^4}{8m^3c^2}+\cdots$ 表明，相对论能量修正的量级为 $(v/c)^2$。在 Hartree 原子单位下光速 $c\approx 137$，类氢 $1s$ 电子速度满足 $v_{1s}/c\approx Z/137$：对轻元素碳（$Z=6$）仅 $0.2\%$，对铁（$Z=26$）达 $3.6\%$，对银（$Z=47$）达 $12\%$，到金（$Z=79$）和铀（$Z=92$）分别高达 $33\%$ 和 $45\%$。因此重元素电子结构必须计入相对论效应。
+
+全电子方法按电子态层次分别处理相对论效应：
+\begin{enumerate}
+  \item \textbf{芯态：四分量 Dirac 方程}：在球对称势 $v_I(r_I)$ 中直接求解
+  \begin{equation}
+    \left[c\,\bm{\alpha}\cdot\hat{\bm{p}}+(\beta-1_4)c^2+v_I(r_I)1_4\right]\phi_i^D=\epsilon_i^D\phi_i^D.
+  \end{equation}
+  \item \textbf{价态：标量相对论近似（Scalar Relativistic, SR）}：展开至 $O(1/c^2)$ 并暂略自旋轨道耦合，得到质量--速度项与达尔文（Darwin）项：
+  \begin{equation}
+    \hat{h}_{\mathrm{KS}}^{\mathrm{SR}}\simeq\hat{h}_{\mathrm{KS}}-\frac{\hat{p}^4}{8c^2}+\frac{\nabla^2 v_{\mathrm{eff}}}{8c^2}.
+  \end{equation}
+  实际程序求解等价但核处无奇异性的 Koelling--Harmon 方程。标量相对论效应使具有高核区概率的 $s$（及 $p_{1/2}$）轨道直接收缩、能量降低（如 Au $6s$ 收缩约 $15\%$），从而增强对核电荷的屏蔽，使外层 $d/f$ 轨道间接扩张、能量抬高。这直接解释了金呈黄色（Au 的 $5d\to 6s$ 带间跃迁能降至约 $2.4\,\mathrm{eV}$，吸收蓝光）以及汞在室温下呈液态（Hg $6s^2$ 收缩导致金属键减弱）等著名物理化学现象。
+  \item \textbf{自旋轨道耦合（SOC）}：
+  \begin{equation}
+    \hat{h}_{\mathrm{SOC}}=\frac{1}{4c^2}\bm{\sigma}\cdot\bigl[\nabla v_{\mathrm{eff}}(\bm{r})\times\hat{\bm{p}}\bigr]\simeq\xi_I(r_I)\hat{\bm{L}}_I\cdot\hat{\bm{S}},\qquad \xi_I(r_I)=\frac{1}{2c^2 r_I}\frac{\mathrm{d}v_I(r_I)}{\mathrm{d}r_I}.
+  \end{equation}
+  以 $p$ 壳层（$l=1,s=1/2$）为例，由 $\hat{\bm{L}}\cdot\hat{\bm{S}}=\frac{1}{2}[j(j+1)-l(l+1)-s(s+1)]$，原六重简并能级劈裂为四重简并的 $j=3/2$（$\Delta E=+\frac{1}{2}\langle\xi\rangle$）和二重简并的 $j=1/2$（$\Delta E=-\langle\xi\rangle$），劈裂间距 $\Delta E_{\mathrm{split}}=\frac{3}{2}\langle\xi\rangle$。类氢芯态的 SOC 劈裂按 $Z^4$ 增长（受屏蔽价态约按 $Z^2 Z_{\mathrm{eff}}^2$ 增长）。在现代赝势（如 VASP PAW）中，标量相对论已默认内置于赝势构造，SOC 则作为可选项在计算中开启。
+\end{enumerate}
+
+\section{KKR、LMTO 与代表性全电子程序}
+除 APW/LAPW 外，全电子固体计算还有两条重要路线：
+\begin{itemize}
+  \item \textbf{KKR（Korringa--Kohn--Rostoker）多重散射方法}：将定态薛定谔方程改写为以自由格林函数 $G_0$ 为核的积分方程，把晶体视作各原子球对入射部分波的多重散射过程。记单站点散射矩阵为 $t(z)$、仅依赖晶体几何的结构传播矩阵为 $g(z,\bm{k})$，散射路径算符满足 $\tau(z,\bm{k})=[t(z)^{-1}-g(z,\bm{k})]^{-1}$，能带由久期条件 $\det[t(E)^{-1}-g(E,\bm{k})]=0$ 给出。更一般地，单粒子格林算符 $\hat{G}(z)=(z-\hat{h}_s)^{-1}$ 在本征基下展开为 $G(\bm{r},\bm{r}';z)=\sum_a\frac{\psi_a(\bm{r})\psi_a^*(\bm{r}')}{z-\epsilon_a}$，利用 $\operatorname{Im}(E-\epsilon_a+\mathrm{i}0^+)^{-1}=-\pi\delta(E-\epsilon_a)$ 可绕开本征矢直接给出电子密度：
+  \begin{equation}
+    n(\bm{r})=-\frac{2}{\pi}\int_{-\infty}^{E_F}\operatorname{Im}G(\bm{r},\bm{r};E+\mathrm{i}0^+)\,\mathrm{d}E.
+  \end{equation}
+  格林函数语言使 KKR 结合相干势近似（CPA）特别适合处理无序合金、杂质散射和磁圆二色性（XMCD）。
+  \item \textbf{LMTO（线性 Muffin-Tin 轨道）}：由原子球内径向部分波与球外衰减球面波尾部拼合构成极紧凑的局域增广轨道，并作能量线性化，早期常配合原子球近似（ASA），现代亦有全势 FP-LMTO 实现，对 $3d/4d/5d$ 过渡金属计算高效。
+\end{itemize}
+
+代表性全电子程序包括：\textbf{WIEN2k}（FP-(L)APW+lo，最广泛使用的全电子标准软件）、\textbf{Elk}（开源 FP-LAPW+LO，支持非共线磁与 TDDFT）、\textbf{FLEUR}（支持体相与二维薄膜的 FP-LAPW）、\textbf{exciting}（侧重 $GW$/BSE 激发态的 FP-LAPW）、\textbf{FHI-aims}（全电子全势 NAO，兼顾分子与晶体）以及 \textbf{SPR-KKR}（全相对论 KKR）。在统一交换关联泛函、相对论层次与充分收敛的数值参数下，主流全电子与 PAW 程序给出的元素晶体状态方程高度一致（Lejaeghere 等, \textit{Science} 2016 的 $\Delta$-gauge 基准检验）。

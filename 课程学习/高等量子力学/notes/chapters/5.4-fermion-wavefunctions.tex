@@ -1,40 +1,68 @@
 % 来源：高量讲义完整版.pdf，第 810--816 页。
 \section{全同费米子系统的反对称态}
 
-记 $\Ket{a_1,\ldots,a_N}=\Ket{a_1}\otimes\cdots\otimes\Ket{a_N}$。
-费米态对于任何槽位交换 $\hat P_{ij}$ 的本征值均为 $-1$。
-取两个粒子与两个单粒子轨道 $\Ket{1},\Ket{2}$，带标签的乘积态为
-$\Ket{1,1},\Ket{2,2},\Ket{1,2},\Ket{2,1}$，相应无扰能量为
-$2\epsilon_1,2\epsilon_2,\epsilon_1+\epsilon_2,\epsilon_1+\epsilon_2$。
-前两态经反对称投影后为零，后两态给出能量为 $\epsilon_1+\epsilon_2$ 的归一化态
+转向全同费米子系统。依据对称化公设，费米多体态在任意两个粒子的交换算符 $\hat P_{ij}$ 下均取本征值 $-1$：
 \begin{equation}
-\Ket{\Psi_{\mathrm A}}=\frac{\Ket{1,2}-\Ket{2,1}}{\sqrt2}.
+\hat P_{ij}\Ket{\Psi_{\mathrm A}}=-\Ket{\Psi_{\mathrm A}}.
 \end{equation}
+与第 5.2 节相同，我们先在无相互作用极限 $\hat V=0$ 下，从单粒子正交完备基 $\hat h\Ket{\alpha}=\epsilon_\alpha\Ket{\alpha}$ 出发，构造反对称子空间的正交完备基矢。
 
-一般取 $N$ 个相异轨道 $a_1<\cdots<a_N$，其中次序固定态的相位。令 $S_N$ 为 $N$ 个槽位的置换群，
-$\operatorname{sgn}\left(P\right)$ 为置换 $P$ 的符号，则
+\subsection{低粒子数例子与 Pauli 不相容原理}
+先考察 $N=2$ 且只有两个可用单粒子轨道 $\Ket{1},\Ket{2}$ 的情形。在带标签的张量积空间中，$\hat H_0=\hat h\left(\xi_1\right)+\hat h\left(\xi_2\right)$ 有四个直积本征态：
+$\Ket{1,1}$（能量 $2\epsilon_1$）、$\Ket{2,2}$（能量 $2\epsilon_2$）以及 $\Ket{1,2},\Ket{2,1}$（能量均为 $\epsilon_1+\epsilon_2$）。
+前两个态在 $\hat P_{12}$ 下保持不变，经反对称投影后恒为零；后两个态都不是 $\hat P_{12}$ 的本征态，它们的反对称组合给出唯一的归一化二费米子态：
+\begin{equation}
+\Ket{\Psi_{\mathrm A}}=\frac{1}{\sqrt{2}}\left(\Ket{1,2}-\Ket{2,1}\right),
+\end{equation}
+其坐标波函数可以写成 $2\times 2$ 行列式：
+\begin{equation}
+\Braket{\xi_1,\xi_2|\Psi_{\mathrm A}}
+=\frac{1}{\sqrt{2}}\left|\begin{matrix}
+\Braket{\xi_1|1} & \Braket{\xi_1|2}\\
+\Braket{\xi_2|1} & \Braket{\xi_2|2}
+\end{matrix}\right|.
+\end{equation}
+类似地，当 $N=3$ 时，反对称性要求三个费米子必须占据三个互不相同的单粒子轨道（例如 $1,2,3$）；此时有 $3!=6$ 个带符号的直积排列，总能量为 $\epsilon_1+\epsilon_2+\epsilon_3$，其坐标波函数成为 $3\times 3$ 行列式除以 $\sqrt{3!}$。
+
+\subsection{Slater 行列式与反对称子空间的完备基}
+对于一般的 $N$ 费米子系统，任何两个粒子都不能占据同一单粒子轨道，因而每个单粒子轨道的占据数只能取 $n_\alpha\in\left\{0,1\right\}$ 且 $\sum_\alpha n_\alpha=N$。
+为了唯一确定反对称态的整体相位，先为全部单粒子轨道规定一个固定次序，将占据的 $N$ 个相异轨道记为 $\alpha_1<\alpha_2<\cdots<\alpha_N$。
+令 $S_N$ 表示 $N$ 元置换群，$\operatorname{sgn}\left(P\right)=\pm 1$ 表示置换 $P$ 的奇偶符号，定义归一化反对称态
 \begin{equation}
 \Ket{\bm n}_{\mathrm A}
-=\frac1{\sqrt{N!}}\sum_{P\in S_N}\operatorname{sgn}\left(P\right)
-\Ket{a_{P\left(1\right)},\ldots,a_{P\left(N\right)}}.
+=\frac{1}{\sqrt{N!}}\sum_{P\in S_N}\operatorname{sgn}\left(P\right)
+\Ket{\alpha_{P\left(1\right)},\ldots,\alpha_{P\left(N\right)}},
+\qquad
+E_{\bm n}^{\left(0\right)}=\sum_\alpha n_\alpha\epsilon_\alpha=\sum_{r=1}^N\epsilon_{\alpha_r}.
 \end{equation}
-不同排列两两正交，故归一化系数为 $1/\sqrt{N!}$。
-交换两个槽位将偶排列和奇排列互换，使整个态变号。
-若有重复轨道，以交换两个相同轨道标签将置换逐对配对，对应项相消，这就是 Pauli 不相容原理在反对称投影中的体现。
+因为 $\alpha_1,\ldots,\alpha_N$ 互不相同，$N!$ 个直积排列两两正交且模长为 $1$，故归一化系数恰为 $1/\sqrt{N!}$。
+作用任意换位 $\hat P_{ij}$ 等价于将偶置换与奇置换互换，因此整体变号，满足 $\hat P_{ij}\Ket{\bm n}_{\mathrm A}=-\Ket{\bm n}_{\mathrm A}$。
+若尝试将两个轨道取为相同，则把所有置换按交换这两个相同轨道标签两两配对，每对恰好反号相消，整个态恒为零——这就是 \textbf{Pauli 不相容原理}的直接数学体现。
 
-讲义中的 Slater 行列式可以作为这个抽象态在直积位置与自旋基底中的矩阵元：
+将抽象反对称态 $\Ket{\bm n}_{\mathrm A}$ 投影到直积坐标与自旋基 $\Bra{\xi_1,\ldots,\xi_N}$ 上，即得著名的 \textbf{Slater 行列式}：
 \begin{equation}
-\Braket{q_1,\ldots,q_N|\bm n}_{\mathrm A}
-=\frac{1}{\sqrt{N!}}\det\left[\Braket{q_j|a_b}\right]_{j,b=1}^{N}.
+\Braket{\xi_1,\ldots,\xi_N|\bm n}_{\mathrm A}
+=\frac{1}{\sqrt{N!}}
+\left|\begin{matrix}
+\Braket{\xi_1|\alpha_1} & \Braket{\xi_1|\alpha_2} & \cdots & \Braket{\xi_1|\alpha_N}\\
+\Braket{\xi_2|\alpha_1} & \Braket{\xi_2|\alpha_2} & \cdots & \Braket{\xi_2|\alpha_N}\\
+\vdots & \vdots & \ddots & \vdots\\
+\Braket{\xi_N|\alpha_1} & \Braket{\xi_N|\alpha_2} & \cdots & \Braket{\xi_N|\alpha_N}
+\end{matrix}\right|.
 \end{equation}
-这里 $q_j$ 是第 $j$ 个槽位的位置和自旋标签。交换两个槽位等于交换两行，重复轨道对应相同的两列。
-例如占据 $1,2,3$ 时，反对称态有 $3!$ 个带符号的直积项，能量为 $\epsilon_1+\epsilon_2+\epsilon_3$。
+行列式结构把费米统计的两条核心性质一目了然地呈现出来：交换两个粒子坐标 $\xi_i\leftrightarrow\xi_j$ 对应互换行列式的第 $i$ 行与第 $j$ 行，使波函数反号；而两个粒子占据同一轨道则对应两列完全相同，使行列式为零。
 
-对完整乘积基施加反对称投影，所有非零投影都归入某一相异占据配置。
-不同占据的乘积基分量互不重叠，所以这些态构成反对称子空间的正交完备基。
-任意归一化费米态都可表示为
+与玻色情形平行，所有对应于不同允许占据配置 $\bm n$ 的态 $\Ket{\bm n}_{\mathrm A}$ 彼此正交，且完整直积基经反对称投影后的全部非零结果均正比于某个 $\Ket{\bm n}_{\mathrm A}$。因此集合
 \begin{equation}
-\Ket{\Psi_{\mathrm A}}=\sum_{\bm n}C_{\mathrm A;\bm n}\Ket{\bm n}_{\mathrm A},
-\qquad\sum_{\bm n}\left|C_{\mathrm A;\bm n}\right|^2=1,
+\left\{\Ket{\bm n}_{\mathrm A}:\,n_\alpha\in\left\{0,1\right\},\,\sum_\alpha n_\alpha=N\right\}
 \end{equation}
-其中只求和 $n_a=0,1$ 且 $\sum_a n_a=N$ 的配置。
+构成 $N$ 费米子反对称子空间的正交完备基。
+即使存在相互作用 $\hat V\ne 0$，任意归一化费米多体态都可展开为
+\begin{equation}
+\Ket{\Psi_{\mathrm A}\left(t\right)}
+=\sum_{\bm n}C_{\mathrm A;\bm n}\left(t\right)\Ket{\bm n}_{\mathrm A},
+\qquad
+\sum_{\bm n}\left|C_{\mathrm A;\bm n}\left(t\right)\right|^2=1,
+\end{equation}
+其中求和遍历所有满足 $n_\alpha\in\left\{0,1\right\}$ 且 $\sum_\alpha n_\alpha=N$ 的占据配置。
+然而，直接操作 $N\times N$ Slater 行列式及其组合展开仍然极其繁琐；下一节引入费米子的产生、湮灭算符与反对易代数，把反对称性与 Pauli 原理自动编码进粒子数表象之中。

@@ -1,128 +1,222 @@
-\chapter{习题与解题要点}
+\chapter{典型习题与标准作答}
 \label{chap:exercises}
 
-\section{习题}
-\subsection{基础与密度泛函}
+本附录汇集课程作业、课堂思考题与历年开卷考试典型题型，并给出可直接参考的完整推导与作答步骤。
+
+\section{基础与密度泛函理论}
+
 \begin{enumerate}
-  \item 归一化空间轨道 $\psi(\bm{r})$ 的量纲是什么？电子数密度 $n$ 与 $|\psi|^2$ 有什么联系和区别？
-  \item 对 $\hat{h}=-\hbar^2\nabla^2/(2m_e)-Ze^2/(4\pi\varepsilon_0r)$ 作无量纲化，说明原子单位中为何仍有 $1/2$。
-  \item 已知两正交归一态 $\Ket{0}$、$\Ket{1}$，求 $\Ket{\psi}=a\Ket{0}+b\Ket{1}$ 的归一化条件，说明整体相位是否可观测。
-  \item 用两个正交自旋轨道写出二电子 Slater 行列式，并直接验证交换反对称性。
-  \item 对单个电子，证明 HF 中 $J_{11}-K_{11}=0$；再说明精确 DFT 的交换关联能必须满足什么条件。
-  \item 从三维费米球积分推导 $T_{\mathrm{TF}}=C_F\int n^{5/3}$。自旋简并度改变时哪些系数会改变？
-  \item 从 Hartree 双重积分出发计算泛函导数，解释因子 $1/2$ 为什么消失。
-  \item 若 $E[n]=C\int n^p+\int vn+E_H[n]$，在固定粒子数下推导正密度区域的 Euler 方程。
-  \item HK 唯一性证明为何只确定外势到常数？简并时为何不能宣称密度唯一选定一个波函数？
-  \item 从含正交约束的能量变分推导 Kohn--Sham 方程，再推导总能量的本征值求和表达式。
-  \item 若自洽映射某误差模式的响应本征值为 $-5$，求线性混合参数的局部稳定区间；若本征值为 $2$ 呢？
+  \item \textbf{【原子单位无量纲化】} 将类氢原子哈密顿量 $\hat{h}=-\hbar^2\nabla^2/(2m_e)-Ze^2/(4\pi\varepsilon_0 r)$ 无量纲化，说明 Hartree 原子单位与 Rydberg 原子单位的换算关系。
+
+  \textbf{解：} 取玻尔半径 $a_0=4\pi\varepsilon_0\hbar^2/(m_e e^2)$ 为长度单位，Hartree 能量 $E_h=\hbar^2/(m_e a_0^2)=e^2/(4\pi\varepsilon_0 a_0)$ 为能量单位。令 $\bm{r}=a_0\widetilde{\bm{r}}$，则 $\nabla=a_0^{-1}\widetilde{\nabla}$，代入后两边同除以 $E_h$：
+  \begin{equation}
+    \frac{\hat{h}}{E_h}=-\frac{\hbar^2}{2m_e a_0^2 E_h}\widetilde{\nabla}^2-\frac{Ze^2}{4\pi\varepsilon_0 a_0 E_h}\frac{1}{\widetilde{r}}=-\frac{1}{2}\widetilde{\nabla}^2-\frac{Z}{\widetilde{r}}.
+  \end{equation}
+  这等价于在 Hartree 原子单位中令 $\hbar=m_e=e=4\pi\varepsilon_0=1$（$1\,a_0\approx 0.529177\,\text{\AA}$，$1\,E_h\approx 27.2114\,\mathrm{eV}$）。若采用 Rydberg 原子单位，取能量单位 $1\,\mathrm{Ry}=E_h/2\approx 13.6057\,\mathrm{eV}$（等价于令 $\hbar=1,m_e=1/2,e=\sqrt{2},4\pi\varepsilon_0=1$），哈密顿量写为 $\hat{h}/\mathrm{Ry}=-\widetilde{\nabla}^2-2Z/\widetilde{r}$。
+
+  \item \textbf{【外场下分子哈密顿量与绝热分离】} 写出处于均匀静电场 $\bm{\mathcal{E}}$ 中的单个氢分子（$\mathrm{H}_2$）在 Hartree 原子单位下的精确非相对论哈密顿量，并利用 Born--Oppenheimer 近似将其分离为电子部分和原子核部分。
+
+  \textbf{解：} 设两质子位置为 $\bm{R}_A,\bm{R}_B$（核电荷 $Z_A=Z_B=1$，质量为 $M_p$），两电子位置为 $\bm{r}_1,\bm{r}_2$，记 $R_{AB}=|\bm{R}_A-\bm{R}_B|$，$r_{12}=|\bm{r}_1-\bm{r}_2|$，$r_{iI}=|\bm{r}_i-\bm{R}_I|$。均匀外电场 $\bm{\mathcal{E}}$ 对应静电势 $\phi_{\mathrm{ext}}(\bm{x})=-\bm{\mathcal{E}}\cdot\bm{x}$，电荷 $q$ 的外场势能为 $q\phi_{\mathrm{ext}}=-q\bm{\mathcal{E}}\cdot\bm{x}$（质子 $q=+1$，电子 $q=-1$）。总哈密顿量为
+  \begin{align}
+    \hat{H}&=-\frac{1}{2M_p}(\nabla_A^2+\nabla_B^2)-\frac{1}{2}(\nabla_1^2+\nabla_2^2)+\frac{1}{R_{AB}}+\frac{1}{r_{12}}\notag\\
+    &\quad-\sum_{i=1,2}\left(\frac{1}{r_{iA}}+\frac{1}{r_{iB}}\right)-\bm{\mathcal{E}}\cdot(\bm{R}_A+\bm{R}_B)+\bm{\mathcal{E}}\cdot(\bm{r}_1+\bm{r}_2).
+  \end{align}
+  按 Born--Oppenheimer 近似，因 $M_p\approx 1836\gg 1$，取总波函数近似分离形式 $\Phi(\bm{r}_1,\bm{r}_2,\bm{R})\approx\Psi_n(\bm{r}_1,\bm{r}_2;\bm{R})\chi_n(\bm{R})$，忽略核动能算符对电子波函数的非绝热导数耦合项：
+  \begin{itemize}
+    \item \textbf{固定核电子方程}（$\bm{R}=(\bm{R}_A,\bm{R}_B)$ 为参数）：
+    \begin{equation}
+      \left[-\frac{1}{2}(\nabla_1^2+\nabla_2^2)+\frac{1}{r_{12}}-\sum_{i=1,2}\left(\frac{1}{r_{iA}}+\frac{1}{r_{iB}}\right)+\bm{\mathcal{E}}\cdot(\bm{r}_1+\bm{r}_2)\right]\Psi_n=E_n(\bm{R})\Psi_n.
+    \end{equation}
+    \item \textbf{原子核运动方程}（电子本征值 $E_n(\bm{R})$ 进入核有效势能面）：
+    \begin{equation}
+      \left[-\frac{1}{2M_p}(\nabla_A^2+\nabla_B^2)+\frac{1}{R_{AB}}-\bm{\mathcal{E}}\cdot(\bm{R}_A+\bm{R}_B)+E_n(\bm{R})\right]\chi_n(\bm{R})=\mathcal{E}_{\mathrm{tot}}\chi_n(\bm{R}).
+    \end{equation}
+  \end{itemize}
+
+  \item \textbf{【二电子 Slater 行列式与交换积分】} 在 Hartree--Fock 近似下，由两个正交归一轨道 $\phi_1,\phi_2$ 写出二电子反对称波函数，验证 Pauli 原理，并详细推导 $\Braket{\Psi|\frac{1}{\lvert\bm{r}_1-\bm{r}_2\rvert}|\Psi}=J_{12}-K_{12}$。
+
+  \textbf{解：} 二电子 Slater 行列式展开为：
+  \begin{equation}
+    \Psi(\bm{r}_1,\bm{r}_2)=\frac{1}{\sqrt{2}}\bigl[\phi_1(\bm{r}_1)\phi_2(\bm{r}_2)-\phi_2(\bm{r}_1)\phi_1(\bm{r}_2)\bigr].
+  \end{equation}
+  交换 $\bm{r}_1\leftrightarrow\bm{r}_2$ 得 $\Psi(\bm{r}_2,\bm{r}_1)=-\Psi(\bm{r}_1,\bm{r}_2)$；当 $\phi_1=\phi_2$ 时 $\Psi\equiv 0$，满足 Pauli 不相容原理。记 $r_{12}=|\bm{r}_1-\bm{r}_2|$，代入双电子排斥算符期望值并展开四项：
+  \begin{align}
+    \Braket{\Psi|\frac{1}{r_{12}}|\Psi}
+    &=\frac{1}{2}\iint\frac{\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2}{r_{12}}\left[|\phi_1(\bm{r}_1)|^2|\phi_2(\bm{r}_2)|^2+|\phi_2(\bm{r}_1)|^2|\phi_1(\bm{r}_2)|^2\right.\notag\\
+    &\qquad\qquad\left.-\phi_1^*(\bm{r}_1)\phi_2^*(\bm{r}_2)\phi_2(\bm{r}_1)\phi_1(\bm{r}_2)-\phi_2^*(\bm{r}_1)\phi_1^*(\bm{r}_2)\phi_1(\bm{r}_1)\phi_2(\bm{r}_2)\right].
+  \end{align}
+  将第二项和第四项中的哑积分变量互换 $\bm{r}_1\leftrightarrow\bm{r}_2$，因 $r_{12}=r_{21}$，第二项化为第一项，第四项化为第三项。按库仑积分与交换积分定义
+  \begin{align}
+    J_{12}&=\iint\frac{|\phi_1(\bm{r}_1)|^2|\phi_2(\bm{r}_2)|^2}{r_{12}}\,\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2,\\
+    K_{12}&=\iint\frac{\phi_1^*(\bm{r}_1)\phi_2^*(\bm{r}_2)\phi_2(\bm{r}_1)\phi_1(\bm{r}_2)}{r_{12}}\,\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2,
+  \end{align}
+  合并四项即得 $\frac{1}{2}J_{12}+\frac{1}{2}J_{12}-\frac{1}{2}K_{12}-\frac{1}{2}K_{12}=J_{12}-K_{12}$。特别地，单电子或同一自旋轨道满足 $J_{11}=K_{11}$，HF 严格无自相互作用。
+
+  \item \textbf{【HF 交换项变分导数与 Koopmans 定理】} （a）利用变分原理推导 HF 交换能 $\frac{1}{2}\sum_{ij}K_{ij}$ 对 $\phi_a^*(\bm{r})$ 的泛函导数；（b）在冻结轨道近似下证明 Koopmans 定理 $\mathrm{IP}=-\epsilon_a$。
+
+  \textbf{解：} （a）将 $\phi_k$ 与 $\phi_k^*$ 视为独立变分变量，利用 $\delta\phi_i^*(\bm{r}_1)/\delta\phi_a^*(\bm{r})=\delta_{ia}\delta^{(3)}(\bm{r}_1-\bm{r})$ 及 $\delta\phi_i(\bm{r}_1)/\delta\phi_a^*(\bm{r})=0$，先对单个 $K_{ij}$ 求泛函导数：
+  \begin{align}
+    \frac{\delta K_{ij}}{\delta\phi_a^*(\bm{r})}
+    &=\iint\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2\,\bigl[\delta_{ia}\delta^{(3)}(\bm{r}_1-\bm{r})\phi_j^*(\bm{r}_2)+\delta_{ja}\delta^{(3)}(\bm{r}_2-\bm{r})\phi_i^*(\bm{r}_1)\bigr]\frac{\phi_j(\bm{r}_1)\phi_i(\bm{r}_2)}{|\bm{r}_1-\bm{r}_2|}\notag\\
+    &=\delta_{ia}\phi_j(\bm{r})\int\frac{\phi_j^*(\bm{r}')\phi_i(\bm{r}')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}'+\delta_{ja}\phi_i(\bm{r})\int\frac{\phi_i^*(\bm{r}')\phi_j(\bm{r}')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}'.
+  \end{align}
+  乘以 $1/2$ 并对 $i,j$ 求和，第一项由 $\delta_{ia}$ 固定 $i=a$，第二项由 $\delta_{ja}$ 固定 $j=a$；将第二项哑指标 $i$ 改记为 $j$ 后两项完全相同，系数 $1/2$ 合并为 $1$：
+  \begin{equation}
+    \frac{\delta}{\delta\phi_a^*(\bm{r})}\left(\frac{1}{2}\sum_{i,j}K_{ij}\right)=\sum_j\phi_j(\bm{r})\int\frac{\phi_j^*(\bm{r}')\phi_a(\bm{r}')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}'\equiv\sum_j(\hat{K}_j\phi_a)(\bm{r}).
+  \end{equation}
+  （b）规范 HF 轨道能为 $\epsilon_a=h_{aa}+\sum_{j=1}^N(J_{aj}-K_{aj})$。冻结其余 $N-1$ 个轨道，移走占据轨道 $a$ 上电子后的能量差为
+  \begin{equation}
+    \mathrm{IP}=E_{\mathrm{HF}}(N-1)-E_{\mathrm{HF}}(N)=-h_{aa}-\frac{1}{2}\sum_{j\neq a}(J_{aj}-K_{aj})-\frac{1}{2}\sum_{i\neq a}(J_{ia}-K_{ia}).
+  \end{equation}
+  利用对称性 $J_{ia}=J_{ai},K_{ia}=K_{ai}$ 及自项相消 $J_{aa}-K_{aa}=0$，合并即得 $\mathrm{IP}=-[h_{aa}+\sum_{j=1}^N(J_{aj}-K_{aj})]=-\epsilon_a$。
+
+  \item \textbf{【关联能与 Post-HF 方法】} 说明电子关联能的物理来源与定义，证明 $E_c^{\mathrm{HF}}\leq 0$，并列举常用的关联修正方法。
+
+  \textbf{解：} HF 将试探态限制为单 Slater 行列式，只计入平均库仑势与同自旋交换排斥，忽略了电子运动过程中的瞬时库仑协同回避。在完备基组下定义 $E_c^{\mathrm{HF}}=E_0-E_{\mathrm{HF}}$。由于单行列式空间是完整反对称多体希尔伯特空间的子集，由 Rayleigh--Ritz 变分原理必有 $E_{\mathrm{HF}}\geq E_0$，故 $E_c^{\mathrm{HF}}\leq 0$。常用方法包括组态相互作用（CI）、耦合簇（CC，如 CCSD(T)）、M\o ller--Plesset 多体微扰（MP2）及量子蒙特卡罗（QMC）。
+
+  \item \textbf{【TF 动能推导与 DFT 的改进】} 从三维费米球推导 $T_{\mathrm{TF}}=C_F\int n^{5/3}\,\mathrm{d}^3\bm{r}$（给出一般自旋简并度 $g$ 下的表达式），并对比说明 KS-DFT 相对 TF 理论的核心改进。
+
+  \textbf{解：} 体积 $V$ 周期盒中每个波矢态占 $k$ 空间体积 $(2\pi)^3/V$，简并度为 $g$（通常 $g=2$）。填满费米球 $|\bm{k}|\leq k_F$：
+  \begin{align}
+    n&=\frac{g}{(2\pi)^3}\int_0^{k_F}4\pi k^2\,\mathrm{d}k=\frac{gk_F^3}{6\pi^2}\quad\Longrightarrow\quad k_F=\left(\frac{6\pi^2 n}{g}\right)^{1/3},\\
+    t&=\frac{g}{(2\pi)^3}\int_0^{k_F}\frac{k^2}{2}\cdot 4\pi k^2\,\mathrm{d}k=\frac{gk_F^5}{20\pi^2}=\frac{3}{10}\left(\frac{6\pi^2}{g}\right)^{2/3}n^{5/3}.
+  \end{align}
+  当 $g=2$ 时，$C_F=\frac{3}{10}(3\pi^2)^{2/3}\approx 2.871$。TF 理论直接用局域密度近似全部动能，误差巨大（三维单电子势箱误差近 $59\%$）且无法描述壳层结构与化学成键。KS-DFT 引入具有相同密度的无相互作用辅助轨道精确计算绝大部分动能 $T_s[n]$，仅把残余动能差 $T-T_s$ 与非经典相互作用并入占比较小的交换关联泛函 $E_{xc}[n]$，从而兼顾了三维密度变量的低复杂度与量子力学成键精度。
+
+  \item \textbf{【Hohenberg--Kohn 定理与 Kohn--Sham 方程】} 简述 HK 两定理的内容与第一定理反证法步骤，写出 Kohn--Sham 方程与总能量公式，解释每一项物理意义及为何总能量不等于本征值之和。
+
+  \textbf{解：} HK 第一定理：非简并基态密度 $n_0(\bm{r})$ 唯一确定外势 $v_{\mathrm{ext}}(\bm{r})$（至多差常数），从而唯一确定基态波函数及一切基态观测量。反证法：设差值不为常数的 $v,v'$ 给出同一 $n_0$，基态分别为 $\Psi_0,\Psi'_0$，由严格变分不等式 $E_0<\Braket{\Psi'_0|\hat{H}|\Psi'_0}=E'_0+\int(v-v')n_0$ 与 $E'_0<\Braket{\Psi_0|\hat{H}'|\Psi_0}=E_0+\int(v'-v)n_0$ 相加得 $E_0+E'_0<E_0+E'_0$ 矛盾。HK 第二定理：总能量泛函 $E_v[n]=F_{\mathrm{HK}}[n]+\int vn$ 对任意 $N$-可表示密度满足 $E_v[n]\geq E_0$，在 $n_0$ 处取极小。
+
+  Kohn--Sham 方程为
+  \begin{equation}
+    \left[-\frac{1}{2}\nabla^2+v_{\mathrm{ext}}(\bm{r})+v_H(\bm{r})+v_{xc}(\bm{r})\right]\phi_i(\bm{r})=\epsilon_i\phi_i(\bm{r}),
+  \end{equation}
+  其中 $-\frac{1}{2}\nabla^2$ 为辅助无相互作用电子动能算符，$v_{\mathrm{ext}}$ 为核（或离子）外势，$v_H(\bm{r})=\int\frac{n(\bm{r}')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}'$ 为电子密度的经典静电排斥势（Hartree 势），$v_{xc}(\bm{r})=\delta E_{xc}/\delta n(\bm{r})$ 为包含交换、关联、动能修正 $T-T_s$ 和自相互作用修正的交换关联势，$\phi_i$ 为辅助单粒子轨道（生成真实密度 $n=\sum_i f_i|\phi_i|^2$）。将方程求期望并对占据态求和时，$\int v_H n=2E_H$ 重复计数了一次电子间库仑能，且 $\int v_{xc}n\neq E_{xc}$，因此精确总能量须扣除双重计数项：
+  \begin{equation}
+    U=\sum_i f_i\epsilon_i-E_H[n]+E_{xc}[n]-\int v_{xc}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}+E_{nn}.
+  \end{equation}
+
+  \item \textbf{【氢原子的 LDA / LSDA 分项能量计算】} 已知氢原子基态精确波函数 $\psi_{1s}(\bm{r})=\pi^{-1/2}\mathrm{e}^{-r}$，求 Hartree 单位下的动能 $T_s$、外势能 $E_{\mathrm{ext}}$、库仑能 $E_H$、交换能 $E_x$（无自旋极化 LDA 与完全自旋极化 LSDA）及 PW92 关联能 $E_c$。
+
+  \textbf{解：} 电子数密度 $n(r)=\pi^{-1}\mathrm{e}^{-2r}$，满足 $4\pi\int_0^\infty r^2 n(r)\,\mathrm{d}r=1$（利用 $\int_0^\infty r^k\mathrm{e}^{-ar}\,\mathrm{d}r=k!/a^{k+1}$）。
+  \begin{itemize}
+    \item \textbf{动能}：分部积分 $T_s=\frac{1}{2}\int|\nabla\psi_{1s}|^2\,\mathrm{d}^3\bm{r}=\frac{1}{2}\int|\psi_{1s}|^2\,\mathrm{d}^3\bm{r}=\frac{1}{2}=0.5\,E_h$。
+    \item \textbf{外势能}：$E_{\mathrm{ext}}=-\int\frac{n(r)}{r}\,\mathrm{d}^3\bm{r}=-4\int_0^\infty r\mathrm{e}^{-2r}\,\mathrm{d}r=-4\cdot\frac{1}{4}=-1\,E_h$。
+    \item \textbf{Hartree 库仑能}：由球对称 Gauss 定理求静电势，
+    \begin{equation}
+      v_H(r)=\frac{1}{r}\int_0^r 4\pi r'^2 n(r')\,\mathrm{d}r'+\int_r^\infty 4\pi r'n(r')\,\mathrm{d}r'=\frac{1-(1+r)\mathrm{e}^{-2r}}{r},
+    \end{equation}
+    故 $E_H=\frac{1}{2}\int n(r)v_H(r)\,\mathrm{d}^3\bm{r}=2\int_0^\infty r\mathrm{e}^{-2r}[1-(1+r)\mathrm{e}^{-2r}]\,\mathrm{d}r=2\bigl(\frac{1}{4}-\frac{1}{16}-\frac{1}{32}\bigr)=\frac{5}{16}=0.3125\,E_h$。
+    \item \textbf{交换能}：先算 $\int n^{4/3}\,\mathrm{d}^3\bm{r}=4\pi^{-1/3}\int_0^\infty r^2\mathrm{e}^{-8r/3}\,\mathrm{d}r=4\pi^{-1/3}\cdot\frac{2}{(8/3)^3}=\frac{27}{64}\pi^{-1/3}$。无自旋极化 LDA 下 $E_x^{\mathrm{LDA}}=-\frac{3}{4}(3/\pi)^{1/3}\cdot\frac{27}{64}\pi^{-1/3}=-(3/4)^4(3/\pi^2)^{1/3}\approx -0.2127\,E_h$；完全自旋极化 LSDA（$\zeta=1$）下 $E_x^{\mathrm{LSDA}}=2^{1/3}E_x^{\mathrm{LDA}}=-\frac{81}{256}\frac{6^{1/3}}{\pi^{2/3}}\approx -0.2680\,E_h$。
+    \item \textbf{PW92 关联能}：代入 $r_s=(3/4)^{1/3}\mathrm{e}^{2r/3}$ 及第~\ref{chap:dft} 章的 PW92 公式作一维数值积分：$E_c=4\int_0^\infty r^2\mathrm{e}^{-2r}\varepsilon_c^{\mathrm{PW92}}(r_s(r),\zeta)\,\mathrm{d}r$，得 $\zeta=0$ 时 $E_c\approx -0.0414\,E_h$，$\zeta=1$ 时 $E_c\approx -0.0222\,E_h$。
+  \end{itemize}
 \end{enumerate}
 
-\subsection{基组、周期体系与动力学}
-\begin{enumerate}
-  \item 在本讲义的 Fourier 约定下，证明 $\int_\Omega|\psi_{n\bm{k}}|^2=\sum_{\bm{G}}|c_{n\bm{k}}(\bm{G})|^2$。
-  \item 固定晶胞将 $E_{\mathrm{cut}}$ 增加为两倍，估计平面波数变为原来的多少倍；为什么计算时间未必按同一比例变化？
-  \item 将总电荷写成离子电荷减电子数密度，说明周期 Poisson 方程对零波矢的要求，以及带电超胞为何需要额外模型约定。
-  \item 由 $\operatorname{erf}(\alpha r)/r$ 在 $r\to0$ 的极限推导 Ewald 自能扣除。
-  \item 证明非正交基中粒子数为 $\mathrm{Tr}(PS)$，并从广义本征方程推导本征值导数的重叠项。
-  \item 解释原始 APW 的能量依赖，以及 LAPW 使用 $u_l$ 和 $\dot{u}_l$ 的原因。
-  \item 对一维最近邻链求能带宽度、带底有效质量，并核对每自旋态密度积分为一。
-  \item 求 Lennard--Jones 势的平衡距离和势阱深度，说明把势平移到截断处为零为何仍可能有力跳变。
-  \item 推导速度 Verlet 对简谐振子的稳定条件，说明稳定为何不等于足够准确。
-  \item 若串行比例为 $0.05$，求无限资源的理想加速上限，以及 $p=20$ 时的理想效率。
-\end{enumerate}
+\section{基组、周期体系、扩展方法与实践}
 
-\subsection{综合分析}
 \begin{enumerate}
-  \item 两种磁性初态自洽后给出不同能量，且二者均满足电子收敛阈值。如何判断哪个是目标模型下的基态？
-  \item 一个缺陷计算增加截断后能量差稳定，但加大超胞后明显变化。此时应如何解释“已收敛”？
-  \item 经典势和 DFT 预测的键长相近，能否据此认为该势适合模拟断键？还需要哪些验证？
-  \item 设计一份比较两个同组成晶体稳定性的最小计算记录，要求能区分模型、离散与求解误差。
-\end{enumerate}
+  \setcounter{enumi}{8}
+  \item \textbf{【模守恒赝势、去屏蔽与核修正】} 说明赝势方法的理论基础，列出 NCPP 四条构造条件，并解释为何需要去屏蔽（unscreening）与非线性核修正（NLCC）。
 
-\section{基础与密度泛函：解题要点}
-\begin{enumerate}
-  \item 由 $\int|\psi|^2\,\mathrm{d}^3r=1$，$\psi$ 的量纲为 $L^{-3/2}$。
-    单电子数密度可等于 $|\psi|^2$；多电子体系密度积分为电子数，且一般由多体约化得到。
-  \item 令 $\bm{r}=a_0\widetilde{\bm{r}}$，则 $\nabla=a_0^{-1}\widetilde{\nabla}$。
-    除以 $E_h=\hbar^2/(m_ea_0^2)$ 后，动能系数为 $1/2$，库仑系数为 $Z$，故
-    \begin{equation}
-      \hat{h}/E_h=-\frac{1}{2}\widetilde{\nabla}^2-\frac{Z}{\widetilde{r}}.
-    \end{equation}
-  \item 条件为 $|a|^2+|b|^2=1$。
-    同乘 $\mathrm{e}^{\mathrm{i}\theta}$ 不改变期望值；$a$ 与 $b$ 的相对相位可影响干涉。
-  \item 二电子波函数为
-    \begin{equation}
-      \Psi(x_1,x_2)=\frac{\phi_1(x_1)\phi_2(x_2)-\phi_2(x_1)\phi_1(x_2)}{\sqrt{2}}.
-    \end{equation}
-    交换 $x_1,x_2$ 后分子变号，归一化来自轨道正交性。
-  \item 令 $i=j=1$，直接项与交换项的被积函数逐点相同，所以相消。
-    对可由单轨道表示的单电子密度，$T_s=T$、真实电子间作用为零，因此精确 $E_{xc}[n]=-E_H[n]$。
-    常用半局域泛函一般不能对所有单电子密度精确满足此条件。
-  \item 先数态再积分动能，不能漏掉两个自旋。
-    若一般简并度为 $g$，则
-    \begin{equation}
-      n=\frac{gk_F^3}{6\pi^2},\qquad t=\frac{gk_F^5}{20\pi^2}=\frac{3}{10}\left(\frac{6\pi^2}{g}\right)^{2/3}n^{5/3}.
-    \end{equation}
-  \item 两个密度因子的变化分别贡献一项，交换积分变量后两项相等；
-    合并抵消 $1/2$，得到 $\delta E_H/\delta n=v_H$。
-  \item 对 $E-\mu(\int n-N)$ 变分，正密度区域满足
-    \begin{equation}
-      Cp\,n^{p-1}+v+v_H=\mu.
-    \end{equation}
-    若求得负密度，说明需要施加非负约束，不能直接接受代数解。
-  \item $v\to v+C$ 使固定 $N$ 的哈密顿量增加常数 $NC$，不改变波函数和密度。
-    简并时可有不同基态矢量及混合态，密度未必区分它们。
-  \item 关键步骤是动能分部积分、密度项的链式法则，以及正交乘子矩阵的对角化。
-    求和轨道方程后 $\int nv_H=2E_H$，因此须扣去一个 $E_H$ 并替换交换关联势能：
-    \begin{equation}
-      U=\sum_a f_a\epsilon_a-E_H+E_{xc}-\int nv_{xc}\,\mathrm{d}^3r+E_{nn}.
-    \end{equation}
-  \item 放大因子是 $1-6\alpha$，故 $|1-6\alpha|<1$ 给出 $0<\alpha<1/3$。
-    若本征值为 $2$，放大因子 $1+\alpha>1$，正的简单线性混合参数不能使该模式收敛。
-\end{enumerate}
+  \textbf{解：} 理论基础：内层芯电子深束缚、空间局域且化学惰性，固体的成键、能带与磁性主要由外层价电子决定；因此可冻结芯电子，将核与芯电子等效为光滑离子赝势，并在核区用无节点赝波函数替代剧烈振荡的真实价波函数。NCPP 四条件：（1）$r<r_c$ 内赝波函数无径向节点；（2）$r>r_c$ 外 $R_l^{\mathrm{PS}}(r)=R_l^{\mathrm{AE}}(r)$；（3）$r<r_c$ 内模守恒 $\int_0^{r_c}|R_l^{\mathrm{PS}}|^2r^2\,\mathrm{d}r=\int_0^{r_c}|R_l^{\mathrm{AE}}|^2r^2\,\mathrm{d}r$；（4）本征值相等 $\epsilon_l^{\mathrm{PS}}=\epsilon_l^{\mathrm{AE}}$。
 
-\section{数值方法：解题要点}
-\begin{enumerate}
-  \item 同一 $\bm{k}$ 下，相位差只剩倒格矢差；利用
-    \begin{equation}
-      \frac{1}{\Omega}\int_\Omega\mathrm{e}^{\mathrm{i}(\bm{G}-\bm{G}')\cdot\bm{r}}\,\mathrm{d}^3r=\delta_{\bm{G}\bm{G}'},
-    \end{equation}
-    展开模平方即可。
-  \item $N_{\mathrm{PW}}\propto E_{\mathrm{cut}}^{3/2}$，故增加为 $2^{3/2}\approx2.83$ 倍。
-    FFT、轨道正交化、迭代步数和通信对基组的依赖不同，时间不能只按一个线性系数推断。
-  \item 对周期 Poisson 方程在原胞积分，边界通量相消，因此 $\int_\Omega\rho=0$。
-    净电荷体系须明确补偿背景或改变边界条件，并检查有限尺寸修正。
-  \item $\operatorname{erf}(x)=2x/\sqrt{\pi}+O(x^3)$，故光滑自势为 $2\alpha q_I/\sqrt{\pi}$。
-    乘 $q_I/2$ 后从能量扣除，得到 $-\alpha\sum_Iq_I^2/\sqrt{\pi}$。
-  \item 将密度矩阵定义代入密度积分，得到 $\sum_{\mu\nu}P_{\mu\nu}S_{\nu\mu}$。
-    对本征方程求导后，用其左本征方程消去系数导数，结果为
-    \begin{equation}
-      \mathrm{d}\epsilon_i=c_i^\dag(\mathrm{d}H-\epsilon_i\,\mathrm{d}S)c_i.
-    \end{equation}
-  \item 原始 APW 的径向解随待求本征能量改变，导致非线性久期方程。
-    LAPW 在固定 $E_l$ 附近以函数和能量导数构造线性空间，同时匹配球面函数值和斜率。
-  \item 能带极值相差 $4|t|$；$t<0$ 时带底曲率为 $2|t|a^2$。
-    态密度积分用 $x=(E-\epsilon_0)/(2|t|)$ 化成
-    \begin{equation}
-      \int D(E)\,\mathrm{d}E=\frac{1}{\pi}\int_{-1}^1\frac{\mathrm{d}x}{\sqrt{1-x^2}}=1.
-    \end{equation}
-  \item $u'(r_0)=0$ 给出 $r_0^6=2s^6$，势阱值为 $-\varepsilon$。
-    常数平移不改变 $u'$，因此若截断内侧 $u'(r_c)\ne0$，与外侧零力仍不连续。
-  \item 特征方程为 $z^2-(2-\omega^2\Delta t^2)z+1=0$。
-    要使根位于单位圆且避免边界的退化不稳定，要求 $0<\omega\Delta t<2$。
-    在该区间相位频率仍有误差，精确轨迹需要更小步长。
-  \item 极限加速为 $20$；$S(20)=1/0.0975\approx10.26$，效率约 $0.513$。
-\end{enumerate}
+  由孤立参考原子反解得到的屏蔽赝势包含了原子价电子的 $v_H[\tilde{n}_v]+v_{xc}[\tilde{n}_v]$，转入固体自洽计算前必须将其减去（去屏蔽）以免重复计入价电子屏蔽。又因交换关联泛函是非线性的，$v_{xc}[n_v+n_c]\neq v_{xc}[n_v]+v_{xc}[n_c]$，当芯价电荷空间重叠显著时必须引入部分芯密度 $\tilde{n}_c(r)$ 作非线性核修正（NLCC）。
 
-\section{综合题：组织判断的方式}
-\begin{enumerate}
-  \item 分别核对数值设置与约束，比较充分弛豫后的能量；
-    再尝试更多初始磁矩、磁序和对称性，检查是否陷入局部自洽极小值。
-    找到两个解中较低者还不能证明排除了所有其他态。
-  \item 截断方向已稳定，但缺陷周期阵列与孤立缺陷之间的有限尺寸误差仍明显。
-    应报告收敛的具体参数和目标量，继续改变超胞并分析镜像作用。
-  \item 平衡键长只检验势能面某个局部极小点的位置。
-    断键还需检查大拉伸能量、解离极限、电子态变化、反应势垒及相关力；固定拓扑势可能根本不允许反应。
-  \item 保存全部结构与模型设置、逐项收敛数据、力和自洽残差、候选态比较及软件和数据集信息。
-    最后用每化学式单位的能量差作判断，并明确零温静态结果与有限温自由能稳定性的区别。
+  \item \textbf{【动量空间 KS 方程、截断能与发散抵消】} 写出平面波基组下的动量空间 Kohn--Sham 方程并说明各项含义；估算固定晶胞下 $E_{\mathrm{cut}}$ 增为 2 倍时平面波数的变化；解释 Ewald 自能项来源与 $\bm{G}\to\bm{0}$ 发散抵消机制。
+
+  \textbf{解：} 方程见正文式~\eqref{eq:ks-gspace}：$\frac{1}{2}|\bm{k}+\bm{G}|^2\delta_{\bm{G}\bm{G}'}$ 为对角动能项，$v_H(\bm{G}-\bm{G}')$ 与 $v_{xc}(\bm{G}-\bm{G}')$ 分别为电子 Hartree 势和交换关联势的 Fourier 分量，$v_{\mathrm{loc}}(\bm{G}-\bm{G}')=\sum_\kappa S_\kappa(\bm{G}-\bm{G}')v_{\mathrm{loc}}^\kappa(\bm{G}-\bm{G}')$ 为含结构因子的局域离子赝势，$V_{\bm{G}\bm{G}'}^{\mathrm{NL}}(\bm{k})$ 为角动量依赖的非局域赝势矩阵元。由 $N_{\mathrm{PW}}\simeq\frac{\Omega}{6\pi^2}(2E_{\mathrm{cut}})^{3/2}$，$E_{\mathrm{cut}}$ 加倍时 $N_{\mathrm{PW}}$ 变为 $2^{3/2}\approx 2.83$ 倍。
+
+  Ewald 倒空间长程求和包含了高斯展宽电荷对自身的静电势：在原点处光滑势极限为 $\lim_{r\to 0}\operatorname{erf}(\alpha r)/r=2\alpha/\sqrt{\pi}$，乘以 $q_I^2/2$ 并扣除即得 $E_{\mathrm{self}}=-\frac{\alpha}{\sqrt{\pi}}\sum_I q_I^2$。周期体系中 $E_H$、$E_{\mathrm{loc}}$ 与 $E_{\mathrm{ion}}$ 在 $G\to 0$ 处分别含 $+\frac{2\pi N_{\mathrm{cell}}^2}{\Omega G^2}$、$-\frac{4\pi N_{\mathrm{cell}}Q_{\mathrm{ion}}}{\Omega G^2}$ 和 $+\frac{2\pi Q_{\mathrm{ion}}^2}{\Omega G^2}$ 发散项；当原胞电中性（$N_{\mathrm{cell}}=Q_{\mathrm{ion}}$）时，系数 $(1-2+1)=0$，奇异性精确抵消，仅剩有限的非库仑短程常数与 Ewald 能量。
+
+  \item \label{prob:graphene-2018}\textbf{【2018 年课程考试真题：石墨烯原胞、第一布里渊区与 $3\times 3\times 1$ / $4\times 4\times 1$ MP 取样对比】} 石墨烯最近邻碳原子间距 $d_{\mathrm{CC}}=1.42\,\text{\AA}$。（1）画出惯用原胞（二维六方 2 原子原胞）及对应的倒易空间第一布里渊区；（2）采用 Monkhorst--Pack 取样方法，写出以倒格矢 $\bm{b}_1,\bm{b}_2,\bm{b}_3$ 为单位的 $3\times 3\times 1$ 和 $4\times 4\times 1$ 取样的不可约 $\bm{k}$ 点坐标及权重，并讨论两种取样的区别。
+
+  \textbf{解：} （1）晶格常数 $a=\sqrt{3}d_{\mathrm{CC}}\approx 2.46\,\text{\AA}$。按竖直 C--C 键取夹角 $120^\circ$ 的惯用原胞基矢 $\bm{a}_1=a(1,0,0)$、$\bm{a}_2=a(-\frac{1}{2},\frac{\sqrt{3}}{2},0)$、$\bm{a}_3=(0,0,c)$（胞内两碳原子位于 $\bm{r}_A=(0,0,0)$ 与 $\bm{r}_B=\frac{1}{3}\bm{a}_1+\frac{2}{3}\bm{a}_2=(0,d_{\mathrm{CC}},0)$），由 $\bm{a}_i\cdot\bm{b}_j=2\pi\delta_{ij}$ 解得倒格基矢为 $\bm{b}_1=\frac{2\pi}{a}(1,\frac{1}{\sqrt{3}},0)$、$\bm{b}_2=\frac{2\pi}{a}(0,\frac{2}{\sqrt{3}},0)$、$\bm{b}_3=(0,0,\frac{2\pi}{c})$，$\angle(\bm{b}_1,\bm{b}_2)=60^\circ$。第一布里渊区为原点到最近邻倒格点连线的中垂线围成的正六边形（边界恰垂直平分 $\bm{b}_1,\bm{b}_2$ 于 $\frac{1}{2}\bm{b}_1,\frac{1}{2}\bm{b}_2$ 处，高对称点为 $\Gamma=(0,0,0)$，$M=(\frac{1}{2},0,0)$，$K=(\frac{1}{3},\frac{1}{3},0)$），作图如下：
+
+  \begin{center}
+    \includegraphics[width=0.95\linewidth]{figures/graphene_cell_bz.pdf}
+  \end{center}
+
+  （2）按 MP 公式 $q_i=(2n_i-N_i-1)/(2N_i)$（$n_i=1,\ldots,N_i$，$N_3=1\Rightarrow q_3=0$）。六角晶格 $C_6$ 旋转在分数坐标下为 $(q_1,q_2)\mapsto(-q_2,q_1+q_2)$，镜面与反演包括 $(q_1,q_2)\mapsto(q_2,q_1),(-q_2,-q_1),(-q_1,-q_2)$，且模长满足 $|\bm{k}|^2\propto q_1^2+q_2^2+q_1q_2$。
+  \begin{itemize}
+    \item \textbf{$3\times 3\times 1$ MP 网格}：$q_1,q_2\in\{-\frac{1}{3},0,\frac{1}{3}\}$ 共 9 个点，网格在 $D_{6h}$ 下封闭，约化为 \textbf{3 个不可约点}：
+    \begin{center}
+      \begin{tabular}{ccc}
+        \toprule
+        不可约点 $(q_1,q_2,q_3)$ & 等价点集合（略去 $q_3=0$） & 权重 $w_{\bm{k}}$ \\
+        \midrule
+        $(0,0,0)$ & $(0,0)$（共 1 个） & $1/9$ \\
+        $(\frac{1}{3},0,0)$ & $\pm(\frac{1}{3},0),\pm(0,\frac{1}{3}),\pm(\frac{1}{3},-\frac{1}{3})$（共 6 个） & $6/9=2/3$ \\
+        $(\frac{1}{3},\frac{1}{3},0)$ & $(\frac{1}{3},\frac{1}{3}),(-\frac{1}{3},-\frac{1}{3})$（共 2 个，即 $K,K'$） & $2/9$ \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    \item \textbf{$4\times 4\times 1$ MP 网格}：$q_1,q_2\in\{-\frac{3}{8},-\frac{1}{8},\frac{1}{8},\frac{3}{8}\}$ 共 16 个点。因 $C_6(\frac{1}{8},\frac{1}{8})=(-\frac{1}{8},\frac{1}{4})$ 落出网格，该网格\textbf{破坏了 $C_3/C_6$ 六角旋转对称性}，仅在反演与镜面 $D_{2h}$ 子群下封闭，按 $64(q_1^2+q_2^2+q_1q_2)$ 分裂为 \textbf{6 个不可约点}：
+    \begin{center}
+      \small
+      \begin{tabular}{ccL{0.36\textwidth}c}
+        \toprule
+        不可约点 $(q_1,q_2,q_3)$ & $64|\tilde{\bm{k}}|^2$ & 等价点集合（略去 $q_3=0$） & 权重 $w_{\bm{k}}$ \\
+        \midrule
+        $(\frac{1}{8},-\frac{1}{8},0)$ & $1$ & $(\frac{1}{8},-\frac{1}{8}),\ (-\frac{1}{8},\frac{1}{8})$（2 个） & $1/8$ \\
+        $(\frac{1}{8},\frac{1}{8},0)$ & $3$ & $(\frac{1}{8},\frac{1}{8}),\ (-\frac{1}{8},-\frac{1}{8})$（2 个） & $1/8$ \\
+        $(\frac{3}{8},-\frac{1}{8},0)$ & $7$ & $\pm(\frac{3}{8},-\frac{1}{8}),\ \pm(-\frac{1}{8},\frac{3}{8})$（4 个） & $1/4$ \\
+        $(\frac{3}{8},-\frac{3}{8},0)$ & $9$ & $(\frac{3}{8},-\frac{3}{8}),\ (-\frac{3}{8},\frac{3}{8})$（2 个） & $1/8$ \\
+        $(\frac{3}{8},\frac{1}{8},0)$ & $13$ & $\pm(\frac{3}{8},\frac{1}{8}),\ \pm(\frac{1}{8},\frac{3}{8})$（4 个） & $1/4$ \\
+        $(\frac{3}{8},\frac{3}{8},0)$ & $27$ & $(\frac{3}{8},\frac{3}{8}),\ (-\frac{3}{8},-\frac{3}{8})$（2 个） & $1/8$ \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{itemize}
+
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/graphene_mp_3vs4.pdf}
+    \caption{石墨烯第一布里渊区（正六边形）与倒胞（红虚线平行四边形）上的 $3\times 3\times 1$ 与 $4\times 4\times 1$ MP $k$ 点分布（同色同形代表对称等价轨道）。可见（a）保持完整六角对称且命中 $\Gamma$ 与 $K$ 点，而（b）破坏 $C_3/C_6$ 旋转对称且漏掉 $\Gamma$、$K$ 点}
+    \label{fig:graphene-mp-3vs4}
+  \end{figure}
+  \textbf{两种取样的核心区别}：（i）$3\times 3\times 1$ 为奇数网格，与 $\Gamma$-中心网格重合，保持完整六角点群对称性，且同时采样到 $\Gamma$ 点与狄拉克锥顶点 $K$；（ii）$4\times 4\times 1$ 为偶数平移 MP 网格，破坏了六角对称性（人为引入各向异性并使不可约点数反而翻倍至 6 个），同时漏掉了 $\Gamma$ 与 $K$ 点。因此六方晶系实际计算应一律采用 $\Gamma$-中心网格。
+
+  \item \textbf{【原子受力与第一性原理分子动力学】} 说明 Hellmann--Feynman 力与 Pulay 力的物理来源，对比平面波与局域原子轨道在受力上的差别；再对比 BOMD 与 CPMD 的原理。
+
+  \textbf{解：} 对自洽总能量求核坐标全导数：$\bm{F}_I=-\mathrm{d}U/\mathrm{d}\bm{R}_I=\bm{F}_I^{\mathrm{HF}}+\bm{F}_I^{\mathrm{Pulay}}$。Hellmann--Feynman 力来自哈密顿量对核位置的显式偏导（核间库仑排斥导数与电子在离子赝势导数上的期望值）；Pulay 力来自不完备基组本身随核位置变化（$\partial\chi_\mu/\partial\bm{R}_I\neq 0$）引起的轨道空间偏移。固定晶胞平面波基与核位置无关，故无 Pulay 力（变晶胞时因截断球内平面波数变化存在 Pulay 应力）；局域原子轨道与 APW/LAPW 基函数均绑定在核上，必须计入 Pulay 力（见第~\ref{chap:local-orbitals} 章公式）。
+
+  BOMD 在每个离子步严格通过 SCF 将电子收敛至当前核构型的绝热基态，再用力推进核，步长较大（$\sim 1\,\mathrm{fs}$）；CPMD 引入虚拟电子动能 $\mu_{\mathrm{CP}}\sum_i\Braket{\dot{\psi}_i|\dot{\psi}_i}$，通过耦合拉格朗日方程同时演化波函数与原子核，省去每步 SCF，电子在绝热基态面附近小幅振荡，需取较小虚拟质量与更小时间步长（$\sim 0.1\,\mathrm{fs}$）。流程图见附录~\ref{chap:exam-ref}。
+
+  \item \textbf{【高斯乘积定理、中性原子势与 AO 基组 KS 方程】} （a）严格证明 GTO 下双中心重叠积分可化为单中心积分；（b）说明中性原子势 $V^{\mathrm{NA}}$ 的组成及其短程原因；（c）写出原子轨道基组下的 KS 方程并说明各项含义。
+
+  \textbf{解：} （a）设两高斯指数 $\alpha_1,\alpha_2>0$，中心 $\bm{R}_1,\bm{R}_2$，令 $p=\alpha_1+\alpha_2$，$\bm{R}_P=(\alpha_1\bm{R}_1+\alpha_2\bm{R}_2)/p$。展开并配方：
+  \begin{align}
+    \alpha_1|\bm{r}-\bm{R}_1|^2+\alpha_2|\bm{r}-\bm{R}_2|^2
+    &=p|\bm{r}|^2-2\bm{r}\cdot(\alpha_1\bm{R}_1+\alpha_2\bm{R}_2)+\alpha_1|\bm{R}_1|^2+\alpha_2|\bm{R}_2|^2\notag\\
+    &=p|\bm{r}-\bm{R}_P|^2-\frac{|\alpha_1\bm{R}_1+\alpha_2\bm{R}_2|^2}{p}+\alpha_1|\bm{R}_1|^2+\alpha_2|\bm{R}_2|^2\notag\\
+    &=p|\bm{r}-\bm{R}_P|^2+\frac{\alpha_1\alpha_2}{p}|\bm{R}_1-\bm{R}_2|^2.
+  \end{align}
+  故双中心重叠积分化为单中心解析高斯积分：
+  \begin{align}
+    \int\mathrm{e}^{-\alpha_1|\bm{r}-\bm{R}_1|^2}\mathrm{e}^{-\alpha_2|\bm{r}-\bm{R}_2|^2}\,\mathrm{d}^3\bm{r}
+    &=\mathrm{e}^{-\frac{\alpha_1\alpha_2}{p}|\bm{R}_1-\bm{R}_2|^2}\int\mathrm{e}^{-p|\bm{r}-\bm{R}_P|^2}\,\mathrm{d}^3\bm{r}\notag\\
+    &=\left(\frac{\pi}{p}\right)^{3/2}\mathrm{e}^{-\frac{\alpha_1\alpha_2}{p}|\bm{R}_1-\bm{R}_2|^2}.
+  \end{align}
+
+  （b）$V^{\mathrm{NA}}(\bm{r}-\bm{R}_I)=V_{\mathrm{loc}}(\bm{r}-\bm{R}_I)+\int\frac{n_{\mathrm{at}}(\bm{r}'-\bm{R}_I)}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}'$，由单原子局域离子赝势与孤立中性原子球对称价电荷密度的 Hartree 势叠加而成。在原子轨道截断半径 $r_c$ 之外，球内总净电荷为零（$-Z_I^{\mathrm{val}}/r$ 与 $+Z_I^{\mathrm{val}}/r$ 精确抵消），由 Gauss 定理知 $r>r_c$ 处 $V^{\mathrm{NA}}\equiv 0$，严格短程。
+
+  （c）以局域轨道（或周期 Bloch 和）$\{\Phi_\mu\}$ 展开 $\Ket{\psi_i}=\sum_\nu c_{\nu i}\Ket{\Phi_\nu}$，因不同中心轨道非正交（$S_{\mu\nu}=\Braket{\Phi_\mu|\Phi_\nu}\neq\delta_{\mu\nu}$），得到广义本征值方程 $\sum_\nu H_{\mu\nu}c_{\nu i}=\epsilon_i\sum_\nu S_{\mu\nu}c_{\nu i}$，其中 $H_{\mu\nu}=\Braket{\Phi_\mu|\hat{h}_s|\Phi_\nu}$，有效哈密顿量 $\hat{h}_s=-\frac{1}{2}\nabla^2+\sum_I(V^{\mathrm{NA}}_I+\hat{V}_{\mathrm{NL},I})+v_H^\delta+v_{xc}$（$v_H^\delta$ 为形变密度 $\delta n=n-n_0$ 的静电势），总电子数满足 $N=\mathrm{Tr}(PS)$。
+
+  \item \textbf{【全电子 APW/LAPW 与相对论效应】} （a）对比 APW、LAPW、LAPW+LO 与 APW+lo；（b）为什么仅提高球间截断 $K_{\max}$ 无法消除半芯态线性化误差？（c）以含金（Au）体系为例，区分标量相对论（SR）与自旋轨道耦合（SOC）的不同物理效应。
+
+  \textbf{解：} （a）四者均将晶胞划分为原子球与间隙区，间隙区用平面波：APW 球内用待求能量 $E$ 的径向解 $u_l(r,E)$，仅匹配球面值，导数不连续（含表面项）且为非线性本征问题；LAPW 在固定 $E_l$ 处用 $u_l(r,E_l)$ 与 $\dot{u}_l(r,E_l)$ 线性组合，同时匹配值与斜率，化为标准线性广义本征问题；LAPW+LO 对半芯态通道加入含第二参考能量 $E_{2,l}$、球面值与斜率均为零的局域轨道；APW+lo 用固定 $E_l$ 的 APW 配合球面值为零但斜率非零的二项局域轨道，以更小的 $K_{\max}$ 达到 LAPW 精度。
+
+  （b）$K_{\max}$ 只控制间隙区平面波数目与球面角向分辨；半芯态能量远离主价带参考能 $E_l$，误差源于球内径向函数在 $E_l$ 附近一阶 Taylor 展开的截断余项 $O((E-E_l)^2)$，只有引入设置在半芯态能区的局域轨道（LO）才能消除。
+
+  （c）标量相对论包含质量--速度项和 Darwin 项（不耦合自旋），直接使金的 $6s$ 轨道收缩、能级下移，并因核屏蔽增强间接使 $5d$ 轨道扩张、能级上移，从而缩小 $5d\to 6s$ 跃迁能隙至可见蓝光区（使金显黄色）并缩短键长；SOC 则是 $\xi(r)\hat{\bm{L}}\cdot\hat{\bm{S}}$ 项，解除自旋与轨道简并，使 $5d$ 带劈裂为 $5d_{3/2}$ 与 $5d_{5/2}$（劈裂约 $1.5\,\mathrm{eV}$），并在表面态（如 Au(111) Rashba 态）和磁各向异性中起决定作用。
+
+  \item \textbf{【紧束缚能带计算与 Order-$N$ 方法】} （a）推导一维单 $s$ 轨道双原子链（原胞宽 $a$，两原子等距 $a/2$，在位能 $E_1,E_2$，最近邻跃迁 $V_s$）的色散关系；（b）阐述 Order-$N$ 方法的物理基础、典型算法及对金属失效的原因。
+
+  \textbf{解：} （a）取两套子晶格的 Bloch 和基函数 $\Phi_1^k,\Phi_2^k$。对角元为在位能 $H_{11}=E_1,H_{22}=E_2$；原子 1 在 $\pm a/2$ 处各有一个原子 2 最近邻，故非对角元 $H_{12}=H_{21}^*=V_s(\mathrm{e}^{-\mathrm{i}ka/2}+\mathrm{e}^{\mathrm{i}ka/2})=2V_s\cos(ka/2)$。求解久期方程 $(E_1-E)(E_2-E)-4V_s^2\cos^2(ka/2)=0$，得
+  \begin{equation}
+    E_\pm(k)=\frac{E_1+E_2}{2}\pm\sqrt{4V_s^2\cos^2\!\left(\frac{ka}{2}\right)+\left(\frac{E_1-E_2}{2}\right)^2}.
+  \end{equation}
+  在 $k=\pm\pi/a$ 处带隙为 $|E_1-E_2|$。
+
+  （b）Order-$N$ 方法的物理基础是 Kohn 的电子近视性原理：在具有有限带隙的绝缘体和半导体中，单粒子密度矩阵 $F(\bm{r},\bm{r}')$ 随距离 $|\bm{r}-\bm{r}'|$ 呈指数衰减。在局域基组下施加实空间截断半径 $R_c$ 后，密度矩阵成为高度稀疏矩阵（每原子非零元数目趋于常数），可通过费米算符 Chebyshev 多项式展开（FOE）、McWeeny 幂等纯化（$X\leftarrow 3X^2-2X^3$）或分而治之（D\&C，中心区+缓冲区）直接求密度矩阵而绕开 $O(N^3)$ 全局对角化（长程 Hartree 势同步配合多重网格/FMM 求解）。对于零温金属，费米面处占据数阶跃不连续导致密度矩阵仅按代数幂律缓慢衰减，空间截断会造成严重误差，故常规 $O(N)$ 方法失效。
 \end{enumerate}

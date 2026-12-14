@@ -1,253 +1,338 @@
 \section{表象与表象变换}
+
+上一节建立了与基底无关的抽象 Dirac 代数。在具体求解量子力学问题时，通常需要选取某组力学量（或其完备对易集）的本征态作为基矢，将抽象的态矢量表示为列矢量或波函数，将算符表示为矩阵或微分积分算符。这种具体表达称为表象（representation）。物理规律与测量结果不依赖于表象的选择，不同表象之间通过幺正变换相互联系。
+
 \subsection{分立谱：基矢与完备性}
-设 $\hat A$ 具有完备正交归一本征基 $\left\{\Ket{a_n}\right\}$。简并情形下把必要的附加指标包括在 $n$ 中。展开
+
+设厄米算符 $\hat A$ 具有完备的正交归一本征基 $\left\{\Ket{a_n}\right\}$（存在简并时，指标 $n$ 已包含区分简并态所需的附加量子数），满足
 \begin{equation}
-\Ket{\psi}=\sum_n c_n\Ket{a_n}
+\hat A\Ket{a_n}=a_n\Ket{a_n},\qquad \Braket{a_m|a_n}=\delta_{mn}.
 \end{equation}
-并左乘 $\Bra{a_m}$，由正交性得到
+将任意态矢量 $\Ket{\psi\left(t\right)}$ 按该基底展开为
 \begin{equation}
-\Braket{a_m|\psi}=\sum_n c_n\delta_{mn}=c_m.
+\Ket{\psi\left(t\right)}=\sum_n c_n\left(t\right)\Ket{a_n},
 \end{equation}
-于是
+并用 $\Bra{a_m}$ 左乘两边，由基矢的正交归一性立即确定展开系数：
 \begin{equation}
-\Ket{\psi}=\left(\sum_n\Ket{a_n}\Bra{a_n}\right)\Ket{\psi}.
+\Braket{a_m|\psi\left(t\right)}=\sum_n c_n\left(t\right)\Braket{a_m|a_n}
+=\sum_n c_n\left(t\right)\delta_{mn}=c_m\left(t\right).
 \end{equation}
-该式对任意态成立，故
+将其代回展开式，并把标量系数移到右侧，有
+\begin{equation}
+\Ket{\psi\left(t\right)}=\sum_n\Ket{a_n}\Braket{a_n|\psi\left(t\right)}
+=\left(\sum_n\Ket{a_n}\Bra{a_n}\right)\Ket{\psi\left(t\right)}.
+\end{equation}
+因为该等式对 Hilbert 空间中任意态矢量均成立，故得到分立基矢的完备关系（单位分解）：
 \begin{equation}
 \boxed{\sum_n\Ket{a_n}\Bra{a_n}=\hat I.}
 \label{eq:discrete-complete}
 \end{equation}
-这就是完备关系。基矢的正交性保证展开系数可直接由内积求出，完备性保证展开能够覆盖整个空间。
+基矢的正交归一性保证了展开系数可直接由内积 $\Braket{a_n|\psi}$ 读出，而完备性则确保任意态矢量均可由该基矢无遗漏地线性表出。以 $\left\{\Ket{a_n}\right\}$ 为基的表示称为 $A$ 表象。
 
-在 $N$ 维情况下，态和左矢的 $A$ 表象分别为列矩阵与共轭转置行矩阵：
+在 $N$ 维空间中，记 $c_n=\Braket{a_n|\psi}$（即测量 $\hat A$ 得 $a_n$ 的概率幅），则右矢 $\Ket{\psi}$ 与左矢 $\Bra{\psi}$ 在 $A$ 表象中分别对应于 $N\times 1$ 列矩阵与 $1\times N$ 共轭转置行矩阵：
 \begin{equation}
 \psi_A=\left(\begin{matrix}c_1\\c_2\\\vdots\\c_N\end{matrix}\right),\qquad
-\psi_A^\dagger=\left(c_1^*,c_2^*,\ldots,c_N^*\right).
+\psi_A^\dag=\left(c_1^*,c_2^*,\ldots,c_N^*\right).
 \end{equation}
-第 $j$ 个基矢 $\Ket{a_j}$ 的分量为 $\left(\Braket{a_i|a_j}\right)_i=\left(\delta_{ij}\right)_i$。
-若 $d_n=\Braket{a_n|\phi}$，则插入完备关系给出
+特别地，另一厄米算符 $\hat B$ 的本征态 $\Ket{b_k}$ 在 $A$ 表象中表示为以 $\Braket{a_i|b_k}$ 为分量的列矩阵；而 $A$ 表象的第 $j$ 个基矢 $\Ket{a_j}$ 自身的分量为 $\Braket{a_i|a_j}=\delta_{ij}$，即仅第 $j$ 行为 $1$、其余分量为 $0$ 的单位列矩阵。
+
+设 $\Ket{\phi}$ 在 $A$ 表象中的分量为 $d_n=\Braket{a_n|\phi}$，在两个态的内积中插入完备关系\eqref{eq:discrete-complete}，得到
 \begin{equation}
-\Braket{\phi|\psi}=\sum_n d_n^*c_n=\phi_A^\dagger\psi_A.
+\Braket{\phi|\psi}=\Braket{\phi|\hat I|\psi}
+=\sum_n\Braket{\phi|a_n}\Braket{a_n|\psi}
+=\sum_n d_n^*c_n=\phi_A^\dag\psi_A.
 \end{equation}
+由此可见，抽象内积在分立表象中化为行矢量与列矢量的常规矩阵乘积。
 
 \subsection{算符矩阵、外积与本征方程}
-在算符两侧插入式\eqref{eq:discrete-complete}，可得
+
+在任意线性算符 $\hat F$ 两侧插入完备关系\eqref{eq:discrete-complete}，可得
 \begin{align}
 \hat F&=\hat I\hat F\hat I
-=\sum_{m,n}\Ket{a_m}\Braket{a_m|\hat F|a_n}\Bra{a_n}\\
-&=\sum_{m,n}\left(F_A\right)_{mn}\Ket{a_m}\Bra{a_n},\qquad
-\left(F_A\right)_{mn}\equiv\Braket{a_m|\hat F|a_n}.
+=\sum_{m,n}\Ket{a_m}\Braket{a_m|\hat F|a_n}\Bra{a_n}\notag\\
+&=\sum_{m,n}\left(F_A\right)_{mn}\Ket{a_m}\Bra{a_n},
+\qquad \left(F_A\right)_{mn}\equiv\Braket{a_m|\hat F|a_n}.
 \label{eq:matrix-outer}
 \end{align}
-矩阵元的第一个指标标记行，第二个指标标记列。若 $\Ket{\chi}=\hat F\Ket{\psi}$，则
+矩阵元 $\left(F_A\right)_{mn}$ 的第一个指标标记行、第二个指标标记列，全部矩阵元构成 $N\times N$ 方阵 $F_A$，称为算符 $\hat F$ 的 $A$ 表象矩阵。
+
+若 $\Ket{\chi}=\hat F\Ket{\psi}$，左乘 $\Bra{a_m}$ 并插入完备关系，得到
 \begin{equation}
-\chi_m=\sum_n\left(F_A\right)_{mn}c_n,\qquad \chi_A=F_A\psi_A.
+\chi_m=\Braket{a_m|\hat F|\psi}
+=\sum_n\Braket{a_m|\hat F|a_n}\Braket{a_n|\psi}
+=\sum_n\left(F_A\right)_{mn}c_n,
+\qquad\text{即}\quad \chi_A=F_A\psi_A.
 \end{equation}
-因此算符乘积对应矩阵乘积：
+同理，两个算符的乘积对应矩阵乘积：
+\begin{align}
+\Braket{a_m|\hat F\hat G|a_n}
+&=\sum_k\Braket{a_m|\hat F|a_k}\Braket{a_k|\hat G|a_n}
+=\sum_k\left(F_A\right)_{mk}\left(G_A\right)_{kn},
+\end{align}
+即 $\left(\hat F\hat G\right)_A=F_AG_A$。
+由伴随定义式\eqref{eq:adjoint}可得伴随算符的矩阵元为
 \begin{equation}
-\left(\hat F\hat G\right)_A=F_AG_A,\qquad
-\Braket{a_m|\hat F\hat G|a_n}=\sum_k\left(F_A\right)_{mk}\left(G_A\right)_{kn}.
+\Braket{a_m|\hat F^\dag|a_n}=\Braket{a_n|\hat F|a_m}^*=\left(F_A\right)_{nm}^*,
+\qquad\text{即}\quad \left(\hat F^\dag\right)_A=\left(F_A\right)^\dag=\left(F_A^{\mathsf T}\right)^*.
 \end{equation}
-由伴随定义有
-\begin{equation}
-\left(\hat F^\dagger\right)_A=\left(F_A\right)^\dagger,\qquad
-\Braket{a_m|\hat F^\dagger|a_n}=\left(F_A\right)_{nm}^*.
-\end{equation}
-所以厄米算符对应厄米矩阵；矩阵元为实数时，它进一步是实对称矩阵。幺正算符对应幺正矩阵，实幺正矩阵就是正交矩阵。矩阵 $U$ 的幺正条件具体为
+因此：
+\begin{itemize}
+\item 厄米算符（$\hat F^\dag=\hat F$）在任意正交归一基中对应厄米矩阵 $F_A=F_A^\dag$；当矩阵元全为实数时，即为实对称矩阵 $F_A=F_A^{\mathsf T}$。
+\item 幺正算符（$\hat U^\dag\hat U=\hat U\hat U^\dag=\hat I$）对应幺正矩阵 $U_A^{-1}=U_A^\dag$；当矩阵元全为实数时，即为实正交矩阵 $U_A^{-1}=U_A^{\mathsf T}$。按分量写出，矩阵 $U$ 的幺正条件为
 \begin{equation}
 \sum_k U_{km}^*U_{kn}=\delta_{mn},\qquad
 \sum_k U_{mk}U_{nk}^*=\delta_{mn}.
 \end{equation}
+\end{itemize}
 
-外积与期望值分别表示为
-\begin{align}
-\left(\Ket{\phi}\Bra{\psi}\right)_A&=\phi_A\psi_A^\dagger,
-\qquad \left(\phi_A\psi_A^\dagger\right)_{mn}=d_mc_n^*,\\
-\Braket{\psi|\hat F|\psi}&=\sum_{m,n}c_m^*\left(F_A\right)_{mn}c_n
-=\psi_A^\dagger F_A\psi_A.
-\end{align}
-这里期望值公式假定 $\Ket{\psi}$ 已归一化；否则应除以 $\Braket{\psi|\psi}$。
+对于外积算符 $\Ket{\phi}\Bra{\psi}$，在两侧插入完备关系得
+\begin{equation}
+\Ket{\phi}\Bra{\psi}
+=\sum_{m,n}\Ket{a_m}\Braket{a_m|\phi}\Braket{\psi|a_n}\Bra{a_n}
+=\sum_{m,n}d_m c_n^*\Ket{a_m}\Bra{a_n},
+\end{equation}
+其矩阵表示正是列矢量与行矢量的乘积：
+\begin{equation}
+\left(\Ket{\phi}\Bra{\psi}\right)_A=\phi_A\psi_A^\dag,
+\qquad \left(\phi_A\psi_A^\dag\right)_{mn}=d_mc_n^*.
+\end{equation}
+对归一化态矢量 $\Ket{\psi}$，算符 $\hat F$ 的期望值（平均值）表示为二次型：
+\begin{equation}
+\Braket{\psi|\hat F|\psi}
+=\sum_{m,n}\Braket{\psi|a_m}\Braket{a_m|\hat F|a_n}\Braket{a_n|\psi}
+=\sum_{m,n}c_m^*\left(F_A\right)_{mn}c_n
+=\psi_A^\dag F_A\psi_A.
+\end{equation}
+若 $\Ket{\psi}$ 未归一化，则需除以 $\Braket{\psi|\psi}=\psi_A^\dag\psi_A$。
 
-本征方程 $\hat F\Ket{f}=f\Ket{f}$ 在此基中为
+抽象本征方程 $\hat F\Ket{f}=f\Ket{f}$ 左乘 $\Bra{a_m}$ 并插入完备关系，化为矩阵本征方程：
 \begin{equation}
-F_Av=fv,\qquad v_n=\Braket{a_n|f}.
+\sum_n\left(F_A\right)_{mn}v_n=f v_m,\qquad
+F_Av=fv,\qquad v_n\equiv\Braket{a_n|f}.
 \end{equation}
-有限维时，存在非零 $v$ 的条件为
+在有限维情形下，存在非零解 $v$ 的充要条件为久期方程
 \begin{equation}
-\det\left(F_A-fI\right)=0.
+\det\left(F_A-fI\right)=0,
 \end{equation}
-对于 $\hat A$ 自身，$\left(A_A\right)_{mn}=a_n\delta_{mn}$，从而
+由此可同时求得本征值与本征矢。特别地，算符 $\hat A$ 在自身本征表象中的矩阵元为
 \begin{equation}
-A_A=\operatorname{diag}\left(a_1,\ldots,a_N\right),\qquad
+\left(A_A\right)_{mn}=\Braket{a_m|\hat A|a_n}=a_n\delta_{mn},
+\end{equation}
+故呈对角形式：
+\begin{equation}
+A_A=\operatorname{diag}\left(a_1,\ldots,a_N\right),
+\qquad
 \hat A=\sum_n a_n\Ket{a_n}\Bra{a_n}.
 \end{equation}
-非对角矩阵不代表算符没有确定本征值，只说明当前基底未必是它的本征基。
+同一算符在不同基底下对应不同的矩阵；将其化为对角矩阵，等价于选取该算符的本征基。
 
-\begin{example}[课堂矩阵性质辨认]
-照片中列出的矩阵为
+\begin{example}[若干常用 $2\times 2$ 矩阵的代数性质]
+考察如下四个矩阵（其中 $\sigma_1,\sigma_2,\sigma_3$ 为 Pauli 矩阵）：
 \begin{equation}
 \sigma_2=\left(\begin{matrix}0&-\mathrm{i}\\\mathrm{i}&0\end{matrix}\right),\quad
 -\mathrm{i}\sigma_2=\left(\begin{matrix}0&-1\\1&0\end{matrix}\right),\quad
 \sigma_3=\left(\begin{matrix}1&0\\0&-1\end{matrix}\right),\quad
 \sigma_1=\left(\begin{matrix}0&1\\1&0\end{matrix}\right).
 \end{equation}
-三个 $\sigma_j$ 都是厄米、幺正矩阵。其中 $\sigma_1,\sigma_3$ 还是实对称、正交矩阵；$\sigma_2^{\mathsf T}=-\sigma_2$，不是对称或正交矩阵。$-\mathrm{i}\sigma_2$ 为反厄米、幺正、实正交矩阵，并满足转置等于其负值。以上结论分别由共轭转置、转置及矩阵乘积直接验证。
+通过直接计算共轭转置、转置与矩阵乘积，可知：
+\begin{enumerate}
+\item $\sigma_1,\sigma_2,\sigma_3$ 均满足 $\sigma_j^\dag=\sigma_j$ 且 $\sigma_j^2=I$，因而都是厄米矩阵和幺正矩阵。其中 $\sigma_1,\sigma_3$ 为实矩阵，故同时是实对称矩阵和实正交矩阵；而 $\sigma_2^{\mathsf T}=-\sigma_2$，既非对称也非正交矩阵（而是反对称的复厄米幺正矩阵）。
+\item 实矩阵 $-\mathrm{i}\sigma_2$ 满足 $\left(-\mathrm{i}\sigma_2\right)^\dag=\left(-\mathrm{i}\sigma_2\right)^{\mathsf T}=\mathrm{i}\sigma_2=-\left(-\mathrm{i}\sigma_2\right)$ 且 $\left(-\mathrm{i}\sigma_2\right)^\dag\left(-\mathrm{i}\sigma_2\right)=I$，因而是反厄米、反对称、幺正且实正交的矩阵。
+\end{enumerate}
 \end{example}
 
-\subsection{连续谱与 Dirac delta 分布}
-一维位置算符的广义本征矢满足
+\subsection{连续谱与 Dirac \texorpdfstring{$\delta$}{δ} 分布}
+
+当厄米算符的本征值连续分布时，求和自然过渡为积分，Kronecker $\delta_{mn}$ 则过渡为 Dirac $\delta$ 分布。以一维坐标算符 $\hat x$ 为例，其广义本征矢 $\Ket{x}$ 满足
 \begin{equation}
-\hat x\Ket{x}=x\Ket{x},\quad x\in\mathbb{R},\qquad
+\hat x\Ket{x}=x\Ket{x}\quad\left(x\in\mathbb{R}\right),\qquad
 \Braket{x|x'}=\delta\left(x-x'\right),\qquad
 \int_{-\infty}^{\infty}\Ket{x}\Bra{x}\,\mathrm{d}x=\hat I.
 \label{eq:xcomplete}
 \end{equation}
-$\Ket{x}$ 不是 Hilbert 空间中范数为一的向量，以上关系在分布意义下理解。
+需要指出，广义本征矢 $\Ket{x}$ 并非 Hilbert 空间中范数有限的矢量，上述正交与完备关系均在分布意义下理解。
 
 \begin{definition}
-Dirac $\delta$ 分布由对适当光滑测试函数 $f$ 的抽样作用定义：
+Dirac $\delta$ 分布由其对适当光滑测试函数 $f\left(x\right)$ 的抽样作用定义：
 \begin{equation}
 \int_{-\infty}^{\infty}\delta\left(x-a\right)f\left(x\right)\,\mathrm{d}x=f\left(a\right).
 \end{equation}
-它不是在一点取无穷大、其余处取零的普通函数。
 \end{definition}
-照片中用到的恒等式为
+
+$\delta$ 分布的全部运算法则均由上式通过变量代换与分部积分导出，常用恒等式包括：
 \begin{gather}
-\delta\left(-x\right)=\delta\left(x\right),\quad x\delta\left(x\right)=0,\quad
+\delta\left(-x\right)=\delta\left(x\right),\qquad
+x\delta\left(x\right)=0,\qquad
 x\delta'\left(x\right)=-\delta\left(x\right),\\
-\delta\left(cx\right)=\frac{1}{\left|c\right|}\delta\left(x\right)\quad\left(c\neq0\right),\qquad
-\int_{-\infty}^{\infty}\delta\left(x\right)\,\mathrm{d}x=1,\\
+\delta\left(cx\right)=\frac{1}{\left|c\right|}\delta\left(x\right)\quad\left(c\neq 0\right),\qquad
+\int_{-a}^{b}\delta\left(x\right)\,\mathrm{d}x=1\quad\left(a,b>0\right),\\
 \int_{-\infty}^{\infty}\delta\left(x-a\right)\delta\left(x-b\right)\,\mathrm{d}x=\delta\left(a-b\right).
 \end{gather}
-最后一式作为参数 $a,b$ 的分布恒等式使用，不能由此定义 $\delta\left(x\right)^2$。导数的定义为
+最后一式在分布意义下关于参数 $a,b$ 成立，表示对测试函数连续抽样两次的结果。分布导数 $\delta'\left(x\right)$ 由分部积分定义为
 \begin{equation}
-\int\delta'\left(x\right)f\left(x\right)\,\mathrm{d}x=-f'\left(0\right).
+\int_{-\infty}^{\infty}\delta'\left(x\right)f\left(x\right)\,\mathrm{d}x=-f'\left(0\right).
 \end{equation}
-因此
+由此可直接验证 $x\delta'\left(x\right)=-\delta\left(x\right)$：对任意光滑测试函数 $f$，
 \begin{equation}
-\int x\delta'\left(x\right)f\left(x\right)\,\mathrm{d}x
-=-\left.\frac{\mathrm{d}}{\mathrm{d}x}\left[xf\left(x\right)\right]\right|_{x=0}=-f\left(0\right),
+\int_{-\infty}^{\infty}x\delta'\left(x\right)f\left(x\right)\,\mathrm{d}x
+=-\left.\frac{\mathrm{d}}{\mathrm{d}x}\left[xf\left(x\right)\right]\right|_{x=0}
+=-f\left(0\right)
+=-\int_{-\infty}^{\infty}\delta\left(x\right)f\left(x\right)\,\mathrm{d}x.
 \end{equation}
-这说明 $x\delta'=-\delta$ 的由来。
-
-常用表示式（极限均取分布意义）为
+物理计算中常用的 $\delta$ 分布极限表示（均在分布意义下成立）为 Lorentzian、Gaussian 与 Fourier 积分形式：
 \begin{align}
-\delta\left(x\right)&=\lim_{\epsilon\to0^+}\frac{1}{\pi}\frac{\epsilon}{x^2+\epsilon^2},\\
-\delta\left(x\right)&=\lim_{\epsilon\to0^+}\frac{1}{\sqrt{\pi}\epsilon}
-\mathrm{e}^{-x^2/\epsilon^2},\\
+\delta\left(x\right)&=\lim_{\varepsilon\to 0^+}\frac{1}{\pi}\frac{\varepsilon}{x^2+\varepsilon^2},\\
+\delta\left(x\right)&=\lim_{\varepsilon\to 0^+}\frac{1}{\sqrt{\pi}\varepsilon}
+\mathrm{e}^{-x^2/\varepsilon^2},\\
 \delta\left(x\right)&=\frac{1}{2\pi}\int_{-\infty}^{\infty}\mathrm{e}^{\mathrm{i}kx}\,\mathrm{d}k.
 \label{eq:delta-fourier}
 \end{align}
 
-由位置算符的自伴性可以推出
+下面说明式\eqref{eq:xcomplete}中正交与完备关系的来源。由 $\hat x^\dag=\hat x$ 及本征方程 $\hat x\Ket{x}=x\Ket{x}$，相应的左矢方程为 $\Bra{x'}\hat x=x'\Bra{x'}$。分别将 $\hat x$ 向右与向左作用于矩阵元 $\Braket{x'|\hat x|x}$ 并相减，得
 \begin{equation}
 \left(x-x'\right)\Braket{x'|x}=0.
 \end{equation}
-这约束内积支撑在 $x=x'$ 上；$\delta$ 前的归一化系数还需由广义基矢的归一化约定确定，不能只由该等式唯一推出。
+与恒等式 $\left(x-x'\right)\delta\left(x-x'\right)=0$ 比较可见，$\Braket{x'|x}$ 仅在 $x=x'$ 处有支撑，与 $\delta\left(x-x'\right)$ 成正比；采用标准归一化约定将比例系数取为 $1$，即得 $\Braket{x'|x}=\delta\left(x-x'\right)$。进一步，将任意态矢量按坐标本征态连续展开为
+\begin{equation}
+\Ket{\psi\left(t\right)}=\int_{-\infty}^{\infty}C\left(x',t\right)\Ket{x'}\,\mathrm{d}x',
+\end{equation}
+左乘 $\Bra{x}$ 并利用 $\Braket{x|x'}=\delta\left(x-x'\right)$，得 $C\left(x,t\right)=\Braket{x|\psi\left(t\right)}$。代回展开式后即有
+\begin{equation}
+\Ket{\psi\left(t\right)}
+=\left(\int_{-\infty}^{\infty}\Ket{x'}\Bra{x'}\,\mathrm{d}x'\right)\Ket{\psi\left(t\right)},
+\end{equation}
+从而得出连续谱完备关系 $\int_{-\infty}^{\infty}\Ket{x}\Bra{x}\,\mathrm{d}x=\hat I$。
 
 \subsection{坐标波函数与算符的积分核}
-在式\eqref{eq:xcomplete}中插入态 $\Ket{\psi\left(t\right)}$，得到
+
+以下约定，本章中未标明上下限的一维连续变量积分均遍及整条实轴 $\mathbb{R}$。将态矢量 $\Ket{\psi\left(t\right)}$ 按坐标完备关系展开，有
 \begin{equation}
-\Ket{\psi\left(t\right)}=\int\Ket{x}\psi\left(x,t\right)\,\mathrm{d}x,\qquad
-\psi\left(x,t\right)\equiv\Braket{x|\psi\left(t\right)}.
+\Ket{\psi\left(t\right)}=\int\Ket{x}\psi\left(x,t\right)\,\mathrm{d}x,
+\qquad \psi\left(x,t\right)\equiv\Braket{x|\psi\left(t\right)}.
 \end{equation}
-本章未标上下限的一维连续变量积分均遍及 $\mathbb{R}$。$\psi\left(x,t\right)$ 是态的坐标表象，满足
+函数 $\psi\left(x,t\right)$ 称为态矢量 $\Ket{\psi\left(t\right)}$ 的坐标表象，即实空间波函数。插入坐标完备关系可得内积与归一化条件的坐标表示：
 \begin{equation}
 \Braket{\phi|\psi}=\int\phi^*\left(x,t\right)\psi\left(x,t\right)\,\mathrm{d}x,
-\qquad\int\left|\psi\left(x,t\right)\right|^2\,\mathrm{d}x=1.
+\qquad \int\left|\psi\left(x,t\right)\right|^2\,\mathrm{d}x=1.
 \end{equation}
-其中 $\left|\psi\left(x,t\right)\right|^2$ 是位置概率密度；粒子落在 $\left[a,b\right]$ 内的概率是
-$\int_a^b\left|\psi\left(x,t\right)\right|^2\,\mathrm{d}x$。
+这里 $\left|\psi\left(x,t\right)\right|^2$ 是 $t$ 时刻粒子在位置 $x$ 处的概率密度，粒子出现在区间 $\left[a,b\right]$ 内的概率为 $\int_a^b\left|\psi\left(x,t\right)\right|^2\,\mathrm{d}x$。
 
-定义算符积分核 $F\left(x,x'\right)=\Braket{x|\hat F|x'}$。两侧插入完备关系可得
+类似分立表象，定义算符 $\hat F$ 在坐标表象中的积分核（连续矩阵元）为 $F\left(x,x'\right)\equiv\Braket{x|\hat F|x'}$。在 $\hat F$ 两侧插入坐标完备关系，得到
 \begin{align}
 \hat F&=\iint F\left(x,x'\right)\Ket{x}\Bra{x'}\,\mathrm{d}x\,\mathrm{d}x',\\
 \Braket{x|\hat F|\psi}&=\int F\left(x,x'\right)\psi\left(x'\right)\,\mathrm{d}x',\\
 \Braket{\psi|\hat F|\psi}&=\iint\psi^*\left(x\right)F\left(x,x'\right)\psi\left(x'\right)\,\mathrm{d}x\,\mathrm{d}x'.
 \end{align}
-因此连续指标下的矩阵乘法对应核的积分复合。
+可见连续谱情形下的算符作用与乘积分别对应积分核的积分变换与核复合。
 
-位置的幂对应乘法算符：
+\paragraph{坐标算符及其幂}
+由 $\hat x\Ket{x'}=x'\Ket{x'}$ 直接得到，对任意非负整数 $n$，
 \begin{equation}
-\Braket{x|\hat x^n|x'}=\left(x'\right)^n\delta\left(x-x'\right)=x^n\delta\left(x-x'\right),\qquad
+\Braket{x|\hat x^n|x'}=\left(x'\right)^n\delta\left(x-x'\right)=x^n\delta\left(x-x'\right),
+\qquad
 \Braket{x|\hat x^n|\psi}=x^n\psi\left(x\right).
 \end{equation}
-在通常的坐标基相位约定下，正则动量的核为
+代回算符展开式即得坐标算符幂次的谱表示：
 \begin{equation}
-\Braket{x|\hat p|x'}=-\mathrm{i}\hbar\partial_x\delta\left(x-x'\right),\qquad
-\Braket{x|\hat p|\psi}=-\mathrm{i}\hbar\partial_x\psi\left(x\right).
+\hat x^n=\int x^n\Ket{x}\Bra{x}\,\mathrm{d}x.
+\end{equation}
+
+\paragraph{动量算符及其幂}
+为确定 $\hat p$ 的坐标积分核，对正则对易关系 $\left[\hat x,\hat p\right]=\mathrm{i}\hbar\hat I$ 左乘 $\Bra{x}$、右乘 $\Ket{x'}$，得
+\begin{equation}
+\Braket{x|\hat x\hat p-\hat p\hat x|x'}=\mathrm{i}\hbar\Braket{x|x'},
+\end{equation}
+即
+\begin{equation}
+\left(x-x'\right)\Braket{x|\hat p|x'}=\mathrm{i}\hbar\delta\left(x-x'\right).
+\end{equation}
+将其与分布恒等式 $\left(x-x'\right)\partial_x\delta\left(x-x'\right)=-\delta\left(x-x'\right)$ 对比可知，最一般解具有形式
+\begin{equation}
+\Braket{x|\hat p|x'}=-\mathrm{i}\hbar\partial_x\delta\left(x-x'\right)+g\left(x\right)\delta\left(x-x'\right),
+\end{equation}
+其中 $g\left(x\right)$ 为实函数。对坐标基矢作局域相位重定义 $\Ket{x}\mapsto\mathrm{e}^{-\mathrm{i}\Lambda\left(x\right)/\hbar}\Ket{x}$（取 $\Lambda'\left(x\right)=g\left(x\right)$）即可消去附加项 $g\left(x\right)\delta\left(x-x'\right)$。采用 $g=0$ 的标准坐标基相位约定，便有
+\begin{equation}
+\boxed{\Braket{x|\hat p|x'}=-\mathrm{i}\hbar\partial_x\delta\left(x-x'\right),}
+\qquad
+\Braket{x|\hat p|\psi}=-\mathrm{i}\hbar\partial_x\psi\left(x\right),
 \label{eq:p-kernel}
 \end{equation}
-微分作用于未加撇的变量 $x$。利用核的复合，
+其中偏导数 $\partial_x$ 作用于未加撇的变量 $x$，并假定所作用波函数处于该微分算符的适当定义域内（足够光滑并在无穷远处满足边界条件）。
+
+利用核的复合计算 $\hat p^2$ 的积分核：
 \begin{align}
 \Braket{x|\hat p^2|x'}
-&=\int\left(-\mathrm{i}\hbar\partial_x\delta\left(x-y\right)\right)
-\left(-\mathrm{i}\hbar\partial_y\delta\left(y-x'\right)\right)\,\mathrm{d}y\\
-&=\left(-\mathrm{i}\hbar\right)^2\partial_x^2\delta\left(x-x'\right),
+&=\int\Braket{x|\hat p|y}\Braket{y|\hat p|x'}\,\mathrm{d}y
+=\int\left[-\mathrm{i}\hbar\partial_x\delta\left(x-y\right)\right]
+\left[-\mathrm{i}\hbar\partial_y\delta\left(y-x'\right)\right]\,\mathrm{d}y\notag\\
+&=\left(-\mathrm{i}\hbar\partial_x\right)\int\delta\left(x-y\right)
+\left[-\mathrm{i}\hbar\partial_y\delta\left(y-x'\right)\right]\,\mathrm{d}y
+=\left(-\mathrm{i}\hbar\partial_x\right)^2\delta\left(x-x'\right).
 \end{align}
-从而对非负整数 $n$，
+由数学归纳法，对任意非负整数 $n$ 均有
 \begin{equation}
-\Braket{x|\hat p^n|x'}=\left(-\mathrm{i}\hbar\partial_x\right)^n\delta\left(x-x'\right),\qquad
+\Braket{x|\hat p^n|x'}=\left(-\mathrm{i}\hbar\partial_x\right)^n\delta\left(x-x'\right),
+\qquad
 \Braket{x|\hat p^n|\psi}=\left(-\mathrm{i}\hbar\partial_x\right)^n\psi\left(x\right).
 \end{equation}
 
-\begin{remark}
-由正则对易关系只能得到
-$\left(x-x'\right)\Braket{x|\hat p|x'}=\mathrm{i}\hbar\delta\left(x-x'\right)$。
-除了式\eqref{eq:p-kernel}，加上 $g\left(x\right)\delta\left(x-x'\right)$ 仍满足此式。因此还需选择坐标基的相位约定；本章采用 $g=0$ 的标准表示。对无界微分算符，还应要求波函数在所用定义域内足够光滑并满足适当边界条件。
-\end{remark}
-
-算符次序不能交换。对非负整数 $m,n$，
+在计算包含坐标与动量乘积的期望值时，必须严格保持算符排列次序。连续插入坐标完备关系，对非负整数 $m,n$ 分别得
 \begin{align}
 \Braket{\psi|\hat x^n\hat p^m|\psi}
 &=\int\psi^*\left(x\right)x^n\left(-\mathrm{i}\hbar\partial_x\right)^m\psi\left(x\right)\,\mathrm{d}x,\\
 \Braket{\psi|\hat p^m\hat x^n|\psi}
 &=\int\psi^*\left(x\right)\left(-\mathrm{i}\hbar\partial_x\right)^m\left[x^n\psi\left(x\right)\right]\,\mathrm{d}x.
 \end{align}
-直接作用于测试波函数，
+将 $\left[\hat x,\hat p\right]\Ket{\psi}=\mathrm{i}\hbar\Ket{\psi}$ 投影到 $\Bra{x}$ 上，即得微分算符形式的正则对易关系：
 \begin{equation}
-\left[x,-\mathrm{i}\hbar\partial_x\right]\psi
-=-\mathrm{i}\hbar x\psi'+\mathrm{i}\hbar\left(x\psi\right)'=\mathrm{i}\hbar\psi,
+\left[x,-\mathrm{i}\hbar\partial_x\right]\psi\left(x\right)
+=-\mathrm{i}\hbar x\partial_x\psi\left(x\right)+\mathrm{i}\hbar\partial_x\left[x\psi\left(x\right)\right]
+=\mathrm{i}\hbar\psi\left(x\right),
 \end{equation}
-验证了正则对易关系。三维中相应地有
-$\hat{\bm p}\leftrightarrow-\mathrm{i}\hbar\nabla$。
+对任意测试波函数 $\psi\left(x\right)$ 成立，故 $\left[x,-\mathrm{i}\hbar\partial_x\right]=\mathrm{i}\hbar$。推广到三维直角坐标，动量算符的坐标表示为 $\hat{\bm p}\leftrightarrow -\mathrm{i}\hbar\nabla$。
 
-若 $u_n\left(x\right)=\Braket{x|a_n}$ 是离散正交归一本征态的坐标波函数，则
+最后，设 $\left\{\Ket{a_n}\right\}$ 是某厄米算符的完备分立正交归一本征基，记其坐标波函数为 $u_n\left(x\right)\equiv\Braket{x|a_n}$。在 $\Braket{a_m|a_n}=\delta_{mn}$ 中插入坐标完备关系，以及对 $\sum_n\Ket{a_n}\Bra{a_n}=\hat I$ 取 $\Bra{x}\cdots\Ket{x'}$ 矩阵元，分别给出分立本征函数系的正交性与完备性：
 \begin{align}
 \int u_m^*\left(x\right)u_n\left(x\right)\,\mathrm{d}x&=\delta_{mn},\\
 \sum_n u_n\left(x\right)u_n^*\left(x'\right)&=\delta\left(x-x'\right).
 \end{align}
-第一式来自插入坐标完备关系，第二式来自对离散完备关系取坐标矩阵元。
 
 \subsection{动量表象与 Fourier 变换}
-动量广义本征矢满足
+
+与坐标算符平行，一维动量算符 $\hat p$ 的广义本征矢 $\Ket{p}$ 满足
 \begin{equation}
-\hat p\Ket{p}=p\Ket{p},\qquad
+\hat p\Ket{p}=p\Ket{p}\quad\left(p\in\mathbb{R}\right),\qquad
 \Braket{p|p'}=\delta\left(p-p'\right),\qquad
 \int\Ket{p}\Bra{p}\,\mathrm{d}p=\hat I.
 \end{equation}
-定义 $\widetilde\psi\left(p,t\right)=\Braket{p|\psi\left(t\right)}$，则
+定义态矢量的动量空间波函数为 $\widetilde\psi\left(p,t\right)\equiv\Braket{p|\psi\left(t\right)}$，则
 \begin{equation}
 \Ket{\psi\left(t\right)}=\int\Ket{p}\widetilde\psi\left(p,t\right)\,\mathrm{d}p,
-\qquad\int\left|\widetilde\psi\left(p,t\right)\right|^2\,\mathrm{d}p=1.
+\qquad
+\int\left|\widetilde\psi\left(p,t\right)\right|^2\,\mathrm{d}p=1,
 \end{equation}
-$\left|\widetilde\psi\left(p,t\right)\right|^2$ 是动量概率密度。
+其中 $\left|\widetilde\psi\left(p,t\right)\right|^2$ 是 $t$ 时刻粒子具有动量 $p$ 的概率密度。
 
-为求两个表象间的变换核，对 $\hat p\Ket{p}=p\Ket{p}$ 左乘 $\Bra{x}$，由式\eqref{eq:p-kernel}得到
+为求出坐标表象与动量表象之间的变换核 $\Braket{x|p}$，对本征方程 $\hat p\Ket{p}=p\Ket{p}$ 左乘 $\Bra{x}$ 并代入式\eqref{eq:p-kernel}，得到一阶微分方程
 \begin{equation}
 -\mathrm{i}\hbar\partial_x\Braket{x|p}=p\Braket{x|p},
-\qquad \Braket{x|p}=C\left(p\right)\mathrm{e}^{\mathrm{i}px/\hbar}.
 \end{equation}
-再要求动量基的 $\delta$ 归一化：
+其一般解为平面波
+\begin{equation}
+\Braket{x|p}=C\left(p\right)\mathrm{e}^{\mathrm{i}px/\hbar}.
+\end{equation}
+利用动量本征态的 $\delta$ 归一化条件与式\eqref{eq:delta-fourier}确定系数 $C\left(p\right)$：
 \begin{align}
-\delta\left(p-p'\right)&=\int\Braket{p'|x}\Braket{x|p}\,\mathrm{d}x\\
-&=C\left(p'\right)^*C\left(p\right)\,2\pi\hbar\delta\left(p-p'\right),
+\delta\left(p-p'\right)&=\Braket{p'|p}
+=\int\Braket{p'|x}\Braket{x|p}\,\mathrm{d}x\notag\\
+&=C^*\left(p'\right)C\left(p\right)\int\mathrm{e}^{\mathrm{i}\left(p-p'\right)x/\hbar}\,\mathrm{d}x
+=2\pi\hbar\,C^*\left(p'\right)C\left(p\right)\delta\left(p-p'\right).
 \end{align}
-所以 $\left|C\left(p\right)\right|=\left(2\pi\hbar\right)^{-1/2}$。选择其相位为零，得到
+由此得 $\left|C\left(p\right)\right|=\left(2\pi\hbar\right)^{-1/2}$。选取相因子为 $1$，即得标准平面波变换核：
 \begin{equation}
 \boxed{\Braket{x|p}=\frac{1}{\sqrt{2\pi\hbar}}\mathrm{e}^{\mathrm{i}px/\hbar}.}
 \end{equation}
-于是
+相应地，利用 $\psi\left(x,t\right)=\int\Braket{x|p}\widetilde\psi\left(p,t\right)\,\mathrm{d}p$ 及其逆式，给出坐标波函数与动量波函数之间互逆的 Fourier 变换：
 \begin{align}
 \psi\left(x,t\right)&=\frac{1}{\sqrt{2\pi\hbar}}\int
 \mathrm{e}^{\mathrm{i}px/\hbar}\widetilde\psi\left(p,t\right)\,\mathrm{d}p,\\
@@ -255,131 +340,180 @@ $\left|\widetilde\psi\left(p,t\right)\right|^2$ 是动量概率密度。
 \mathrm{e}^{-\mathrm{i}px/\hbar}\psi\left(x,t\right)\,\mathrm{d}x.
 \label{eq:fourier-pair}
 \end{align}
-这是一对互逆的 Fourier 变换，其归一化保证两个表象中的总概率相同。
+由 Parseval 恒等式，这一对称归一化因子保证了两个表象中的总概率恒相等。
 
-在动量表象中，
+在动量表象中，动量与坐标算符的积分核分别为
 \begin{align}
 \Braket{p|\hat p^n|p'}&=p^n\delta\left(p-p'\right),\\
-\Braket{p|\hat x|p'}&=\frac{1}{2\pi\hbar}\int
-x\mathrm{e}^{\mathrm{i}\left(p'-p\right)x/\hbar}\,\mathrm{d}x
+\Braket{p|\hat x|p'}&=\int\Braket{p|x}x\Braket{x|p'}\,\mathrm{d}x
+=\frac{1}{2\pi\hbar}\int x\mathrm{e}^{\mathrm{i}\left(p'-p\right)x/\hbar}\,\mathrm{d}x
 =\mathrm{i}\hbar\partial_p\delta\left(p-p'\right),\\
 \Braket{p|\hat x^n|p'}&=\left(\mathrm{i}\hbar\partial_p\right)^n\delta\left(p-p'\right).
 \end{align}
-所以 $\hat p\leftrightarrow p$、$\hat x\leftrightarrow\mathrm{i}\hbar\partial_p$，并且
-$\left[\mathrm{i}\hbar\partial_p,p\right]\widetilde\psi=\mathrm{i}\hbar\widetilde\psi$。
+因此动量表象中 $\hat p\leftrightarrow p$、$\hat x\leftrightarrow\mathrm{i}\hbar\partial_p$，且直接检验有 $\left[\mathrm{i}\hbar\partial_p,p\right]\widetilde\psi\left(p\right)=\mathrm{i}\hbar\widetilde\psi\left(p\right)$，正则对易关系保持不变。
 
 \subsection{一维谐振子的表象方程}
-设 $m>0$ 为质量，$\omega>0$ 为角频率，一维谐振子的 Hamilton 算符为
+
+作为连续表象的直接应用，考虑质量为 $m>0$、固有角频率为 $\omega>0$ 的一维线性谐振子，其哈密顿量算符为
 \begin{equation}
 \hat H=\frac{\hat p^2}{2m}+\frac{m\omega^2}{2}\hat x^2.
 \label{eq:ho-hamiltonian}
 \end{equation}
-对抽象 Schrödinger 方程左乘 $\Bra{x}$，将两项分别按上面的微分、乘法规则表示，得到
+对含时 Schr\"odinger 方程 $\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}t}\Ket{\psi\left(t\right)}=\hat H\Ket{\psi\left(t\right)}$ 左乘 $\Bra{x}$，利用 $\hat x^2$ 与 $\hat p^2$ 的坐标积分核，有
+\begin{equation}
+\Braket{x|\frac{\hat p^2}{2m}|\psi\left(t\right)}
+=\frac{1}{2m}\int\left[\left(-\mathrm{i}\hbar\partial_x\right)^2\delta\left(x-x'\right)\right]\psi\left(x',t\right)\,\mathrm{d}x'
+=-\frac{\hbar^2}{2m}\partial_x^2\psi\left(x,t\right),
+\end{equation}
+从而得到坐标表象中的含时 Schr\"odinger 方程：
 \begin{equation}
 \mathrm{i}\hbar\partial_t\psi\left(x,t\right)
 =\left(-\frac{\hbar^2}{2m}\partial_x^2+\frac{m\omega^2x^2}{2}\right)\psi\left(x,t\right).
 \end{equation}
-同样，本征方程 $\hat H\Ket{E}=E\Ket{E}$ 给出
-\begin{equation}
+同样地，能量本征方程 $\hat H\Ket{E}=E\Ket{E}$ 在坐标表象与动量表象中分别表现为
+\begin{align}
 \left(-\frac{\hbar^2}{2m}\frac{\mathrm{d}^2}{\mathrm{d}x^2}
-+\frac{m\omega^2x^2}{2}\right)\psi_E\left(x\right)=E\psi_E\left(x\right).
-\end{equation}
-在动量表象中，同一个本征方程为
-\begin{equation}
++\frac{m\omega^2x^2}{2}\right)\psi_E\left(x\right)&=E\psi_E\left(x\right),\\
 \left(\frac{p^2}{2m}-\frac{m\omega^2\hbar^2}{2}
-\frac{\mathrm{d}^2}{\mathrm{d}p^2}\right)\widetilde\psi_E\left(p\right)
-=E\widetilde\psi_E\left(p\right).
-\end{equation}
-这些方程是同一抽象算符方程在不同基底下的表达。能谱及归一化坐标本征函数将在下一节由升降算符推出。
+\frac{\mathrm{d}^2}{\mathrm{d}p^2}\right)\widetilde\psi_E\left(p\right)&=E\widetilde\psi_E\left(p\right).
+\end{align}
+二者形式完全对称，均是同一抽象算符本征方程在不同基底下的具体表达。谐振子的能谱及归一化本征函数将在第 1.4 节中用代数方法系统导出。
 
 \subsection{分立基之间的幺正变换}
-设 $\left\{\Ket{a_i}\right\}$ 与 $\left\{\Ket{b_i}\right\}$ 是同一空间的两组完备正交归一基。沿用照片的方向约定，定义
+
+设 $\left\{\Ket{a_i}\right\}$ 与 $\left\{\Ket{b_i}\right\}$ 是同一 Hilbert 空间的两组完备正交归一基（分别对应 $A$ 表象与 $B$ 表象）。为建立两个表象中列矢量与算符矩阵的变换关系，定义从 $B$ 基映至 $A$ 基的变换算符 $\hat S$ 及基矢重叠矩阵 $S$：
 \begin{equation}
-\hat S=\sum_i\Ket{a_i}\Bra{b_i},\qquad
-S_{ij}=\Braket{b_i|a_j}.
+\hat S\equiv\sum_k\Ket{a_k}\Bra{b_k},\qquad
+S_{ij}\equiv\Braket{b_i|a_j}.
 \label{eq:S-definition}
 \end{equation}
-抽象算符满足 $\hat S\Ket{b_j}=\Ket{a_j}$，且
+其伴随算符为 $\hat S^\dag=\sum_k\Ket{b_k}\Bra{a_k}$。直接作用于基矢可见
 \begin{equation}
-\hat S\hat S^\dagger
-=\sum_{i,j}\Ket{a_i}\Braket{b_i|b_j}\Bra{a_j}=\hat I.
+\hat S\Ket{b_j}=\sum_k\Ket{a_k}\Braket{b_k|b_j}=\Ket{a_j},
+\qquad
+\hat S^\dag\Ket{a_j}=\sum_k\Ket{b_k}\Braket{a_k|a_j}=\Ket{b_j}.
 \end{equation}
-交换两组基可得 $\hat S^\dagger\hat S=\hat I$。它在两组基中的矩阵恰好都等于 $S$：
+进一步验证 $\hat S$ 为幺正算符：
 \begin{equation}
-\Braket{a_i|\hat S|a_j}=\Braket{b_i|a_j}
-=\Braket{b_i|\hat S|b_j}.
+\hat S\hat S^\dag
+=\sum_{k,l}\Ket{a_k}\Braket{b_k|b_l}\Bra{a_l}
+=\sum_k\Ket{a_k}\Bra{a_k}=\hat I,
 \end{equation}
-这里需要区分：$\hat S$ 把第 $i$ 个 $B$ 基矢映到第 $i$ 个 $A$ 基矢，而重叠矩阵 $S$ 把同一态的 $A$ 分量换成 $B$ 分量。
+同理 $\hat S^\dag\hat S=\hat I$，故 $\hat S^\dag=\hat S^{-1}$。值得注意的是，$\hat S$ 在 $A$ 表象与 $B$ 表象中的矩阵元完全相同，均等于重叠矩阵 $S$：
+\begin{align}
+\Braket{a_i|\hat S|a_j}&=\sum_k\Braket{a_i|a_k}\Braket{b_k|a_j}=\Braket{b_i|a_j},\\
+\Braket{b_i|\hat S|b_j}&=\sum_k\Braket{b_i|a_k}\Braket{b_k|b_j}=\Braket{b_i|a_j}.
+\end{align}
+因而矩阵 $S$ 本身也是幺正矩阵（$S^\dag S=SS^\dag=I$）。
 
-插入 $A$ 基的完备关系，有
+\paragraph{态矢量与算符矩阵的变换}
+对任意态矢量 $\Ket{\psi}$，在 $\Braket{b_i|\psi}$ 中插入 $A$ 基的完备关系，有
 \begin{equation}
-\Braket{b_i|\psi}=\sum_j\Braket{b_i|a_j}\Braket{a_j|\psi},
+\Braket{b_i|\psi}=\sum_j\Braket{b_i|a_j}\Braket{a_j|\psi}
+=\sum_j S_{ij}\Braket{a_j|\psi},
 \end{equation}
-故
+写成矩阵形式及其逆变换为
 \begin{equation}
-\boxed{\psi_B=S\psi_A,\qquad\psi_A=S^\dagger\psi_B.}
+\boxed{\psi_B=S\psi_A,\qquad\psi_A=S^\dag\psi_B.}
 \end{equation}
-算符矩阵的变换由两次插入完备关系得到：
+对任意算符 $\hat F$，在 $\left(F_B\right)_{ij}=\Braket{b_i|\hat F|b_j}$ 中两次插入 $A$ 基的完备关系：
 \begin{align}
 \left(F_B\right)_{ij}
-&=\sum_{k,l}\Braket{b_i|a_k}\left(F_A\right)_{kl}\Braket{a_l|b_j}\\
-&=\sum_{k,l}S_{ik}\left(F_A\right)_{kl}S_{jl}^*.
+&=\sum_{k,l}\Braket{b_i|a_k}\Braket{a_k|\hat F|a_l}\Braket{a_l|b_j}\notag\\
+&=\sum_{k,l}S_{ik}\left(F_A\right)_{kl}S_{jl}^*
+=\sum_{k,l}S_{ik}\left(F_A\right)_{kl}\left(S^\dag\right)_{lj},
 \end{align}
-即
+即得到算符矩阵的相似（幺正）变换公式：
 \begin{equation}
-\boxed{F_B=SF_AS^\dagger,\qquad F_A=S^\dagger F_BS.}
+\boxed{F_B=SF_AS^\dag,\qquad F_A=S^\dag F_BS.}
 \label{eq:unitary-change}
 \end{equation}
 
-此变换保持以下性质：
+\paragraph{幺正变换下的不变量}
+由 $S^\dag S=SS^\dag=I$，表象变换保持所有物理上与基底无关的代数结构和可观测量不变：
 \begin{enumerate}
-\item 本征值：若 $F_Av_A=fv_A$，则 $F_B\left(Sv_A\right)=f\left(Sv_A\right)$。
-\item 厄米性：$\left(SF_AS^\dagger\right)^\dagger=SF_A^\dagger S^\dagger$。
-\item 算符乘积及对易关系：$F_BG_B=SF_AG_AS^\dagger$，因而
-$\left[F_B,G_B\right]=S\left[F_A,G_A\right]S^\dagger$；反对易子亦同，其中 $\left\{F,G\right\}=FG+GF$。
-\item 矩阵元、内积和期望值：
+\item \textbf{本征值谱不变}：若 $F_Av_A=fv_A$，左乘 $S$ 并插入 $S^\dag S=I$，得
 \begin{equation}
-\phi_B^\dagger F_B\psi_B
-=\phi_A^\dagger S^\dagger SF_AS^\dagger S\psi_A
-=\phi_A^\dagger F_A\psi_A.
+\left(SF_AS^\dag\right)\left(Sv_A\right)=f\left(Sv_A\right),
+\qquad\text{即}\quad F_Bv_B=fv_B,
 \end{equation}
-取 $F=I$ 即得内积不变，进一步取 $\phi=\psi$ 得到归一化不变。
-\item 有限维时，迹与行列式不变：
+本征值 $f$ 完全相同，本征矢按 $v_B=Sv_A$ 变换。
+\item \textbf{厄米性不变}：若 $F_A^\dag=F_A$，则 $F_B^\dag=\left(SF_AS^\dag\right)^\dag=SF_A^\dag S^\dag=F_B$。
+\item \textbf{算符乘积、对易子与反对易子不变}：由 $F_BG_B=SF_AS^\dag SG_AS^\dag=SF_AG_AS^\dag$，立得
 \begin{equation}
-\mathrm{Tr}\,F_B=\mathrm{Tr}\left(F_AS^\dagger S\right)=\mathrm{Tr}\,F_A,
-\qquad \det F_B=\det F_A.
+\left[F_B,G_B\right]=S\left[F_A,G_A\right]S^\dag,
+\qquad
+\left\{F_B,G_B\right\}=S\left\{F_A,G_A\right\}S^\dag,
 \end{equation}
-其中使用了迹的循环性及行列式的乘法性质。无穷维时，迹公式须在迹存在等相应条件下使用，普通有限维行列式不直接适用。
+其中反对易子定义为 $\left\{F,G\right\}\equiv FG+GF$。特别地，若 $\left[F_A,G_A\right]=cI$（$c\in\mathbb{C}$），则 $\left[F_B,G_B\right]=cI$。
+\item \textbf{矩阵元、内积、期望值与归一化不变}：
+\begin{equation}
+\phi_B^\dag F_B\psi_B
+=\phi_A^\dag S^\dag\left(SF_AS^\dag\right)S\psi_A
+=\phi_A^\dag F_A\psi_A.
+\end{equation}
+取 $F=I$ 得内积不变；取 $\phi=\psi$ 得期望值不变；同时取 $F=I$ 与 $\phi=\psi$ 得归一化不变。
+\item \textbf{迹与行列式不变}：在有限维空间（以及满足迹存在条件的无穷维情形下对迹而言），利用迹的循环性与行列式的乘法性质，有
+\begin{align}
+\mathrm{Tr}\,F_B&=\mathrm{Tr}\left(SF_AS^\dag\right)=\mathrm{Tr}\left(F_AS^\dag S\right)=\mathrm{Tr}\,F_A,\\
+\det F_B&=\det\left(SF_AS^\dag\right)=\det\left(S^\dag S\right)\det F_A=\det F_A.
+\end{align}
+由此可定义与表象无关的算符迹 $\mathrm{Tr}\,\hat F\equiv\sum_n\Braket{a_n|\hat F|a_n}$。
 \end{enumerate}
-另由完备性直接得到
+
+利用完备关系可直接计算外积算符的迹：
 \begin{equation}
 \mathrm{Tr}\left(\Ket{u}\Bra{v}\right)
-=\sum_n\Braket{a_n|u}\Braket{v|a_n}=\Braket{v|u}.
+=\sum_n\Braket{a_n|u}\Braket{v|a_n}
+=\Braket{v|\left(\sum_n\Ket{a_n}\Bra{a_n}\right)|u}
+=\Braket{v|u}.
 \end{equation}
+作为特例，有 $\mathrm{Tr}\left(\Ket{a_n}\Bra{a_m}\right)=\delta_{nm}$ 与 $\mathrm{Tr}\left(\Ket{b_n}\Bra{a_m}\right)=\Braket{a_m|b_n}$。
 
 \subsection{连续表象与能量表象间的变换}
-定义 $F_x\left(x,x'\right)=\Braket{x|\hat F|x'}$、$F_p\left(p,p'\right)=\Braket{p|\hat F|p'}$，则插入两次动量或坐标完备关系给出
+
+上述幺正变换思想同样适用于连续表象之间以及分立表象与连续表象之间的转换。
+
+\paragraph{坐标表象与动量表象的算符核变换}
+记 $F_x\left(x,x'\right)\equiv\Braket{x|\hat F|x'}$、$F_p\left(p,p'\right)\equiv\Braket{p|\hat F|p'}$。分别插入两次动量或坐标完备关系，并代入平面波核 $\Braket{x|p}=\left(2\pi\hbar\right)^{-1/2}\mathrm{e}^{\mathrm{i}px/\hbar}$，得
 \begin{align}
 F_x\left(x,x'\right)&=\frac{1}{2\pi\hbar}\iint
 \mathrm{e}^{\mathrm{i}\left(px-p'x'\right)/\hbar}F_p\left(p,p'\right)\,\mathrm{d}p\,\mathrm{d}p',\\
 F_p\left(p,p'\right)&=\frac{1}{2\pi\hbar}\iint
 \mathrm{e}^{-\mathrm{i}\left(px-p'x'\right)/\hbar}F_x\left(x,x'\right)\,\mathrm{d}x\,\mathrm{d}x'.
 \end{align}
-两边各有一个变换核，所以指数的两个项具有相反符号。
+算符两侧各有一个共轭相反的变换核，因而指数中两项符号相反。
 
-对谐振子的能量本征基 $\left\{\Ket{E_n}\right\}$，定义
-\begin{equation}
-c_n\left(t\right)=\Braket{E_n|\psi\left(t\right)},\quad
-u_n\left(p\right)=\Braket{p|E_n},\quad F_{nm}=\Braket{E_n|\hat F|E_m}.
-\end{equation}
-态的变换为
-\begin{equation}
-c_n\left(t\right)=\int u_n^*\left(p\right)\widetilde\psi\left(p,t\right)\,\mathrm{d}p,
-\qquad\widetilde\psi\left(p,t\right)=\sum_n u_n\left(p\right)c_n\left(t\right).
-\end{equation}
-算符的变换为
+\begin{example}[由坐标核变换导出坐标算符的动量核]
+已知坐标算符的坐标核为 $\Braket{x'|\hat x|x''}=x'\delta\left(x'-x''\right)$，利用上述变换公式求其动量核 $\Braket{p'|\hat x|p''}$：
 \begin{align}
-F_{nm}&=\iint u_n^*\left(p\right)F_p\left(p,p'\right)u_m\left(p'\right)\,\mathrm{d}p\,\mathrm{d}p',\\
-F_p\left(p,p'\right)&=\sum_{n,m}u_n\left(p\right)F_{nm}u_m^*\left(p'\right).
+\Braket{p'|\hat x|p''}
+&=\frac{1}{2\pi\hbar}\iint\mathrm{e}^{-\mathrm{i}\left(p'x'-p''x''\right)/\hbar}\,
+x'\delta\left(x'-x''\right)\,\mathrm{d}x'\,\mathrm{d}x''\notag\\
+&=\frac{1}{2\pi\hbar}\int x'\mathrm{e}^{-\mathrm{i}\left(p'-p''\right)x'/\hbar}\,\mathrm{d}x'
+=\left(\mathrm{i}\hbar\frac{\partial}{\partial p'}\right)\frac{1}{2\pi\hbar}
+\int\mathrm{e}^{-\mathrm{i}\left(p'-p''\right)x'/\hbar}\,\mathrm{d}x'\notag\\
+&=\mathrm{i}\hbar\frac{\partial}{\partial p'}\delta\left(p'-p''\right).
 \end{align}
-用 $\Braket{x|E_n}$ 替换 $u_n\left(p\right)$ 并把积分变量换成 $x$，即得到能量表象与坐标表象之间的关系。
+这与前文由正则对易关系和变换核直接给出的结果完全一致。
+\end{example}
+
+\paragraph{能量表象与动量（或坐标）表象的变换}
+以一维谐振子的分立能量本征基 $\left\{\Ket{E_n}\right\}$（满足 $\Braket{E_m|E_n}=\delta_{mn}$、$\sum_{n=0}^{\infty}\Ket{E_n}\Bra{E_n}=\hat I$）与动量表象为例。定义能量表象波函数、变换核与算符矩阵元为
+\begin{equation}
+c_n\left(t\right)\equiv\Braket{E_n|\psi\left(t\right)},\qquad
+\widetilde u_n\left(p\right)\equiv\Braket{p|E_n},\qquad
+F_{nm}\equiv\Braket{E_n|\hat F|E_m}.
+\end{equation}
+分别插入动量完备关系与能量完备关系，得到态的双向变换：
+\begin{equation}
+c_n\left(t\right)=\int \widetilde u_n^*\left(p\right)\widetilde\psi\left(p,t\right)\,\mathrm{d}p,
+\qquad
+\widetilde\psi\left(p,t\right)=\sum_{n=0}^{\infty} \widetilde u_n\left(p\right)c_n\left(t\right),
+\end{equation}
+以及算符的双向变换：
+\begin{align}
+F_{nm}&=\iint \widetilde u_n^*\left(p\right)F_p\left(p,p'\right)\widetilde u_m\left(p'\right)\,\mathrm{d}p\,\mathrm{d}p',\\
+F_p\left(p,p'\right)&=\sum_{n,m=0}^{\infty}\widetilde u_n\left(p\right)F_{nm}\widetilde u_m^*\left(p'\right).
+\end{align}
+将上述诸式中的 $\widetilde u_n\left(p\right)$ 替换为坐标本征函数 $u_n\left(x\right)=\Braket{x|E_n}$ 并把积分变量改为 $x$，即得能量表象与坐标表象之间的对应变换。

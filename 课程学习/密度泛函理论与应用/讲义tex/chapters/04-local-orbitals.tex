@@ -1,124 +1,149 @@
 \chapter{局域原子轨道与矩阵形式的总能量方法}
 \label{chap:local-orbitals}
 
-\section{另一种基组选择}
-平面波以动能为统一尺度系统扩展，但在核附近或大片真空中可能耗费很多基函数。
-局域轨道把分辨能力放在原子和成键区域，常能以较小基组表示价电子。
-本章仍求解同一套 Kohn--Sham 方程，改变的是表示方法，不是密度泛函理论的基本原理。
+\section{原子轨道基组：STO、GTO 与 NAO}
+平面波基组的数目与晶胞体积 $\Omega$ 成正比，对大真空表面、孤立分子或纳米团簇会耗费大量算力描述真空区域；且延展平面波不直接反映化学键的局域图像。另一条重要路线是\textbf{局域原子轨道线性组合（LCAO）}，它将计算分辨率集中在原子与成键区域，以少得多的基函数表示价电子，且处理分子和团簇时无需引入超级原胞。
 
-孤立原子势中的轨道可写为
+以原子核 $\bm{R}_I$ 为中心的原子轨道一般写成径向部分与球谐函数的乘积：
 \begin{equation}
-  \chi_\mu(\bm{r})=R_{nl}(|\bm{r}-\bm{R}_I|)Y_{lm}(\widehat{\bm{r}-\bm{R}_I}),\qquad\mu=(I,n,l,m,\zeta).
+  \chi_\mu(\bm{r})=R_{nl}(|\bm{r}-\bm{R}_I|)Y_{lm}(\widehat{\bm{r}-\bm{R}_I}),\qquad \mu=(I,n,l,m,\zeta),
 \end{equation}
-$Y_{lm}$ 为球谐函数，$\zeta$ 区分同一角动量下的多个径向函数。
-数值原子轨道、Gaussian 轨道及 Slater 型轨道采用不同径向表示。
-单重径向基函数只能提供有限的形状自由度，多重径向函数可描述径向伸缩；
-极化函数加入更高角动量分量，描述成键方向引起的变形。
-轨道的截断半径控制稀疏性，也引入基组近似。
+其中 $\zeta$ 区分同一角动量下的多个径向基函数。按径向函数 $R_{nl}(r)$ 的选取，局域基组主要分为三类（表~\ref{tab:ao-types}）：
 
-\section{从变分法得到广义本征方程}
-在有限、一般不正交的基 $\{\Ket{\chi_\mu}\}_{\mu=1}^M$ 中，展开
+\begin{enumerate}
+  \item \textbf{Slater 型轨道（STO）}：
+  \begin{equation}
+    R_{nl}^{\mathrm{STO}}(r)=\frac{(2\zeta)^{n+1/2}}{\sqrt{(2n)!}}\,r^{n-1}\mathrm{e}^{-\zeta r},
+  \end{equation}
+  其中指数 $\zeta=(Z-\sigma)/n^*$ 控制空间延展范围。STO 在核处满足正确的库仑尖点（cusp）条件、在远处按指数衰减，形式与氢原子最高角动量（$l=n-1$）无节点径向函数一致。但 STO 的多中心双电子积分缺乏解析公式，数值计算缓慢。
+
+  \item \textbf{Gaussian 型轨道（GTO）}：Boys（1950）提出以高斯衰减取代指数衰减，球坐标与笛卡尔坐标形式分别为
+  \begin{align}
+    g_{nlm}(r,\theta,\varphi)&=\left[\sqrt{\frac{2}{\pi}}\frac{(4\alpha)^{n+1/2}}{(2n-1)!!}\right]^{1/2}r^{n-1}\mathrm{e}^{-\alpha r^2}Y_{lm}(\theta,\varphi),\\
+    g_{l_xl_yl_z}(\bm{r})&=N x^{l_x}y^{l_y}z^{l_z}\mathrm{e}^{-\alpha r^2}.
+  \end{align}
+  GTO 的核心优势源于\textbf{高斯乘积定理}：位于不同中心 $\bm{R}_1,\bm{R}_2$ 的两个高斯函数之积仍是单个高斯函数。令 $p=\alpha_1+\alpha_2$、加权中心 $\bm{R}_P=(\alpha_1\bm{R}_1+\alpha_2\bm{R}_2)/p$，对指数二次型配方：
+  \begin{align}
+    \alpha_1|\bm{r}-\bm{R}_1|^2+\alpha_2|\bm{r}-\bm{R}_2|^2
+    &=p|\bm{r}|^2-2\bm{r}\cdot(\alpha_1\bm{R}_1+\alpha_2\bm{R}_2)+\alpha_1|\bm{R}_1|^2+\alpha_2|\bm{R}_2|^2\notag\\
+    &=p|\bm{r}-\bm{R}_P|^2+\frac{\alpha_1\alpha_2}{\alpha_1+\alpha_2}|\bm{R}_1-\bm{R}_2|^2,
+  \end{align}
+  取指数立即得到
+  \begin{equation}
+    \mathrm{e}^{-\alpha_1|\bm{r}-\bm{R}_1|^2}\mathrm{e}^{-\alpha_2|\bm{r}-\bm{R}_2|^2}
+    =\exp\!\left(-\frac{\alpha_1\alpha_2}{\alpha_1+\alpha_2}|\bm{R}_1-\bm{R}_2|^2\right)
+    \exp\!\left(-(\alpha_1+\alpha_2)|\bm{r}-\bm{R}_P|^2\right).
+  \end{equation}
+  该定理把所有双中心乃至四中心积分直接约化为以 $\bm{R}_P$ 为中心的单中心解析积分，极大加速了量子化学计算。单个 GTO 在核处斜率为零（缺少尖点）且长程衰减过快，实际通过将若干原始高斯函数线性收缩（contracted GTO）加以弥补，如经典的 STO-$n$G 及 Pople 分裂价基组（例如 \texttt{6-31++G(d,p)} 表示芯轨道由 6 个原始高斯收缩，价轨道拆为 3+1 两组，\texttt{(d,p)} 分别为重原子和氢加入极化函数，\texttt{++} 分别为重原子和氢加入弥散函数）。
+
+  \item \textbf{数值原子轨道（NAO）}：Sankey（1989）等人提出在半径为 $r_c$ 的硬壁球形势阱中数值求解原子（或赝原子）径向方程，使径向函数在 $r>r_c$ 处\textbf{严格为零}。这种严格截断的局域基组既保留了真实原子轨道的近核形态，又使哈密顿矩阵与重叠矩阵天然高度稀疏，非常适合大体系与 $O(N)$ 算法。需注意区分两个截断半径：赝势截断半径 $r_c$ 较小（$r>r_c$ 处赝波函数与全电子一致），而原子轨道截断半径 $r_c$ 较大（$r>r_c$ 处轨道严格为零）。
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{三类局域原子轨道基组对比}
+  \label{tab:ao-types}
+  \begin{tabular}{L{0.11\textwidth}L{0.24\textwidth}L{0.28\textwidth}L{0.26\textwidth}}
+    \toprule
+    类型 & 径向形式 & 主要优势 & 主要不足与代表软件 \\
+    \midrule
+    STO & $r^{n-1}\mathrm{e}^{-\zeta r}$ & 核尖点与长程衰减物理准确，基组紧凑 & 多中心积分难解析计算（ADF） \\
+    GTO & $r^{n-1}\mathrm{e}^{-\alpha r^2}$ & 高斯乘积定理使多中心积分可解析求值 & 需收缩与弥散/极化函数（Gaussian, ORCA, PySCF） \\
+    NAO & 数值求解（$r>r_c$ 为零） & 严格局域、矩阵稀疏、易实现 $O(N)$ & 依赖截断半径与轨道构造（SIESTA, OpenMX, ABACUS） \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Bloch 和与广义本征方程}
+对于周期晶体，由位于原胞内 $\bm{R}_I$ 处的局域轨道 $\phi_\alpha(\bm{r}-\bm{R}_I)$ 构造满足 Bloch 定理的晶格和基函数：
 \begin{equation}
-  \Ket{\psi_i}=\sum_\mu c_{\mu i}\Ket{\chi_\mu}.
+  \Phi_{\alpha I}^{\bm{k}}(\bm{r})=\frac{1}{\sqrt{N}}\sum_n\mathrm{e}^{\mathrm{i}\bm{k}\cdot(\bm{R}_I+\bm{t}_n)}\phi_\alpha(\bm{r}-\bm{R}_I-\bm{t}_n),
 \end{equation}
-定义有效哈密顿矩阵和重叠矩阵
-\begin{equation}
-  H_{\mu\nu}=\Braket{\chi_\mu|\hat{h}_s|\chi_\nu},\qquad S_{\mu\nu}=\Braket{\chi_\mu|\chi_\nu}.
-\end{equation}
-归一化要求 $c_i^\dag S c_i=1$。
-对固定势下的 Rayleigh 商，或对自洽总能量的相应轨道变分，驻值条件为
+其中 $\bm{t}_n$ 为晶格平移矢量。将 Kohn--Sham 轨道展开为 $\psi_{n\bm{k}}(\bm{r})=\sum_{\beta J}c_{\beta J,n}(\bm{k})\Phi_{\beta J}^{\bm{k}}(\bm{r})$。由于不同原子上的轨道一般不正交，定义哈密顿矩阵与重叠矩阵：
 \begin{align}
-  \delta\left(c_i^\dag Hc_i-\epsilon_i(c_i^\dag Sc_i-1)\right)&=0,\\
-  Hc_i&=\epsilon_iSc_i.
+  H_{\alpha I,\beta J}(\bm{k})&=\Braket{\Phi_{\alpha I}^{\bm{k}}|\hat{h}_s|\Phi_{\beta J}^{\bm{k}}}=\sum_m\mathrm{e}^{-\mathrm{i}\bm{k}\cdot(\bm{R}_I-\bm{R}_J+\bm{t}_m)}\int\phi_\alpha^*(\bm{r}-\bm{R}_I)\hat{h}_s\phi_\beta(\bm{r}-\bm{R}_J+\bm{t}_m)\,\mathrm{d}^3\bm{r},\\
+  S_{\alpha I,\beta J}(\bm{k})&=\Braket{\Phi_{\alpha I}^{\bm{k}}|\Phi_{\beta J}^{\bm{k}}}=\sum_m\mathrm{e}^{-\mathrm{i}\bm{k}\cdot(\bm{R}_I-\bm{R}_J+\bm{t}_m)}\int\phi_\alpha^*(\bm{r}-\bm{R}_I)\phi_\beta(\bm{r}-\bm{R}_J+\bm{t}_m)\,\mathrm{d}^3\bm{r}.
 \end{align}
-第二式来自对 $c_i^*$ 的独立变分。
-多轨道正交约束给出 $C^\dag SC=I$。
-若基函数线性无关，$S$ 为正定 Hermitian 矩阵；定义 $y_i=S^{1/2}c_i$ 可化为
+对于孤立分子或团簇，无需晶格求和与 $\bm{k}$ 指标，直接由 $\chi_\mu$ 构成实空间矩阵 $H_{\mu\nu}$ 和 $S_{\mu\nu}$。
+
+归一化条件在非正交基下写为 $c_i^\dag S c_i=1$。对 Rayleigh 商变分 $\delta\bigl(c_i^\dag H c_i-\epsilon_i(c_i^\dag S c_i-1)\bigr)=0$，立即得到\textbf{广义本征值方程}：
 \begin{equation}
-  S^{-1/2}HS^{-1/2}y_i=\epsilon_i y_i.
+  H c_i=\epsilon_i S c_i,\qquad C^\dag S C=I.
+  \label{eq:gen-eig}
 \end{equation}
-这里的矩阵平方根由 $S$ 的谱分解定义。
-非常小的重叠本征值意味着近线性依赖，会放大舍入误差；增加相似基函数不一定改善数值稳定性。
+当基函数线性无关时，$S$ 为正定 Hermitian 矩阵。作 L\"owdin 对称正交化变换 $y_i=S^{1/2}c_i$，即可化为标准本征问题：
+\begin{equation}
+  \bigl(S^{-1/2}H S^{-1/2}\bigr)y_i=\epsilon_i y_i.
+\end{equation}
+若基组中存在过度相似的弥散函数，$S$ 会出现极小本征值（近线性相关），导致 $S^{-1/2}$ 放大舍入误差并引发数值不稳定。
 
-周期体系先把局域函数构造成具有确定 Bloch 相位的晶格和，随后在每个 $\bm{k}$ 上形成
-$H(\bm{k})c_{n\bm{k}}=\epsilon_{n\bm{k}}S(\bm{k})c_{n\bm{k}}$。
-相位和归一化约定须在矩阵、密度及积分权重中保持一致。
+\section{中性原子势、矩阵元计算与总能量分解}
+\subsection{中性原子势与长程库仑的短程化}
+采用局域原子轨道与赝势结合的典型框架（如 SIESTA），单粒子哈密顿量为
+\begin{equation}
+  \hat{h}_s=-\frac{1}{2}\nabla^2+\sum_I\left[V_{\mathrm{loc}}(\bm{r}-\bm{R}_I)+\hat{V}_{\mathrm{NL}}(\bm{r}-\bm{R}_I)\right]+\int\frac{n(\bm{r}')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}'+v_{xc}(\bm{r}).
+\end{equation}
+其中 $V_{\mathrm{loc}}$ 与 Hartree 势各自具有 $1/r$ 长程尾，直接计算会破坏矩阵稀疏性。为此，引入各孤立中性原子的球对称参考密度之和 $n_0(\bm{r})=\sum_I n_{\mathrm{at}}(\bm{r}-\bm{R}_I)$，将真实密度拆为 $n(\bm{r})=n_0(\bm{r})+\delta n(\bm{r})$（其中净电荷 $\int\delta n\,\mathrm{d}^3\bm{r}=0$）。相应地，将 Hartree 势拆为 $v_H=v_H^0+v_H^\delta$，并把 $v_H^0$ 吸收到局域离子势中，定义\textbf{中性原子势（Neutral Atom Potential）}：
+\begin{equation}
+  V^{\mathrm{NA}}(\bm{r}-\bm{R}_I)\coloneqq V_{\mathrm{loc}}(\bm{r}-\bm{R}_I)+\int\frac{n_{\mathrm{at}}(\bm{r}'-\bm{R}_I)}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}'.
+\end{equation}
+在轨道截断半径 $r_c$ 之外，$V_{\mathrm{loc}}$ 趋于 $-Z_I^{\mathrm{val}}/r$，中性原子电子云产生的库仑势恰好为 $+Z_I^{\mathrm{val}}/r$，两者严格抵消！因此 $V^{\mathrm{NA}}$ 在 $r>r_c$ 处严格为零，哈密顿量改写为
+\begin{equation}
+  \hat{h}_s=\underbrace{-\frac{1}{2}\nabla^2+\sum_I\left[V^{\mathrm{NA}}(\bm{r}-\bm{R}_I)+\hat{V}_{\mathrm{NL}}(\bm{r}-\bm{R}_I)\right]}_{\displaystyle \hat{H}^0}+v_H^\delta(\bm{r})+v_{xc}(\bm{r}).
+\end{equation}
 
-\section{矩阵元、密度矩阵与总能量}
-\subsection{哪些积分需要计算}
-对局域有效势，矩阵元由
-\begin{align}
-  T_{\mu\nu}&=\frac{1}{2}\int\nabla\chi_\mu^*(\bm{r})\cdot\nabla\chi_\nu(\bm{r})\,\mathrm{d}^3r,\\
-  V_{\mu\nu}^{\mathrm{loc}}&=\int\chi_\mu^*(\bm{r})v_s^{\mathrm{loc}}(\bm{r})\chi_\nu(\bm{r})\,\mathrm{d}^3r,\\
-  V_{\mu\nu}^{\mathrm{NL}}&=\sum_{ab}\Braket{\chi_\mu|\beta_a}D_{ab}\Braket{\beta_b|\chi_\nu}
-\end{align}
-组成。动能式由分部积分得到，假定边界项为零。
-局域函数使许多远距离重叠严格为零或很小；两中心积分可以预先处理，
-密度相关势的矩阵元通常仍需实空间网格和自洽更新。
-局域基组不意味着总能量中的长程 Hartree 相互作用也变成短程。
+\subsection{双中心、三中心积分与实空间网格}
+拆解后的矩阵元按计算方式分为三类：
+\begin{itemize}
+  \item \textbf{双中心积分（$S_{\mu\nu}$ 与动能 $T_{\mu\nu}$）}：利用 Fourier 变换 $\phi_{lm}(\bm{q})=(-\mathrm{i})^l R_l(q)Y_{lm}(\Omega_{\bm{q}})$、Rayleigh 平面波展开和 Gaunt 系数，可将三维双中心重叠积分约化为仅依赖核间距的一维径向积分 $\int_0^\infty R_{l_1}(q)R_{l_2}(q)j_j(q|\bm{R}_I-\bm{R}_J|)q^2\,\mathrm{d}q$；动能积分 $T_{\mu\nu}$ 只需在被积函数中乘以 $+\frac{1}{2}q^2$。它们仅与原子间距有关，可预先制表插值。
+  \item \textbf{三中心积分（$V^{\mathrm{NA}}$ 与 $\hat{V}_{\mathrm{NL}}$）}：仅当三个原子两两间距小于 $2r_c$ 时非零。对于 $V^{\mathrm{NA}}$，可在以 $\bm{R}_J-\bm{R}_I$ 为 $z$ 轴的分子坐标系中计算（或预制表）后再旋转回全局坐标系；对于可分离 KB 形式的 $\hat{V}_{\mathrm{NL}}$，则拆为两个双中心内积 $\Braket{\chi_\mu|\beta_a}D_{ab}\Braket{\beta_b|\chi_\nu}$ 的乘积。
+  \item \textbf{自洽势矩阵元（$v_H^\delta$ 与 $v_{xc}$）}：在均匀实空间网格上数值求积，其中 $v_H^\delta$ 通过在网格上用 FFT 或多重网格求解 Poisson 方程 $\nabla^2 v_H^\delta=-4\pi\delta n$ 获得。
+\end{itemize}
 
-\subsection{密度矩阵不是一串轨道占据数}
-以下先考虑有限体系，$f_i$ 包含采用的自旋占据约定。定义系数密度矩阵
+\subsection{密度矩阵与总能量表达式}
+对有限体系（周期体系对 $\bm{k}$ 加权求和），定义基组表象中的\textbf{系数密度矩阵}：
 \begin{equation}
   P_{\mu\nu}=\sum_i f_i c_{\mu i}c_{\nu i}^*.
 \end{equation}
-则实空间密度和粒子数为
-\begin{align}
-  n(\bm{r})&=\sum_{\mu\nu}P_{\mu\nu}\chi_\mu(\bm{r})\chi_\nu^*(\bm{r}),\\
-  N&=\mathrm{Tr}(PS).
-\end{align}
-第二式利用 $S_{\nu\mu}=\int\chi_\nu^*\chi_\mu$。
-非正交基下 $\mathrm{Tr}\,P$ 一般不是粒子数，单个 $P_{\mu\mu}$ 也不能无条件解释为某原子电子数。
-不同布居分析对基函数间重叠电荷的分配不同，故原子电荷并非唯一可观测量。
-
-设 $H^0$ 只含动能与外部离子势，则无增广的自洽总能量为
+实空间电子密度与总粒子数由密度矩阵直接给出：
 \begin{equation}
-  U=\mathrm{Tr}(PH^0)+E_H[n]+E_{xc}[n]+E_{\mathrm{ion}}.
+  n(\bm{r})=\sum_{\mu\nu}P_{\mu\nu}\chi_\mu(\bm{r})\chi_\nu^*(\bm{r}),\qquad N=\int n(\bm{r})\,\mathrm{d}^3\bm{r}=\sum_{\mu\nu}P_{\mu\nu}S_{\nu\mu}=\mathrm{Tr}(PS).
 \end{equation}
-若使用完整 $H=H^0+V_H+V_{xc}$，则要像第二章那样扣除重复计数，
-不能直接把 $\mathrm{Tr}(PH)$ 当作总能量。
-周期情形应对每个 $\bm{k}$ 的相应矩阵迹按权重求和。
+注意非正交基下 $\mathrm{Tr}(PS)=N$ 而非 $\mathrm{Tr}(P)=N$，原子布居分析（如 Mulliken 布居）依赖对重叠电荷的分配约定。
 
-\section{为什么局域基组的力需要额外小心}
-\subsection{本征值导数中的重叠项}
-对 $Hc_i=\epsilon_iSc_i$ 求某核坐标分量 $R$ 的导数，并左乘 $c_i^\dag$。
-使用 $c_i^\dag H=\epsilon_i c_i^\dag S$，含 $\partial_Rc_i$ 的两项相消，得到
+利用 $n=n_0+\delta n$ 重组式~\eqref{eq:ks-total-energy} 中的静电项，将离子间排斥 $E_{\mathrm{ion}}$ 与中性原子参考库仑能合并为短程项 $E_{\mathrm{sr}}$：
+\begin{equation}
+  E_{\mathrm{sr}}=E_{\mathrm{ion}}-\frac{1}{2}\iint\frac{n_0(\bm{r})n_0(\bm{r}')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}\,\mathrm{d}^3\bm{r}'=-\sum_I E_{\mathrm{sr}}^0+\frac{1}{2}\sum_{I\neq J}E_{\mathrm{sr}}^1(|\bm{R}_I-\bm{R}_J|),
+\end{equation}
+其中单原子自能 $E_{\mathrm{sr}}^0=\frac{1}{2}\iint\frac{n_{\mathrm{at}}(r)n_{\mathrm{at}}(r')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}\,\mathrm{d}^3\bm{r}'$ 为常数，成对项 $E_{\mathrm{sr}}^1(|\bm{R}_I-\bm{R}_J|)=\frac{Z_I^{\mathrm{val}}Z_J^{\mathrm{val}}}{|\bm{R}_I-\bm{R}_J|}-\iint\frac{n_{\mathrm{at}}(\bm{r}-\bm{R}_I)n_{\mathrm{at}}(\bm{r}'-\bm{R}_J)}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}\,\mathrm{d}^3\bm{r}'$ 在 $|\bm{R}_I-\bm{R}_J|>2r_c$ 时因电中性严格抵消而为零。于是 Kohn--Sham 总能量写成简洁的短程+网格形式：
+\begin{equation}
+  U=\mathrm{Tr}(PH^0)+\frac{1}{2}\int v_H^\delta(\bm{r})\bigl(n(\bm{r})-n_0(\bm{r})\bigr)\,\mathrm{d}^3\bm{r}+\int\varepsilon_{xc}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}+E_{\mathrm{sr}}.
+\end{equation}
+
+\section{原子受力与 Pulay 力}
+与固定晶胞的平面波基不同，原子轨道随原子核一起移动，导致基函数显式依赖核坐标 $\bm{R}_I$。先对广义本征方程 $Hc_i=\epsilon_i S c_i$ 关于某个核坐标分量 $R$ 求导并左乘 $c_i^\dag$：
+\begin{equation}
+  c_i^\dag\frac{\mathrm{d}H}{\mathrm{d}R}c_i+c_i^\dag H\frac{\mathrm{d}c_i}{\mathrm{d}R}=\frac{\mathrm{d}\epsilon_i}{\mathrm{d}R}c_i^\dag Sc_i+\epsilon_i c_i^\dag\frac{\mathrm{d}S}{\mathrm{d}R}c_i+\epsilon_i c_i^\dag S\frac{\mathrm{d}c_i}{\mathrm{d}R}.
+\end{equation}
+利用 $c_i^\dag H=\epsilon_i c_i^\dag S$ 与 $c_i^\dag S c_i=1$，含 $\mathrm{d}c_i/\mathrm{d}R$ 的两项消去，得
 \begin{equation}
   \frac{\mathrm{d}\epsilon_i}{\mathrm{d}R}=c_i^\dag\left(\frac{\mathrm{d}H}{\mathrm{d}R}-\epsilon_i\frac{\mathrm{d}S}{\mathrm{d}R}\right)c_i.
 \end{equation}
-这对沿参数可微变化的归一化本征分支成立；简并时应先在简并子空间内处理相应扰动，再讨论各分支导数。
-$\mathrm{d}H/\mathrm{d}R$ 既包含势的变化，也包含基函数变化；$\mathrm{d}S/\mathrm{d}R$ 通常不为零。
-即使本征系数已经变分优化，也不能删去这两个矩阵的基函数导数。
-此外，总能量导数还含重复计数项导数，本征值导数之和并不是完整的力。
 
-\subsection{Pulay 力的残差形式}
-取规范正交轨道，定义只由基函数移动导致的变化
+对完整自洽总能量 $U$ 求导时，电子密度变化通过自洽驻值条件被整理为两类贡献：显式哈密顿量导数给出 Hellmann--Feynman 力，而基函数移动引入额外的 \textbf{Pulay 力}（P.~Pulay, 1969）。定义仅由基函数移动引起的轨道变化 $\Ket{\partial_R^{\mathrm{basis}}\psi_i}=\sum_\mu c_{\mu i}\Ket{\partial_R\chi_\mu}$ 及能量加权密度矩阵 $W_{\mu\nu}=\sum_i f_i\epsilon_i c_{\mu i}c_{\nu i}^*$，则在固定占据下 Pulay 力可等价写为残差形式或矩阵形式：
+\begin{align}
+  F_R^{\mathrm{Pulay}}&=-2\operatorname{Re}\sum_i f_i\Braket{\partial_R^{\mathrm{basis}}\psi_i|(\hat{h}_s-\epsilon_i)|\psi_i}\notag\\
+  &=-2\operatorname{Re}\sum_{\mu\nu}P_{\mu\nu}\Braket{\partial_R\chi_\nu|\hat{h}_s|\chi_\mu}+\sum_{\mu\nu}W_{\mu\nu}\frac{\partial S_{\nu\mu}}{\partial R}.
+\end{align}
+当基组趋于完备时，$(\hat{h}_s-\epsilon_i)\Ket{\psi_i}\to 0$，Pulay 力随之消失；在有限局域基组中必须精确计入该项，才能保证解析力与总能量数值导数一致。
+
+\section{基组不完备性、BSSE 与代表性程序}
+局域原子轨道的最大挑战在于\textbf{基组不完备性}：它无法像平面波那样仅靠单一参数 $E_{\mathrm{cut}}$ 系统收敛，而需综合调节径向多重数（SZ/DZ/TZ）、高角动量极化函数（P/DP）、弥散函数与截断半径。以硅（$3s,3p$ 价电子）为例，单-$\zeta$（SZ）仅需 4 个基函数，双-$\zeta$（DZ）和三-$\zeta$（TZ）分别增至 8、12 个；在 DZ 基础上加入 5 个 $d$ 极化轨道得到 DZP（13 个基函数），其降低总能量的效果远大于单纯从 DZ 增至 TZ，精度已可媲美约 240 个平面波的展开。但需注意，紧凑的局域基组对占据态描述极佳，对费米面以上较高能量（如 $>5\,\mathrm{eV}$）的未占据态和激发态描述则较粗糙，计算量子输运或光学谱时应专门扩展基组。
+
+有限局域基组在计算分子间弱相互作用或表面吸附能时还会产生\textbf{基组叠加误差（BSSE）}：当片段 $A$ 与 $B$ 靠近时，$A$ 可借用 $B$ 的基函数改善自身波函数描述，从而人为压低二聚体能量。Boys 与 Bernardi 提出的反校正（counterpoise）方案在同一二聚体基组下计算单片段能量（保留另一片段的“鬼原子”空基函数而去掉其核与电子）：
 \begin{equation}
-  \Ket{\partial_R^{\mathrm{basis}}\psi_i}=\sum_\mu c_{\mu i}\Ket{\partial_R\chi_\mu}.
+  \Delta E_{\mathrm{int}}^{\mathrm{CP}}=E_{AB}^{AB}-E_A^{AB}-E_B^{AB},
 \end{equation}
-在固定占据、轨道已在有限基组内变分收敛的条件下，总能量的轨道变化部分给出
-\begin{equation}
-  F_R^{\mathrm{Pulay}}=-2\operatorname{Re}\sum_i f_i\Braket{\partial_R^{\mathrm{basis}}\psi_i|(\hat{h}_s-\epsilon_i)|\psi_i}.
-\end{equation}
-其来源是能量变分的 $2\operatorname{Re}\sum_i f_i\Braket{\delta\psi_i|\hat{h}_s|\psi_i}$，
-结合正交归一约束扣去 $\epsilon_i$ 项。
-系数变化方向已在基组空间内驻值，但基函数的导数可能指向该空间之外，因而仍有贡献。
-完整空间精确本征态满足 $(\hat{h}_s-\epsilon_i)\Ket{\psi_i}=0$，此项相应消失。
-实际总力还要加显式离子势和离子间能量导数；有限温占据应对相应自由能求导。
+有效消除了基组借用带来的虚假结合能。
 
-\section{基组收敛、叠加误差与应用判断}
-局域基组的改进不由一个统一截断数控制，应分别增加径向函数、极化角动量和空间范围，
-并同时检查积分网格精度。
-一个片段靠近另一个片段后可以借用后者的基函数，即使物理相互作用很弱也可能降低变分能量，
-这就是基组叠加误差。
-
-例如二聚体 $AB$ 的反校正相互作用能定义为
-\begin{equation}
-  \Delta E_{\mathrm{int}}^{\mathrm{CP}}=E_{AB}^{AB}-E_A^{AB}-E_B^{AB}.
-\end{equation}
-上标表示共同使用二聚体基组；单片段计算保留另一片段的“空基函数”，但去掉其核和电子。
-各能量须在一致几何与电子态约定下计算。
-这有助于估计借用基组造成的误差，却不能代替系统的基组收敛。
-
-SIESTA、ABACUS 等程序可采用局域轨道路线；不同程序还可能提供多种基组和核电子方案。
-理解 $H$、$S$、$P$、积分网格和力的导数，比记住某个程序归类更有助于检查实际计算。
+局域原子轨道的代表性第一性原理程序包括：采用 GTO 的 \textbf{Gaussian}、\textbf{ORCA}、\textbf{PySCF}，采用 STO 的 \textbf{ADF}，以及结合赝势与严格局域 NAO 的 \textbf{SIESTA}、\textbf{OpenMX}、\textbf{ABACUS} 和全电子 NAO 程序 \textbf{DMol$^3$}、\textbf{FHI-aims}。

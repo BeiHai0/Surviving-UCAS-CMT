@@ -1,51 +1,56 @@
 % 来源：1020-12.pdf，第 40 页；1022-13.pdf，第 2--11 页。
 \section{Clebsch--Gordan 系数}
-固定 $j_1,j_2$，考虑维数为 $\left(2j_1+1\right)\left(2j_2+1\right)$ 的直积空间。
-同一空间可取无耦合基 $\left\{\Ket{j_1,m_1;j_2,m_2}\right\}$，也可取耦合基
-$\left\{\Ket{j_1,j_2;j,m}\right\}$。插入耦合基的完备关系，得到
+固定 $j_1,j_2$，在维数为 $\left(2j_1+1\right)\left(2j_2+1\right)$ 的复合空间中，无耦合基 $\left\{\Ket{j_1,m_1;j_2,m_2}\right\}$ 与耦合基 $\left\{\Ket{j_1,j_2;j,m}\right\}$ 均为正交归一完备基。插入两组完备性关系，即可实现两种表象之间的双向展开：
 \begin{align}
 \Ket{j_1,m_1;j_2,m_2}
-&=\hat I\Ket{j_1,m_1;j_2,m_2}\notag\\
-&=\sum_{j,m}\Ket{j_1,j_2;j,m}
-\Braket{j_1,j_2;j,m|j_1,m_1;j_2,m_2}.
-\end{align}
-反过来，插入无耦合基的完备关系，
-\begin{align}
+&=\sum_{j,m}\Ket{j_1,j_2;j,m}\Braket{j_1,j_2;j,m|j_1,m_1;j_2,m_2},\\
 \Ket{j_1,j_2;j,m}
-&=\hat I\Ket{j_1,j_2;j,m}\notag\\
-&=\sum_{m_1,m_2}\Ket{j_1,m_1;j_2,m_2}
-\Braket{j_1,m_1;j_2,m_2|j_1,j_2;j,m}.
+&=\sum_{m_1,m_2}\Ket{j_1,m_1;j_2,m_2}\Braket{j_1,m_1;j_2,m_2|j_1,j_2;j,m}.
 \end{align}
-两组基矢之间的重叠称为 Clebsch--Gordan 系数（简称 C--G 系数）。为固定记号，定义
+两组基矢之间的幺正变换矩阵元称为 \textbf{Clebsch--Gordan 系数}（简称 C--G 系数），记作
 \begin{equation}
-C_{j_1m_1,j_2m_2}^{jm}
-=\Braket{j_1,m_1;j_2,m_2|j_1,j_2;j,m}.
+\boxed{C_{j_1m_1,j_2m_2}^{jm}=\Braket{j_1,m_1;j_2,m_2|j_1,j_2;j,m}.}
 \end{equation}
 反向变换中的重叠是其复共轭：
 \begin{equation}
-\Braket{j_1,j_2;j,m|j_1,m_1;j_2,m_2}
-=\left(C_{j_1m_1,j_2m_2}^{jm}\right)^*.
+\Braket{j_1,j_2;j,m|j_1,m_1;j_2,m_2}=\left(C_{j_1m_1,j_2m_2}^{jm}\right)^*.
 \end{equation}
-在通常的实系数相位约定下，两者相同；未选定相位约定前应保留共轭。
+在下一节采用标准的 Condon--Shortley 相位约定后，所有 C--G 系数均为实数，两种顺序的重叠相等；在未指定相位约定的一般性质推导中，我们先保留复共轭记号。
 
-% 来源：1022-13.pdf，第 2--11 页。
 \subsection{选择定则与允许的总角动量}
-以下仍以 $\hbar$ 为角动量单位。令 $\hat J_z=\hat J_{1z}+\hat J_{2z}$，在
-$\Braket{j_1,m_1;j_2,m_2|\hat J_z|j_1,j_2;j,m}$ 中分别让 $\hat J_z$ 作用于左矢和右矢，得
+首先确定 C--G 系数非零的必要条件，即选择定则。由总角动量第三分量满足 $\hat J_z-\hat J_{1z}-\hat J_{2z}=0$，将其夹在无耦合左矢与耦合右矢之间并分别作用到两侧：
+\begin{align}
+0&=\Braket{j_1,m_1;j_2,m_2|\left(\hat J_z-\hat J_{1z}-\hat J_{2z}\right)|j_1,j_2;j,m}\notag\\
+&=\left(m-m_1-m_2\right)C_{j_1m_1,j_2m_2}^{jm}.
+\end{align}
+由此得到磁量子数守恒条件：仅当
 \begin{equation}
-\left(m_1+m_2-m\right)C_{j_1m_1,j_2m_2}^{jm}=0 .
+\boxed{m=m_1+m_2}
 \end{equation}
-因此，非零系数必须满足 $m=m_1+m_2$，且
+时，C--G 系数才可能非零。
+
+进一步确定允许的总角动量量子数 $j$。无耦合态中 $m_1$ 最大为 $j_1$、$m_2$ 最大为 $j_2$，因此 $m=m_1+m_2$ 的最大值为 $m_{\max}=j_1+j_2$，且仅对应唯一的无耦合态 $\Ket{j_1,j_1;j_2,j_2}$。这一态必然属于 $j_{\max}=j_1+j_2$ 的最高权态，故 $j_{\max}=j_1+j_2$ 出现且仅出现一次。接着考察 $m=j_1+j_2-1$ 的子空间：当 $j_1,j_2>0$ 时，满足 $m_1+m_2=j_1+j_2-1$ 的无耦合态有两个（$\Ket{j_1,j_1-1;j_2,j_2}$ 与 $\Ket{j_1,j_1;j_2,j_2-1}$）。其中一个已被 $j=j_1+j_2$ 多重态占据，剩下的唯一正交态必为 $j=j_1+j_2-1$ 的最高权态。依此类推，每将 $m$ 降低 $1$，重数增加 $1$ 直到触及 $m_1$ 或 $m_2$ 的下限，因此 $j$ 从 $j_{\max}=j_1+j_2$ 开始以步长 $1$ 依次递减至某个最小值 $j_{\min}$，且每个允许的 $j$ 恰好出现一次。
+
+利用总空间维数不变确定 $j_{\min}$：
+\begin{align}
+\left(2j_1+1\right)\left(2j_2+1\right)
+&=\sum_{j=j_{\min}}^{j_{\max}}\left(2j+1\right)\notag\\
+&=\frac{\left(2j_{\min}+1\right)+\left(2j_{\max}+1\right)}{2}\left(j_{\max}-j_{\min}+1\right)\notag\\
+&=\left(j_{\max}+1\right)^2-j_{\min}^2.
+\end{align}
+将 $j_{\max}=j_1+j_2$ 代入上式并化简，得
 \begin{equation}
-\left|j_1-j_2\right|\le j\le j_1+j_2,\qquad
-j_1+j_2-j=0,1,\ldots,2\min\left(j_1,j_2\right).
+j_{\min}^2=\left(j_1+j_2+1\right)^2-\left(2j_1+1\right)\left(2j_2+1\right)=\left(j_1-j_2\right)^2,
 \end{equation}
-这些是必要条件。由最高的 $m=j_1+j_2$ 开始逐个去掉已经找到的角动量多重态，剩余态的最高 $m$ 依次下降一单位，直至 $j=\left|j_1-j_2\right|$。这一计数也可由维数核对：
+由于 $j_{\min}\ge0$，故 $j_{\min}=\left|j_1-j_2\right|$。综上所述，C--G 系数的选择定则为
 \begin{equation}
-\sum_{j=\left|j_1-j_2\right|}^{j_1+j_2}\left(2j+1\right)
-=\left(2j_1+1\right)\left(2j_2+1\right).
+\boxed{m=m_1+m_2,\qquad
+\left|j_1-j_2\right|\le j\le j_1+j_2,}
 \end{equation}
-例如 $j_1=2$、$j_2=3/2$ 时，下表各项是无耦合态的 $m=m_1+m_2$：
+其中 $j$ 的取值步长为 $1$，即 $j_1+j_2-j\in\left\{0,1,\ldots,2\min\left(j_1,j_2\right)\right\}$。在半经典矢量模型中，这对应于矢量合成 $\bm j=\bm j_1+\bm j_2$ 的三角形关系。
+
+\begin{example}[$j_1=2$ 与 $j_2=3/2$ 的总角动量计数]
+此时空间维数为 $\left(2\times2+1\right)\left(2\times3/2+1\right)=20$。列出全部无耦合态对应的 $m=m_1+m_2$：
 \begin{equation*}
 \begin{array}{c|rrrrr}
 m_2\backslash m_1&2&1&0&-1&-2\\ \hline
@@ -55,20 +60,38 @@ m_2\backslash m_1&2&1&0&-1&-2\\ \hline
 -3/2&1/2&-1/2&-3/2&-5/2&-7/2
 \end{array}
 \end{equation*}
-正 $m$ 从 $7/2$ 降至 $1/2$ 时的重数分别为 $1,2,3,4$，故
-$j=7/2,5/2,3/2,1/2$ 各出现一次。
+正 $m$ 依次取 $7/2$、$5/2$、$3/2$、$1/2$ 时的重数分别为 $1,2,3,4$，逐次剥离出 $j=7/2$、$5/2$、$3/2$、$1/2$ 各一个多重态。维数检验得 $8+6+4+2=20$，与三角形规则 $\left|2-3/2\right|=1/2$ 至 $2+3/2=7/2$ 一致。
+\end{example}
 
-\subsection{正交关系与递推}
-两组基底均正交归一，因而变换矩阵是幺正的：
+\subsection{正交关系与递推关系}
+由于两组基底都满足正交归一与完备性，C--G 系数构成幺正矩阵，满足两组正交关系。
+
+\paragraph{正交关系（I）}
+在耦合基的正交关系 $\Braket{j_1,j_2;j',m'|j_1,j_2;j,m}=\delta_{j'j}\delta_{m'm}$ 中插入无耦合基的完备性：
 \begin{align}
-\sum_{m_1,m_2}\left(C_{j_1m_1,j_2m_2}^{jm}\right)^*
- C_{j_1m_1,j_2m_2}^{j'm'}&=\delta_{jj'}\delta_{mm'},\\
-\sum_{j,m}C_{j_1m_1,j_2m_2}^{jm}
- \left(C_{j_1m'_1,j_2m'_2}^{jm}\right)^*
- &=\delta_{m_1m'_1}\delta_{m_2m'_2}.
+\delta_{j'j}\delta_{m'm}
+&=\sum_{m_1,m_2}\Braket{j_1,j_2;j',m'|j_1,m_1;j_2,m_2}
+ \Braket{j_1,m_1;j_2,m_2|j_1,j_2;j,m}\notag\\
+&=\sum_{m_1,m_2}\left(C_{j_1m_1,j_2m_2}^{j'm'}\right)^* C_{j_1m_1,j_2m_2}^{jm}.
 \end{align}
-固定 $j_1,j_2$，将系数简记为 $C_{m_1,m_2}^{jm}$。在
-$\hat J_\pm=\hat J_{1\pm}+\hat J_{2\pm}$ 作用于耦合态的等式两侧投影到无耦合基，得到
+
+\paragraph{正交关系（II）}
+在无耦合基的正交关系 $\Braket{j_1,m'_1;j_2,m'_2|j_1,m_1;j_2,m_2}=\delta_{m'_1m_1}\delta_{m'_2m_2}$ 中插入耦合基的完备性：
+\begin{align}
+\delta_{m'_1m_1}\delta_{m'_2m_2}
+&=\sum_{j,m}\Braket{j_1,m'_1;j_2,m'_2|j_1,j_2;j,m}
+ \Braket{j_1,j_2;j,m|j_1,m_1;j_2,m_2}\notag\\
+&=\sum_{j,m}C_{j_1m'_1,j_2m'_2}^{jm}\left(C_{j_1m_1,j_2m_2}^{jm}\right)^*.
+\end{align}
+当 C--G 系数取实数时，两式中的复共轭均可略去。
+
+\paragraph{递推关系}
+固定 $j_1,j_2$，将系数简记为 $C_{m_1,m_2}^{jm}$。利用总阶梯算符 $\hat J_\pm=\hat J_{1\pm}+\hat J_{2\pm}$，在恒等式
+\begin{equation}
+\Braket{j_1,m_1;j_2,m_2|\hat J_\pm|j_1,j_2;j,m}
+=\Braket{j_1,m_1;j_2,m_2|\left(\hat J_{1\pm}+\hat J_{2\pm}\right)|j_1,j_2;j,m}
+\end{equation}
+中，左端让 $\hat J_\pm$ 向右作用于耦合态，右端利用 $\hat J_{a\pm}^\dag=\hat J_{a\mp}$ 让 $\hat J_{1\pm}+\hat J_{2\pm}$ 向左作用于无耦合左矢，即 $\Bra{j_a,m_a}\hat J_{a\pm}=\sqrt{\left(j_a\pm m_a\right)\left(j_a\mp m_a+1\right)}\Bra{j_a,m_a\mp1}$，直接得到 C--G 系数的两组三项递推关系：
 \begin{align}
 &\sqrt{\left(j\mp m\right)\left(j\pm m+1\right)}\,
  C_{m_1,m_2}^{j,m\pm1}\notag\\
@@ -78,4 +101,4 @@ $\hat J_\pm=\hat J_{1\pm}+\hat J_{2\pm}$ 作用于耦合态的等式两侧投影
  C_{m_1,m_2\mp1}^{jm}.
 \label{eq:cg-ladder}
 \end{align}
-超出各角动量允许范围的项取零。递推系数为实数，因此选定最高权态的实相位后，同一多重态的全部 C--G 系数均为实数。
+其中超出各角动量磁量子数允许范围的项约定为零；上号与下号分别称为递推关系（I）与递推关系（II）。由于递推式中的所有根式系数均为实数，一旦将每个 $j$ 多重态的最高权态系数选为实数，递推即可保证该多重态内的全部 C--G 系数皆为实数。

@@ -1,97 +1,176 @@
 % 来源：高量讲义完整版.pdf，第 817--836 页。
 \section{费米子的粒子数表象}
 
-\subsection{单模式和多模式反对易关系}
-一个费米模式有 $\hat c,\hat c^\dag$，满足
-$\left\{\hat c,\hat c^\dag\right\}=\hat I$、
-$\left\{\hat c,\hat c\right\}=\left\{\hat c^\dag,\hat c^\dag\right\}=0$。
-这里 $\left\{\hat A,\hat B\right\}=\hat A\hat B+\hat B\hat A$。
-于是 $\hat c^2=\left(\hat c^\dag\right)^2=0$，且数算符 $\hat N=\hat c^\dag\hat c$ 满足
+为在 Fock 空间中描述全同费米子，我们需要一套代数规则，既能自动限制每个单粒子轨道的占据数只能取 $0$ 或 $1$，又能精确再现 Slater 行列式在交换粒子时引入的负号。
+把玻色算符的对易关系替换为反对易关系，便自然达成这一目标。
+
+\subsection{单模式与多模式反对易关系}
+先考虑单个费米模式。引入湮灭算符 $\hat c$ 与产生算符 $\hat c^\dag$，规定它们满足正则反对易关系
+\begin{equation}
+\left\{\hat c,\hat c^\dag\right\}=\hat I,
+\qquad
+\left\{\hat c,\hat c\right\}=\left\{\hat c^\dag,\hat c^\dag\right\}=0,
+\end{equation}
+其中反对易子定义为 $\left\{\hat A,\hat B\right\}=\hat A\hat B+\hat B\hat A$。
+由后两式立即推出幂零性 $\hat c^2=\left(\hat c^\dag\right)^2=0$。
+定义厄米粒子数算符 $\hat N=\hat c^\dag\hat c$，利用 $\hat c\hat c^\dag=\hat I-\hat c^\dag\hat c$ 与 $\hat c^2=0$，直接算得
 \begin{align}
-\left[\hat N,\hat c\right]&=-\hat c\hat c^\dag\hat c
+\left[\hat N,\hat c\right]&=\hat c^\dag\hat c^2-\hat c\hat c^\dag\hat c
 =-\left(\hat I-\hat c^\dag\hat c\right)\hat c=-\hat c,\\
-\left[\hat N,\hat c^\dag\right]&=\hat c^\dag,\qquad
-\hat N^2=\hat c^\dag\left(\hat I-\hat c^\dag\hat c\right)\hat c=\hat N.
+\left[\hat N,\hat c^\dag\right]&=\hat c^\dag,\\
+\hat N^2&=\hat c^\dag\hat c\hat c^\dag\hat c
+=\hat c^\dag\left(\hat I-\hat c^\dag\hat c\right)\hat c=\hat c^\dag\hat c=\hat N,
 \end{align}
-第二个对易式由第一个取伴随得到。
-若 $\hat N\Ket{n}=n\Ket{n}$，则 $\hat c\Ket{n}$ 与 $\hat c^\dag\Ket{n}$ 非零时分别具有本征值 $n-1$ 与 $n+1$。
-同时 $n=\left\|\hat c\Ket{n}\right\|^2\ge0$，由 $\hat N^2=\hat N$ 知道 $n=0,1$。
-取归一化真空 $\Ket{0}$，则 $\hat c\Ket{0}=0$，$\Ket{1}=\hat c^\dag\Ket{0}$ 的范数为一，
-并有 $\hat c\Ket{1}=\Ket{0}$、$\hat c^\dag\Ket{1}=0$。
-两态因本征值不同而正交，在单模式 Fock 空间中满足
-$\Ket{0}\Bra{0}+\Ket{1}\Bra{1}=\hat I$。
-
-对多个模式，约定
+其中第二式由第一式取厄米共轭得到。
+设归一化本征态满足 $\hat N\Ket{n}=n\Ket{n}$。
+一方面，由对易关系有 $\hat N\hat c\Ket{n}=\left(n-1\right)\hat c\Ket{n}$ 与 $\hat N\hat c^\dag\Ket{n}=\left(n+1\right)\hat c^\dag\Ket{n}$，故 $\hat c,\hat c^\dag$ 仍是降、升算符，且 $n=\Braket{n|\hat c^\dag\hat c|n}=\left\|\hat c\Ket{n}\right\|^2\ge 0$。
+另一方面，幂等关系 $\hat N^2=\hat N$ 迫使 $n\left(n-1\right)=0$，因此占据数只能取两个本征值：
 \begin{equation}
-\left\{\hat c_a,\hat c_b^\dag\right\}=\delta_{ab}\hat I,\qquad
-\left\{\hat c_a,\hat c_b\right\}=\left\{\hat c_a^\dag,\hat c_b^\dag\right\}=0 .
+n=0,1.
 \end{equation}
-$a\ne b$ 时，任何两个来自不同模式的产生或湮灭算符交换都会引入负号。
-$\hat N_a=\hat c_a^\dag\hat c_a$ 与 $\hat N_b$ 对易，因为把一个双因子越过另一个双因子要交换四次。
-产生算符的一般对易子为
-$\left[\hat c_a^\dag,\hat c_b^\dag\right]=2\hat c_a^\dag\hat c_b^\dag$，$a\ne b$ 时通常非零。
-第 823 页的插入计算给出另一个常用关系。利用
-$\left[\hat A,\hat B\hat C\right]=\left\{\hat A,\hat B\right\}\hat C-\hat B\left\{\hat A,\hat C\right\}$，有
+记归一化真空态为 $\Ket{0}$，则由 $\left\|\hat c\Ket{0}\right\|^2=0$ 得 $\hat c\Ket{0}=0$；记占有态为 $\Ket{1}=\hat c^\dag\Ket{0}$，其范数平方为 $\Braket{0|\hat c\hat c^\dag|0}=\Braket{0|\hat I-\hat c^\dag\hat c|0}=1$，且满足
+\begin{equation}
+\hat c\Ket{1}=\Ket{0},
+\qquad
+\hat c^\dag\Ket{1}=\left(\hat c^\dag\right)^2\Ket{0}=0.
+\end{equation}
+最后式正是 Pauli 不相容原理在二次量子化中的代数体现：不能在同一轨道上产生第二个费米子。
+两本征态因本征值不同而正交（$\Braket{0|1}=0$），构成单模式 Fock 空间的完备基：$\Ket{0}\Bra{0}+\Ket{1}\Bra{1}=\hat I$。
+
+推广到全部单粒子正交轨道 $\left\{\Ket{\alpha}\right\}$，对每一模式引入算符 $\hat c_\alpha,\hat c_\alpha^\dag$，规定正则反对易关系
+\begin{equation}
+\left\{\hat c_\alpha,\hat c_\beta^\dag\right\}=\delta_{\alpha\beta}\hat I,
+\qquad
+\left\{\hat c_\alpha,\hat c_\beta\right\}=\left\{\hat c_\alpha^\dag,\hat c_\beta^\dag\right\}=0.
+\end{equation}
+当 $\alpha\ne\beta$ 时，任意两个不同模式的产生或湮灭算符互换位置都会引入一个负号（例如 $\hat c_\alpha^\dag\hat c_\beta^\dag=-\hat c_\beta^\dag\hat c_\alpha^\dag$，因而对易子 $\left[\hat c_\alpha^\dag,\hat c_\beta^\dag\right]=2\hat c_\alpha^\dag\hat c_\beta^\dag$ 一般非零）。
+各模式粒子数算符 $\hat N_\alpha=\hat c_\alpha^\dag\hat c_\alpha$ 彼此对易（$\left[\hat N_\alpha,\hat N_\beta\right]=0$），因为把两个费米算符整体越过另两个费米算符需交换四次，符号因子 $\left(-1\right)^4=+1$。
+
+在多体微扰与运动方程计算中，经常需要计算双线性费米算符之间的对易子。
+借助恒等式 $\left[\hat A,\hat B\hat C\right]=\left\{\hat A,\hat B\right\}\hat C-\hat B\left\{\hat A,\hat C\right\}$，先求单个算符与双线性算符的对易子：
 \begin{align}
-\left[\hat c_a^\dag,\hat c_c^\dag\hat c_d\right]&=-\delta_{ad}\hat c_c^\dag,&
-\left[\hat c_b,\hat c_c^\dag\hat c_d\right]&=\delta_{bc}\hat c_d,\\
-\left[\hat c_a^\dag\hat c_b,\hat c_c^\dag\hat c_d\right]
-&=\delta_{bc}\hat c_a^\dag\hat c_d-\delta_{ad}\hat c_c^\dag\hat c_b.
+\left[\hat c_\alpha^\dag,\hat c_\gamma^\dag\hat c_\delta\right]
+&=\left\{\hat c_\alpha^\dag,\hat c_\gamma^\dag\right\}\hat c_\delta-\hat c_\gamma^\dag\left\{\hat c_\alpha^\dag,\hat c_\delta\right\}
+=-\delta_{\alpha\delta}\hat c_\gamma^\dag,\\
+\left[\hat c_\beta,\hat c_\gamma^\dag\hat c_\delta\right]
+&=\left\{\hat c_\beta,\hat c_\gamma^\dag\right\}\hat c_\delta-\hat c_\gamma^\dag\left\{\hat c_\beta,\hat c_\delta\right\}
+=\delta_{\beta\gamma}\hat c_\delta.
 \end{align}
-最后一式对第一个乘积使用普通对易子的乘积法则。与系数 $F_{ab;cd}$ 相乘后求和，可得相应加权对易子。
-
-\subsection{有序粒子数基与符号}
-约定依模式编号从小到大排列产生算符，
+再利用对易子的乘积法则 $\left[\hat A\hat B,\hat D\right]=\hat A\left[\hat B,\hat D\right]+\left[\hat A,\hat D\right]\hat B$，立得
 \begin{equation}
-\Ket{\bm n}=\left(\hat c_1^\dag\right)^{n_1}\left(\hat c_2^\dag\right)^{n_2}
-\cdots\Ket{0},\qquad n_a\in\left\{0,1\right\}.
+\left[\hat c_\alpha^\dag\hat c_\beta,\hat c_\gamma^\dag\hat c_\delta\right]
+=\hat c_\alpha^\dag\left[\hat c_\beta,\hat c_\gamma^\dag\hat c_\delta\right]+\left[\hat c_\alpha^\dag,\hat c_\gamma^\dag\hat c_\delta\right]\hat c_\beta
+=\delta_{\beta\gamma}\hat c_\alpha^\dag\hat c_\delta-\delta_{\alpha\delta}\hat c_\gamma^\dag\hat c_\beta.
 \end{equation}
-$\Ket{0}$ 由所有 $\hat c_a$ 湮灭。与 Slater 行列式的列次序保持一致，就建立了坐标基与粒子数基的对应。
-定义 $p_a\left(\bm n\right)=\sum_{b<a}n_b$。作用 $\hat c_a^\dag$ 时先将它跨过排在轨道 $a$ 前的所有产生算符，
-得到 $\left(-1\right)^{p_a(\bm n)}$；若该轨道已占据，余下的 $\left(\hat c_a^\dag\right)^2$ 使结果为零。
-湮灭时也先跨过相同数目的算符；在已占据轨道上使用
-$\hat c_a\hat c_a^\dag=\hat I-\hat c_a^\dag\hat c_a$，第二项最终湮灭真空。故
+将上式乘以任意系数 $M_{\alpha\beta;\gamma\delta}$ 并对指标求和，即可直接写出一般一体算符之间的对易关系。值得注意的是，这一双线性对易结构与玻色情形完全相同。
+
+\subsection{有序粒子数基与 Jordan--Wigner 符号因子}
+因为不同模式的产生算符彼此反对易，改变它们的排列次序会引入负号。
+为了与第 5.4 节 Slater 行列式的列顺序保持严格一致，我们按预先选定的单粒子轨道顺序 $1<2<\cdots$ 依次排列产生算符，定义有序粒子数基矢：
+\begin{equation}
+\Ket{\bm n}=\left(\hat c_1^\dag\right)^{n_1}\left(\hat c_2^\dag\right)^{n_2}\cdots\Ket{0},
+\qquad n_\alpha\in\left\{0,1\right\},
+\end{equation}
+其中多模式真空 $\Ket{0}$ 归一化并被所有 $\hat c_\alpha$ 湮灭。
+这些态正交归一且完备：$\Braket{\bm n'|\bm n}=\prod_\alpha\delta_{n'_\alpha n_\alpha}$，$\sum_{\bm n}\Ket{\bm n}\Bra{\bm n}=\hat I$（在固定总粒子数 $N$ 的扇区中，求和限于 $\sum_\alpha n_\alpha=N$）。
+例如，占据轨道 $1,2,4$ 的三粒子 Slater 行列式对应 $\hat c_1^\dag\hat c_2^\dag\hat c_4^\dag\Ket{0}=-\hat c_4^\dag\hat c_2^\dag\hat c_1^\dag\Ket{0}$，能量为 $\epsilon_1+\epsilon_2+\epsilon_4$。
+
+为了写出 $\hat c_\alpha^\dag$ 与 $\hat c_\alpha$ 在 $\Ket{\bm n}$ 上的显式作用，定义排在轨道 $\alpha$ 之前的已占据轨道总数：
+\begin{equation}
+p_\alpha\left(\bm n\right)=\sum_{\beta<\alpha}n_\beta.
+\end{equation}
+将 $\hat c_\alpha^\dag$ 作用在 $\Ket{\bm n}$ 的左端时，需要把它从左向右逐一跨过排在轨道 $\alpha$ 之前的 $p_\alpha\left(\bm n\right)$ 个产生算符，每跨过一个产生算符引入一个负号；若 $n_\alpha=1$，则遇到 $\left(\hat c_\alpha^\dag\right)^2=0$ 使结果消失，若 $n_\alpha=0$，则就位形成 $\Ket{\bm n+\bm e_\alpha}$。
+类似地，将 $\hat c_\alpha$ 移至第 $\alpha$ 位也产生因子 $\left(-1\right)^{p_\alpha\left(\bm n\right)}$；若 $n_\alpha=0$，它一路向右直至湮灭真空，若 $n_\alpha=1$，则利用 $\hat c_\alpha\hat c_\alpha^\dag=\hat I-\hat c_\alpha^\dag\hat c_\alpha$，其中第二项的 $\hat c_\alpha$ 继续向右湮灭真空，仅留下第一项。
+综上得到费米产生、湮灭算符的作用公式：
 \begin{align}
-\hat c_a^\dag\Ket{\bm n}&=\left(-1\right)^{p_a\left(\bm n\right)}\Ket{\bm n+\bm e_a}
-&&\text{当 }n_a=0,\\
-\hat c_a\Ket{\bm n}&=\left(-1\right)^{p_a\left(\bm n\right)}\Ket{\bm n-\bm e_a}
-&&\text{当 }n_a=1.
+\hat c_\alpha^\dag\Ket{\bm n}&=\delta_{n_\alpha,0}\left(-1\right)^{p_\alpha\left(\bm n\right)}\Ket{\bm n+\bm e_\alpha},\\
+\hat c_\alpha\Ket{\bm n}&=\delta_{n_\alpha,1}\left(-1\right)^{p_\alpha\left(\bm n\right)}\Ket{\bm n-\bm e_\alpha}.
 \end{align}
-其余情况为零。先湮灭再在同一轨道产生时两个符号相消，故 $\hat N_a\Ket{\bm n}=n_a\Ket{\bm n}$。
-不同占据态正交，反对易关系及归一真空保证同一占据态范数为一。
-在给定 $N$ 扇区，把所有允许的 $\Ket{\bm n}\Bra{\bm n}$ 相加即可得到恒等算符。
+这里的相位因子 $\left(-1\right)^{p_\alpha\left(\bm n\right)}$ 常称为 \textbf{Jordan--Wigner 符号因子}。
+当先湮灭再在同一轨道上产生时，两个符号因子相乘为 $\left(-1\right)^{2p_\alpha\left(\bm n\right)}=+1$，从而 $\hat N_\alpha\Ket{\bm n}=n_\alpha\Ket{\bm n}$ 不带额外符号。
 
-例如占据轨道 $1,2,4$ 的三粒子行列式对应
-$\hat c_1^\dag\hat c_2^\dag\hat c_4^\dag\Ket{0}=-\hat c_4^\dag\hat c_2^\dag\hat c_1^\dag\Ket{0}$，
-总能量为 $\epsilon_1+\epsilon_2+\epsilon_4$。
+\subsection{一体与二体算符的粒子数表示}
+下面借助与第 5.3 节完全平行的剥离技巧，导出费米一体与二体算符在粒子数表象中的表达式，并看清符号因子如何自动匹配。
 
-\subsection{一体与二体算符}
-对 $\hat F^{(1)}=\sum_j\hat f\left(q_j\right)$，用交换算符共轭把各 $\hat f_j$ 变为 $\hat f_1$ 时，初末 ket 各贡献同一个负号，两者相消，
-所以矩阵元是 $N$ 倍的第一坐标矩阵元。
-对 Slater 行列式按第一行展开，删去第 $r$ 列（在有序占据表中排第 $r$ 的轨道）得到
-$\left(-1\right)^{r-1}/\sqrt N$ 乘以归一化的剩余行列式。
-在 bra 和 ket 中各展开一次，剩余轨道只有完全相同时才给出非零重叠。
-对角元因此为 $\sum_a n_a f_{aa}$。
-非对角元至多移动一个粒子。若从已占据的 $b$ 移到空轨道 $a$，两个余子式符号相乘，
-留下 $\left(-1\right)^s f_{ab}$，其中 $s$ 是严格夹在 $a,b$ 之间的已占据轨道数。
-由上面的 $\hat c_b$ 与 $\hat c_a^\dag$ 的作用规则，粒子数表象自动产生同一个符号，故
+\paragraph{一体算符。}
+设 $\hat F^{\left(1\right)}=\sum_{j=1}^N\hat f\left(\xi_j\right)$，$f_{\alpha\beta}=\Braket{\alpha|\hat f|\beta}$。
+利用 $\hat f\left(\xi_j\right)=\hat P_{1j}\hat f\left(\xi_1\right)\hat P_{1j}$ 以及 $\hat P_{1j}\Ket{\bm n}_{\mathrm A}=-\Ket{\bm n}_{\mathrm A}$，左矢与右矢各自贡献一个负号并相互抵消，故
 \begin{equation}
-\hat F^{(1)}=\sum_{a,b} f_{ab}\hat c_a^\dag\hat c_b .
+\Braket{\bm n'|\hat F^{\left(1\right)}|\bm n}_{\mathrm A}
+=N\Braket{\bm n'|\hat f\left(\xi_1\right)|\bm n}_{\mathrm A}.
+\end{equation}
+将 Slater 行列式 $\Braket{\xi_1,\ldots,\xi_N|\bm n}_{\mathrm A}$ 按第一行作 Laplace 展开：删去第一行与第 $r$ 列（对应第 $r$ 个占据轨道 $\alpha_r$，满足 $r-1=p_{\alpha_r}\left(\bm n\right)$），代数余子式携带符号 $\left(-1\right)^{r-1}=\left(-1\right)^{p_{\alpha_r}\left(\bm n\right)}$，剩余的 $\left(N-1\right)\times\left(N-1\right)$ 行列式恰为 $\sqrt{\left(N-1\right)!}\Braket{\xi_2,\ldots,\xi_N|\bm n-\bm e_{\alpha_r}}_{\mathrm A}$。
+写成抽象态形式，即得费米单粒子剥离公式：
+\begin{equation}
+\Ket{\bm n}_{\mathrm A}
+=\frac{1}{\sqrt{N}}\sum_{\alpha:\,n_\alpha=1}\left(-1\right)^{p_\alpha\left(\bm n\right)}
+\Ket{\alpha}\otimes\Ket{\bm n-\bm e_\alpha}_{\mathrm A}.
+\label{eq:fermion-remove-coordinate}
+\end{equation}
+将该式同时代入左矢与右矢，利用剩余 $N-1$ 粒子反对称态的正交性，得到
+\begin{align}
+\Braket{\bm n'|\hat F^{\left(1\right)}|\bm n}_{\mathrm A}
+&=\sum_{\alpha,\beta}\delta_{n'_\alpha,1}\delta_{n_\beta,1}\left(-1\right)^{p_\alpha\left(\bm n'\right)+p_\beta\left(\bm n\right)}
+f_{\alpha\beta}\,\delta_{\bm n'-\bm e_\alpha,\bm n-\bm e_\beta}.
+\end{align}
+由此立刻读出全部非零矩阵元：
+\begin{itemize}
+\item 当 $\bm n'=\bm n$ 时，需 $\alpha=\beta$，两个符号因子相消，对角元为 $\sum_\alpha n_\alpha f_{\alpha\alpha}$；
+\item 当 $\bm n'=\bm n+\bm e_\alpha-\bm e_\beta$（$\alpha\ne\beta$，$n_\alpha=0$，$n_\beta=1$）时，无论 $\alpha<\beta$ 还是 $\alpha>\beta$，均有 $p_\alpha\left(\bm n'\right)+p_\beta\left(\bm n\right)\equiv s\left(\alpha,\beta\right)\pmod 2$，其中 $s\left(\alpha,\beta\right)$ 是严格夹在轨道 $\alpha$ 与 $\beta$ 之间的已占据轨道数目，故非对角元为 $\left(-1\right)^{s\left(\alpha,\beta\right)}f_{\alpha\beta}$；
+\item 相差两个及以上单粒子态时矩阵元恒为零。
+\end{itemize}
+另一方面，在粒子数表象中计算 $\hat c_\alpha^\dag\hat c_\beta\Ket{\bm n}$：先由 $\hat c_\beta$ 产生 $\left(-1\right)^{p_\beta\left(\bm n\right)}\Ket{\bm n-\bm e_\beta}$，再由 $\hat c_\alpha^\dag$ 产生 $\left(-1\right)^{p_\alpha\left(\bm n-\bm e_\beta\right)}\Ket{\bm n+\bm e_\alpha-\bm e_\beta}$；注意到 $p_\alpha\left(\bm n-\bm e_\beta\right)=p_\alpha\left(\bm n'\right)$（改变轨道 $\alpha$ 自身的占据不影响排在 $\alpha$ 之前的轨道数），两符号之积恰为 $\left(-1\right)^{p_\alpha\left(\bm n'\right)+p_\beta\left(\bm n\right)}$。
+因此，费米一体算符在粒子数表象中具有与玻色情形完全相同的形式：
+\begin{equation}
+\hat F^{\left(1\right)}=\sum_{\alpha,\beta}f_{\alpha\beta}\hat c_\alpha^\dag\hat c_\beta.
 \end{equation}
 
-讲义例题中，四个费米子的初态占据 $\left(2,3,4,6\right)$，末态占据 $\left(1,2,3,4\right)$，
-括号列的是已占据轨道的编号。只允许 $6\to1$。
-$\hat c_6$ 要跨过 $\hat c_2^\dag,\hat c_3^\dag,\hat c_4^\dag$ 三次，
-再由 $\hat c_6\hat c_6^\dag\Ket{0}=\Ket{0}$ 完成湮灭。
-$\hat c_1^\dag$ 直接加到左端，因此非对角元为 $-f_{16}$。
-末态本身的一体对角元则为 $f_{11}+f_{22}+f_{33}+f_{44}$。
+不妨用四费米子具体算例核验这一符号匹配：设初态占据轨道 $\left(2,3,4,6\right)$，末态占据轨道 $\left(1,2,3,4\right)$，即
+$\Ket{\Psi_2}=\hat c_2^\dag\hat c_3^\dag\hat c_4^\dag\hat c_6^\dag\Ket{0}$、
+$\Ket{\Psi_1}=\hat c_1^\dag\hat c_2^\dag\hat c_3^\dag\hat c_4^\dag\Ket{0}$。
+显然仅有 $\beta=6,\alpha=1$ 的单粒子跃迁贡献非零矩阵元。将 $\hat c_6$ 从左向右跨过 $\hat c_2^\dag,\hat c_3^\dag,\hat c_4^\dag$ 共三次并消去 $\hat c_6^\dag$，再把 $\hat c_1^\dag$ 置入最左端，立得
+\begin{align}
+\Braket{\Psi_1|\hat F^{\left(1\right)}|\Psi_2}
+&=f_{16}\Braket{0|\hat c_4\hat c_3\hat c_2\hat c_1\,\hat c_1^\dag\hat c_6\,\hat c_2^\dag\hat c_3^\dag\hat c_4^\dag\hat c_6^\dag|0}\\
+&=\left(-1\right)^3 f_{16}\Braket{0|\hat c_4\hat c_3\hat c_2\hat c_1\,\hat c_1^\dag\hat c_2^\dag\hat c_3^\dag\hat c_4^\dag\left(\hat I-\hat c_6^\dag\hat c_6\right)|0}
+=-f_{16},
+\end{align}
+符号恰等于夹在轨道 $1$ 与 $6$ 之间的三个已占据轨道 $2,3,4$ 所给出的 $\left(-1\right)^3=-1$。
+至于末态自身的对角元，仅有 $\alpha=\beta\in\left\{1,2,3,4\right\}$ 贡献，直接给出 $\Braket{\Psi_1|\hat F^{\left(1\right)}|\Psi_1}=f_{11}+f_{22}+f_{33}+f_{44}$。
 
-二体算符的坐标矩阵元同样利用双方的交换符号相消，化成对第一、第二坐标作用并乘以 $N\left(N-1\right)/2$。
-对初末两态各删去两列，余子式符号与依次湮灭相同轨道所得的符号一致，
-剩余行列式的正交性要求剩余占据相同。用玻色子一节中相同的直积矩阵元 $u_{ab;cd}$，可得
+\paragraph{二体算符。}
+对于对称二体算符 $\hat F^{\left(2\right)}=\frac{1}{2}\sum_{i\ne j}\hat u\left(\xi_i,\xi_j\right)$，同样因交换符号在左、右矢间成对相消，有
 \begin{equation}
-\hat F^{(2)}=\frac12\sum_{a,b,c,d}u_{ab;cd}\hat c_a^\dag\hat c_b^\dag\hat c_d\hat c_c .
+\Braket{\bm n'|\hat F^{\left(2\right)}|\bm n}_{\mathrm A}
+=\frac{N\left(N-1\right)}{2}\Braket{\bm n'|\hat u\left(\xi_1,\xi_2\right)|\bm n}_{\mathrm A}.
 \end{equation}
-二体顶点联系两个入射和两个出射轨道。可非零的矩阵元包括对角元，以及相差一个或两个占据轨道的情况。
-若把 $c,d$ 的顺序颠倒，必须同时颠倒湮灭算符的次序以保存交换符号。
-当 $\hat F$ 只含一体与二体贡献时，完整表达式为两项之和。
+连续两次应用剥离公式 \eqref{eq:fermion-remove-coordinate}，先从第一槽位剥离轨道 $\gamma$，再从剩余态的第一槽位剥离轨道 $\delta$（自动满足 $\delta\ne\gamma$）：
+\begin{equation}
+\Ket{\bm n}_{\mathrm A}
+=\frac{1}{\sqrt{N\left(N-1\right)}}\sum_{\gamma\ne\delta:\,n_\gamma=n_\delta=1}
+\left(-1\right)^{p_\gamma\left(\bm n\right)+p_\delta\left(\bm n-\bm e_\gamma\right)}
+\Ket{\gamma,\delta}\otimes\Ket{\bm n-\bm e_\gamma-\bm e_\delta}_{\mathrm A}.
+\end{equation}
+对照费米算符的相继作用：
+\begin{equation}
+\hat c_\delta\hat c_\gamma\Ket{\bm n}
+=\delta_{n_\gamma,1}\delta_{n_\delta,1}\left(1-\delta_{\gamma\delta}\right)
+\left(-1\right)^{p_\gamma\left(\bm n\right)+p_\delta\left(\bm n-\bm e_\gamma\right)}
+\Ket{\bm n-\bm e_\gamma-\bm e_\delta},
+\end{equation}
+以及左矢的伴随关系 $\Bra{\bm n'}\hat c_\alpha^\dag\hat c_\beta^\dag=\left(\hat c_\beta\hat c_\alpha\Ket{\bm n'}\right)^\dag$，可见依次湮灭 $\gamma$ 再湮灭 $\delta$ 所产生的符号与剥离前两槽位所得的代数余子式符号逐项完全吻合！
+因此，沿用第 5.3 节同一定义的未经反对称化的两粒子直积矩阵元 $u_{\alpha\beta;\gamma\delta}=\Braket{\alpha,\beta|\hat u|\gamma,\delta}$，费米二体算符在粒子数表象中写为
+\begin{equation}
+\hat F^{\left(2\right)}
+=\frac{1}{2}\sum_{\alpha,\beta,\gamma,\delta}u_{\alpha\beta;\gamma\delta}\hat c_\alpha^\dag\hat c_\beta^\dag\hat c_\delta\hat c_\gamma.
+\end{equation}
+特别需要留意后两个湮灭算符的逆序 $\hat c_\delta\hat c_\gamma$：这直接源于 $u_{\alpha\beta;\gamma\delta}$ 中第一个轨道指标 $\gamma$ 对应左端先剥离的第一槽位，第二个轨道指标 $\delta$ 对应随后剥离的第二槽位；若在矩阵元中颠倒 $\gamma,\delta$ 的次序，就必须同步颠倒 $\hat c_\delta,\hat c_\gamma$ 的次序以保持符号正确。
+
+综上，全同费米子系统的一般多体算符统一表示为
+\begin{equation}
+\hat F=\hat F^{\left(1\right)}+\hat F^{\left(2\right)}
+=\sum_{\alpha,\beta}f_{\alpha\beta}\hat c_\alpha^\dag\hat c_\beta
++\frac{1}{2}\sum_{\alpha,\beta,\gamma,\delta}u_{\alpha\beta;\gamma\delta}\hat c_\alpha^\dag\hat c_\beta^\dag\hat c_\delta\hat c_\gamma,
+\end{equation}
+其非零二体矩阵元同样仅连接相差 $0$、$1$ 或 $2$ 个单粒子轨道的占据态。
+至此，玻色与费米两种统计在粒子数表象中达到了形式上的高度统一——算符结构完全相同，全部统计差异都已封装进正则对易与反对易关系之中。

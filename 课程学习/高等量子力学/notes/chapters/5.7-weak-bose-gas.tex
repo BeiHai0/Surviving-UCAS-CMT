@@ -1,83 +1,108 @@
 % 来源：高量讲义完整版.pdf，第 867--881 页。
 \section{弱相互作用玻色气体}
 
-\subsection{周期盒与接触相互作用}
-考虑 $N$ 个质量为 $m$、自旋为零的玻色子，放在体积 $\mathcal V=L^3$ 的周期立方盒中。
-坐标 Hamilton 算符为
+至此，我们已经建立了完整的二次量子化算符与场算符框架。从本节开始，我们将这一语言应用于凝聚态物理中的三个经典多体模型：弱相互作用玻色气体、均匀相互作用电子气（凝胶模型）与 Hubbard 模型。
+先考察稀释的弱相互作用玻色气体，看看二次量子化如何直观地揭示玻色统计与排斥相互作用之间的协同效应。
+
+\subsection{周期盒中的接触相互作用模型}
+考虑 $N$ 个质量为 $m$、自旋为零的全同玻色子，限制在体积 $\mathcal V=L^3$ 的立方盒中，并施加周期性边界条件（例如沿 $x$ 方向 $\phi\left(L/2,y,z\right)=\phi\left(-L/2,y,z\right)$，其余两方向同理）。
+坐标表象中的多体 Hamilton 算符为
 \begin{equation}
-\hat H=\sum_{i=1}^N\frac{-\hbar^2\nabla_i^2}{2m}
-+\frac12\sum_{i\ne j}u\left(\bm r_i-\bm r_j\right).
+\hat H=\sum_{i=1}^N\left(-\frac{\hbar^2\nabla_i^2}{2m}\right)
++\frac{1}{2}\sum_{i\ne j}u\left(\bm r_i-\bm r_j\right).
 \end{equation}
-沿每个坐标轴，盒的两对面取相同边界值，如
-$\phi\left(L/2,y,z\right)=\phi\left(-L/2,y,z\right)$。于是单粒子正交完备基为
+周期盒中单粒子动能算符的正交完备本征基为平面波：
 \begin{equation}
 \Braket{\bm r|\bm k}=\frac{\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}}{\sqrt{\mathcal V}},
 \qquad
-\bm k=\frac{2\pi}{L}\left(n_x,n_y,n_z\right),\qquad
-\epsilon_{\bm k}=\frac{\hbar^2k^2}{2m},
+\bm k=\frac{2\pi}{L}\left(l_x,l_y,l_z\right),
+\qquad
+\epsilon_{\bm k}=\frac{\hbar^2 k^2}{2m},
 \end{equation}
-其中 $n_x,n_y,n_z$ 为整数。对一个周期盒积分给出 Kronecker 正交关系，平面波求和给出周期 delta 函数。
-湮灭场为 $\hat\psi\left(\bm r\right)=\sum_{\bm k}\hat a_{\bm k}\Braket{\bm r|\bm k}$，产生场为其伴随。
-在动能中，$\nabla^2$ 作用于右侧平面波得到 $-k^2$，然后由正交积分消去不同波矢的项，所以
-\begin{equation}
-\hat H_0=\int_{\mathcal V}\hat\psi^\dag\left(\bm r\right)
-\frac{-\hbar^2\nabla^2}{2m}\hat\psi\left(\bm r\right)\,\mathrm{d}^3r
-=\sum_{\bm k}\epsilon_{\bm k}\hat N_{\bm k}.
-\end{equation}
+其中 $l_x,l_y,l_z\in\mathbb{Z}$。这些平面波在盒内满足正交归一性 $\int_{\mathcal V}\Braket{\bm k'|\bm r}\Braket{\bm r|\bm k}\,\mathrm{d}^3\bm r=\delta_{\bm k'\bm k}$ 与完备性 $\sum_{\bm k}\Braket{\bm r|\bm k}\Braket{\bm k|\bm r'}=\delta_{\mathcal V}^{\left(3\right)}\left(\bm r-\bm r'\right)$。
 
-讲义取排斥的接触作用 $u\left(\bm r-\bm r'\right)=g\,\delta^{\left(3\right)}_{\mathcal V}\left(\bm r-\bm r'\right)$，
-其中 $g>0$，$\delta_{\mathcal V}^{\left(3\right)}$ 为周期 delta，$g$ 的量纲为能量乘体积。
-以下用它作为一阶有效相互作用。
-在场表达式中积分一个坐标，得到 $\hat V=\left(g/2\right)
-\int_{\mathcal V}\hat\psi^\dag\hat\psi^\dag\hat\psi\hat\psi\,\mathrm{d}^3r$，四场取同一位置。
-将四个模展开相乘，平面波的系数为 $\mathcal V^{-2}$，
-盒积分则为 $\mathcal V\delta_{\bm k_1+\bm k_2,\bm k_3+\bm k_4}$，故
+用平面波模式展开玻色场算符 $\hat\psi\left(\bm r\right)=\sum_{\bm k}\hat a_{\bm k}\Braket{\bm r|\bm k}$。
+如第 5.6 节所示，自由动能项直接对角化为
 \begin{equation}
-\hat V=\frac{g}{2\mathcal V}
-\sum_{\bm k_1,\bm k_2,\bm k_3,\bm k_4}
-\delta_{\bm k_1+\bm k_2,\bm k_3+\bm k_4}
+\hat H_0=\int_{\mathcal V}\hat\psi^\dag\left(\bm r\right)\left(-\frac{\hbar^2\nabla^2}{2m}\right)\hat\psi\left(\bm r\right)\,\mathrm{d}^3\bm r
+=\sum_{\bm k}\epsilon_{\bm k}\hat N_{\bm k},
+\qquad
+\hat N_{\bm k}=\hat a_{\bm k}^\dag\hat a_{\bm k}.
+\end{equation}
+对于低能稀释玻色气体，短程排斥相互作用在一阶有效描述中可模型化为接触势
+\begin{equation}
+u\left(\bm r-\bm r'\right)=g\,\delta_{\mathcal V}^{\left(3\right)}\left(\bm r-\bm r'\right),
+\qquad g>0,
+\end{equation}
+其中耦合常数 $g$ 具有能量乘体积的量纲。
+代入二体场算符表达式并先对 $\bm r'$ 积分，四场退化到同一空间点，随后将场算符按平面波展开：
+\begin{align}
+\hat V
+&=\frac{g}{2}\int_{\mathcal V}\hat\psi^\dag\left(\bm r\right)\hat\psi^\dag\left(\bm r\right)
+\hat\psi\left(\bm r\right)\hat\psi\left(\bm r\right)\,\mathrm{d}^3\bm r\\
+&=\frac{g}{2\mathcal V^2}\sum_{\bm k_1,\bm k_2,\bm k_3,\bm k_4}
+\left[\int_{\mathcal V}\mathrm{e}^{\mathrm{i}\left(\bm k_3+\bm k_4-\bm k_1-\bm k_2\right)\cdot\bm r}\,\mathrm{d}^3\bm r\right]
+\hat a_{\bm k_1}^\dag\hat a_{\bm k_2}^\dag\hat a_{\bm k_3}\hat a_{\bm k_4}\\
+&=\frac{g}{2\mathcal V}\sum_{\bm k_1,\bm k_2,\bm k_3,\bm k_4}
+\delta_{\bm k_1+\bm k_2,\bm k_3+\bm k_4}\,
 \hat a_{\bm k_1}^\dag\hat a_{\bm k_2}^\dag\hat a_{\bm k_3}\hat a_{\bm k_4}.
-\end{equation}
-顶点把波矢 $\bm k_3,\bm k_4$ 的两个粒子变成 $\bm k_1,\bm k_2$，其中 delta 保证总动量守恒。
+\end{align}
+每一项描述两个波矢为 $\bm k_3,\bm k_4$ 的玻色子相互散射到波矢 $\bm k_1,\bm k_2$，Kronecker delta 保证了散射过程中的总动量守恒。
 
-\subsection{能量的一阶对角修正}
-自由态是各 $\hat N_{\bm k}$ 的共同本征态，其自由能量为 $E^{(0)}=\sum_{\bm k}\epsilon_{\bm k}n_{\bm k}$。
-自由基态的 $N$ 个粒子都在 $\bm k=\bm0$，所以 $E_{\mathrm g}^{(0)}=0$。
-在一个固定占据态中，只有产生与湮灭的两组波矢作为无序多重集相同时，$\hat V$ 的对角矩阵元才非零。
-四个波矢全相等时，算符为
-$\left(\hat a_{\bm k}^\dag\right)^2\hat a_{\bm k}^2=\hat N_{\bm k}\left(\hat N_{\bm k}-1\right)$。
-两种波矢相异时，既可直接配对，也可交换配对；每一种都给出 $n_{\bm k}n_{\bm p}$。
-两个相异波矢的求和按有序对计。于是用 $\sum_{\bm k}n_{\bm k}=N$ 化简为
+\subsection{一阶对角相互作用能与凝聚态的稳定性}
+无相互作用 Hamilton 算符 $\hat H_0$ 的本征态就是平面波占据数态 $\Ket{\bm n}$，其零阶能量为 $E^{\left(0\right)}=\sum_{\bm k}\epsilon_{\bm k}n_{\bm k}$。
+所有 $N$ 个玻色子全部占据 $\bm k=\bm 0$ 态构成唯一的非简并自由基态 $\Ket{\mathrm{BEC}}=\frac{1}{\sqrt{N!}}\left(\hat a_{\bm 0}^\dag\right)^N\Ket{0}$，其零阶能量 $E_{\mathrm g}^{\left(0\right)}=0$。
+
+现在计算接触相互作用 $\hat V$ 在任意固定占据态 $\Ket{\bm n}$ 上的对角矩阵元 $\Braket{\bm n|\hat V|\bm n}$。
+要使四算符乘积 $\hat a_{\bm k_1}^\dag\hat a_{\bm k_2}^\dag\hat a_{\bm k_3}\hat a_{\bm k_4}$ 保持每个模式的占据数不变，产生的两个波矢 $\left\{\bm k_1,\bm k_2\right\}$ 必须作为无序多重集与湮灭的两个波矢 $\left\{\bm k_3,\bm k_4\right\}$ 相同（自动满足总动量守恒）。这分为两种互不相交的情形：
+\begin{itemize}
+\item 四个波矢全相等（$\bm k_1=\bm k_2=\bm k_3=\bm k_4=\bm k$）：算符化为 $\left(\hat a_{\bm k}^\dag\right)^2\hat a_{\bm k}^2=\hat N_{\bm k}\left(\hat N_{\bm k}-\hat I\right)$（利用 $\hat a_{\bm k}^\dag\hat a_{\bm k}=\hat a_{\bm k}\hat a_{\bm k}^\dag-\hat I$），期望值为 $n_{\bm k}\left(n_{\bm k}-1\right)$。
+\item 涉及两个相异波矢 $\bm k\ne\bm p$：固定有序对 $\left(\bm k,\bm p\right)$ 作为 $\left(\bm k_1,\bm k_2\right)$，则 $\left(\bm k_3,\bm k_4\right)$ 可以取直接配对 $\left(\bm p,\bm k\right)$ 或交换配对 $\left(\bm k,\bm p\right)$ 两种方式，每一种均给出 $\hat N_{\bm k}\hat N_{\bm p}$ 的期望值 $n_{\bm k}n_{\bm p}$。
+\end{itemize}
+将两类贡献相加，并利用 $\sum_{\bm k\ne\bm p}n_{\bm k}n_{\bm p}=\left(\sum_{\bm k}n_{\bm k}\right)^2-\sum_{\bm k}n_{\bm k}^2=N^2-\sum_{\bm k}n_{\bm k}^2$，立得
 \begin{align}
 \Braket{\bm n|\hat V|\bm n}
-&=\frac{g}{2\mathcal V}
-\left[\sum_{\bm k}n_{\bm k}\left(n_{\bm k}-1\right)
+&=\frac{g}{2\mathcal V}\left[\sum_{\bm k}n_{\bm k}\left(n_{\bm k}-1\right)
 +2\sum_{\bm k\ne\bm p}n_{\bm k}n_{\bm p}\right]\\
-&=\frac{g}{2\mathcal V}\left[2N^2-N-\sum_{\bm k}n_{\bm k}^2\right].
+&=\frac{g}{2\mathcal V}\left[\sum_{\bm k}n_{\bm k}^2-N+2\left(N^2-\sum_{\bm k}n_{\bm k}^2\right)\right]\\
+&=\frac{g}{2\mathcal V}\left(2N^2-N-\sum_{\bm k}n_{\bm k}^2\right).
 \end{align}
-若无扰能级非简并，这就是一阶能量 $E^{(1)}$；对简并能级，它是扰动矩阵的对角元，
-须先在该能级的允许子空间对角化。
-讲义的四粒子图按占据分拆给出
-\begin{equation}
-\begin{array}{c|ccccc}
-\text{非零占据数}&1,1,1,1&2,1,1&2,2&3,1&4\\
-\hline
-\sum_{\bm k}n_{\bm k}^2&4&6&8&10&16
-\end{array}
-\end{equation}
-交换各占据数字所属的波矢不改变这项对角修正，但一般会改变动能。
-自由基态的 $\sum_{\bm k}n_{\bm k}^2=N^2$，故到一阶有 $E_{\mathrm g}\simeq gN\left(N-1\right)/\left(2\mathcal V\right)$。
+对于非简并的无扰态（特别是全部粒子处于 $\bm k=\bm 0$ 的自由基态），上式直接给出能量的一阶微扰修正；对于简并的无扰激发能级，它给出扰动矩阵在占据数基中的对角元。
 
-在以零波矢为主要占据的配置中，设 $N_0=n_{\bm 0}$，
-并近似忽略 $\sum_{\bm k\ne0}n_{\bm k}^2$，则对角相互作用能约为
-$g\left(2N^2-N-N_0^2\right)/\left(2\mathcal V\right)$。
-把一粒从零波矢移走，在该近似下相互作用能增加
+从上式可以看到一个极具物理意味的特征：虽然相互作用是排斥的（$g>0$），但不同动量态之间的玻色子既有直接散射又有交换散射，其排斥能是同动量态粒子对的两倍，因此在结果中 $\sum_{\bm k}n_{\bm k}^2$ 前面出现了一个负号。
+这意味着，\textbf{粒子越集中占据少数动量态，排斥接触相互作用能反而越低}！
+以 $N=4$ 个玻色子为例，全部五种占据数分拆对应的 $\sum_{\bm k}n_{\bm k}^2$ 如下表所示（交换各占据数所属的具体波矢不改变该对角相互作用能，仅改变动能）：
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+非零占据数分拆 & $1,1,1,1$ & $2,1,1$ & $2,2$ & $3,1$ & $4$\\
+\midrule
+$\sum_{\bm k}n_{\bm k}^2$ & $4$ & $6$ & $8$ & $10$ & $16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+显然，全部凝聚到同一动量态的分拆使 $\sum_{\bm k}n_{\bm k}^2$ 达到最大值 $N^2$，从而使排斥相互作用能降到最小。
+特别地，对于 $\bm k=\bm 0$ 的自由基态，代入 $\sum_{\bm k}n_{\bm k}^2=N^2$，得到一阶基态能量
 \begin{equation}
-\Delta E^{(1)}\simeq
-\frac{g}{2\mathcal V}\left[N_0^2-\left(N_0-1\right)^2\right]
-=\frac{g}{\mathcal V}\left(N_0-\frac12\right)\simeq g n_0,\qquad
-n_0=\frac{N_0}{\mathcal V}.
+E_{\mathrm g}\simeq\frac{g}{2\mathcal V}N\left(N-1\right).
 \end{equation}
-若保留目标模式 $\bm p$ 的占据变化，同一对角公式给出
-$\Delta E^{(1)}=g\left(N_0-n_{\bm p}-1\right)/\mathcal V$，动能另加 $\epsilon_{\bm p}$。
-因此 $gn_0$ 表示在上述占据近似下分散凝聚粒子的相互作用能尺度。
+
+进一步考察从凝聚态激发一个粒子的能量代价。设 $\bm k=\bm 0$ 的占据数为 $N_0=n_{\bm 0}$，把一个玻色子从 $\bm k=\bm 0$ 移到某一非零波矢模式 $\bm p$（原占据数为 $n_{\bm p}$）。
+由对角相互作用能公式直接相减，可得精确的对角相互作用能变化：
+\begin{equation}
+\Delta E^{\left(1\right)}
+=\frac{g}{2\mathcal V}\left[N_0^2+n_{\bm p}^2-\left(N_0-1\right)^2-\left(n_{\bm p}+1\right)^2\right]
+=\frac{g}{\mathcal V}\left(N_0-n_{\bm p}-1\right),
+\end{equation}
+此外还需付出单粒子动能 $\epsilon_{\bm p}$。
+当宏观大量粒子凝聚于零动量（$N_0\gg 1$，且忽略 $\sum_{\bm k\ne\bm 0}n_{\bm k}^2$）时，对角相互作用能近似为 $\frac{g}{2\mathcal V}\left(2N^2-N-N_0^2\right)$，此时从凝聚体中移出一个粒子的相互作用能代价为
+\begin{equation}
+\Delta E^{\left(1\right)}
+\simeq\frac{g}{2\mathcal V}\left[N_0^2-\left(N_0-1\right)^2\right]
+=\frac{g}{\mathcal V}\left(N_0-\frac{1}{2}\right)
+\simeq g\rho_0,
+\qquad
+\rho_0=\frac{N_0}{\mathcal V}.
+\end{equation}
+由此可见，在微弱排斥接触势下，将凝聚体中的粒子分散到不同动量态不仅增加动能，还要付出量级为 $g\rho_0$ 的额外交换排斥能，从而在能量上有利于维持凝聚。
+若要进一步精确求得低能集体激发谱（声子色散）与基态量子耗尽，则需超越纯对角近似，保留将凝聚体粒子对散射到 $\left(\bm p,-\bm p\right)$ 的非对角项 $\hat a_{\bm p}^\dag\hat a_{-\bm p}^\dag\hat a_{\bm 0}\hat a_{\bm 0}+\mathrm{h.c.}$ 并作 Bogoliubov 变换对角化。

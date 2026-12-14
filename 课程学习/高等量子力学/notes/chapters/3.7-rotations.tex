@@ -1,251 +1,212 @@
-% 来源：1022-13.pdf，第 31 页；1027-14.pdf，第 1--41 页。
+% 来源：1022-13.pdf，第 31 页；1027-14.pdf，第 1--41 页；1029-15.pdf，第 1--25 页。
 \section{有限转动与 Wigner 矩阵}
+前几节从对易关系出发系统建立了角动量代数及其耦合理论。本节回到几何视角，说明角动量算符正是三维空间转动的生成元，并导出转动算符在角动量表象中的矩阵表示——Wigner $D$ 矩阵与 $d$ 矩阵。
 
-\subsection{坐标空间上的转动算符与 Rodrigues 旋转公式}
-设坐标空间上的转动算符 $\hat{R}_{\bm{n}}\left(\theta\right)$ 为绕单位矢量 $\bm n$ 按右手定则转过 $\theta$ 的主动转动。将
-$\bm r$ 分为 $\bm r_\parallel=\bm n\left(\bm n\cdot\bm r\right)$ 和
-$\bm r_\perp=\bm r-\bm r_\parallel$。在 $\hat{R}_{\bm{n}}\left(\theta\right) $ 作用下，平行分量 $\bm{r}_{\parallel} $ 保持不变，垂直分量 $\bm{r}_{\perp} $ 在垂直于 $\bm{n} $ 的平面内转为
-$\bm r_\perp\cos\theta+\left(\bm n\times\bm r_\perp\right)\sin\theta$，所以
-\begin{equation}
-  \begin{aligned}
-    \bm{r}'
-    &=\hat{R}_{\bm{n}}\left(\theta\right)\bm r
-    =\hat{R}_{\bm{n}}\left(\theta\right) \left(\bm{r}_{\parallel} + \bm{r}_{\perp} \right)
-    =\bm{r}_{\parallel} + \hat{R}_{\bm{n}}\left(\theta\right) \bm{r}_{\perp} \\
-    &=\bm{r}_{\parallel} + \bm r_\perp\cos\theta+\left(\bm n\times\bm r_\perp\right)\sin\theta \\
-    &=\bm{n}(\bm{n}\cdot\bm{r}) + \left[\bm{r}-\bm{n}\left(\bm{n}\cdot\bm{r} \right) \right]\cos\theta + \left(\bm n\times\bm r\right)\sin\theta  \\
-    &=\bm r\cos\theta+\bm n\left(\bm n\cdot\bm r\right)\left(1-\cos\theta\right)+\left(\bm n\times\bm r\right)\sin\theta.
-  \end{aligned}
-\end{equation}
-也即 Rodrigues 旋转公式：
-\begin{equation}
-  \boxed{
-    \bm{r}'
-    =\hat{R}_{\bm{n}}\left(\theta\right)\bm r
-    =\bm r\cos\theta+\bm n\left(\bm n\cdot\bm r\right)\left(1-\cos\theta\right)+\left(\bm n\times\bm r\right)\sin\theta
-  }.
-\end{equation}
-下面推导坐标空间上转动算符的矩阵表示。
+\subsection{三维空间转动与 Rodrigues 公式}
+在三维实空间中，固定坐标系不动，将物理体系绕通过原点的单位轴 $\bm n=\left(n_1,n_2,n_3\right)$ 按右手定则逆时针转过角度 $\omega$，称为主动转动，记作 $R\left(\bm n,\omega\right)$（简记为 $R$）。它由三个独立实参数决定（单位轴 $\bm n$ 的两个方向参数和转角 $\omega\in\left[0,2\pi\right)$ 或 $\left[-\pi,\pi\right]$）。
 
-考虑直角坐标，$\bm{r}\to $ 列矩阵 $\underline{r}=\left(r_1,r_2,r_3 \right)^\top,\bm{r}'\to $ 列矩阵 $\underline{r}'=\left(r_1',r_2',r_3' \right)^\top $，坐标空间上的转动算符 $\hat{R}_{\bm{n}}\left(\theta\right)\to $ 转动矩阵 $R_{\bm{n}}(\theta) $。转动的矢量表达式可化为如下的矩阵乘法表达式：
+为求位置矢量 $\bm r$ 转动后的矢量 $\bm r'=R\left(\bm n,\omega\right)\bm r$，将 $\bm r$ 分解为平行与垂直于 $\bm n$ 的两部分：
 \begin{equation}
-  \underline{r}'
-  =R_{\bm{n}}(\theta)\underline{r},\qquad
-  r_i' = \sum_j R_{\bm{n}}(\theta)_{ij} r_j.
+\bm r=\bm r_\parallel+\bm r_\perp,\qquad
+\bm r_\parallel=\left(\bm n\cdot\bm r\right)\bm n,\qquad
+\bm r_\perp=\bm r-\left(\bm n\cdot\bm r\right)\bm n.
 \end{equation}
-下面求解转动矩阵 $R_{\bm{n}}(\theta) $ 的表达式。
-
-对转动的矢量表达式两边同取 $i $ 分量：
+在绕 $\bm n$ 转过 $\omega$ 时，$\bm r_\parallel$ 保持不变；垂直分量 $\bm r_\perp$ 在垂直于 $\bm n$ 的平面内旋转 $\omega$，变为 $\bm r_\perp\cos\omega+\left(\bm n\times\bm r_\perp\right)\sin\omega$。注意到 $\bm n\times\bm r_\perp=\bm n\times\bm r$，合并即得 \textbf{Rodrigues 旋转公式}：
 \begin{equation}
-  \begin{aligned}
-    r_i'
-    &=r_i\cos\theta + n_i \sum_j n_j r_j (1-\cos\theta) + (\bm{n}\times\bm{r})_i \sin\theta \\
-    &=\sum_j \delta_{ij} r_j\cos\theta + n_i \sum_j n_j r_j (1-\cos\theta) + \sum_{jk} \varepsilon_{ijk} n_j r_k \sin\theta \\
-    &=\sum_j \delta_{ij} r_j\cos\theta + n_i \sum_j n_j r_j (1-\cos\theta) + \sum_{kj} \varepsilon_{ikj} n_k r_j \sin\theta \\
-    &=\sum_j \delta_{ij} r_j\cos\theta + n_i \sum_j n_j r_j (1-\cos\theta) - \sum_{kj} \varepsilon_{ijk} n_k r_j \sin\theta \\
-    &=\sum_j\left[\delta_{ij}\cos\theta +n_i n_j (1-\cos\theta) - \sum_k \varepsilon_{ijk} n_k\sin\theta \right] r_j \\
-    &=\sum_j R_{\bm{n}}(\theta)_{ij} r_j.
-  \end{aligned}
-\end{equation}
-\begin{equation}
-\boxed{
-  R_{\bm{n}}(\theta)_{ij}=\delta_{ij}\cos\theta+n_i n_j\left(1-\cos\theta\right)
- -\sum_k\varepsilon_{ijk}n_k\sin\theta
-}.
+\boxed{\bm r'=R\left(\bm n,\omega\right)\bm r
+=\bm r\cos\omega+\bm n\left(\bm n\cdot\bm r\right)\left(1-\cos\omega\right)
++\left(\bm n\times\bm r\right)\sin\omega.}
 \end{equation}
 
+在右手直角坐标系中，将 $\bm r$ 与 $\bm r'$ 的分量写为列矢量，转动对应 $3\times3$ 实矩阵 $R\left(\bm n,\omega\right)$，满足 $r'_a=\sum_b R_{ab}r_b$。取 Rodrigues 公式的第 $a$ 分量，利用 $\left(\bm n\times\bm r\right)_a=\sum_{b,c}\epsilon_{abc}n_br_c=-\sum_{b,c}\epsilon_{abc}n_cr_b$，得
+\begin{equation}
+\boxed{R\left(\bm n,\omega\right)_{ab}
+=\delta_{ab}\cos\omega+n_a n_b\left(1-\cos\omega\right)
+-\sum_c\epsilon_{abc}n_c\sin\omega.}
+\end{equation}
+显式写为矩阵：
 \begingroup
-\small
-\setlength{\arraycolsep}{3pt}
+\footnotesize
+\setlength{\arraycolsep}{2.5pt}
 \begin{equation}
-R_{\bm n}\left(\theta\right)=
+R\left(\bm n,\omega\right)=
 \left(
 \begin{matrix}
-\cos\theta+n_1^2\left(1-\cos\theta\right) &
-n_1n_2\left(1-\cos\theta\right)-n_3\sin\theta &
-n_1n_3\left(1-\cos\theta\right)+n_2\sin\theta\\
-n_2n_1\left(1-\cos\theta\right)+n_3\sin\theta &
-\cos\theta+n_2^2\left(1-\cos\theta\right) &
-n_2n_3\left(1-\cos\theta\right)-n_1\sin\theta\\
-n_3n_1\left(1-\cos\theta\right)-n_2\sin\theta &
-n_3n_2\left(1-\cos\theta\right)+n_1\sin\theta &
-\cos\theta+n_3^2\left(1-\cos\theta\right)
+\cos\omega+n_1^2\left(1-\cos\omega\right) &
+n_1n_2\left(1-\cos\omega\right)-n_3\sin\omega &
+n_1n_3\left(1-\cos\omega\right)+n_2\sin\omega\\
+n_2n_1\left(1-\cos\omega\right)+n_3\sin\omega &
+\cos\omega+n_2^2\left(1-\cos\omega\right) &
+n_2n_3\left(1-\cos\omega\right)-n_1\sin\omega\\
+n_3n_1\left(1-\cos\omega\right)-n_2\sin\omega &
+n_3n_2\left(1-\cos\omega\right)+n_1\sin\omega &
+\cos\omega+n_3^2\left(1-\cos\omega\right)
 \end{matrix}
 \right).
 \end{equation}
 \endgroup
-记$\bm e_1,\bm e_2,\bm e_3$ 为按右手定向排列的三个直角坐标基矢。
-依次取 $\bm n=\bm e_1,\bm e_2,\bm e_3$，得到
+特别地，分别绕 $x,y,z$ 轴转动 $\omega$ 时的转动矩阵为
 \begingroup
 \small
-\setlength{\arraycolsep}{2pt}
+\setlength{\arraycolsep}{2.5pt}
 \begin{equation}
-R_{\bm e_1}\left(\theta\right)=
+R_x\left(\omega\right)=
 \left(\begin{matrix}
 1&0&0\\
-0&\cos\theta&-\sin\theta\\
-0&\sin\theta&\cos\theta
-\end{matrix}\right),
-R_{{\bm e_2}}\left(\theta\right)=
+0&\cos\omega&-\sin\omega\\
+0&\sin\omega&\cos\omega
+\end{matrix}\right),\quad
+R_y\left(\omega\right)=
 \left(\begin{matrix}
-\cos\theta&0&\sin\theta\\
+\cos\omega&0&\sin\omega\\
 0&1&0\\
--\sin\theta&0&\cos\theta
-\end{matrix}\right),
-R_{{\bm e_3}}\left(\theta\right)=
+-\sin\omega&0&\cos\omega
+\end{matrix}\right),\quad
+R_z\left(\omega\right)=
 \left(\begin{matrix}
-\cos\theta&-\sin\theta&0\\
-\sin\theta&\cos\theta&0\\
+\cos\omega&-\sin\omega&0\\
+\sin\omega&\cos\omega&0\\
 0&0&1
 \end{matrix}\right).
 \end{equation}
 \endgroup
-由于转动保持长度，即 $\underline{r}'^\top\underline{r}'=\underline{r}^\top\underline{r} $，因此有
+由于转动保持矢量长度不变，对任意列矢量 $\bm r$ 有 $\bm r'^{\mathsf T}\bm r'=\bm r^{\mathsf T}R^{\mathsf T}R\bm r=\bm r^{\mathsf T}\bm r$，因而
 \begin{equation}
-  \underline{r}'^\top \underline{r}'
-  =\left[R_{\bm{n}}(\theta)\underline{r} \right]^\top \left[R_{\bm{n}}(\theta)\underline{r} \right]
-  =\underline{r}^\top R^\top_{\bm{n}}(\theta) R_{\bm{n}}(\theta) \underline{r}
-  =\underline{r}^\top \underline{r},
+R^{\mathsf T}R=I,\qquad R^{-1}=R^{\mathsf T}.
 \end{equation}
-\begin{equation}
-  \boxed{
-    R^\top_{\bm{n}}(\theta) R_{\bm{n}}(\theta) = I
-  }.
-\end{equation}
-取行列式得到：
-\begin{equation}
-  \mathrm{det}^2\left[R_{\bm{n}}(\theta)\right] =1.
-\end{equation}
-当转动角为零时，$R_{\bm{n}}(0)=I,\mathrm{det}R_{\bm{n}}(0)=1 $。当转动角从零连续变化到 $\theta $ 时，行列式也应当连续变化，因此只能有：
-\begin{equation}
-  \boxed{
-    \mathrm{det} R_{\bm{n}}(\theta)=1
-  }.
-\end{equation}
+两边取行列式得 $\left(\det R\right)^2=1$；又因 $\omega=0$ 时 $R\left(\bm n,0\right)=I$ 且行列式随 $\omega$ 连续变化，故恒有 $\det R=1$。全体三维空间转动矩阵构成特殊正交群 $\mathrm{SO}\left(3\right)$，且满足周期性 $R\left(\bm n,\omega+2\pi\right)=R\left(\bm n,\omega\right)$。
 
-\subsection{Hilbert空间上的转动算符}
-设三维坐标算符的本征方程为
+\subsection{Hilbert 空间中的转动算符与角动量生成元}
+在无自旋粒子的 Hilbert 空间中，位置本征态 $\Ket{\bm r}$ 满足 $\hat{\bm r}\Ket{\bm r}=\bm r\Ket{\bm r}$。定义主动转动算符 $\hat U\left(R\right)=\hat U\left(\bm n,\omega\right)$，使位置本征态按经典空间转动变换：
 \begin{equation}
-  \hat{\bm{r}} \Ket{\bm{r} } =\bm{r} \Ket{\bm{r} },
+\boxed{\hat U\left(R\right)\Ket{\bm r}=\Ket{R\bm r}.}
 \end{equation}
-则 Hilbert 空间上的转动算符 $\hat{R}(\bm{n},\theta) $ 由下式定义：
+利用位置基的完备性，其外积表示为
 \begin{equation}
-  \boxed{
-    \hat{R}(\bm{n},\theta) \Ket{\bm{r} }
-    =\Ket{\hat{R}_{\bm{n}}(\theta) \bm{r} }
-  }.
+\hat U\left(R\right)=\int\Ket{R\bm r}\Bra{\bm r}\,\mathrm{d}^3\bm r.
 \end{equation}
+因为 $\det R=1$ 保持积分测度 $\mathrm{d}^3\bm r$ 不变，直接验证可知 $\hat U\left(R\right)$ 是幺正算符：
+\begin{equation}
+\hat U^\dag\left(R\right)\hat U\left(R\right)
+=\hat U\left(R\right)\hat U^\dag\left(R\right)=\hat I,
+\end{equation}
+从而保持态的内积与归一化不变。
 
-由定义，可得外积表达式：
-\begin{equation}
-  \boxed{
-    \hat{R}(\bm{n},\theta)
-    =\int\mathrm{d}^3\bm{r} \Ket{\hat{R}_{\bm{n}}(\theta) \bm{r}}\Bra{\bm{r} }
-  }.
-\end{equation}
-
-由外积表达式可以得到幺正性：
-\begin{equation}
-  \boxed{
-    \hat{R}^\dag(\bm{n},\theta) \hat{R}(\bm{n},\theta) 
-    =\hat{R}(\bm{n},\theta) \hat{R}^\dag(\bm{n},\theta) 
-    =1
-  }.
-\end{equation}
-
-由幺正性可得保内积性。设 $\Ket{\psi' }=\hat{R}(\bm{n},\theta)\Ket{\bm{\psi} } $，则
-\begin{equation}
-  \Braket{\psi|\psi } =1 
-  \Longrightarrow \Braket{\psi'|\psi' } = 1.
-\end{equation}
-
-\subsection{波函数空间上的转动算符}
-
-设 $\Ket{\psi' }=\hat{R}(\bm{n},\theta)\Ket{\psi } $，现在推导 $\Braket{\bm{r}|\psi' } $ 与 $\Braket{\bm{r}|\psi } $ 的关系。
-\begin{equation}
-  \begin{aligned}
-    \Braket{\bm{r}|\psi' }
-    &=\Braket{\bm{r}|\hat{R}(\bm{n},\theta)|\psi }
-    =\int\mathrm{d}^3\bm{r}' \Braket{\bm{r}|\hat{R}(\bm{n},\theta)|\bm{r}' } \Braket{\bm{r'}|\psi } \\
-    &=\int\mathrm{d}^3\bm{r}' \Braket{\bm{r}|\hat{R}_{\bm{n}}(\theta)\bm{r}' } \Braket{\bm{r'}|\psi } \\
-    &=\int\mathrm{d}^3\bm{r}'' \Braket{\bm{r}|\bm{r}'' } \Braket{\hat{R}^{-1}_{\bm{n}}(\theta)\bm{r}''|\psi } \\
-    &=\Braket{\hat{R}^{-1}_{\bm{n}}(\theta)\bm{r}|\psi },
-  \end{aligned}
-\end{equation}
-利用波函数的定义 $\psi(\bm{r})\equiv \Braket{\bm{r}|\psi } $，有
-\begin{equation}
-  \psi'(\bm{r})
-  =\psi\left(\hat{R}^{-1}_{\bm{n}}(\theta) \bm{r} \right).
-\end{equation}
-于是可以定义波函数空间上的转动算符 $\hat{R}_{\bm{n}\theta} $，满足：
-\begin{equation}
-  \hat{R}_{\bm{n}\theta} \psi(\bm{r})
-  =\psi'(\bm{r})
-  =\psi\left(\hat{R}^{-1}_{\bm{n}}(\theta) \bm{r} \right).
-\end{equation}
-
-无穷小转动满足 $R^{-1}\bm r=\bm r-\delta\theta\,\bm n\times\bm r+O\left(\delta\theta^2\right)$，从而
+对任意态 $\Ket{\psi}$ 及其转动后的态 $\Ket{\psi'}=\hat U\left(R\right)\Ket{\psi}$，坐标波函数之间的变换关系为
 \begin{align}
-\psi_R\left(\bm r\right)
-&=\psi\left(\bm r\right)-\delta\theta\,\bm n\cdot\left(\bm r\times\nabla\right)\psi\left(\bm r\right)
- +O\left(\delta\theta^2\right),\\
-\hat{\bm L}_{\mathrm{phys}}&=-\mathrm{i}\hbar\,\bm r\times\nabla,\qquad
-\hat U_{\mathrm{orb}}\left(R\right)
-=\mathrm{e}^{-\mathrm{i}\theta\,\bm n\cdot\hat{\bm L}_{\mathrm{phys}}/\hbar}.
+\psi'\left(\bm r\right)=\Braket{\bm r|\hat U\left(R\right)|\psi}
+&=\int\Braket{\bm r|\hat U\left(R\right)|\bm r'}\Braket{\bm r'|\psi}\,\mathrm{d}^3\bm r'\notag\\
+&=\int\Braket{\bm r|R\bm r'}\Braket{\bm r'|\psi}\,\mathrm{d}^3\bm r'\notag\\
+&=\int\Braket{\bm r|\bm r''}\Braket{R^{-1}\bm r''|\psi}\,\mathrm{d}^3\bm r''
+=\psi\left(R^{-1}\bm r\right),
 \end{align}
-有限转动由同轴无穷小转动累积而成。下文用无量纲生成元 $\hat{\bm J}$，
-即 $\hat U\left(R\right)=\mathrm{e}^{-\mathrm{i}\theta\,\bm n\cdot\hat{\bm J}}$。
-若 $\hat{\bm F}$ 是矢量算符，转动态中的期望值是原期望值的空间转动，因此
+其中令 $\bm r''=R\bm r'$。这体现了主动转动的直观几何含义：转动后态在 $\bm r$ 处的波函数值等于原态在旋转前位置 $R^{-1}\bm r$ 处的值，即 $\psi'\left(R\bm r\right)=\psi\left(\bm r\right)$。
+
+考虑无穷小转动 $\omega=\delta\omega$，由 Rodrigues 公式展开到一阶得
+$R^{-1}\bm r=\bm r-\delta\omega\,\bm n\times\bm r+O\left(\delta\omega^2\right)$。于是波函数的变化为
+\begin{align}
+\psi'\left(\bm r\right)
+&=\psi\left(\bm r-\delta\omega\,\bm n\times\bm r\right)+O\left(\delta\omega^2\right)\notag\\
+&=\psi\left(\bm r\right)-\delta\omega\left(\bm n\times\bm r\right)\cdot\nabla\psi\left(\bm r\right)+O\left(\delta\omega^2\right)\notag\\
+&=\left[1-\mathrm{i}\delta\omega\,\bm n\cdot\left(-\mathrm{i}\bm r\times\nabla\right)\right]\psi\left(\bm r\right)+O\left(\delta\omega^2\right).
+\end{align}
+识别出坐标表象中的无量纲轨道角动量算符 $\hat{\bm L}=\hat{\bm r}\times\hat{\bm p}\leftrightarrow-\mathrm{i}\bm r\times\nabla$（在显式单位下即 $\hat{\bm L}_{\mathrm{phys}}/\hbar=-\mathrm{i}\bm r\times\nabla$）。将有限角 $\omega$ 分为 $N$ 次同轴无穷小转动 $\delta\omega=\omega/N$ 并令 $N\to\infty$，得
 \begin{equation}
-\hat U^\dag\hat F_i\hat U=\sum_j R_{ij}\hat F_j,\qquad
-\hat U\hat F_i\hat U^\dag=\sum_j R_{ji}\hat F_j.
+\hat U_{\mathrm{orb}}\left(\bm n,\omega\right)
+=\lim_{N\to\infty}\left(\hat I-\frac{\mathrm{i}\omega}{N}\bm n\cdot\hat{\bm L}\right)^N
+=\mathrm{e}^{-\mathrm{i}\omega\,\bm n\cdot\hat{\bm L}}.
+\end{equation}
+可见轨道角动量正是空间轨道转动的生成元。
+
+\paragraph{矢量算符的转动律}
+若算符 $\hat A$ 在转动 $\hat U\left(R\right)$ 下按主动共轭变换为 $\hat A'=\hat U\hat A\hat U^\dag$，则转动后态与转动后算符的矩阵元保持不变：$\Braket{\psi'|\hat A'|\chi'}=\Braket{\psi|\hat A|\chi}$。对于物理上的\textbf{矢量算符} $\hat{\bm F}=\left(\hat F_x,\hat F_y,\hat F_z\right)$，其物理定义要求转动态中的期望值等于原期望值的空间转动，即 $\Braket{\psi'|\hat{\bm F}|\psi'}=R\Braket{\psi|\hat{\bm F}|\psi}$。由于 $\Ket{\psi}$ 任意，由此等价得到
+\begin{equation}
+\boxed{\hat U^\dag\left(R\right)\hat F_a\hat U\left(R\right)=\sum_b R_{ab}\hat F_b,\qquad
+\hat U\left(R\right)\hat F_a\hat U^\dag\left(R\right)=\sum_b R_{ba}\hat F_b.}
 \label{eq:rotation-vector}
 \end{equation}
-位置算符可用谱分解直接验证。由 $\hat U\Ket{\bm r'}=\Ket{R\bm r'}$，
+简记为 $\hat U^\dag\hat{\bm F}\hat U=R\hat{\bm F}$ 与 $\hat U\hat{\bm F}\hat U^\dag=R^{-1}\hat{\bm F}$。
+
+以位置算符为例，利用谱分解 $\hat{\bm r}=\int\bm r'\Ket{\bm r'}\Bra{\bm r'}\,\mathrm{d}^3\bm r'$ 可直接验证式 \eqref{eq:rotation-vector}：
 \begin{align}
 \hat U\hat{\bm r}\hat U^\dag
-&=\int\Ket{R\bm r'}\,\bm r'\,\Bra{R\bm r'}\,\mathrm{d}^3r'\\
-&=\int\Ket{\bm r''}\,R^{-1}\bm r''\,\Bra{\bm r''}\,\mathrm{d}^3r''
-=R^{-1}\hat{\bm r}.
+&=\int\Ket{R\bm r'}\,\bm r'\,\Bra{R\bm r'}\,\mathrm{d}^3\bm r'\notag\\
+&=\int\Ket{\bm r''}\,R^{-1}\bm r''\,\Bra{\bm r''}\,\mathrm{d}^3\bm r''
+=R^{-1}\hat{\bm r},
 \end{align}
-第二行令 $\bm r''=R\bm r'$ 并利用 $\det R=1$。平面波内积在同时转动位置和动量时不变，故动量本征矢也按 $\Ket{\bm p}\mapsto\Ket{R\bm p}$ 转动。轨道角动量的变换随即由 $R$ 保持叉积得到。
-式\eqref{eq:rotation-vector}右侧的关系是保持同时变换的态和算符矩阵元不变的主动共轭约定
-$\hat A'=\hat U\hat A\hat U^\dag$ 在矢量分量上的写法。展开第一式到一阶得
-$\left[\hat J_i,\hat F_j\right]=\mathrm{i}\sum_k\epsilon_{ijk}\hat F_k$。
+第二行作换元 $\bm r''=R\bm r'$ 并利用 $\det R=1$。由于平面波内积 $\Braket{\bm r|\bm p}$ 在同时转动 $\bm r$ 与 $\bm p$ 时不变，动量本征态同样满足 $\hat U\left(R\right)\Ket{\bm p}=\Ket{R\bm p}$，从而 $\hat{\bm p}$ 以及由叉积构成的 $\hat{\bm L}=\hat{\bm r}\times\hat{\bm p}$ 均为矢量算符。将式 \eqref{eq:rotation-vector} 第一式对无穷小转动 $\omega=\delta\omega$ 展开至一阶，即得矢量算符与生成元的对易特征：
+\begin{equation}
+\left[\hat J_a,\hat F_b\right]=\mathrm{i}\sum_c\epsilon_{abc}\hat F_c.
+\end{equation}
 
-自旋空间中，生成元是 $\hat{\bm S}_{\mathrm{phys}}/\hbar$。对自旋 $1/2$，
-$\hat{\bm S}_{\mathrm{phys}}=\hbar\bm\sigma/2$。在 $\bm n\cdot\bm\sigma$ 的本征基中，两个本征值 $\pm1$ 取平方后均为一。也可用 Pauli 反对易关系直接验证平方恒等式，
+\paragraph{自旋空间与一般体系的转动}
+内禀自旋 $\hat{\bm S}$ 也是矢量算符，要求其满足同样的转动律 $\hat U_{\mathrm{spin}}^\dag\hat{\bm S}\hat U_{\mathrm{spin}}=R\hat{\bm S}$，相应地，自旋空间的转动算符由无量纲自旋算符生成：
+\begin{equation}
+\hat U_{\mathrm{spin}}\left(\bm n,\omega\right)
+=\mathrm{e}^{-\mathrm{i}\omega\,\bm n\cdot\hat{\bm S}}.
+\end{equation}
+当体系同时包含轨道与自旋自由度时，两类生成元作用于不同的张量因子空间而彼此对易，总转动算符为
+\begin{equation}
+\boxed{\hat U\left(\bm n,\omega\right)
+=\hat U_{\mathrm{orb}}\left(\bm n,\omega\right)\otimes\hat U_{\mathrm{spin}}\left(\bm n,\omega\right)
+=\mathrm{e}^{-\mathrm{i}\omega\,\bm n\cdot\hat{\bm J}},\qquad
+\hat{\bm J}=\hat{\bm L}+\hat{\bm S}.}
+\end{equation}
+
+\begin{example}[自旋 $1/2$ 的转动算符与 $4\pi$ 周期性]
+对自旋 $1/2$ 粒子，在 $\hat S_z$ 表象中 $\hat{\bm S}$ 由 Pauli 矩阵表示为 $\bm\sigma/2$，故
+\begin{equation}
+U_{\mathrm{spin}}\left(\bm n,\omega\right)
+=\mathrm{e}^{-\mathrm{i}\frac{\omega}{2}\bm n\cdot\bm\sigma}.
+\end{equation}
+首先可直接检验绕 $z$ 轴转动对 $\hat S_x=\frac{1}{2}\left(\Ket{+}\Bra{-}+\Ket{-}\Bra{+}\right)$ 的作用：
+\begin{align}
+\mathrm{e}^{\mathrm{i}\omega\hat S_z}\hat S_x\mathrm{e}^{-\mathrm{i}\omega\hat S_z}
+&=\frac{1}{2}\left(\mathrm{e}^{\mathrm{i}\omega}\Ket{+}\Bra{-}+\mathrm{e}^{-\mathrm{i}\omega}\Ket{-}\Bra{+}\right)\notag\\
+&=\cos\omega\,\hat S_x-\sin\omega\,\hat S_y,
+\end{align}
+与 $R_z\left(\omega\right)$ 作用的第一行 $\left(\cos\omega,-\sin\omega,0\right)$ 吻合。
+
+为求 $U_{\mathrm{spin}}\left(\bm n,\omega\right)$ 的闭合表达式，利用 Pauli 矩阵的反对易关系 $\left\{\sigma_a,\sigma_b\right\}=2\delta_{ab}I$，有
 \begin{equation}
 \left(\bm n\cdot\bm\sigma\right)^2
-=\frac12\sum_{i,j}n_i n_j\left(\sigma_i\sigma_j+\sigma_j\sigma_i\right)
-=\sum_i n_i^2 I=I.
+=\frac{1}{2}\sum_{a,b}n_a n_b\left(\sigma_a\sigma_b+\sigma_b\sigma_a\right)
+=\sum_a n_a^2 I=I.
 \end{equation}
-将指数的偶次项与奇次项分别求和，得到
+由此 $\left(\bm n\cdot\bm\sigma\right)^{2k}=I$，$\left(\bm n\cdot\bm\sigma\right)^{2k+1}=\bm n\cdot\bm\sigma$。将指数级数的偶次项与奇次项分别求和，即得
 \begin{equation}
-U_{\mathrm{spin}}\left(\bm n,\theta\right)
-=I\cos\frac{\theta}{2}-\mathrm{i}\,\bm n\cdot\bm\sigma\sin\frac{\theta}{2}.
+\boxed{U_{\mathrm{spin}}\left(\bm n,\omega\right)
+=I\cos\frac{\omega}{2}-\mathrm{i}\left(\bm n\cdot\bm\sigma\right)\sin\frac{\omega}{2}.}
 \end{equation}
-因此转过 $2\pi$ 给出 $-I$，转过 $4\pi$ 给出 $I$。整体负号不改变单个态的射线，
-但两支中只有一支经过转动时，相对相位可通过干涉观察。\footnote{课堂照片列出的实验文献为
-\textit{Phys. Lett. A} \textbf{54}, 425（1975）和 \textit{Phys. Rev. Lett.} \textbf{35}, 1053（1975）。}
-兼有轨道和自旋时，两类生成元作用在不同的张量因子上而彼此对易，故
-\begin{equation}
-\hat U=\hat U_{\mathrm{orb}}\otimes\hat U_{\mathrm{spin}}
-=\mathrm{e}^{-\mathrm{i}\theta\,\bm n\cdot\hat{\bm J}},\qquad
-\hat{\bm J}=\frac{\hat{\bm L}_{\mathrm{phys}}+\hat{\bm S}_{\mathrm{phys}}}{\hbar},
-\end{equation}
-其中求和式省略了各自另一张量因子上的单位算符。
+注意到 $\omega=2\pi$ 时 $U_{\mathrm{spin}}\left(\bm n,2\pi\right)=-I$，转过 $4\pi$ 才回到单位矩阵 $I$。这反映了 $\mathrm{SU}\left(2\right)$ 对 $\mathrm{SO}\left(3\right)$ 的二重覆盖结构：虽然整体负号不改变单个自旋态的可观测量期望值，但在中子干涉实验中，若两束相干中子只有一束经历 $2\pi$ 转动，该相对负号将产生可观测的干涉相移。\footnote{该相对相位效应已由中子干涉实验证实，参见 H. Rauch 等，\textit{Phys. Lett. A} \textbf{54}, 425（1975）及 S. A. Werner 等，\textit{Phys. Rev. Lett.} \textbf{35}, 1053（1975）。}
+\end{example}
 
 \subsection{Euler 角与 Wigner 矩阵}
-取内禀 $z$--$y'$--$z''$ 约定。依次绕 $z$ 转 $\alpha$、绕转过后的 $y'$ 转 $\beta$、
-再绕转过后的 $z''$ 转 $\gamma$。将后两次转动用共轭改写到固定轴，得到
+由于角动量三个分量彼此不对易，一般地
+\begin{equation}
+\mathrm{e}^{-\mathrm{i}\omega\left(n_x\hat J_x+n_y\hat J_y+n_z\hat J_z\right)}
+\neq\mathrm{e}^{-\mathrm{i}\omega n_x\hat J_x}\mathrm{e}^{-\mathrm{i}\omega n_y\hat J_y}\mathrm{e}^{-\mathrm{i}\omega n_z\hat J_z}.
+\end{equation}
+为便于计算有限转动，通常引入 \textbf{Euler 角} $\left(\alpha,\beta,\gamma\right)$，将任意转动分解为三次绕坐标轴的转动。
+
+采用内禀 $z$--$y'$--$z''$ 约定：初始时固连于体系的转动坐标系与固定坐标系重合；第一步绕 $z$ 轴转 $\alpha$（得到新轴 $x_1,y_1,z_1=z$），第二步绕新轴 $y_1$ 转 $\beta$（得到 $x_2,y_2=y_1,z_2$），第三步绕新轴 $z_2$ 转 $\gamma$。总转动算符为
+\begin{equation}
+\hat U\left(\alpha,\beta,\gamma\right)
+=\mathrm{e}^{-\mathrm{i}\gamma\hat J_{z_2}}\mathrm{e}^{-\mathrm{i}\beta\hat J_{y_1}}\mathrm{e}^{-\mathrm{i}\alpha\hat J_z}.
+\end{equation}
+利用共轭关系将转动轴逐步化回固定坐标系：由于 $y_1$ 由 $y$ 绕 $z$ 转 $\alpha$ 得到，有
+$\mathrm{e}^{-\mathrm{i}\beta\hat J_{y_1}}=\mathrm{e}^{-\mathrm{i}\alpha\hat J_z}\mathrm{e}^{-\mathrm{i}\beta\hat J_y}\mathrm{e}^{\mathrm{i}\alpha\hat J_z}$；又因 $z_2$ 由 $z_1=z$ 绕 $y_1$ 转 $\beta$ 得到，有
+$\mathrm{e}^{-\mathrm{i}\gamma\hat J_{z_2}}=\mathrm{e}^{-\mathrm{i}\beta\hat J_{y_1}}\mathrm{e}^{-\mathrm{i}\gamma\hat J_z}\mathrm{e}^{\mathrm{i}\beta\hat J_{y_1}}$。代入相乘并利用 $\hat J_z$ 自身对易，即化为全部绕固定轴的乘积：
 \begin{align}
-R\left(\alpha,\beta,\gamma\right)&=R_z\left(\alpha\right)R_y\left(\beta\right)R_z\left(\gamma\right),\\
-\hat U\left(\alpha,\beta,\gamma\right)&=
- \mathrm{e}^{-\mathrm{i}\alpha\hat J_z}\mathrm{e}^{-\mathrm{i}\beta\hat J_y}
- \mathrm{e}^{-\mathrm{i}\gamma\hat J_z}.
+\hat U\left(\alpha,\beta,\gamma\right)
+&=\mathrm{e}^{-\mathrm{i}\beta\hat J_{y_1}}\mathrm{e}^{-\mathrm{i}\gamma\hat J_z}\mathrm{e}^{-\mathrm{i}\alpha\hat J_z}\notag\\
+&=\mathrm{e}^{-\mathrm{i}\alpha\hat J_z}\mathrm{e}^{-\mathrm{i}\beta\hat J_y}\mathrm{e}^{\mathrm{i}\alpha\hat J_z}
+ \mathrm{e}^{-\mathrm{i}\gamma\hat J_z}\mathrm{e}^{-\mathrm{i}\alpha\hat J_z}\notag\\
+&=\boxed{\mathrm{e}^{-\mathrm{i}\alpha\hat J_z}\mathrm{e}^{-\mathrm{i}\beta\hat J_y}\mathrm{e}^{-\mathrm{i}\gamma\hat J_z}.}
 \end{align}
-记 $c_\xi=\cos\xi$、$s_\xi=\sin\xi$，其中 $\xi$ 取相应的 Euler 角。相乘得到直角坐标矩阵
+相应地，三维直角坐标转动矩阵为
+$R\left(\alpha,\beta,\gamma\right)=R_z\left(\alpha\right)R_y\left(\beta\right)R_z\left(\gamma\right)$。
+记 $c_\xi=\cos\xi$、$s_\xi=\sin\xi$，矩阵相乘得
 \begin{equation}
 R\left(\alpha,\beta,\gamma\right)=\left(\begin{matrix}
 c_\alpha c_\beta c_\gamma-s_\alpha s_\gamma & -c_\alpha c_\beta s_\gamma-s_\alpha c_\gamma & c_\alpha s_\beta\\
@@ -253,50 +214,85 @@ s_\alpha c_\beta c_\gamma+c_\alpha s_\gamma & -s_\alpha c_\beta s_\gamma+c_\alph
 -s_\beta c_\gamma & s_\beta s_\gamma & c_\beta
 \end{matrix}\right).
 \end{equation}
-在自旋 $1/2$ 表示中取 $c=\cos\frac{\beta}{2}$、$s=\sin\frac{\beta}{2}$，则
+对自旋 $1/2$ 表示，记 $c_{\beta/2}=\cos\frac{\beta}{2}$、$s_{\beta/2}=\sin\frac{\beta}{2}$，直接相乘得
 \begin{equation}
-U^{1/2}\left(\alpha,\beta,\gamma\right)=
-\left(\begin{matrix}
-c\,\mathrm{e}^{-\mathrm{i}\left(\alpha+\gamma\right)/2}&
--s\,\mathrm{e}^{-\mathrm{i}\left(\alpha-\gamma\right)/2}\\
-s\,\mathrm{e}^{\mathrm{i}\left(\alpha-\gamma\right)/2}&
-c\,\mathrm{e}^{\mathrm{i}\left(\alpha+\gamma\right)/2}
+U^{1/2}\left(\alpha,\beta,\gamma\right)
+=\mathrm{e}^{-\mathrm{i}\frac{\alpha}{2}\sigma_z}
+ \mathrm{e}^{-\mathrm{i}\frac{\beta}{2}\sigma_y}
+ \mathrm{e}^{-\mathrm{i}\frac{\gamma}{2}\sigma_z}
+=\left(\begin{matrix}
+c_{\beta/2}\,\mathrm{e}^{-\mathrm{i}\left(\alpha+\gamma\right)/2}&
+-s_{\beta/2}\,\mathrm{e}^{-\mathrm{i}\left(\alpha-\gamma\right)/2}\\
+s_{\beta/2}\,\mathrm{e}^{\mathrm{i}\left(\alpha-\gamma\right)/2}&
+c_{\beta/2}\,\mathrm{e}^{\mathrm{i}\left(\alpha+\gamma\right)/2}
 \end{matrix}\right).
+\label{eq:su2-euler}
 \end{equation}
-令 $q_0=\cos\frac{\theta}{2}$、$\bm q=\bm n\sin\frac{\theta}{2}$，比较该矩阵与
-$q_0 I-\mathrm{i}\bm q\cdot\bm\sigma$，得
+它满足 $\left(U^{1/2}\right)^\dag U^{1/2}=I$ 且 $\det U^{1/2}=1$，属于 $\mathrm{SU}\left(2\right)$ 群。将式 \eqref{eq:su2-euler} 与轴角形式
+$U_{\mathrm{spin}}\left(\bm n,\omega\right)=q_0 I-\mathrm{i}\bm q\cdot\bm\sigma$（其中 $q_0=\cos\frac{\omega}{2}$、$\bm q=\bm n\sin\frac{\omega}{2}$）逐元比较，即得 Euler 角与轴角参数的对应关系：
 \begin{align}
-q_0&=c\cos\frac{\alpha+\gamma}{2}, & q_z&=c\sin\frac{\alpha+\gamma}{2},\\
-q_x&=-s\sin\frac{\alpha-\gamma}{2}, & q_y&=s\cos\frac{\alpha-\gamma}{2}.
+\cos\frac{\omega}{2}&=\cos\frac{\beta}{2}\cos\frac{\alpha+\gamma}{2}, &
+n_z\sin\frac{\omega}{2}&=\cos\frac{\beta}{2}\sin\frac{\alpha+\gamma}{2},\\
+n_x\sin\frac{\omega}{2}&=-\sin\frac{\beta}{2}\sin\frac{\alpha-\gamma}{2}, &
+n_y\sin\frac{\omega}{2}&=\sin\frac{\beta}{2}\cos\frac{\alpha-\gamma}{2}.
 \end{align}
 
-$\hat{\bm J}^2$ 与各生成元对易，故固定 $j$ 的角动量空间在转动下封闭。定义
-\begin{align}
-D^j_{m'm}\left(\alpha,\beta,\gamma\right)
- &=\Braket{j,m'|\hat U\left(\alpha,\beta,\gamma\right)|j,m},\\
-d^j_{m'm}\left(\beta\right)&=\Braket{j,m'|\mathrm{e}^{-\mathrm{i}\beta\hat J_y}|j,m}.
-\end{align}
-插入 $\hat J_z$ 的本征值便有
+\paragraph{Wigner $D$ 矩阵与 $d$ 矩阵}
+因为 $\hat J^2$ 与所有生成元 $\hat J_i$ 对易，故 $\left[\hat J^2,\hat U\left(R\right)\right]=0$。由此可知，对任意角动量本征态 $\Ket{j,m}$，转动后的态 $\hat U\left(R\right)\Ket{j,m}$ 仍是 $\hat J^2$ 本征值为 $j\left(j+1\right)$ 的本征态（即不同 $j$ 子空间之间没有转动矩阵元），但一般不再是 $\hat J_z$ 的本征态，而是同一 $j$ 子空间中各 $\Ket{j,m'}$ 的线性组合：
 \begin{equation}
-D^j_{m'm}\left(\alpha,\beta,\gamma\right)=
-\mathrm{e}^{-\mathrm{i}m'\alpha}d^j_{m'm}\left(\beta\right)\mathrm{e}^{-\mathrm{i}m\gamma},\qquad
-\hat U\left(R\right)\Ket{j,m}=\sum_{m'}\Ket{j,m'}D^j_{m'm}\left(R\right).
+\hat U\left(R\right)\Ket{j,m}=\sum_{m'=-j}^{j}\Ket{j,m'}D^j_{m'm}\left(R\right).
+\end{equation}
+展开系数构成 $\left(2j+1\right)\times\left(2j+1\right)$ 维的幺正矩阵，称为 \textbf{Wigner $D$ 矩阵}（即转动群的 $\left(2j+1\right)$ 维不可约表示）：
+\begin{equation}
+\boxed{D^j_{m'm}\left(\alpha,\beta,\gamma\right)
+=\Braket{j,m'|\hat U\left(\alpha,\beta,\gamma\right)|j,m}
+=\mathrm{e}^{-\mathrm{i}\left(m'\alpha+m\gamma\right)}d^j_{m'm}\left(\beta\right),}
 \label{eq:wigner-d-factor}
 \end{equation}
-在升降矩阵元取实的约定下，$\hat J_y$ 的矩阵纯虚且反对称，$d^j$ 是实正交矩阵。
-按 $m=1/2,-1/2$ 排列，$d^{1/2}$ 的两行依次为 $\left(c,-s\right)$ 与 $\left(s,c\right)$。
-例如绕 $y$ 转 $\pi/2$ 将 $\hat J_z$ 共轭为 $\hat J_x$，两列分别给出
-$\left(\Ket{+}+\Ket{-}\right)/\sqrt{2}$ 和 $\left(-\Ket{+}+\Ket{-}\right)/\sqrt{2}$，
-对应 $\hat J_x$ 的本征值 $+1/2$ 与 $-1/2$。这里 $\Ket{\pm}=\Ket{1/2,\pm1/2}$。
+其中定义 \textbf{Wigner 小 $d$ 矩阵}为
+\begin{equation}
+\boxed{d^j_{m'm}\left(\beta\right)
+=\Braket{j,m'|\mathrm{e}^{-\mathrm{i}\beta\hat J_y}|j,m}.}
+\end{equation}
+对 $\alpha$ 与 $\gamma$ 的依赖已完全分解为简单相位因子，求 $D^j$ 的核心归结为求 $d^j\left(\beta\right)$。由于在标准相位约定下 $\mathrm{i}\hat J_y=\left(\hat J_+-\hat J_-\right)/2$ 的矩阵元全为实数且反对称，指数映射 $\mathrm{e}^{-\mathrm{i}\beta\hat J_y}$ 的矩阵 $d^j\left(\beta\right)$ 是实正交矩阵。
 
-% 来源：1029-15.pdf，第 1--25 页。
-\subsection{自旋 1 的转动矩阵}
-自旋 $1$ 表示中，$\hat J_y$ 的本征值为 $1,0,-1$，故 $\hat J_y^3=\hat J_y$，
+\begin{example}[$j=1/2$ 的 $d$ 矩阵与绕 $y$ 轴转 $\pi/2$]
+按 $m=1/2,-1/2$ 顺序排列基底 $\Ket{+}=\Ket{1/2,1/2}$、$\Ket{-}=\Ket{1/2,-1/2}$，由式 \eqref{eq:su2-euler} 立即读出
+\begin{equation}
+d^{1/2}\left(\beta\right)=\left(\begin{matrix}
+\cos\frac{\beta}{2}&-\sin\frac{\beta}{2}\\
+\sin\frac{\beta}{2}&\cos\frac{\beta}{2}
+\end{matrix}\right),\qquad
+D^{1/2}\left(\alpha,\beta,\gamma\right)=U^{1/2}\left(\alpha,\beta,\gamma\right).
+\end{equation}
+特别地，取 $\alpha=0,\beta=\pi/2,\gamma=0$，即绕 $y$ 轴转 $\pi/2$ 时，
+\begin{equation}
+D^{1/2}\left(0,\frac{\pi}{2},0\right)=d^{1/2}\left(\frac{\pi}{2}\right)
+=\frac{1}{\sqrt{2}}\left(\begin{matrix}1&-1\\1&1\end{matrix}\right).
+\end{equation}
+其两列分别给出 $\hat U\left(0,\pi/2,0\right)\Ket{+}=\frac{1}{\sqrt{2}}\left(\Ket{+}+\Ket{-}\right)=\Ket{1/2,1/2}_x$ 与 $\hat U\left(0,\pi/2,0\right)\Ket{-}=\frac{1}{\sqrt{2}}\left(-\Ket{+}+\Ket{-}\right)=-\Ket{1/2,-1/2}_x$，几何上正好将沿 $+z$ 和 $-z$ 的自旋本征态转至 $+x$ 与 $-x$ 方向。
+\end{example}
+
+\begin{example}[$j=1$ 的转动矩阵]
+在 $j=1$ 的三维子空间中，$\hat J_y$ 的本征值为 $1,0,-1$。因此对 $\hat J_y$ 的任意本征态 $\Ket{1,m}_y$ 均有 $\left(\hat J_y-1\right)\hat J_y\left(\hat J_y+1\right)\Ket{1,m}_y=0$。由基底完备性得算符恒等式
+\begin{equation}
+\hat J_y^3=\hat J_y.
+\end{equation}
+从而 $\hat J_y^{2k}=\hat J_y^2$（$k\ge1$），$\hat J_y^{2k+1}=\hat J_y$（$k\ge0$）。将 $\mathrm{e}^{-\mathrm{i}\beta\hat J_y}$ 的幂级数按奇偶次求和，得到
 \begin{equation}
 \mathrm{e}^{-\mathrm{i}\beta\hat J_y}
-=\hat I-\mathrm{i}\sin\beta\,\hat J_y+\left(\cos\beta-1\right)\hat J_y^2 .
+=\hat I-\mathrm{i}\sin\beta\,\hat J_y+\left(\cos\beta-1\right)\hat J_y^2.
 \end{equation}
-在依次排列 $m=1,0,-1$ 的基底中，代入 $\hat J_y=\left(\hat J_+-\hat J_-\right)/2\mathrm{i}$ 得
+在按 $m=1,0,-1$ 排列的 $\Ket{1,m}$ 基底中，代入第 3.3 节求得的 $J_y$ 及其平方
+\begin{equation}
+J_y=\frac{\mathrm{i}}{\sqrt{2}}\left(\begin{matrix}
+0&-1&0\\1&0&-1\\0&1&0
+\end{matrix}\right),\qquad
+J_y^2=\frac{1}{2}\left(\begin{matrix}
+1&0&-1\\0&2&0\\-1&0&1
+\end{matrix}\right),
+\end{equation}
+即得 $j=1$ 的小 $d$ 矩阵：
 \begin{equation}
 d^1\left(\beta\right)=
 \left(\begin{matrix}
@@ -305,77 +301,157 @@ d^1\left(\beta\right)=
 \frac{1-\cos\beta}{2}&\frac{\sin\beta}{\sqrt{2}}&\frac{1+\cos\beta}{2}
 \end{matrix}\right).
 \end{equation}
-$D^1$ 由式 \eqref{eq:wigner-d-factor} 在两侧乘对角相位矩阵得到。
-
-\subsection{任意方向的角动量本征态与自旋极化}
-令 $\bm n=\left(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta\right)$，取
-$\hat U=\mathrm{e}^{-\mathrm{i}\phi\hat J_z}\mathrm{e}^{-\mathrm{i}\theta\hat J_y}$。
-由式 \eqref{eq:rotation-vector}，
-绕 $y$ 的主动共轭把 $\hat J_z$ 变为 $\cos\theta\,\hat J_z+\sin\theta\,\hat J_x$，
-绕 $z$ 的主动共轭再把其中的 $\hat J_x$ 变为 $\cos\phi\,\hat J_x+\sin\phi\,\hat J_y$。
-故 $\hat U\hat J_z\hat U^\dag=\bm n\cdot\hat{\bm J}$，本征态为
+由式 \eqref{eq:wigner-d-factor} 乘上对角相位因子，相应的大 $D$ 矩阵为
 \begin{equation}
-\Ket{j,m}_{\bm n}=\hat U\Ket{j,m}=
- \sum_{m'}\Ket{j,m'}\,\mathrm{e}^{-\mathrm{i}m'\phi}d^j_{m'm}\left(\theta\right).
+D^1\left(\alpha,\beta,\gamma\right)=
+\left(\begin{matrix}
+\mathrm{e}^{-\mathrm{i}\left(\alpha+\gamma\right)}\frac{1+\cos\beta}{2}&
+-\mathrm{e}^{-\mathrm{i}\alpha}\frac{\sin\beta}{\sqrt{2}}&
+\mathrm{e}^{-\mathrm{i}\left(\alpha-\gamma\right)}\frac{1-\cos\beta}{2}\\
+\mathrm{e}^{-\mathrm{i}\gamma}\frac{\sin\beta}{\sqrt{2}}&
+\cos\beta&
+-\mathrm{e}^{\mathrm{i}\gamma}\frac{\sin\beta}{\sqrt{2}}\\
+\mathrm{e}^{\mathrm{i}\left(\alpha-\gamma\right)}\frac{1-\cos\beta}{2}&
+\mathrm{e}^{\mathrm{i}\alpha}\frac{\sin\beta}{\sqrt{2}}&
+\mathrm{e}^{\mathrm{i}\left(\alpha+\gamma\right)}\frac{1+\cos\beta}{2}
+\end{matrix}\right).
 \end{equation}
-对自旋 $1/2$，去掉整体相位后沿 $\bm n$ 自旋向上的态及其密度矩阵为
-\begin{gather}
+\end{example}
+
+\subsection{任意方向的角动量本征态、Bloch 球与自旋极化}
+利用转动算符，可由 $\hat J_z$ 的本征态 $\Ket{j,m}_z$ 直接构造沿任意单位方向
+\begin{equation}
+\bm n=\left(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta\right)
+\end{equation}
+的角动量本征态 $\Ket{j,m}_{\bm n}$，使其满足 $\left(\bm n\cdot\hat{\bm J}\right)\Ket{j,m}_{\bm n}=m\Ket{j,m}_{\bm n}$。
+
+取 Euler 角转动 $\hat U\left(\phi,\theta,0\right)=\mathrm{e}^{-\mathrm{i}\phi\hat J_z}\mathrm{e}^{-\mathrm{i}\theta\hat J_y}$。由矢量转动律 \eqref{eq:rotation-vector}，依次有
+\begin{align}
+\mathrm{e}^{-\mathrm{i}\theta\hat J_y}\hat J_z\mathrm{e}^{\mathrm{i}\theta\hat J_y}
+&=\sin\theta\,\hat J_x+\cos\theta\,\hat J_z,\\
+\mathrm{e}^{-\mathrm{i}\phi\hat J_z}\hat J_x\mathrm{e}^{\mathrm{i}\phi\hat J_z}
+&=\cos\phi\,\hat J_x+\sin\phi\,\hat J_y.
+\end{align}
+合并两步，得
+\begin{equation}
+\hat U\left(\phi,\theta,0\right)\hat J_z\hat U^\dag\left(\phi,\theta,0\right)
+=\sin\theta\cos\phi\,\hat J_x+\sin\theta\sin\phi\,\hat J_y+\cos\theta\,\hat J_z
+=\bm n\cdot\hat{\bm J}.
+\end{equation}
+于是 $\Ket{j,m}_{\bm n}=\hat U\left(\phi,\theta,0\right)\Ket{j,m}_z$ 满足
+\begin{equation}
+\left(\bm n\cdot\hat{\bm J}\right)\Ket{j,m}_{\bm n}
+=\hat U\hat J_z\hat U^\dag\hat U\Ket{j,m}_z
+=m\hat U\Ket{j,m}_z=m\Ket{j,m}_{\bm n}.
+\end{equation}
+按 $D$ 矩阵展开，即得
+\begin{equation}
+\Ket{j,m}_{\bm n}
+=\sum_{m'=-j}^{j}D^j_{m'm}\left(\phi,\theta,0\right)\Ket{j,m'}_z
+=\sum_{m'=-j}^{j}\mathrm{e}^{-\mathrm{i}m'\phi}d^j_{m'm}\left(\theta\right)\Ket{j,m'}_z.
+\end{equation}
+
+\paragraph{自旋 $1/2$ 与 Bloch 球}
+对 $j=1/2$、$m=1/2$，代入 $D^{1/2}\left(\phi,\theta,0\right)$ 得
+\begin{equation}
+\Ket{1/2,1/2}_{\bm n}
+=\mathrm{e}^{-\mathrm{i}\phi/2}\left(\cos\frac{\theta}{2}\Ket{+}+\mathrm{e}^{\mathrm{i}\phi}\sin\frac{\theta}{2}\Ket{-}\right).
+\end{equation}
+略去无关的整体相位 $\mathrm{e}^{-\mathrm{i}\phi/2}$，任意单量子比特纯态可唯一地由单位球面（\textbf{Bloch 球}）上的极角 $\theta\in\left[0,\pi\right]$ 与方位角 $\phi\in\left[0,2\pi\right)$ 参数化：
+\begin{equation}
 \Ket{+}_{\bm n}=\cos\frac{\theta}{2}\Ket{+}
- +\mathrm{e}^{\mathrm{i}\phi}\sin\frac{\theta}{2}\Ket{-},\\
-\rho_{\bm n}=\Ket{+}_{\bm n}\Bra{+}_{\bm n}
-=\frac{I+\bm n\cdot\bm\sigma}{2}.
-\end{gather}
-任意归一化的自旋 $1/2$ 密度矩阵都可写为
-\begin{equation}
-\rho=\frac{I+\bm P\cdot\bm\sigma}{2},\qquad
-P_i=\mathrm{Tr}\left(\rho\sigma_i\right),\qquad
-\mathrm{Tr}\left(\rho\hat{\bm S}_{\mathrm{phys}}\right)=\frac{\hbar}{2}\bm P.
++\mathrm{e}^{\mathrm{i}\phi}\sin\frac{\theta}{2}\Ket{-}.
 \end{equation}
-这里利用 $\mathrm{Tr}\,\sigma_i=0$ 及 $\mathrm{Tr}\left(\sigma_i\sigma_j\right)=2\delta_{ij}$。
-本征值为 $\left(1\pm\left|\bm P\right|\right)/2$，因此 $0\le\left|\bm P\right|\le1$，
-且 $\mathrm{Tr}\,\rho^2=\left(1+\left|\bm P\right|^2\right)/2$。
-$\left|\bm P\right|=1$ 是完全极化的纯态，介于 $0$ 与 $1$ 之间是部分极化，
-$\bm P=\bm 0$ 时没有净极化。
-纯态的 Bloch 球图在六个坐标轴方向上对应三组自旋本征态。
-在 $\hat S_z$ 的 $\Ket{+},\Ket{-}$ 基底中，$\pm x$ 对应
-$\left(\Ket{+}\pm\Ket{-}\right)/\sqrt2$，$\pm y$ 对应
-$\left(\Ket{+}\pm\mathrm{i}\Ket{-}\right)/\sqrt2$，$\pm z$ 对应 $\Ket{\pm}$。
+Bloch 球的六个坐标轴端点对应三组自旋本征态：$\pm z$ 对应 $\Ket{\pm}$；$\pm x$ 对应 $\left(\Ket{+}\pm\Ket{-}\right)/\sqrt{2}$；$\pm y$ 对应 $\left(\Ket{+}\pm\mathrm{i}\Ket{-}\right)/\sqrt{2}$。
 
-\subsection{用 Schwinger 表示求一般的 \texorpdfstring{$d^j$}{Wigner 小 d 矩阵}}
-在 Schwinger 表示中写
+\paragraph{自旋密度矩阵与极化矢量}
+利用泡利矩阵的投影分解
+\begin{align}
+\Ket{+}\Bra{+}&=\frac{I+\sigma_z}{2}, & \Ket{-}\Bra{-}&=\frac{I-\sigma_z}{2},\notag\\
+\Ket{+}\Bra{-}&=\frac{\sigma_x+\mathrm{i}\sigma_y}{2}, & \Ket{-}\Bra{+}&=\frac{\sigma_x-\mathrm{i}\sigma_y}{2},
+\end{align}
+纯态 $\Ket{+}_{\bm n}$ 的密度矩阵可化简为
 \begin{equation}
-\Ket{j,m}=
-\frac{\left(\hat a_1^\dag\right)^{j+m}\left(\hat a_2^\dag\right)^{j-m}}
-{\sqrt{\left(j+m\right)!\left(j-m\right)!}}\Ket{0,0},\qquad
+\rho_{\bm n}=\Ket{+}_{\bm n}\Bra{+}_{\bm n}
+=\left(\begin{matrix}
+\cos^2\frac{\theta}{2} & \sin\frac{\theta}{2}\cos\frac{\theta}{2}\,\mathrm{e}^{-\mathrm{i}\phi}\\
+\sin\frac{\theta}{2}\cos\frac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\phi} & \sin^2\frac{\theta}{2}
+\end{matrix}\right)
+=\frac{I+\bm n\cdot\bm\sigma}{2}.
+\end{equation}
+
+更一般地，任意 $2\times2$ 厄米矩阵都可由 $\left\{I,\sigma_x,\sigma_y,\sigma_z\right\}$ 实线性展开。结合 $\mathrm{Tr}\,\rho=1$、$\mathrm{Tr}\,\sigma_a=0$ 与 $\mathrm{Tr}\left(\sigma_a\sigma_b\right)=2\delta_{ab}$，任意自旋 $1/2$ 态（纯态或混合态）的密度矩阵均可写成
+\begin{equation}
+\boxed{\rho=\frac{I+\bm P\cdot\bm\sigma}{2}
+=\frac{1}{2}\left(\begin{matrix}1+P_z&P_x-\mathrm{i}P_y\\P_x+\mathrm{i}P_y&1-P_z\end{matrix}\right),}
+\end{equation}
+其中实矢量 $\bm P$ 称为\textbf{极化矢量}，各分量由期望值给出：
+\begin{equation}
+P_a=\mathrm{Tr}\left(\rho\sigma_a\right)=\Braket{\sigma_a},\qquad
+\Braket{\hat{\bm S}_{\mathrm{phys}}}=\frac{\hbar}{2}\bm P.
+\end{equation}
+密度矩阵 $\rho$ 的两个本征值为 $\left(1\pm\left|\bm P\right|\right)/2$，半正定性等价于 $0\le\left|\bm P\right|\le1$，即所有物理态充满半径为 $1$ 的实心 Bloch 球。其纯度为
+\begin{equation}
+\mathrm{Tr}\,\rho^2=\frac{1+\left|\bm P\right|^2}{2}.
+\end{equation}
+因此 $\left|\bm P\right|$ 直接刻画自旋系综的极化程度：
+\begin{itemize}
+\item $\left|\bm P\right|=1$：$\mathrm{Tr}\,\rho^2=1$，对应 Bloch 球面上的完全极化纯态（$\bm P=\bm n$）；
+\item $0<\left|\bm P\right|<1$：$\mathrm{Tr}\,\rho^2<1$，对应球内的部分极化混合态；
+\item $\left|\bm P\right|=0$：$\rho=\frac{1}{2}I$，对应球心处的完全非极化态（例如普通电子枪发射出的未极化电子束）。
+\end{itemize}
+
+\subsection{用 Schwinger 表示求一般的 Wigner \texorpdfstring{$d^j$}{小 d} 矩阵}
+利用第 3.2 节的 Schwinger 玻色子表示，可以系统地导出任意角动量 $j$ 的 $d^j_{m'm}\left(\beta\right)$ 显式公式。回顾
+\begin{equation}
+\Ket{j,m}=\frac{\left(\hat a_1^\dag\right)^{j+m}\left(\hat a_2^\dag\right)^{j-m}}
+{\sqrt{\left(j+m\right)!\left(j-m\right)!}}\Ket{0},\qquad
 \hat J_y=\frac{\hat a_1^\dag\hat a_2-\hat a_2^\dag\hat a_1}{2\mathrm{i}}.
 \end{equation}
-令 $\hat U_y=\mathrm{e}^{-\mathrm{i}\beta\hat J_y}$、$c=\cos\frac{\beta}{2}$、$s=\sin\frac{\beta}{2}$。
-由玻色子对易关系，$-\mathrm{i}\left[\hat J_y,\hat a_1^\dag\right]=\hat a_2^\dag/2$，
-$-\mathrm{i}\left[\hat J_y,\hat a_2^\dag\right]=-\hat a_1^\dag/2$。对共轭后的产生算符按 $\beta$ 求导并解联立方程，
+记 $\hat U_y=\mathrm{e}^{-\mathrm{i}\beta\hat J_y}$、$c_{\beta/2}=\cos\frac{\beta}{2}$、$s_{\beta/2}=\sin\frac{\beta}{2}$。由于 $\hat J_y\Ket{0}=0$，真空在转动下不变：$\hat U_y\Ket{0}=\Ket{0}$。在 $\hat U_y\Ket{j,m}$ 中逐项插入 $\hat U_y^\dag\hat U_y=\hat I$，得
+\begin{equation}
+\hat U_y\Ket{j,m}
+=\frac{\left(\hat U_y\hat a_1^\dag\hat U_y^\dag\right)^{j+m}
+ \left(\hat U_y\hat a_2^\dag\hat U_y^\dag\right)^{j-m}}
+ {\sqrt{\left(j+m\right)!\left(j-m\right)!}}\Ket{0}.
+\end{equation}
+计算基本对易子：
+\begin{equation}
+-\mathrm{i}\left[\hat J_y,\hat a_1^\dag\right]=\frac{1}{2}\hat a_2^\dag,\qquad
+-\mathrm{i}\left[\hat J_y,\hat a_2^\dag\right]=-\frac{1}{2}\hat a_1^\dag.
+\end{equation}
+利用 Baker--Campbell--Hausdorff 展开（或对 $\beta$ 求导解二元常系数微分方程组），立得产生算符的转动变换：
 \begin{align}
-\hat U_y\hat a_1^\dag\hat U_y^\dag&=c\hat a_1^\dag+s\hat a_2^\dag,\\
-\hat U_y\hat a_2^\dag\hat U_y^\dag&=-s\hat a_1^\dag+c\hat a_2^\dag.
+\hat U_y\hat a_1^\dag\hat U_y^\dag&=c_{\beta/2}\hat a_1^\dag+s_{\beta/2}\hat a_2^\dag,\\
+\hat U_y\hat a_2^\dag\hat U_y^\dag&=-s_{\beta/2}\hat a_1^\dag+c_{\beta/2}\hat a_2^\dag.
 \end{align}
-真空在转动下不变。在第一个因子中取 $k$ 个 $\hat a_2^\dag$，在第二个因子中就须取
-$k+m'-m$ 个 $\hat a_1^\dag$ 才能得到 $\Ket{j,m'}$。二项展开后
+代回并对两个幂次作二项展开：
+\begin{align}
+\hat U_y\Ket{j,m}
+&=\frac{1}{\sqrt{\left(j+m\right)!\left(j-m\right)!}}
+ \sum_{k=0}^{j+m}\binom{j+m}{k}\left(c_{\beta/2}\hat a_1^\dag\right)^{j+m-k}\left(s_{\beta/2}\hat a_2^\dag\right)^k\notag\\
+&\quad\times\sum_{l=0}^{j-m}\binom{j-m}{l}
+ \left(-s_{\beta/2}\hat a_1^\dag\right)^{j-m-l}\left(c_{\beta/2}\hat a_2^\dag\right)^l\Ket{0}.
+\end{align}
+合并 $\hat a_1^\dag$ 与 $\hat a_2^\dag$ 的幂次：$\hat a_1^\dag$ 的总次数为 $2j-k-l$，$\hat a_2^\dag$ 的总次数为 $k+l$。为投影到 $\Bra{j,m'}$，须令 $j-m'=k+l$，即 $l=j-m'-k$，从而 $j-m-l=k+m'-m$。由此提取 $\Ket{j,m'}$ 的系数，即得 \textbf{Wigner 公式}：
 \begin{align}
 d^j_{m'm}\left(\beta\right)
 &=\sqrt{\left(j+m\right)!\left(j-m\right)!\left(j+m'\right)!\left(j-m'\right)!}\notag\\
 &\quad\times\sum_k
-\frac{\left(-1\right)^{k+m'-m}c^{2j-2k+m-m'}s^{2k+m'-m}}
+\frac{\left(-1\right)^{k+m'-m}c_{\beta/2}^{2j-2k+m-m'}s_{\beta/2}^{2k+m'-m}}
 {k!\left(j+m-k\right)!\left(j-m'-k\right)!\left(k+m'-m\right)!}.
 \label{eq:wigner-d-sum}
 \end{align}
-求和仅包含所有阶乘自变量非负的整数 $k$。
+求和遍及所有使分母中四个阶乘自变量均非负的整数 $k$。
 
-由实正交性与式 \eqref{eq:wigner-d-sum} 可得
+由 $d^j\left(\beta\right)$ 的实正交性（$d^j\left(-\beta\right)=\left[d^j\left(\beta\right)\right]^{\mathsf T}$）与式 \eqref{eq:wigner-d-sum} 的指标对称性，可直接导出下列常用性质：
 \begin{align}
 d^j_{m'm}\left(-\beta\right)&=d^j_{mm'}\left(\beta\right)
  =\left(-1\right)^{m'-m}d^j_{m'm}\left(\beta\right),\\
 d^j_{m'm}\left(\beta\right)&=d^j_{-m,-m'}\left(\beta\right)
  =\left(-1\right)^{m'-m}d^j_{-m',-m}\left(\beta\right).
 \end{align}
-其中第二行也可从转 $\pi$ 时交换两种产生算符推出。具体地，
+特别地，在 $\beta=\pm\pi$ 处（此时 $\hat U_y\hat a_1^\dag\hat U_y^\dag=\pm\hat a_2^\dag$、$\hat U_y\hat a_2^\dag\hat U_y^\dag=\mp\hat a_1^\dag$），结合群乘法 $\mathrm{e}^{-\mathrm{i}\left(\pi\pm\beta\right)\hat J_y}=\mathrm{e}^{-\mathrm{i}\pi\hat J_y}\mathrm{e}^{\mp\mathrm{i}\beta\hat J_y}$，得到
 \begin{align}
 d^j_{m'm}\left(\pi\right)&=\left(-1\right)^{j-m}\delta_{m',-m},&
 d^j_{m'm}\left(-\pi\right)&=\left(-1\right)^{j+m}\delta_{m',-m},\\
@@ -383,31 +459,50 @@ d^j_{m'm}\left(\pi+\beta\right)&=\left(-1\right)^{j+m'}d^j_{-m',m}\left(\beta\ri
 d^j_{m'm}\left(\pi-\beta\right)&=\left(-1\right)^{j+m'}d^j_{m',-m}\left(\beta\right).
 \end{align}
 
-\subsection{幺正性、乘积与正交关系}
-由于 $D^j$ 表示幺正转动，
-$\sum_k\left(D^j_{ka}\right)^*D^j_{kb}=\delta_{ab}$。
-在 $j_1\otimes j_2$ 空间中，同一转动可写为无耦合基中的直积，或耦合基中的分块对角矩阵。
-用实 C--G 系数变换两组基底，有
+\subsection{Wigner \texorpdfstring{$D$}{D} 矩阵的幺正性、耦合规则与正交积分}
+作为转动算符的不可约表示，Wigner $D$ 矩阵满足以下重要代数与积分恒等式。
+
+\paragraph{幺正性}
+\begin{equation}
+\sum_{m=-j}^{j}\left(D^j_{m'm}\left(R\right)\right)^*D^j_{m''m}\left(R\right)=\delta_{m'm''},\qquad
+\sum_{m=-j}^{j}\left(D^j_{mm'}\left(R\right)\right)^*D^j_{mm''}\left(R\right)=\delta_{m'm''}.
+\end{equation}
+
+\paragraph{Clebsch--Gordan 耦合规则}
+在直积空间 $j_1\otimes j_2$ 中，同一转动算符 $\hat U\left(R\right)=\hat U_1\left(R\right)\otimes\hat U_2\left(R\right)$ 在无耦合基中的矩阵元是 $D^{j_1}_{m'_1m_1}\left(R\right)D^{j_2}_{m'_2m_2}\left(R\right)$，在耦合基中则按总角动量 $j$ 分块对角化为 $D^j_{m'm}\left(R\right)$。用实 C--G 系数做基变换，得到双向耦合公式：
 \begin{align}
 D^{j_1}_{m'_1m_1}\left(R\right)D^{j_2}_{m'_2m_2}\left(R\right)
- &=\sum_{j,m',m} C_{j_1m'_1,j_2m'_2}^{jm'} C_{j_1m_1,j_2m_2}^{jm}
+&=\sum_{j=\left|j_1-j_2\right|}^{j_1+j_2}\sum_{m',m}
+ C_{j_1m'_1,j_2m'_2}^{jm'} C_{j_1m_1,j_2m_2}^{jm}
  D^j_{m'm}\left(R\right),\\
 D^j_{m'm}\left(R\right)
- &=\sum_{m'_1,m'_2,m_1,m_2} C_{j_1m'_1,j_2m'_2}^{jm'} C_{j_1m_1,j_2m_2}^{jm}
+&=\sum_{m'_1,m'_2,m_1,m_2}
+ C_{j_1m'_1,j_2m'_2}^{jm'} C_{j_1m_1,j_2m_2}^{jm}
  D^{j_1}_{m'_1m_1}\left(R\right)D^{j_2}_{m'_2m_2}\left(R\right).
 \end{align}
-令 $\mathrm{d}R$ 为归一化的 $\mathrm{SU}\left(2\right)$ Haar 测度。转动群平均给出不同不可约表示之间的交织算符，
-同一表示中的平均则正比于单位矩阵，由迹确定比例，得到
+
+\paragraph{群积分正交性与三 $D$ 矩阵积分}
+记 $\mathrm{d}g$ 为 $\mathrm{SU}\left(2\right)$ 上的归一化不变测度（Haar 测度），$g\in\mathrm{SU}\left(2\right)$。对任意线性映射作群平均可得到不可约表示间的交织算符，由 Schur 引理及求迹定出常数，得到大矩阵元的正交积分定理：
 \begin{equation}
-\int\left(D^{j'}_{a'b'}\left(R\right)\right)^*D^j_{ab}\left(R\right)\,\mathrm{d}R
-=\frac{\delta_{j'j}\delta_{a'a}\delta_{b'b}}{2j+1}.
+\int_{\mathrm{SU}\left(2\right)}\left(D^{j'}_{k'k}\left(g\right)\right)^*
+ D^j_{m'm}\left(g\right)\,\mathrm{d}g
+=\frac{\delta_{j'j}\delta_{k'm'}\delta_{km}}{2j+1}.
+\label{eq:wigner-orthogonality}
 \end{equation}
-再代入乘积公式，有
+将两 $D$ 矩阵的耦合公式代入式 \eqref{eq:wigner-orthogonality}，即得三个 $D$ 矩阵乘积的积分公式（Gaunt 型积分）：
 \begin{align}
-&\int \left(D^j_{m'm}\left(R\right)\right)^*
- D^{j_1}_{m'_1m_1}\left(R\right)D^{j_2}_{m'_2m_2}\left(R\right)\,\mathrm{d}R\notag\\
-&\qquad=\frac{C_{j_1m'_1,j_2m'_2}^{jm'}C_{j_1m_1,j_2m_2}^{jm}}{2j+1}.
+&\int_{\mathrm{SU}\left(2\right)}\left(D^j_{m'm}\left(g\right)\right)^*
+ D^{j_1}_{m'_1m_1}\left(g\right)D^{j_2}_{m'_2m_2}\left(g\right)\,\mathrm{d}g\notag\\
+&\qquad=\frac{1}{2j+1}\,C_{j_1m'_1,j_2m'_2}^{jm'}C_{j_1m_1,j_2m_2}^{jm}.
 \end{align}
-在 Euler 角中，取 $0\le\alpha<2\pi$、$0\le\beta\le\pi$、$0\le\gamma<4\pi$，
-测度为 $\sin\beta\,\mathrm{d}\alpha\,\mathrm{d}\beta\,\mathrm{d}\gamma/\left(16\pi^2\right)$。
-若被积式在双覆盖的两个原像上取值相同，可以将 $\gamma$ 积到 $2\pi$，归一化因子相应为 $1/\left(8\pi^2\right)$。
+在 Euler 角参数化下，覆盖整个 $\mathrm{SU}\left(2\right)$ 需取 $0\le\alpha<2\pi$、$0\le\beta\le\pi$、$0\le\gamma<4\pi$，归一化测度为
+\begin{equation}
+\mathrm{d}g=\frac{1}{16\pi^2}\sin\beta\,\mathrm{d}\alpha\,\mathrm{d}\beta\,\mathrm{d}\gamma.
+\end{equation}
+当被积函数在 $\mathrm{SO}\left(3\right)$ 上单值（即对 $\gamma\to\gamma+2\pi$ 不变，例如 $j,j'$ 同为整数或同为半整数，或 $j_1+j_2+j$ 为整数）时，$\gamma$ 的积分范围可缩为 $\left[0,2\pi\right)$，相应体积为 $8\pi^2$，此时式 \eqref{eq:wigner-orthogonality} 写为常见形式
+\begin{equation}
+\int_0^{2\pi}\mathrm{d}\alpha\int_0^{2\pi}\mathrm{d}\gamma\int_0^{\pi}\sin\beta\,\mathrm{d}\beta\,
+\left(D^{j'}_{k'k}\left(\alpha,\beta,\gamma\right)\right)^*
+D^j_{m'm}\left(\alpha,\beta,\gamma\right)
+=\frac{8\pi^2}{2j+1}\delta_{j'j}\delta_{k'm'}\delta_{km}.
+\end{equation}

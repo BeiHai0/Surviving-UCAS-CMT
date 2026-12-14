@@ -1,86 +1,145 @@
 % 来源：高量讲义完整版.pdf，第 714--724 页。
 \section{自旋相关的散射}
 
-\subsection{固定初态与末态自旋}
-考虑两个可区分的自旋 $1/2$ 粒子。记 $\hat{\bm S}_j=\hbar\bm\sigma_j/2$，
-其中 $\bm\sigma_j$ 是作用于第 $j$ 个自旋的 Pauli 算符三元组。取相互作用
+上一节讨论的是势能本身与自旋无关、仅通过全同粒子对称性将自旋通道与空间轨道耦合起来的散射。然而在核力与磁性相互作用中，散射势本身往往显式依赖于粒子的自旋算符，从而可以直接诱导散射过程中的自旋翻转。本节以两个可区分的自旋 $1/2$ 粒子（如质子与中子）为例，在一阶 Born 近似下分析固定初末自旋态的散射振幅、耦合自旋通道分解、自旋翻转条件概率，以及混合初态与非极化束流的密度矩阵表述。
+
+\subsection{固定初态与末态自旋的散射振幅}
+考虑两个可区分的自旋 $1/2$ 粒子，其自旋算符为 $\hat{\bm S}_j=\frac{\hbar}{2}\hat{\bm\sigma}_j$（$j=1,2$），其中 $\hat{\bm\sigma}_j$ 为作用于第 $j$ 个粒子自旋空间的 Pauli 算符三元组。取包含中心标量项与海森堡型自旋--自旋耦合项的相互作用势：
 \begin{equation}
-\hat V=V_0\left(r\right)\hat I_{\mathrm{spin}}+
-V_s\left(r\right)\bm\sigma_1\cdot\bm\sigma_2 .
+\hat V=V_{\mathrm c}\left(r\right)\hat I_{\mathrm{spin}}+V_{\mathrm{ss}}\left(r\right)\hat{\bm\sigma}_1\cdot\hat{\bm\sigma}_2,
 \end{equation}
-入射、出射态为 $\Ket{\bm k_{\mathrm i},\omega_{\mathrm i}}$、
-$\Ket{\bm k_{\mathrm f},\omega_{\mathrm f}}$，即自由波矢态与双粒子自旋态的直积。
-假设渐近自旋态彼此等能，因此两波数的模相同。将式 \eqref{eq:scattering-t-amplitude} 的一阶 Born 矩阵元按轨道与自旋因子拆开，得到
+其中 $\hat I_{\mathrm{spin}}$ 为两粒子四维自旋空间的单位算符，$V_{\mathrm c}\left(r\right)$ 与 $V_{\mathrm{ss}}\left(r\right)$ 均为仅依赖相对距离 $r$ 的中心短程势。
+
+渐近自由态由自由相对波矢态与双粒子自旋态的直积描述：入射态为 $\Ket{\bm k_{\mathrm i},\omega_{\mathrm i}}=\Ket{\bm k_{\mathrm i}}\otimes\Ket{\omega_{\mathrm i}}$，出射态为 $\Ket{\bm k_{\mathrm f},\omega_{\mathrm f}}=\Ket{\bm k_{\mathrm f}}\otimes\Ket{\omega_{\mathrm f}}$。在无外磁场时各渐近自旋态简并等能，故弹性散射满足 $\left|\bm k_{\mathrm f}\right|=\left|\bm k_{\mathrm i}\right|=k$。将形式散射理论的一阶 Born 振幅（式 \eqref{eq:scattering-t-amplitude} 中以 $\hat V$ 替代 $\hat T^+$）按空间与自旋部分拆分，得到从初自旋态 $\Ket{\omega_{\mathrm i}}$ 跃迁到末自旋态 $\Ket{\omega_{\mathrm f}}$ 的散射振幅：
 \begin{align}
 f_{\omega_{\mathrm f},\omega_{\mathrm i}}\left(\theta\right)
 &=-\frac{4\pi^2\mu}{\hbar^2}
-\Braket{\bm k_{\mathrm f},\omega_{\mathrm f}|\hat V|\bm k_{\mathrm i},\omega_{\mathrm i}}\\
-&=f_0\left(\theta\right)\Braket{\omega_{\mathrm f}|\omega_{\mathrm i}}
-+f_s\left(\theta\right)\Braket{\omega_{\mathrm f}|\bm\sigma_1\cdot\bm\sigma_2|\omega_{\mathrm i}},
+\Braket{\bm k_{\mathrm f},\omega_{\mathrm f}|\hat V|\bm k_{\mathrm i},\omega_{\mathrm i}}\nonumber\\
+&=f_{\mathrm c}\left(\theta\right)\Braket{\omega_{\mathrm f}|\omega_{\mathrm i}}
++f_{\mathrm{ss}}\left(\theta\right)\Braket{\omega_{\mathrm f}|\hat{\bm\sigma}_1\cdot\hat{\bm\sigma}_2|\omega_{\mathrm i}},
 \end{align}
-其中 $f_\alpha=-4\pi^2\mu\Braket{\bm k_{\mathrm f}|V_\alpha|\bm k_{\mathrm i}}/\hbar^2$，
-$\alpha=0,s$。末态自旋未测量时，对一组完备正交的末自旋态求和，
-$\sigma\left(\theta\right)=\sum_{\omega_{\mathrm f}}\left|f_{\omega_{\mathrm f},\omega_{\mathrm i}}\left(\theta\right)\right|^2$。
-
-\subsection{质子与中子的自旋通道}
-记 $\hat{\bm S}=\hat{\bm S}_{\mathrm p}+\hat{\bm S}_{\mathrm n}$。平方后有
-$\hat{\bm S}_{\mathrm p}\cdot\hat{\bm S}_{\mathrm n}
-=\left(\hat S^2-\hat S_{\mathrm p}^2-\hat S_{\mathrm n}^2\right)/2$，所以
+其中两个标量轨道振幅由各自中心势的 Born 积分定义：
 \begin{equation}
-\bm\sigma_{\mathrm p}\cdot\bm\sigma_{\mathrm n}
-=\frac{2}{\hbar^2}\left(\hat S^2-\frac32\hbar^2\right).
+f_\alpha\left(\theta\right)
+=-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_{\mathrm f}|V_\alpha|\bm k_{\mathrm i}}
+=-\frac{2\mu}{\hbar^2 K}\int_0^\infty r V_\alpha\left(r\right)\sin\left(Kr\right)\,\mathrm{d}r,
+\qquad \alpha=\mathrm c,\mathrm{ss}.
 \end{equation}
-耦合自旋基 $\Ket{S,M}$ 的 $\hat S^2$ 本征值为 $S\left(S+1\right)\hbar^2$，
-故三重态 $S=1$ 对应 $\bm\sigma_{\mathrm p}\cdot\bm\sigma_{\mathrm n}$ 的本征值 $1$，
-单重态 $S=0$ 对应本征值 $-3$。
-记 $\Ket{\uparrow\downarrow}=\Ket{\uparrow}_{\mathrm p}\otimes\Ket{\downarrow}_{\mathrm n}$ 等，
-则 $\Ket{1,1}=\Ket{\uparrow\uparrow}$、$\Ket{1,-1}=\Ket{\downarrow\downarrow}$，
-而 $\Ket{1,0}$ 与 $\Ket{0,0}$ 分别为
-$\left(\Ket{\uparrow\downarrow}+\Ket{\downarrow\uparrow}\right)/\sqrt2$
-和 $\left(\Ket{\uparrow\downarrow}-\Ket{\downarrow\uparrow}\right)/\sqrt2$。
-
-第一例取 $\Ket{\omega_{\mathrm i}}=a\Ket{\uparrow\uparrow}+b\Ket{\uparrow\downarrow}$，
-$\left|a\right|^2+\left|b\right|^2=1$。它在耦合基展开为
-$a\Ket{1,1}+b\left(\Ket{1,0}+\Ket{0,0}\right)/\sqrt2$。
-令 $f_{\mathrm t}=f_0+f_s$、$f_{\mathrm{sing}}=f_0-3f_s$。
-逐个代入自旋矩阵元，末态 $\Ket{1,1},\Ket{1,0},\Ket{1,-1},\Ket{0,0}$ 的振幅依次为
+相应的指定末态自旋微分散射截面为 $\sigma_{\omega_{\mathrm f},\omega_{\mathrm i}}\left(\theta\right)=\left|f_{\omega_{\mathrm f},\omega_{\mathrm i}}\left(\theta\right)\right|^2$。若探测器不分辨末态自旋，则对自旋空间的一组完备正交基 $\left\{\Ket{\omega_{\mathrm f}}\right\}$ 求和，得到未分辨微分散射截面：
 \begin{equation}
-a f_{\mathrm t},\qquad \frac{b}{\sqrt2}f_{\mathrm t},\qquad 0,\qquad
-\frac{b}{\sqrt2}f_{\mathrm{sing}} .
+\sigma\left(\theta\right)
+=\sum_{\omega_{\mathrm f}}\left|f_{\omega_{\mathrm f},\omega_{\mathrm i}}\left(\theta\right)\right|^2.
 \end{equation}
-各通道正交，故未分辨截面为
+
+\subsection{例：质子与中子的自旋通道散射}
+将上述模型具体应用于质子（$\mathrm p$）与中子（$\mathrm n$）的散射。记总自旋算符 $\hat{\bm S}=\hat{\bm S}_{\mathrm p}+\hat{\bm S}_{\mathrm n}$，利用 $\hat S^2=\hat S_{\mathrm p}^2+\hat S_{\mathrm n}^2+2\hat{\bm S}_{\mathrm p}\cdot\hat{\bm S}_{\mathrm n}$ 以及单粒子自旋 $1/2$ 的本征值 $\hat S_{\mathrm p}^2=\hat S_{\mathrm n}^2=\frac{3}{4}\hbar^2$，将自旋点积用总自旋平方表示：
+\begin{equation}
+\hat{\bm\sigma}_{\mathrm p}\cdot\hat{\bm\sigma}_{\mathrm n}
+=\frac{4}{\hbar^2}\hat{\bm S}_{\mathrm p}\cdot\hat{\bm S}_{\mathrm n}
+=\frac{2}{\hbar^2}\left(\hat S^2-\frac{3}{2}\hbar^2\right).
+\end{equation}
+由此可见，总自旋耦合基 $\Ket{S,M}$ 正是 $\hat{\bm\sigma}_{\mathrm p}\cdot\hat{\bm\sigma}_{\mathrm n}$ 的本征基。由 $\hat S^2\Ket{S,M}=S\left(S+1\right)\hbar^2\Ket{S,M}$ 可直接读出两个耦合通道的本征值：
+\begin{itemize}
+\item 三重态（$S=1$，$M=1,0,-1$）：$\hat S^2$ 本征值为 $2\hbar^2$，故 $\hat{\bm\sigma}_{\mathrm p}\cdot\hat{\bm\sigma}_{\mathrm n}$ 的本征值为 $+1$；
+\item 单重态（$S=0$，$M=0$）：$\hat S^2$ 本征值为 $0$，故 $\hat{\bm\sigma}_{\mathrm p}\cdot\hat{\bm\sigma}_{\mathrm n}$ 的本征值为 $-3$。
+\end{itemize}
+记直积自旋基为 $\Ket{\uparrow\downarrow}=\Ket{\uparrow}_{\mathrm p}\otimes\Ket{\downarrow}_{\mathrm n}$ 等，耦合基与直积基的对应关系为
+\begin{align}
+\Ket{1,1}&=\Ket{\uparrow\uparrow},&
+\Ket{1,-1}&=\Ket{\downarrow\downarrow},\\
+\Ket{1,0}&=\frac{\Ket{\uparrow\downarrow}+\Ket{\downarrow\uparrow}}{\sqrt{2}},&
+\Ket{0,0}&=\frac{\Ket{\uparrow\downarrow}-\Ket{\downarrow\uparrow}}{\sqrt{2}}.
+\end{align}
+定义三重态与单重态的本征通道散射振幅：
+\begin{equation}
+f_{\mathrm t}\left(\theta\right)=f_{\mathrm c}\left(\theta\right)+f_{\mathrm{ss}}\left(\theta\right),
+\qquad
+f_{\mathrm{sing}}\left(\theta\right)=f_{\mathrm c}\left(\theta\right)-3f_{\mathrm{ss}}\left(\theta\right).
+\end{equation}
+在耦合基中相互作用矩阵完全对角，散射不会在三重态与单重态之间、或不同 $M$ 之间引起跃迁。
+
+\begin{example}[叠加初态的未分辨截面]
+设初始自旋态为归一化纯态 $\Ket{\omega_{\mathrm i}}=a\Ket{\uparrow\uparrow}+b\Ket{\uparrow\downarrow}$，其中复系数满足 $\left|a\right|^2+\left|b\right|^2=1$。将其改写为耦合基展开：
+\begin{equation}
+\Ket{\omega_{\mathrm i}}
+=a\Ket{1,1}+\frac{b}{\sqrt{2}}\Ket{1,0}+\frac{b}{\sqrt{2}}\Ket{0,0}.
+\end{equation}
+逐一计算散射到四个耦合末态 $\Ket{1,1},\Ket{1,0},\Ket{1,-1},\Ket{0,0}$ 的振幅，依次为
+\begin{equation}
+f_{\Ket{1,1},\omega_{\mathrm i}}=a f_{\mathrm t},
+\qquad
+f_{\Ket{1,0},\omega_{\mathrm i}}=\frac{b}{\sqrt{2}}f_{\mathrm t},
+\qquad
+f_{\Ket{1,-1},\omega_{\mathrm i}}=0,
+\qquad
+f_{\Ket{0,0},\omega_{\mathrm i}}=\frac{b}{\sqrt{2}}f_{\mathrm{sing}}.
+\end{equation}
+因为四个末态彼此正交，未分辨微分散射截面为各通道模平方之和。利用 $\left|a\right|^2=1-\left|b\right|^2$ 化简，得
 \begin{align}
 \sigma\left(\theta\right)
 &=\left(\left|a\right|^2+\frac{\left|b\right|^2}{2}\right)\left|f_{\mathrm t}\right|^2
-+\frac{\left|b\right|^2}{2}\left|f_{\mathrm{sing}}\right|^2\\
-&=\left|f_0\right|^2+\left(1+4\left|b\right|^2\right)\left|f_s\right|^2
-+2\left(1-2\left|b\right|^2\right)\operatorname{Re}\left(f_0f_s^*\right).
++\frac{\left|b\right|^2}{2}\left|f_{\mathrm{sing}}\right|^2\nonumber\\
+&=\left(1-\frac{\left|b\right|^2}{2}\right)\left|f_{\mathrm c}+f_{\mathrm{ss}}\right|^2
++\frac{\left|b\right|^2}{2}\left|f_{\mathrm c}-3f_{\mathrm{ss}}\right|^2\nonumber\\
+&=\left|f_{\mathrm c}\right|^2+\left(1+4\left|b\right|^2\right)\left|f_{\mathrm{ss}}\right|^2
++2\left(1-2\left|b\right|^2\right)\operatorname{Re}\left(f_{\mathrm c} f_{\mathrm{ss}}^*\right).
 \end{align}
+\end{example}
 
-第二例单独取入射态 $\Ket{\uparrow\downarrow}$，问末态为 $\Ket{\downarrow\uparrow}$ 的条件概率。
-末态自旋分析在直积基中进行。将初、末态分别用 $\Ket{1,0}\pm\Ket{0,0}$ 的组合表示，
-不翻转的振幅为 $\left(f_{\mathrm t}+f_{\mathrm{sing}}\right)/2=f_0-f_s$，
-双翻转振幅为 $\left(f_{\mathrm t}-f_{\mathrm{sing}}\right)/2=2 f_s$。
-其余两态与初态的总自旋磁量子数不同，振幅为零。
-因此对给定散射角、且分母非零时，
+\begin{example}[自旋双翻转条件概率]
+设入射态为反平行直积态 $\Ket{\omega_{\mathrm i}}=\Ket{\uparrow\downarrow}$，求散射到方向 $\theta$ 后末态翻转为 $\Ket{\downarrow\uparrow}$ 的条件概率，其中
+\begin{equation}
+\Ket{\uparrow\downarrow}=\frac{1}{\sqrt{2}}\left(\Ket{1,0}+\Ket{0,0}\right),\qquad
+\Ket{\downarrow\uparrow}=\frac{1}{\sqrt{2}}\left(\Ket{1,0}-\Ket{0,0}\right).
+\end{equation}
+在直积基中计算各末态振幅：由总自旋投影 $\hat S_z$ 守恒，到 $\Ket{\uparrow\uparrow}$ 和 $\Ket{\downarrow\downarrow}$ 的振幅均为零；不翻转振幅与双翻转振幅分别为
+\begin{align}
+f_{\uparrow\downarrow,\uparrow\downarrow}\left(\theta\right)
+&=\frac{1}{2}\left(f_{\mathrm t}+f_{\mathrm{sing}}\right)
+=f_{\mathrm c}\left(\theta\right)-f_{\mathrm{ss}}\left(\theta\right),\\
+f_{\downarrow\uparrow,\uparrow\downarrow}\left(\theta\right)
+&=\frac{1}{2}\left(f_{\mathrm t}-f_{\mathrm{sing}}\right)
+=2f_{\mathrm{ss}}\left(\theta\right).
+\end{align}
+由此看出，若无自旋相关势（$f_{\mathrm{ss}}=0$），双翻转振幅严格为零。在任意给定散射角 $\theta$（总截面非零处），发生自旋双翻转的条件概率等于双翻转截面与未分辨总截面之比：
 \begin{equation}
 P_{\uparrow\downarrow\to\downarrow\uparrow}\left(\theta\right)
-=\frac{4\left|f_s\right|^2}{\left|f_0-f_s\right|^2+4\left|f_s\right|^2}.
+=\frac{\left|f_{\downarrow\uparrow,\uparrow\downarrow}\right|^2}
+{\left|f_{\uparrow\downarrow,\uparrow\downarrow}\right|^2
++\left|f_{\downarrow\uparrow,\uparrow\downarrow}\right|^2}
+=\frac{4\left|f_{\mathrm{ss}}\left(\theta\right)\right|^2}
+{\left|f_{\mathrm c}\left(\theta\right)-f_{\mathrm{ss}}\left(\theta\right)\right|^2
++4\left|f_{\mathrm{ss}}\left(\theta\right)\right|^2}.
 \end{equation}
-讲义把这一概率写成指定末态的截面与未分辨截面的比值，上式给出该比值的显式结果。
+\end{example}
 
 \subsection{混合初态与非极化散射}
-若初态由归一化自旋态 $\Ket{\omega_j}$ 按概率 $p_j$ 制备，
-$\hat\rho_{\mathrm i}=\sum_jp_j\Ket{\omega_j}\Bra{\omega_j}$，其中 $\sum_jp_j=1$。
-定义作用在自旋空间的振幅算符
-$\hat F=f_0\hat I_{\mathrm{spin}}+f_s\bm\sigma_1\cdot\bm\sigma_2$。
-求和末态并平均初态得到
+更一般地，设入射与靶的自旋初态由系综混合态描述：以概率 $p_\lambda$（$\sum_\lambda p_\lambda=1$）处于归一化自旋态 $\Ket{\omega_\lambda}$，对应的自旋密度算符为
 \begin{equation}
-\sigma\left(\theta\right)=\sum_jp_j\sum_{\omega_{\mathrm f}}
-\left|\Braket{\omega_{\mathrm f}|\hat F|\omega_j}\right|^2
-=\mathrm{Tr}\left(\hat F\hat\rho_{\mathrm i}\hat F^\dag\right).
+\hat\rho_{\mathrm i}=\sum_\lambda p_\lambda\Ket{\omega_\lambda}\Bra{\omega_\lambda}.
 \end{equation}
-非极化且无初始自旋关联时，$D$ 维自旋空间内 $\hat\rho_{\mathrm i}=\hat I_{\mathrm{spin}}/D$。
-对本例 $D=4$，可按三个三重态与一个单重态求迹，
-所以 $\sigma_{\mathrm{unpol}}=\left(3\left|f_{\mathrm t}\right|^2+\left|f_{\mathrm{sing}}\right|^2\right)/4
-=\left|f_0\right|^2+3\left|f_s\right|^2$。
+定义作用于自旋空间的\textbf{散射振幅算符}
+\begin{equation}
+\hat F\left(\theta\right)=f_{\mathrm c}\left(\theta\right)\hat I_{\mathrm{spin}}
++f_{\mathrm{ss}}\left(\theta\right)\hat{\bm\sigma}_1\cdot\hat{\bm\sigma}_2,
+\end{equation}
+于是 $f_{\omega_{\mathrm f},\omega_\lambda}\left(\theta\right)=\Braket{\omega_{\mathrm f}|\hat F\left(\theta\right)|\omega_\lambda}$。对初态系综求概率平均、并对完备正交的末态自旋基 $\left\{\Ket{\omega_{\mathrm f}}\right\}$ 求和，利用完备关系 $\sum_{\omega_{\mathrm f}}\Ket{\omega_{\mathrm f}}\Bra{\omega_{\mathrm f}}=\hat I_{\mathrm{spin}}$ 可将未分辨微分散射截面写为简洁的迹公式：
+\begin{align}
+\sigma\left(\theta\right)
+&=\sum_\lambda p_\lambda\sum_{\omega_{\mathrm f}}
+\left|\Braket{\omega_{\mathrm f}|\hat F|\omega_\lambda}\right|^2\nonumber\\
+&=\sum_{\omega_{\mathrm f}}\Bra{\omega_{\mathrm f}}\hat F
+\left(\sum_\lambda p_\lambda\Ket{\omega_\lambda}\Bra{\omega_\lambda}\right)
+\hat F^\dag\Ket{\omega_{\mathrm f}}
+=\mathrm{Tr}\left(\hat F\hat\rho_{\mathrm i}\hat F^\dag\right).
+\end{align}
+这一密度矩阵表达式不仅对一阶 Born 近似成立，对精确自旋相关散射同样普适。
+
+当入射束与靶均非极化且无初始自旋关联时，在 $D$ 维自旋空间中有 $\hat\rho_{\mathrm i}=\hat I_{\mathrm{spin}}/D$，因而 $\sigma_{\mathrm{unpol}}\left(\theta\right)=\frac{1}{D}\mathrm{Tr}\left(\hat F\hat F^\dag\right)$。对两自旋 $1/2$ 粒子（$D=4$），在耦合基（$3$ 个三重态与 $1$ 个单重态）中求迹最为简便：
+\begin{align}
+\sigma_{\mathrm{unpol}}\left(\theta\right)
+&=\frac{3\left|f_{\mathrm t}\right|^2+\left|f_{\mathrm{sing}}\right|^2}{4}
+=\frac{3\left|f_{\mathrm c}+f_{\mathrm{ss}}\right|^2+\left|f_{\mathrm c}-3f_{\mathrm{ss}}\right|^2}{4}\nonumber\\
+&=\left|f_{\mathrm c}\left(\theta\right)\right|^2+3\left|f_{\mathrm{ss}}\left(\theta\right)\right|^2.
+\end{align}
+注意 $f_{\mathrm c}$ 与 $f_{\mathrm{ss}}$ 之间的交叉干涉项在非极化平均后精确抵消（因为 $\mathrm{Tr}\left(\hat{\bm\sigma}_1\cdot\hat{\bm\sigma}_2\right)=0$）。通过对比极化束流与非极化束流的截面，实验上便能分离出自旋无关相互作用 $V_{\mathrm c}$ 与自旋相关相互作用 $V_{\mathrm{ss}}$ 各自的贡献。

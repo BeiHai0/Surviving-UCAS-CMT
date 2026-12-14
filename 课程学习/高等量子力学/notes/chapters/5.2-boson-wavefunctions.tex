@@ -1,49 +1,85 @@
 % 来源：高量讲义完整版.pdf，第 760--772 页。
 \section{全同玻色子系统的对称态}
 
-设 $\hat h\Ket{a}=\epsilon_a\Ket{a}$，其中 $\Ket{a}$ 构成单粒子正交完备基。
-记 $\Ket{a_1,\ldots,a_N}=\Ket{a_1}\otimes\cdots\otimes\Ket{a_N}$，槽位编号表示张量因子。
-由 $\hat H_0=\sum_j\hat h_j$，有
+为了在全同玻色子的完全对称子空间中建立一组正交完备基，先考虑无相互作用系统 $\hat V=0$，即求解 $\hat H_0=\sum_{j=1}^N\hat h\left(\xi_j\right)$ 的本征态。
+设单粒子算符 $\hat h$ 的本征方程为
 \begin{equation}
-\hat H_0\Ket{a_1,\ldots,a_N}
-=\left(\sum_j\epsilon_{a_j}\right)\Ket{a_1,\ldots,a_N}.
+\hat h\Ket{\alpha}=\epsilon_\alpha\Ket{\alpha},
 \end{equation}
-交换槽位只重排能量和中的各项，故同一占据配置的所有排列同能。
+其中本征态 $\left\{\Ket{\alpha}\right\}$ 构成单粒子 Hilbert 空间的正交完备基，满足正交性 $\Braket{\alpha|\beta}=\delta_{\alpha\beta}$ 与完备性 $\sum_\alpha\Ket{\alpha}\Bra{\alpha}=\hat I_1$。在坐标表象中记 $\phi_\alpha\left(\xi\right)=\Braket{\xi|\alpha}$，相应满足
+\begin{equation}
+\int\phi_\alpha^*\left(\xi\right)\phi_\beta\left(\xi\right)\,\mathrm{d}\xi=\delta_{\alpha\beta},\qquad
+\sum_\alpha\phi_\alpha^*\left(\xi'\right)\phi_\alpha\left(\xi\right)=\delta\left(\xi',\xi\right).
+\end{equation}
 
-\subsection{两个例子}
-两个粒子占据轨道 $1,3$ 时，交换将 $\Ket{1,3}$ 和 $\Ket{3,1}$ 互换。
-两者正交，因为内积因子化为 $\Braket{1|3}\Braket{3|1}=0$。
-能量为 $\epsilon_1+\epsilon_3$ 的归一化玻色态为
+记 $N$ 粒子直积态为 $\Ket{\alpha_1,\ldots,\alpha_N}=\Ket{\alpha_1}\otimes\cdots\otimes\Ket{\alpha_N}$，第 $j$ 个槽位对应第 $j$ 个粒子的状态。
+将 $\hat H_0=\sum_{j=1}^N\hat h_j$ 作用其上，直接得到
+\begin{equation}
+\hat H_0\Ket{\alpha_1,\ldots,\alpha_N}=\left(\sum_{j=1}^N\epsilon_{\alpha_j}\right)\Ket{\alpha_1,\ldots,\alpha_N}.
+\end{equation}
+互换任意两个槽位的轨道标签不改变能量之和，但单个直积态通常不是交换算符 $\hat P_{ij}$ 的本征态；需要将同一占据配置下的所有相异排列等权叠加，才能构造出全同玻色子的对称本征态。
+
+\subsection{低粒子数例子}
+先看两个最简单的情形，以直观把握对称化与归一化因子的来源。
+
+当 $N=2$ 且两个粒子分别占据不同单粒子轨道 $1$ 与 $3$ 时，直积态 $\Ket{1,3}$ 与 $\Ket{3,1}$ 均以 $E=\epsilon_1+\epsilon_3$ 为 $\hat H_0$ 的本征值。
+但是 $\hat P_{12}\Ket{1,3}=\Ket{3,1}\ne\Ket{1,3}$，两者都不是 $\hat P_{12}$ 的本征态。
+由于单粒子轨道正交，这两个直积态满足
+\begin{equation}
+\Braket{1,3|3,1}=\Braket{1|3}\Braket{3|1}=0,
+\qquad
+\Braket{1,3|1,3}=\Braket{3,1|3,1}=1.
+\end{equation}
+取它们的对称线性组合，即得 $\hat H_0$ 与 $\hat P_{12}$ 的共同归一化本征态：
+\begin{equation}
+\Ket{\Psi_{\mathrm S}}=\frac{1}{\sqrt{2}}\left(\Ket{1,3}+\Ket{3,1}\right),
+\end{equation}
+易验 $\hat H_0\Ket{\Psi_{\mathrm S}}=\left(\epsilon_1+\epsilon_3\right)\Ket{\Psi_{\mathrm S}}$、$\hat P_{12}\Ket{\Psi_{\mathrm S}}=\Ket{\Psi_{\mathrm S}}$，且 $\Braket{\Psi_{\mathrm S}|\Psi_{\mathrm S}}=\frac{1}{2}\left(1+0+0+1\right)=1$。
+
+当 $N=3$ 且三个粒子分别占据互不相同的轨道 $1,2,4$ 时，共有 $3!=6$ 个两两正交、能量均为 $\epsilon_1+\epsilon_2+\epsilon_4$ 的直积态。
+等权叠加并归一化后得到
 \begin{equation}
 \Ket{\Psi_{\mathrm S}}
-=\frac{\Ket{1,3}+\Ket{3,1}}{\sqrt2}.
+=\frac{1}{\sqrt{3!}}\left(\Ket{1,2,4}+\Ket{1,4,2}+\Ket{2,1,4}
++\Ket{2,4,1}+\Ket{4,1,2}+\Ket{4,2,1}\right).
 \end{equation}
-三个粒子占据 $1,2,4$ 时，六个相异排列正交且同能，故
-\begin{equation}
-\Ket{\Psi_{\mathrm S}}=
-\frac{1}{\sqrt{3!}}\left[
-\Ket{1,2,4}+\Ket{1,4,2}+\Ket{2,1,4}
-+\Ket{2,4,1}+\Ket{4,1,2}+\Ket{4,2,1}\right].
-\end{equation}
-每次交换只重排这六项，其能量为 $\epsilon_1+\epsilon_2+\epsilon_4$。
+任意交换 $\hat P_{ij}$ 只是把括号内的六项重新排列，因而 $\hat P_{ij}\Ket{\Psi_{\mathrm S}}=\Ket{\Psi_{\mathrm S}}$。
 
-\subsection{一般占据数与相互作用}
-设 $\bm n$ 的各分量 $n_a$ 满足 $\sum_a n_a=N$。令 $\mathcal C_{\bm n}$ 为所有恰含 $n_a$ 个轨道标签 $a$ 的相异列表的集合。
-同一轨道的 $n_a!$ 种内部排列给出同一个乘积态，故 $\mathcal C_{\bm n}$ 有 $N!/\prod_a n_a!$ 个元素。
-相异列表至少在一个张量因子上有正交的单粒子态，因此对应的乘积态彼此正交。归一化的对称态为
+\subsection{一般占据数态与完备展开}
+对于一般的 $N$ 玻色子系统，允许多个粒子占据同一个单粒子轨道。
+用占据数向量 $\bm n=\left(n_1,n_2,\ldots\right)$ 指定各单粒子轨道 $\alpha$ 上的粒子数 $n_\alpha\in\mathbb{Z}_{\ge 0}$，满足总粒子数约束 $\sum_\alpha n_\alpha=N$。
+令 $\mathcal C_{\bm n}$ 表示所有恰含 $n_\alpha$ 个轨道标签 $\alpha$ 的相异有序列表 $\left(\beta_1,\ldots,\beta_N\right)$ 的集合。
+将 $N$ 个槽位作全排列共有 $N!$ 种方式，而处于同一轨道 $\alpha$ 的 $n_\alpha$ 个槽位内部有 $n_\alpha!$ 种排列给出完全相同的直积态，因此 $\mathcal C_{\bm n}$ 中相异直积态的数目为
+\begin{equation}
+\left|\mathcal C_{\bm n}\right|=\frac{N!}{\prod_\alpha n_\alpha!}.
+\end{equation}
+任意两个不同的列表至少在某一个槽位上占据了不同的单粒子轨道，由单粒子基的正交性可知，这 $\left|\mathcal C_{\bm n}\right|$ 个直积态两两正交且模长为 $1$。
+因此，对应占据配置 $\bm n$ 的唯一归一化对称态为
 \begin{equation}
 \Ket{\bm n}_{\mathrm S}
-=\sqrt{\frac{\prod_a n_a!}{N!}}
-\sum_{\left(b_1,\ldots,b_N\right)\in\mathcal C_{\bm n}}
-\Ket{b_1,\ldots,b_N},\qquad
-E_{\bm n}^{(0)}=\sum_a n_a\epsilon_a.
+=\sqrt{\frac{\prod_\alpha n_\alpha!}{N!}}
+\sum_{\left(\beta_1,\ldots,\beta_N\right)\in\mathcal C_{\bm n}}\Ket{\beta_1,\ldots,\beta_N},
+\qquad
+E_{\bm n}^{\left(0\right)}=\sum_\alpha n_\alpha\epsilon_\alpha.
 \end{equation}
-例如讲义的十粒子配置 $\left(n_1,n_2,n_3,n_4\right)=\left(4,3,2,1\right)$ 有
-$10!/\left(4!3!2!1!\right)$ 个直积项。不同占据配置包含的乘积基分量互不重叠，所以它们彼此正交。
-对完整的直积基施加对称投影，所得非零向量都与这些态成比例，因此它们在对称子空间内完备。
-即使存在相互作用，仍可作展开
+容易验证，该态同时满足 $\hat H_0\Ket{\bm n}_{\mathrm S}=E_{\bm n}^{\left(0\right)}\Ket{\bm n}_{\mathrm S}$ 以及对任意粒子对的 $\hat P_{ij}\Ket{\bm n}_{\mathrm S}=\Ket{\bm n}_{\mathrm S}$。
+这里需要区分两个概念：$\left|\mathcal C_{\bm n}\right|=N!/\prod_\alpha n_\alpha!$ 是对称化之前在带标签张量积空间中共享该占据配置的独立直积态数目；经过对称化之后，给定的占据配置 $\bm n$ 在物理对称子空间中只对应一个基矢 $\Ket{\bm n}_{\mathrm S}$。
+
+不同的占据配置 $\bm n\ne\bm n'$ 所包含的直积基分量完全不相交，故 $\Braket{\bm n'|\bm n}_{\mathrm S}=\delta_{\bm n',\bm n}$。
+另一方面，将完整的直积基投影到完全对称子空间上，每一个直积基矢经对称投影后都正比于某个 $\Ket{\bm n}_{\mathrm S}$，从而集合 $\left\{\Ket{\bm n}_{\mathrm S}:\,\sum_\alpha n_\alpha=N\right\}$ 构成 $N$ 玻色子对称子空间的正交完备基。
+因此，即使系统存在两体相互作用 $\hat V\ne 0$，任意归一化玻色多体态 $\Ket{\Psi_{\mathrm S}\left(t\right)}$ 仍可在该基底下展开：
 \begin{equation}
-\Ket{\Psi_{\mathrm S}}=\sum_{\bm n:\,\sum_a n_a=N}C_{\bm n}\Ket{\bm n}_{\mathrm S},
-\qquad \sum_{\bm n:\,\sum_a n_a=N}\left|C_{\bm n}\right|^2=1 .
+\Ket{\Psi_{\mathrm S}\left(t\right)}
+=\sum_{\bm n:\,\sum_\alpha n_\alpha=N}C_{\bm n}\left(t\right)\Ket{\bm n}_{\mathrm S},
+\qquad
+\sum_{\bm n:\,\sum_\alpha n_\alpha=N}\left|C_{\bm n}\left(t\right)\right|^2=1.
 \end{equation}
-相互作用较弱时可在此基底中做微扰；若无扰能量简并，须先在简并子空间对角化扰动。
+当 $\hat V$ 较弱时，无相互作用态 $\Ket{\bm n}_{\mathrm S}$ 与能量 $E_{\bm n}^{\left(0\right)}$ 自然作为微扰展开的零阶基矢与零阶能级（若零阶能级存在简并，则按简并微扰论先在简并子空间内对角化扰动）。
+
+最后不妨看一个中等粒子数的例子：当 $N=10$ 且占据数为 $\left(n_1,n_2,n_3,n_4\right)=\left(4,3,2,1\right)$ 时，对称态 $\Ket{\bm n}_{\mathrm S}$ 中包含
+\begin{equation}
+\frac{10!}{4!\,3!\,2!\,1!}=12600
+\end{equation}
+个直积项，而每一项又都是 $10$ 个单粒子态的乘积。
+然而从物理信息上看，这个极其繁复的波函数完全由四个非负整数 $\left(4,3,2,1\right)$ 唯一确定。
+正是这一观察促使我们抛弃笨重的坐标对称化展开，直接以各单粒子轨道的占据数作为基本变量——这就是下一节将要建立的粒子数表象。

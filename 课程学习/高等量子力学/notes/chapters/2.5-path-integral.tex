@@ -1,45 +1,46 @@
 \section{Feynman 路径积分}
+利用上一节建立的传播子合成律，将有限时间演化拆分为无穷多段短时间演化，便得到量子力学的第三种等价表述——Feynman 路径积分。它以经典作用量直接组织量子振幅，使量子力学与经典最小作用量原理之间的联系一目了然，并在量子统计力学与量子场论中发挥核心作用。
+
 \subsection{时间切片与相空间路径积分}
-把区间 $\left[t_0,t\right]$ 分为 $N$ 段，令
+将时间区间 $\left[t_a,t_b\right]$ 等分为 $N$ 段，记步长与路径 $x\left(\tau\right)$ 在各时刻的采样点为
 \begin{equation}
-\varepsilon=\frac{t-t_0}{N},
-\qquad t_j=t_0+j\varepsilon,
+\varepsilon=\frac{t_b-t_a}{N},
+\qquad t_j=t_a+j\varepsilon,
 \qquad x_j=x\left(t_j\right),
-\qquad x_N=x,
-\qquad x_0=x_0.
 \end{equation}
-反复使用传播子的合成律，
+其中固定初末端点为 $t_0=t_a,x_0=x_a$ 与 $t_N=t_b,x_N=x_b$，而 $x_1,\ldots,x_{N-1}$ 为中间时间切片点。反复应用传播子合成律\eqref{eq:propagator-composition}，并将短时间演化算符近似为 $\hat U\left(t_{j+1},t_j\right)=\mathrm{e}^{-\mathrm{i}\varepsilon\hat H\left(t_j\right)/\hbar}+O\left(\varepsilon^2\right)$，得到时间切片表示：
 \begin{equation}
-K\left(x,t;x_0,t_0\right)=
-\lim_{N\to\infty}\int\prod_{j=1}^{N-1}\mathrm{d}x_j
-\prod_{j=0}^{N-1}\Braket{x_{j+1}|\mathrm{e}^{-\mathrm{i}\varepsilon\hat H/\hbar}|x_j}.
+K\left(x_b,t_b;x_a,t_a\right)=
+\lim_{N\to\infty}\int_{-\infty}^{\infty}\prod_{j=1}^{N-1}\mathrm{d}x_j
+\prod_{j=0}^{N-1}\Braket{x_{j+1}|\mathrm{e}^{-\mathrm{i}\varepsilon\hat H\left(t_j\right)/\hbar}|x_j}.
 \label{eq:time-sliced-K}
 \end{equation}
-在每个短时间片插入动量完备性。按下式选取左端点离散化时，经典样式的 $H\left(p,x,t\right)$ 表示算符的有序符号
-$\Braket{p|\hat H\left(t\right)|x}/\Braket{p|x}$。对于 $\hat p^2/\left(2m\right)+V\left(\hat x,t\right)$，它就是通常的经典表达式。短时间矩阵元按一阶展开为
-\begin{equation}
-\Braket{x_{j+1}|\mathrm{e}^{-\mathrm{i}\varepsilon\hat H/\hbar}|x_j}
-=\int_{-\infty}^{\infty}\frac{\mathrm{d}p_j}{2\pi\hbar}
+在每一段短时间矩阵元中插入动量完备性 $\int_{-\infty}^{\infty}\Ket{p_j}\Bra{p_j}\,\mathrm{d}p_j=\hat I$。采用左端点离散化约定（对标准形式 $\hat H\left(\tau\right)=\frac{\hat p^2}{2m}+V\left(\hat x,\tau\right)$，矩阵元比值 $\frac{\Braket{p|\hat H\left(\tau\right)|x}}{\Braket{p|x}}$ 即经典 Hamilton 函数 $H\left(p,x,\tau\right)=\frac{p^2}{2m}+V\left(x,\tau\right)$），展开至 $O\left(\varepsilon\right)$ 有
+\begin{align}
+\Braket{x_{j+1}|\mathrm{e}^{-\mathrm{i}\varepsilon\hat H\left(t_j\right)/\hbar}|x_j}
+&=\int_{-\infty}^{\infty}\mathrm{d}p_j\,\Braket{x_{j+1}|p_j}
+\Braket{p_j|\left[\hat I-\frac{\mathrm{i}\varepsilon}{\hbar}\hat H\left(t_j\right)\right]|x_j}+O\left(\varepsilon^2\right)\notag\\
+&=\int_{-\infty}^{\infty}\frac{\mathrm{d}p_j}{2\pi\hbar}\,
 \exp\left\{\frac{\mathrm{i}\varepsilon}{\hbar}
 \left[p_j\frac{x_{j+1}-x_j}{\varepsilon}-H\left(p_j,x_j,t_j\right)\right]\right\}
 +O\left(\varepsilon^2\right).
-\end{equation}
-连续极限的形式记号为
+\end{align}
+将 $N$ 个时间片连乘并取 $N\to\infty$，形式地记为相空间路径积分：
 \begin{equation}
-\boxed{K\left(x,t;x_0,t_0\right)=
+\boxed{K\left(x_b,t_b;x_a,t_a\right)=
 \int\mathcal D x\,\mathcal D p\,
 \exp\left\{\frac{\mathrm{i}}{\hbar}
-\int_{t_0}^{t}\left[p\dot x-H\left(p,x,t'\right)\right],\mathrm{d}t'\right\}.}
+\int_{t_a}^{t_b}\left[p\dot x-H\left(p,x,\tau\right)\right]\,\mathrm{d}\tau\right\},}
 \label{eq:phase-space-path-integral}
 \end{equation}
-路径满足固定端点 $x\left(t_0\right)=x_0$、$x\left(t\right)=x$。式中的测度由有限维时间切片极限定义，不能把 $\mathcal D x$、$\mathcal D p$ 当作普通微分量。
+其中路径函数 $x\left(\tau\right)$ 满足固定端点条件 $x\left(t_a\right)=x_a$、$x\left(t_b\right)=x_b$，积分测度 $\mathcal D x\,\mathcal D p$ 由式\eqref{eq:time-sliced-K}对应的有限维切片极限定义。
 
 \subsection{位形空间路径积分}
-对
+对标准非相对论 Hamilton 函数
 \begin{equation}
-H\left(p,x,t\right)=\frac{p^2}{2m}+V\left(x,t\right),
+H\left(p,x,\tau\right)=\frac{p^2}{2m}+V\left(x,\tau\right),
 \end{equation}
-每个 $p_j$ 积分都是 Gaussian 积分。短时间传播子为
+每个时间片上的动量积分都是与自由粒子同形的复 Gaussian 积分，可直接积出，得到短时间传播子：
 \begin{equation}
 K\left(x_{j+1},t_{j+1};x_j,t_j\right)
 =\sqrt{\frac{m}{2\pi\mathrm{i}\hbar\varepsilon}}
@@ -48,9 +49,9 @@ K\left(x_{j+1},t_{j+1};x_j,t_j\right)
 -V\left(x_j,t_j\right)\right]\right\}+O\left(\varepsilon^2\right).
 \label{eq:short-time-kernel}
 \end{equation}
-代入式\eqref{eq:time-sliced-K}，得到严格的离散定义
+将 $N$ 个短时间传播子相乘并代入式\eqref{eq:time-sliced-K}，得到位形空间路径积分的严格离散定义：
 \begin{align}
-K\left(x,t;x_0,t_0\right)
+K\left(x_b,t_b;x_a,t_a\right)
 &=\lim_{N\to\infty}
 \left(\frac{m}{2\pi\mathrm{i}\hbar\varepsilon}\right)^{N/2}
 \int_{-\infty}^{\infty}\prod_{j=1}^{N-1}\mathrm{d}x_j\notag\\
@@ -60,253 +61,260 @@ K\left(x,t;x_0,t_0\right)
 -V\left(x_j,t_j\right)\right]\right\}.
 \label{eq:configuration-discrete}
 \end{align}
-引入 Lagrange 量与作用量
+每组中间采样点 $\left(x_1,\ldots,x_{N-1}\right)$ 用折线连接便代表一条从 $\left(x_a,t_a\right)$ 到 $\left(x_b,t_b\right)$ 的路径，指数中的求和正是离散化的经典作用量。引入 Lagrange 量与经典作用量泛函
 \begin{equation}
-L\left(\dot x,x,t\right)=\frac{m}{2}\dot x^2-V\left(x,t\right),
+L\left(\dot x,x,\tau\right)=\frac{m}{2}\dot x^2-V\left(x,\tau\right),
 \qquad
-S\left[x\right]=\int_{t_0}^{t}L\left(\dot x,x,t'\right)\,\mathrm{d}t',
+S\left[x\right]=\int_{t_a}^{t_b}L\left(\dot x,x,\tau\right)\,\mathrm{d}\tau,
 \end{equation}
-便得到位形空间路径积分的简写
+便得到位形空间路径积分的紧凑记号：
 \begin{equation}
-\boxed{K\left(x,t;x_0,t_0\right)=
-\int_{x\left(t_0\right)=x_0}^{x\left(t\right)=x}\mathcal D x\,
+\boxed{K\left(x_b,t_b;x_a,t_a\right)=
+\int_{x\left(t_a\right)=x_a}^{x\left(t_b\right)=x_b}\mathcal D x\,
 \mathrm{e}^{\mathrm{i}S\left[x\right]/\hbar}.}
 \label{eq:configuration-path-integral}
 \end{equation}
-它表示从初始点到终点的所有路径都贡献一个模为一、相位为 $S/\hbar$ 的振幅，传播子是这些振幅的相干叠加。
+其物理含义十分直观：连接起点与终点的每一条路径都以相等权重、相位为 $S\left[x\right]/\hbar$ 的复振幅贡献于跃迁过程，量子传播子是所有路径振幅的相干叠加。
 
-在离散构造中，可用直线连接同一路径的两个相邻采样点。以
-$\dot x_j=\left(x_{j+1}-x_j\right)/\varepsilon$ 表示第 $j$ 段的速度，并用左端点近似该段势能，由此得到式\eqref{eq:configuration-discrete}中的离散作用量。不同路径对应不同的中间位置列表。
-
-% 完整版 PDF 第 217--218 页的自由粒子时间切片例题。
-自由粒子情形可在有限 $N$ 下求出全部积分。定义
+\begin{example}[自由粒子的时间切片计算]
+对自由粒子 $V=0$，离散表达式\eqref{eq:configuration-discrete}对任意有限 $N$ 均可精确积出。定义单步核
 \begin{equation}
 g_\varepsilon\left(u\right)
 =\sqrt{\frac{m}{2\pi\mathrm{i}\hbar\varepsilon}}
-\mathrm{e}^{\mathrm{i}mu^2/\left(2\hbar\varepsilon\right)}
-=\int\frac{\mathrm{d}p}{2\pi\hbar}\,
-\mathrm{e}^{\mathrm{i}pu/\hbar-\mathrm{i}\varepsilon p^2/\left(2m\hbar\right)} .
+\exp\left(\frac{\mathrm{i}mu^2}{2\hbar\varepsilon}\right)
+=\int_{-\infty}^{\infty}\frac{\mathrm{d}p}{2\pi\hbar}\,
+\exp\left(\frac{\mathrm{i}pu}{\hbar}-\frac{\mathrm{i}\varepsilon p^2}{2m\hbar}\right).
 \end{equation}
-在 $g_\varepsilon^{*N}$（此处 $*$ 表示卷积）中，每个中间位置积分给出一个动量 delta，令相邻两段的动量相等。最后只剩一个动量积分，各段的相位相乘，时间合为 $N\varepsilon$。因此
+将式\eqref{eq:configuration-discrete}写成 $N$ 个 $g_\varepsilon$ 的连续卷积时，每个中间坐标 $x_j$ 的积分产生一个动量 $\delta$ 函数，迫使相邻各段的动量相等，最终只剩一个动量积分且各段相位叠加为 $N\varepsilon=t_b-t_a$：
 \begin{equation}
-\int\prod_{j=1}^{N-1}\mathrm{d}x_j
+\int_{-\infty}^{\infty}\prod_{j=1}^{N-1}\mathrm{d}x_j
 \prod_{j=0}^{N-1}g_\varepsilon\left(x_{j+1}-x_j\right)
-=g_{N\varepsilon}\left(x-x_0\right).
+=g_{N\varepsilon}\left(x_b-x_a\right)
+=\sqrt{\frac{m}{2\pi\mathrm{i}\hbar\left(t_b-t_a\right)}}
+\exp\left[\frac{\mathrm{i}m\left(x_b-x_a\right)^2}{2\hbar\left(t_b-t_a\right)}\right].
 \end{equation}
-这给出式\eqref{eq:free-propagator}的归一化和相位。等价地，直接求 $N-1$ 个 Gaussian 积分时，乘积积分给出的归一化比单段多出因子 $N^{-1/2}$，连同 $\varepsilon$ 合成传播时间 $N\varepsilon$。
+等价地，若在坐标空间逐个完成 $N-1$ 重 Gaussian 积分，归一化因子 $\left(\frac{m}{2\pi\mathrm{i}\hbar\varepsilon}\right)^{N/2}\cdot\left(\frac{2\pi\mathrm{i}\hbar\varepsilon}{m}\right)^{\left(N-1\right)/2}\frac{1}{\sqrt N}$ 同样精确合并为 $\sqrt{\frac{m}{2\pi\mathrm{i}\hbar\left(t_b-t_a\right)}}$，完全恢复式\eqref{eq:free-propagator}。
+\end{example}
 
-\subsection{由短时间核恢复 Schr\"odinger 方程}
-令初始时刻为 $t$、终止时刻为 $t+\varepsilon$。由短时间核，
-\begin{align}
+\subsection{由短时间核确定归一化与恢复 Schr\"odinger 方程}
+反过来，也可以直接把路径积分作为量子力学的基本公设，由此导出短时间归一化常数并恢复含时 Schr\"odinger 方程。设单步短时间演化满足
+\begin{equation}
 \psi\left(x,t+\varepsilon\right)
-&=\sqrt{\frac{m}{2\pi\mathrm{i}\hbar\varepsilon}}
-\int_{-\infty}^{\infty}\mathrm{d}\xi\,
+=C_\varepsilon\int_{-\infty}^{\infty}\mathrm{d}\xi\,
 \exp\left(\frac{\mathrm{i}m\xi^2}{2\hbar\varepsilon}\right)
 \exp\left[-\frac{\mathrm{i}\varepsilon}{\hbar}V\left(x+\xi,t\right)\right]
 \psi\left(x+\xi,t\right)+O\left(\varepsilon^2\right),
 \label{eq:short-step-wavefunction}
-\end{align}
-其中令 $x'=x+\xi$。快速振荡使主要贡献来自 $\xi=O\left(\sqrt\varepsilon\right)$。展开到所需阶数：
+\end{equation}
+其中已作变量替换 $x'=x+\xi$，$C_\varepsilon$ 为待定归一化因子。当 $\varepsilon\to 0^+$ 时，指数因子 $\exp\left(\frac{\mathrm{i}m\xi^2}{2\hbar\varepsilon}\right)$ 快速振荡，主要贡献来自 $\xi=O\left(\sqrt\varepsilon\right)$ 的区域。因此将势能指数与波函数分别展开至对结果贡献 $O\left(\varepsilon\right)$ 的阶数：
 \begin{align}
 \psi\left(x+\xi,t\right)
-&=\psi+\xi\frac{\partial\psi}{\partial x}
+&=\psi\left(x,t\right)+\xi\frac{\partial\psi}{\partial x}
 +\frac{\xi^2}{2}\frac{\partial^2\psi}{\partial x^2}+O\left(\xi^3\right),\\
 \exp\left[-\frac{\mathrm{i}\varepsilon}{\hbar}V\left(x+\xi,t\right)\right]
 &=1-\frac{\mathrm{i}\varepsilon}{\hbar}V\left(x,t\right)+o\left(\varepsilon\right).
 \end{align}
-奇次 Gaussian 矩为零，而
+利用奇次 Gaussian 矩为零以及
 \begin{align}
 \int_{-\infty}^{\infty}\exp\left(\frac{\mathrm{i}m\xi^2}{2\hbar\varepsilon}\right)\,\mathrm{d}\xi
 &=\sqrt{\frac{2\pi\mathrm{i}\hbar\varepsilon}{m}},\\
 \int_{-\infty}^{\infty}\xi^2
 \exp\left(\frac{\mathrm{i}m\xi^2}{2\hbar\varepsilon}\right)\,\mathrm{d}\xi
 &=\frac{\mathrm{i}\hbar\varepsilon}{m}
-\sqrt{\frac{2\pi\mathrm{i}\hbar\varepsilon}{m}}.
+\sqrt{\frac{2\pi\mathrm{i}\hbar\varepsilon}{m}},
 \end{align}
-保留到 $O\left(\varepsilon\right)$，与
-$\psi\left(x,t+\varepsilon\right)=\psi+\varepsilon\partial_t\psi+o\left(\varepsilon\right)$ 比较，得到
+将式\eqref{eq:short-step-wavefunction}右侧积出并保留至 $O\left(\varepsilon\right)$，得
+\begin{equation}
+\psi\left(x,t\right)+\varepsilon\frac{\partial\psi}{\partial t}+o\left(\varepsilon\right)
+=C_\varepsilon\sqrt{\frac{2\pi\mathrm{i}\hbar\varepsilon}{m}}
+\left[\psi\left(x,t\right)-\frac{\mathrm{i}\varepsilon}{\hbar}V\left(x,t\right)\psi\left(x,t\right)
++\frac{\mathrm{i}\hbar\varepsilon}{2m}\frac{\partial^2\psi}{\partial x^2}\right]+o\left(\varepsilon\right).
+\end{equation}
+比较两端 $O\left(\varepsilon^0\right)$ 项立即定出归一化常数
+\begin{equation}
+C_\varepsilon=\sqrt{\frac{m}{2\pi\mathrm{i}\hbar\varepsilon}},
+\end{equation}
+再比较 $O\left(\varepsilon\right)$ 项并同乘 $\mathrm{i}\hbar$，即得到坐标表象中的含时 Schr\"odinger 方程：
 \begin{equation}
 \mathrm{i}\hbar\frac{\partial\psi}{\partial t}
 =\left[-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}+V\left(x,t\right)\right]\psi.
 \end{equation}
-因此正确归一化的 Feynman 短时间核与 Schr\"odinger 方程等价。
+这证明 Feynman 路径积分与 Schr\"odinger 方程完全等价。
 
 \subsection{经典极限与驻相路径}
-当典型作用量远大于 $\hbar$ 时，相邻路径的相位通常快速相消。只有作用量在一阶变分下不变的路径附近能够相干叠加：
+在宏观经典极限下，体系典型作用量远大于 $\hbar$，即 $S\left[x\right]/\hbar\gg 1$。此时对一般路径稍作微扰，相位 $S/\hbar$ 便剧烈变化，相邻路径的振幅发生相消干涉；唯有在作用量的一阶变分为零的路径 $x_{\mathrm c}\left(\tau\right)$ 附近，相位变化缓慢，各路径才能相干叠加并主导传播子：
 \begin{equation}
 \delta S\left[x_{\mathrm c}\right]=0.
 \end{equation}
-令端点固定，即 $\delta x\left(t_0\right)=\delta x\left(t\right)=0$，分部积分得
+在固定端点条件 $\delta x\left(t_a\right)=\delta x\left(t_b\right)=0$ 下对作用量取一阶变分并分部积分，得
 \begin{align}
 \delta S
-&=\int_{t_0}^{t}\left[
+&=\int_{t_a}^{t_b}\left[
 \frac{\partial L}{\partial x}\delta x
-+\frac{\partial L}{\partial\dot x}\delta\dot x\right],\mathrm{d}t'\notag\\
-&=\int_{t_0}^{t}\left[
-\frac{\partial L}{\partial x}-\frac{\mathrm{d}}{\mathrm{d}t'}
-\left(\frac{\partial L}{\partial\dot x}\right)\right]\delta x\,\mathrm{d}t'.
++\frac{\partial L}{\partial\dot x}\delta\dot x\right]\,\mathrm{d}\tau\notag\\
+&=\left.\frac{\partial L}{\partial\dot x}\delta x\right|_{t_a}^{t_b}
++\int_{t_a}^{t_b}\left[
+\frac{\partial L}{\partial x}-\frac{\mathrm{d}}{\mathrm{d}\tau}
+\left(\frac{\partial L}{\partial\dot x}\right)\right]\delta x\,\mathrm{d}\tau.
 \end{align}
-由于 $\delta x$ 任意，经典路径满足 Euler--Lagrange 方程
+边界项为零，由 $\delta x\left(\tau\right)$ 在开区间 $\left(t_a,t_b\right)$ 内的任意性，驻相路径必满足经典 Euler--Lagrange 方程：
 \begin{equation}
-\boxed{\frac{\mathrm{d}}{\mathrm{d}t}
+\boxed{\frac{\mathrm{d}}{\mathrm{d}\tau}
 \left(\frac{\partial L}{\partial\dot x}\right)-\frac{\partial L}{\partial x}=0.}
 \end{equation}
-这说明经典运动是半经典极限中的驻相路径。
-等价地，以 $\delta S=\int\mathrm{d}\tau\,\left(\delta S/\delta x\left(\tau\right)\right)\delta x\left(\tau\right)$ 定义泛函导数，则在开区间内
+引入泛函导数定义 $\delta S=\int_{t_a}^{t_b}\frac{\delta S}{\delta x\left(\tau\right)}\delta x\left(\tau\right)\,\mathrm{d}\tau$，上述条件等价于
 \begin{equation}
 \frac{\delta S}{\delta x\left(\tau\right)}
 =\frac{\partial L}{\partial x}
--\frac{\mathrm{d}}{\mathrm{d}\tau}\frac{\partial L}{\partial\dot x}
-=-m\ddot x\left(\tau\right)-\frac{\partial V\left(x\left(\tau\right),\tau\right)}{\partial x}.
+-\frac{\mathrm{d}}{\mathrm{d}\tau}\left(\frac{\partial L}{\partial\dot x}\right)
+=-m\ddot x\left(\tau\right)-\frac{\partial V\left(x\left(\tau\right),\tau\right)}{\partial x}=0.
 \end{equation}
-原稿的 delta 变分与此等价，按分布恒等式
-$\delta\dot x\left(\tau'\right)/\delta x\left(\tau\right)
-=\partial_{\tau'}\delta\left(\tau'-\tau\right)$ 将导数移到 $\partial L/\partial\dot x$ 上。
+由此可见，经典力学中的最小作用量原理正是量子路径积分在 $\hbar\to 0$ 时的驻相近似。
 
 \subsection{两个经典作用量}
-\begin{example}[自由粒子]
-固定端点 $\left(x_1,t_1\right)$、$\left(x_2,t_2\right)$，自由粒子的经典路径为
+为了在下一小节用路径积分直接计算精确传播子，先求出自由粒子与一维谐振子的经典作用量 $S_{\mathrm c}$。
+
+\begin{example}[自由粒子的经典作用量]
+固定端点 $\left(x_a,t_a\right)$ 与 $\left(x_b,t_b\right)$，自由粒子满足 $\ddot x_{\mathrm c}=0$，经典路径为匀速直线运动
 \begin{equation}
-x_{\mathrm c}\left(t\right)=x_1+
-\frac{x_2-x_1}{t_2-t_1}\left(t-t_1\right).
+x_{\mathrm c}\left(\tau\right)=x_a+
+\frac{x_b-x_a}{t_b-t_a}\left(\tau-t_a\right).
 \end{equation}
-代入 $L=m\dot x^2/2$，得到
+将其代入 $L=\frac{m}{2}\dot x^2$ 并积分，得
 \begin{equation}
 \boxed{S_{\mathrm c}=
-\frac{m\left(x_2-x_1\right)^2}{2\left(t_2-t_1\right)}.}
+\frac{m\left(x_b-x_a\right)^2}{2\left(t_b-t_a\right)}.}
 \end{equation}
-式\eqref{eq:free-propagator}的指数正是 $\mathrm{i}S_{\mathrm c}/\hbar$。
+对照式\eqref{eq:free-propagator}可见，自由粒子传播子的指数恰好就是 $\mathrm{i}S_{\mathrm c}/\hbar$。
 \end{example}
 
-\begin{example}[一维谐振子]
-令 $T=t_2-t_1$。满足两个端点条件的经典路径可写成
+\begin{example}[一维谐振子的经典作用量]
+令 $T=t_b-t_a$，暂取 $\sin\left(\omega T\right)\neq 0$。满足 $\ddot x_{\mathrm c}+\omega^2x_{\mathrm c}=0$ 及两端点条件的经典路径为
 \begin{equation}
-x_{\mathrm c}\left(t\right)=
-\frac{x_2\sin\left[\omega\left(t-t_1\right)\right]
-+x_1\sin\left[\omega\left(t_2-t\right)\right]}
+x_{\mathrm c}\left(\tau\right)=
+\frac{x_b\sin\left[\omega\left(\tau-t_a\right)\right]
++x_a\sin\left[\omega\left(t_b-\tau\right)\right]}
 {\sin\left(\omega T\right)}.
 \end{equation}
-利用运动方程 $\ddot x_{\mathrm c}+\omega^2x_{\mathrm c}=0$，经典作用量化为边界项：
+对动能项作分部积分，并利用运动方程消去体积分项，作用量化为纯边界项：
 \begin{align}
 S_{\mathrm c}
-&=\frac{m}{2}\int_{t_1}^{t_2}
-\left(\dot x_{\mathrm c}^{\,2}-\omega^2x_{\mathrm c}^{\,2}\right)\,\mathrm{d}t
-=\frac{m}{2}\left.x_{\mathrm c}\dot x_{\mathrm c}\right|_{t_1}^{t_2}\notag\\
-&=\boxed{\frac{m\omega}{2\sin\left(\omega T\right)}
-\left[\left(x_1^2+x_2^2\right)\cos\left(\omega T\right)-2x_1x_2\right].}
+&=\frac{m}{2}\int_{t_a}^{t_b}
+\left(\dot x_{\mathrm c}^{\,2}-\omega^2x_{\mathrm c}^{\,2}\right)\,\mathrm{d}\tau\notag\\
+&=\frac{m}{2}\left.x_{\mathrm c}\dot x_{\mathrm c}\right|_{t_a}^{t_b}
+-\frac{m}{2}\int_{t_a}^{t_b}\left(\ddot x_{\mathrm c}+\omega^2x_{\mathrm c}\right)x_{\mathrm c}\,\mathrm{d}\tau
+=\frac{m}{2}\left[x_{\mathrm c}\left(t_b\right)\dot x_{\mathrm c}\left(t_b\right)
+-x_{\mathrm c}\left(t_a\right)\dot x_{\mathrm c}\left(t_a\right)\right].
 \end{align}
-以下用路径积分求出式\eqref{eq:oscillator-propagator}的前因子。先取 $0<T<\pi/\omega$。
+将 $\dot x_{\mathrm c}\left(t_b\right)=\frac{\omega\left[x_b\cos\left(\omega T\right)-x_a\right]}{\sin\left(\omega T\right)}$ 与 $\dot x_{\mathrm c}\left(t_a\right)=\frac{\omega\left[x_b-x_a\cos\left(\omega T\right)\right]}{\sin\left(\omega T\right)}$ 代入，得到
+\begin{equation}
+\boxed{S_{\mathrm c}=\frac{m\omega}{2\sin\left(\omega T\right)}
+\left[\left(x_a^2+x_b^2\right)\cos\left(\omega T\right)-2x_ax_b\right].}
+\end{equation}
+这正是式\eqref{eq:oscillator-propagator}中指数上的经典作用量。
 \end{example}
 
-% 完整版 PDF 第 237--247 页。
 \subsection{二次作用量的涨落积分}
-写任意路径为 $x=x_{\mathrm c}+y$，其中 $y\left(t_1\right)=y\left(t_2\right)=0$。时间切片中的变量替换是逐点平移，Jacobian 为一。谐振子的作用量展开为
-\begin{align}
+对于 Lagrange 量至多为坐标与速度二次型的系统，围绕经典路径展开后的路径积分可以精确完成。以一维谐振子为例，先取 $0<\omega T<\pi$，将任意路径分解为经典路径与零边界涨落之和：
+\begin{equation}
+x\left(\tau\right)=x_{\mathrm c}\left(\tau\right)+y\left(\tau\right),
+\qquad y\left(t_a\right)=y\left(t_b\right)=0.
+\end{equation}
+在时间切片中这是逐点平移，Jacobian 为 $1$。展开谐振子作用量：
+\begin{equation}
 S\left[x_{\mathrm c}+y\right]
-&=S_{\mathrm c}
-+\int_{t_1}^{t_2}\frac{m}{2}\left(\dot y^2-\omega^2y^2\right)\,\mathrm{d}\tau
-+m\int_{t_1}^{t_2}\left(\dot x_{\mathrm c}\dot y-\omega^2x_{\mathrm c}y\right)\,\mathrm{d}\tau .
-\end{align}
-最后一项分部积分后给出边界项 $m\left.\dot x_{\mathrm c}y\right|_{t_1}^{t_2}=0$ 和体积分
-$-m\int_{t_1}^{t_2}\left(\ddot x_{\mathrm c}+\omega^2x_{\mathrm c}\right)y\,\mathrm{d}\tau=0$。
-因此涨落积分与端点位置无关。由于系数也与时间无关，前因子仅依赖时间差 $T$，
+=S_{\mathrm c}
++\int_{t_a}^{t_b}\frac{m}{2}\left(\dot y^2-\omega^2y^2\right)\,\mathrm{d}\tau
++m\int_{t_a}^{t_b}\left(\dot x_{\mathrm c}\dot y-\omega^2x_{\mathrm c}y\right)\,\mathrm{d}\tau.
+\end{equation}
+最后一项分部积分后产生边界项 $m\left.\dot x_{\mathrm c}y\right|_{t_a}^{t_b}=0$ 与体积分 $-m\int_{t_a}^{t_b}\left(\ddot x_{\mathrm c}+\omega^2x_{\mathrm c}\right)y\,\mathrm{d}\tau=0$。于是经典端点依赖完全从涨落积分中分离出来，前因子仅依赖于时间差 $T=t_b-t_a$：
 \begin{align}
-K\left(x_2,t_2;x_1,t_1\right)&=A\left(T\right)\mathrm{e}^{\mathrm{i}S_{\mathrm c}/\hbar},\\
-A\left(T\right)&=\int_{y\left(t_1\right)=y\left(t_2\right)=0}
+K\left(x_b,t_b;x_a,t_a\right)&=A\left(T\right)\mathrm{e}^{\mathrm{i}S_{\mathrm c}/\hbar},\\
+A\left(T\right)&=\int_{y\left(t_a\right)=y\left(t_b\right)=0}
 \mathcal D y\,\exp\left[\frac{\mathrm{i}m}{2\hbar}
-\int_{t_1}^{t_2}\left(\dot y^2-\omega^2y^2\right)\,\mathrm{d}\tau\right].
+\int_{t_a}^{t_b}\left(\dot y^2-\omega^2y^2\right)\,\mathrm{d}\tau\right].
 \end{align}
 
-由演化的幺正性，同一时刻的两个位置满足
+下面利用演化的幺正性与 Schr\"odinger 方程精确求出前因子 $A\left(T\right)$。首先，由幺正条件 $\hat U\left(t_b,t_a\right)\hat U^\dag\left(t_b,t_a\right)=\hat I$，在坐标表象中写为
 \begin{align}
 \delta\left(x-x'\right)
-&=\int\mathrm{d}z\,K\left(x,t_2;z,t_1\right)K^*\left(x',t_2;z,t_1\right)\notag\\
+&=\int_{-\infty}^{\infty}K\left(x,t_b;z,t_a\right)K^*\left(x',t_b;z,t_a\right)\,\mathrm{d}z\notag\\
 &=\left|A\left(T\right)\right|^2
-\mathrm{e}^{\mathrm{i}m\omega\left(x^2-x'^2\right)\cot\left(\omega T\right)/\left(2\hbar\right)}
-\int\mathrm{d}z\,\mathrm{e}^{-\mathrm{i}m\omega\left(x-x'\right)
-z/\left[\hbar\sin\left(\omega T\right)\right]}.
+\exp\left[\frac{\mathrm{i}m\omega\left(x^2-x'^2\right)\cos\left(\omega T\right)}{2\hbar\sin\left(\omega T\right)}\right]
+\int_{-\infty}^{\infty}
+\exp\left[-\frac{\mathrm{i}m\omega\left(x-x'\right)z}{\hbar\sin\left(\omega T\right)}\right]\,\mathrm{d}z.
 \end{align}
-作变换 $p=m\omega z/\sin\left(\omega T\right)$，积分给出
-$2\pi\hbar\left|\sin\left(\omega T\right)\right|\delta\left(x-x'\right)/\left(m\omega\right)$。
-外面的相位在 $x=x'$ 时为一，从而
+作变量替换 $p=\frac{m\omega z}{\sin\left(\omega T\right)}$，积分给出 $\frac{2\pi\hbar\left|\sin\left(\omega T\right)\right|}{m\omega}\delta\left(x-x'\right)$；外侧相位因子在 $x=x'$ 处为 $1$，从而定出模长：
 \begin{equation}
 \left|A\left(T\right)\right|^2
 =\frac{m\omega}{2\pi\hbar\left|\sin\left(\omega T\right)\right|}.
 \end{equation}
-为确定相位，把 $A\mathrm{e}^{\mathrm{i}S_{\mathrm c}/\hbar}$ 代入终点的 Schr\"odinger 方程。
-经典作用量满足 Hamilton--Jacobi 方程，故相位的一阶导数项与势能项相消，剩余
+接着将 $K=A\left(T\right)\mathrm{e}^{\mathrm{i}S_{\mathrm c}/\hbar}$ 代入终点坐标的 Schr\"odinger 方程。因为经典作用量满足 Hamilton--Jacobi 方程 $\frac{\partial S_{\mathrm c}}{\partial T}+\frac{1}{2m}\left(\frac{\partial S_{\mathrm c}}{\partial x_b}\right)^2+\frac{1}{2}m\omega^2 x_b^2=0$，高阶相位项与势能项精确抵消，余下决定 $A\left(T\right)$ 的一阶方程：
 \begin{equation}
 \frac{\mathrm{d}A}{\mathrm{d}T}
-=-\frac{A}{2m}\frac{\partial^2S_{\mathrm c}}{\partial x^2}
+=-\frac{A}{2m}\frac{\partial^2S_{\mathrm c}}{\partial x_b^2}
 =-\frac{\omega}{2}\cot\left(\omega T\right)A.
 \end{equation}
-在第一个区间内，$T\to0^+$ 时 $A\sim\sqrt{m/\left(2\pi\mathrm{i}\hbar T\right)}$，因此
-$A=\mathrm{e}^{-\mathrm{i}\pi/4}\sqrt{m/\left[2\pi\hbar\sin\left(\omega T\right)\right]}$。
-在焦点 $T=n\pi/\omega$，由谐振子的能谱及第 $j$ 个本征态的宇称 $\left(-1\right)^j$ 可直接得到
+结合 $T\to 0^+$ 时回到自由粒子前因子 $A\left(T\right)\sim\sqrt{\frac{m}{2\pi\mathrm{i}\hbar T}}$，在首区间 $0<\omega T<\pi$ 内解得
 \begin{equation}
-K\left(x_2,t_1+n\pi/\omega;x_1,t_1\right)
-=\mathrm{e}^{-\mathrm{i}n\pi/2}\delta\left(x_2-\left(-1\right)^n x_1\right).
+A\left(T\right)=\mathrm{e}^{-\mathrm{i}\pi/4}
+\sqrt{\frac{m\omega}{2\pi\hbar\sin\left(\omega T\right)}}
+=\sqrt{\frac{m\omega}{2\pi\mathrm{i}\hbar\sin\left(\omega T\right)}},
 \end{equation}
-由演化合成律，继续到 $n\pi<\omega T<\left(n+1\right)\pi$ 时，前因子为
+由此从路径积分完全重现了谐振子传播子\eqref{eq:oscillator-propagator}。在焦散时刻 $T=n\pi/\omega$，由定态谱表示及第 $j$ 个本征态的宇称 $\psi_j\left(-x\right)=\left(-1\right)^j\psi_j\left(x\right)$ 直接可得
+\begin{equation}
+K\left(x_b,t_a+\frac{n\pi}{\omega};x_a,t_a\right)
+=\mathrm{e}^{-\mathrm{i}n\pi/2}\sum_{j=0}^{\infty}\psi_j\left(x_b\right)\psi_j^*\left(\left(-1\right)^n x_a\right)
+=\mathrm{e}^{-\mathrm{i}n\pi/2}\delta\left(x_b-\left(-1\right)^n x_a\right).
+\end{equation}
+再由传播子合成律向后延拓，每跨过一个焦散点前因子就额外获得一个相位因子 $\mathrm{e}^{-\mathrm{i}\pi/2}$（Maslov 相移），故对任意 $n\pi<\omega T<\left(n+1\right)\pi$ 有
 \begin{equation}
 A\left(T\right)=\mathrm{e}^{-\mathrm{i}\pi/4-\mathrm{i}n\pi/2}
-\sqrt{\frac{m}{2\pi\hbar\left|\sin\left(\omega T\right)\right|}} .
+\sqrt{\frac{m\omega}{2\pi\hbar\left|\sin\left(\omega T\right)\right|}}.
 \end{equation}
 
-推广到一维含时二次型
-\begin{align}
+上述方法可直接推广至一般一维含时实系数二次 Lagrange 量
+\begin{equation}
 L\left(\dot x,x,\tau\right)
-&=a\left(\tau\right)\dot x^2+b\left(\tau\right)x\dot x+c\left(\tau\right)x^2\notag\\
-&\quad+d\left(\tau\right)\dot x+e\left(\tau\right)x+f\left(\tau\right),
-\qquad a\left(\tau\right)>0 ,
-\end{align}
-其中各系数为实函数，$e\left(\tau\right)$ 是线性势项的系数。固定两端后，一次变分仍然为零。因而
-\begin{equation}
-S\left[x_{\mathrm c}+y\right]=S_{\mathrm c}+S_2\left[y\right],
-\qquad
-S_2\left[y\right]=\int_{t_1}^{t_2}\left(a\dot y^2+b y\dot y+c y^2\right)\,\mathrm{d}\tau .
+=a\left(\tau\right)\dot x^2+b\left(\tau\right)x\dot x+c\left(\tau\right)x^2
++d\left(\tau\right)\dot x+e\left(\tau\right)x+f\left(\tau\right),
+\qquad a\left(\tau\right)>0.
 \end{equation}
-涨落积分只含二次型，Gaussian 积分给出的前因子在二次理论中是精确的。非焦点处，$S_{\mathrm c}$ 是端点变量的二次多项式。令
-$B=-\partial_{x_1}\partial_{x_2}S_{\mathrm c}$，则在幺正性积分中，作用量之差对中间位置 $z$ 的依赖为 $-B\left(x-x'\right)z$，故 $\left|A\right|^2=\left|B\right|/\left(2\pi\hbar\right)$。在包含短时间极限的区间，传播子可写成一维 Van Vleck 形式
+固定两端点作 $x=x_{\mathrm c}+y$ 后，一次变分恒为零，作用量严格分解为 $S\left[x_{\mathrm c}+y\right]=S_{\mathrm c}+S_2\left[y\right]$，其中 $S_2\left[y\right]=\int_{t_a}^{t_b}\left(a\dot y^2+b y\dot y+c y^2\right)\,\mathrm{d}\tau$。在非焦点处 $S_{\mathrm c}$ 是端点变量的二次多项式；记 $B=-\frac{\partial^2 S_{\mathrm c}}{\partial x_b\partial x_a}$，在幺正性积分中作用量之差对中间位置 $z$ 的线性依赖为 $-B\left(x-x'\right)z$，从而 $\left|A\right|^2=\frac{\left|B\right|}{2\pi\hbar}$。在包含短时间极限的区间内，传播子具有统一的一维 Van Vleck 形式：
 \begin{equation}
-K\left(x_2,t_2;x_1,t_1\right)=
+\boxed{K\left(x_b,t_b;x_a,t_a\right)=
 \sqrt{\frac{1}{2\pi\mathrm{i}\hbar}
-\left(-\frac{\partial^2S_{\mathrm c}}{\partial x_2\partial x_1}\right)}
-\mathrm{e}^{\mathrm{i}S_{\mathrm c}/\hbar}.
+\left(-\frac{\partial^2S_{\mathrm c}}{\partial x_b\partial x_a}\right)}
+\mathrm{e}^{\mathrm{i}S_{\mathrm c}/\hbar}.}
 \end{equation}
-平方根从自由短时间核选支，跨焦点时由传播子的合成律继续。自由粒子给出 $B=m/T$，谐振子给出 $B=m\omega/\sin\left(\omega T\right)$。由 $p_2=\partial_{x_2}S_{\mathrm c}$，$B=-\partial_{x_1}p_2$ 衡量固定末位置时，末动量对初位置的敏感程度。
+对自由粒子 $B=\frac{m}{T}$，对谐振子 $B=\frac{m\omega}{\sin\left(\omega T\right)}$。由于末动量满足 $p_b=\frac{\partial S_{\mathrm c}}{\partial x_b}$，前因子中的 $B=-\frac{\partial p_b}{\partial x_a}$ 刻画了固定末位置时末动量对初位置的敏感程度，反映经典轨道束的聚焦与发散。
 
-% 完整版 PDF 第 248--250 页。
 \subsection{虚时间传播子与配分函数}
-对不显含时的 $\hat H=\hat p^2/\left(2m\right)+V\left(\hat x\right)$，设 $\beta=1/\left(k_{\mathrm B}T_{\mathrm{th}}\right)$，其中 $T_{\mathrm{th}}$ 为温度。
-若 Gibbs 算符的迹有限，则
+路径积分在量子力学与量子统计力学之间架起了直接桥梁。考虑不含时 Hamilton 算符 $\hat H=\frac{\hat p^2}{2m}+V\left(\hat x\right)$，在热平衡温度 $T_{\mathrm{th}}$ 下记 $\beta=\frac{1}{k_{\mathrm B}T_{\mathrm{th}}}$。当 Gibbs 算符 $\mathrm{e}^{-\beta\hat H}$ 为迹类时，正则配分函数与坐标表象中的热平衡密度矩阵分别为
 \begin{align}
 Z&=\mathrm{Tr}\left(\mathrm{e}^{-\beta\hat H}\right)
-=\int\mathrm{d}x\,\Braket{x|\mathrm{e}^{-\beta\hat H}|x},\\
+=\int_{-\infty}^{\infty}\Braket{x|\mathrm{e}^{-\beta\hat H}|x}\,\mathrm{d}x,\\
 \rho_\beta\left(x',x\right)
 &=\frac{1}{Z}\Braket{x'|\mathrm{e}^{-\beta\hat H}|x}
 =\frac{1}{Z}K\left(x',-\mathrm{i}\hbar\beta;x,0\right).
 \end{align}
-令实时间变量沿虚轴延拓为 $\tau=-\mathrm{i}u$，则
-$\mathrm{d}\tau=-\mathrm{i}\,\mathrm{d}u$、
-$\mathrm{d}x/\mathrm{d}\tau=\mathrm{i}\,\mathrm{d}x/\mathrm{d}u$，从而 $\mathrm{i}S/\hbar$ 变为 $-S_{\mathrm E}/\hbar$，其中
+将实时间沿虚轴作 Wick 转动，令 $\tau=-\mathrm{i}u$（$0\leq u\leq\hbar\beta$），则 $\mathrm{d}\tau=-\mathrm{i}\,\mathrm{d}u$ 且 $\frac{\mathrm{d}x}{\mathrm{d}\tau}=\mathrm{i}\frac{\mathrm{d}x}{\mathrm{d}u}$，于是振荡相位 $\frac{\mathrm{i}}{\hbar}S\left[x\right]$ 变为实指数衰减因子 $-\frac{1}{\hbar}S_{\mathrm E}\left[x\right]$，其中 Euclid 作用量为
 \begin{equation}
 S_{\mathrm E}\left[x\right]=
 \int_0^{\hbar\beta}\left[\frac{m}{2}\left(\frac{\mathrm{d}x}{\mathrm{d}u}\right)^2
-+V\left(x\left(u\right)\right)\right]\,\mathrm{d}u .
++V\left(x\left(u\right)\right)\right]\,\mathrm{d}u.
 \end{equation}
-虚时间核对固定初、末位置的路径积分。若 $\Delta u=\hbar\beta/N$，其测度由每段的自由因子
-$\sqrt{m/\left(2\pi\hbar\Delta u\right)}$ 和 $N-1$ 个中间位置积分定义。
-取迹把虚时间两端接合，得
+虚时间切片步长为 $\Delta u=\frac{\hbar\beta}{N}$，每步自由归一化因子为 $\sqrt{\frac{m}{2\pi\hbar\Delta u}}$。取迹操作令起止坐标重合 $x\left(\hbar\beta\right)=x\left(0\right)=x_0$ 并对 $x_0$ 积分，便得到配分函数的周期路径积分表示及自由能：
 \begin{equation}
-Z=\int\mathrm{d}x_0
+\boxed{Z=\int_{-\infty}^{\infty}\mathrm{d}x_0
 \int_{x\left(0\right)=x\left(\hbar\beta\right)=x_0}
-\mathcal D x\,\mathrm{e}^{-S_{\mathrm E}\left[x\right]/\hbar},
-\qquad F=-k_{\mathrm B}T_{\mathrm{th}}\ln Z .
+\mathcal D x\,\mathrm{e}^{-S_{\mathrm E}\left[x\right]/\hbar},}
+\qquad F=-k_{\mathrm B}T_{\mathrm{th}}\ln Z.
 \end{equation}
-谐振子的能级 $E_j=\hbar\omega\left(j+1/2\right)$ 给出同一配分函数
+对于一维谐振子，将能级 $E_j=\hbar\omega\left(j+\frac{1}{2}\right)$ 代入迹公式（或将式\eqref{eq:oscillator-propagator}延拓至虚时间 $T=-\mathrm{i}\hbar\beta$ 后对对角坐标积分），均给出同一配分函数：
 \begin{equation}
-Z=\sum_{j=0}^\infty \mathrm{e}^{-\beta E_j}
+Z=\sum_{j=0}^{\infty}\mathrm{e}^{-\beta\hbar\omega\left(j+1/2\right)}
 =\frac{\mathrm{e}^{-\beta\hbar\omega/2}}{1-\mathrm{e}^{-\beta\hbar\omega}}
-=\frac{1}{2\sinh\left(\beta\hbar\omega/2\right)} .
+=\frac{1}{2\sinh\left(\beta\hbar\omega/2\right)}.
 \end{equation}
+这一虚时间表述将有限温度量子力学映射为周期为 $\hbar\beta$ 的经典统计力学模型，是多体物理中虚时间 Green 函数与量子 Monte Carlo 方法的理论基础。

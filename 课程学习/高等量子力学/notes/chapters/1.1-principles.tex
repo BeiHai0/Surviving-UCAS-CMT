@@ -1,54 +1,79 @@
 \section{量子力学基本原理}
 
+本章建立非相对论量子力学的公理化框架与表象理论，并借助一维线性谐振子系统发展升降算符、相干态与压缩态等核心代数方法。我们首先以五条基本原理概括量子力学的理论结构。
+
 \subsection{原理一：量子态的描述}
 
-量子系统的纯态用复 Hilbert 空间\footnote{复 Hilbert 空间即完备的复内积空间。复内积空间即定义了内积这种二元运算的复线性空间。}中的非零矢量\footnote{由于这个矢量描述量子态，因此也称为态矢量。} $\Ket{\psi\left(t\right)}$ 描述。
+微观量子系统的纯态由复 Hilbert 空间\footnote{复 Hilbert 空间即完备的复内积空间，亦即定义了内积运算且对由内积诱导的范数完备的复线性空间。} $\mathcal{H}$ 中的非零矢量\footnote{因该矢量描述系统的量子状态，故称为态矢量（state vector）。} $\Ket{\psi\left(t\right)}$ 描述。
 
-相差整体相位的态矢量 $\Ket{\psi(t)}$ 与 $\mathrm{e}^{\mathrm{i}\theta}\Ket{\psi(t)}$ 描述同一物理纯态。态矢量的线性组合给出叠加态，叠加态也是 Hilbert 空间中的矢量，因此也是量子系统允许的态。
+物理纯态对应于 Hilbert 空间中的一条射线：相差非零复常数（特别是整体相位因子）的态矢量 $\Ket{\psi\left(t\right)}$ 与 $\mathrm{e}^{\mathrm{i}\theta}\Ket{\psi\left(t\right)}$（$\theta\in\mathbb{R}$）描述同一个物理纯态。根据复线性空间的线性结构，若 $\Ket{\psi_1}$ 与 $\Ket{\psi_2}$ 是系统允许的态，则其任意非零线性组合
+\begin{equation}
+\Ket{\psi}=c_1\Ket{\psi_1}+c_2\Ket{\psi_2}\qquad\left(c_1,c_2\in\mathbb{C}\right)
+\end{equation}
+仍是 $\mathcal{H}$ 中的态矢量，对应系统允许的量子态。这一性质即为态叠加原理。
 
 \subsection{原理二：力学量的描述与测量}
 
-可观测物理量由厄米算符表示。
+微观系统的可观测物理量由 Hilbert 空间上的厄米（自伴）算符表示；对力学量 $\hat A$ 进行单次测量时，可能得到的数值仅限于 $\hat A$ 的本征值。
 
-先考虑具有完备离散非简并本征态的情形：
+先考虑 $\hat A$ 具有完备、分立、非简并本征态的情形。设其本征方程与正交归一条件为
 \begin{equation}
 \hat A\Ket{a_n}=a_n\Ket{a_n},\qquad
-\Braket{a_m|a_n}=\delta_{mn},\qquad
-\Ket{\psi}=\sum_n c_n\Ket{a_n}.
+\Braket{a_m|a_n}=\delta_{mn},\qquad a_n\in\mathbb{R}.
 \end{equation}
-其中 $a_n\in\mathbb{R}$，$c_n=\Braket{a_n|\psi}$。在 $\Ket{\psi } $ 态下对 $\hat{A} $ 进行测量，测得 $a_n$ 的概率为
+任意归一化态矢量 $\Ket{\psi\left(t\right)}$（满足 $\Braket{\psi\left(t\right)|\psi\left(t\right)}=1$）可按该本征基展开为
 \begin{equation}
-P\left(a_n\right)=\left|c_n\right|^2,\qquad \sum_n\left|c_n\right|^2=1.
+\Ket{\psi\left(t\right)}=\sum_n c_n\left(t\right)\Ket{a_n},
+\qquad c_n\left(t\right)=\Braket{a_n|\psi\left(t\right)}.
 \end{equation}
-测量 $\hat{A} $ 得到 $a_n$ 后，系统状态塌缩到相应本征态 $\Ket{a_n } $。若本征值简并，以 $\hat P_a$ 表示整个本征子空间上的正交投影，则
+在态 $\Ket{\psi\left(t\right)}$ 中测量 $\hat A$，测得本征值 $a_n$ 的概率为
+\begin{equation}
+P\left(a_n\right)=\left|c_n\left(t\right)\right|^2,
+\qquad \sum_n\left|c_n\left(t\right)\right|^2=1.
+\end{equation}
+若测量结果为 $a_n$，则系统在测量后立即塌缩（collapse）至相应的本征态 $\Ket{a_n}$。
+
+当本征值 $a$ 存在简并时，记 $\hat P_a$ 为投射到本征值 $a$ 对应整个本征子空间的正交投影算符，则测得 $a$ 的概率及测量后的状态分别由下式给出：
 \begin{equation}
 P\left(a\right)=\Braket{\psi|\hat P_a|\psi},\qquad
-\Ket{\psi}\longmapsto \frac{\hat P_a\Ket{\psi}}{\sqrt{P\left(a\right)}}\quad\left(P\left(a\right)>0\right).
+\Ket{\psi}\longmapsto\frac{\hat P_a\Ket{\psi}}{\sqrt{P\left(a\right)}}
+\qquad\left(P\left(a\right)>0\right).
 \end{equation}
+对于具有连续谱的可观测量（如位置与动量），模平方给出相应的概率密度，某一区间内的测量概率由概率密度在该区间上的积分给出，详见第 1.3 节。
 
 \subsection{原理三：正则对易关系}
-在直角坐标下，坐标与动量算符满足
+
+微观系统中每个粒子在直角坐标系下的坐标算符 $\hat x_i$ 与共轭动量算符 $\hat p_j$ 满足正则对易关系：
 \begin{equation}
 \left[\hat x_i,\hat p_j\right]=\mathrm{i}\hbar\delta_{ij}\hat I,
 \qquad \left[\hat x_i,\hat x_j\right]=\left[\hat p_i,\hat p_j\right]=0,
 \end{equation}
-其中 $\left[\hat A,\hat B\right]\equiv\hat A\hat B-\hat B\hat A$，$i,j\in\left\{x,y,z\right\}$，$\delta_{ij}$ 为 Kronecker 符号。
-
-\subsection{原理四：量子时间演化满足 Schrödinger 方程}
-封闭系统的状态随时间演化满足如下的 Schrödinger 方程：
+其中对易子定义为 $\left[\hat A,\hat B\right]\equiv\hat A\hat B-\hat B\hat A$，指标 $i,j\in\left\{1,2,3\right\}$，记 $\left(\hat x_1,\hat x_2,\hat x_3\right)=\left(\hat x,\hat y,\hat z\right)$、$\left(\hat p_1,\hat p_2,\hat p_3\right)=\left(\hat p_x,\hat p_y,\hat p_z\right)$，Kronecker $\delta$ 符号为
 \begin{equation}
-\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}t}\Ket{\psi\left(t\right)}
-=\hat H\left(t\right)\Ket{\psi\left(t\right)}.
-\end{equation}
-$\hat H\left(t\right)$ 是系统的哈密顿量算符\footnote{为了简便，量子力学中也把哈密顿量算符简称为哈密顿量。}。
-
-\subsection{原理五：全同性}
-在三维空间的全同粒子体系中，交换任意两个粒子的全部坐标（包括自旋指标），总波函数具有确定的交换对称性：
-\begin{equation}
-\psi\left(\ldots,q_i,\ldots,q_j,\ldots\right)
-=\begin{cases}
-+\psi\left(\ldots,q_j,\ldots,q_i,\ldots\right),&\text{玻色子},\\
--\psi\left(\ldots,q_j,\ldots,q_i,\ldots\right),&\text{费米子}.
+\delta_{ij}=\begin{cases}
+1,&i=j,\\
+0,&i\neq j.
 \end{cases}
 \end{equation}
-整数自旋粒子为玻色子，服从 Bose--Einstein 统计；半整数自旋粒子为费米子，服从 Fermi--Dirac 统计。这里交换的是粒子的全部自由度，不能只对空间部分单独作此断言。
+不同粒子的坐标与动量算符彼此对易。正则对易关系体现了量子力学中算符的非对易代数结构，是导出不确定性关系与算符表象形式的核心出发点。
+
+\subsection{原理四：时间演化与 Schr\"odinger 方程}
+
+封闭量子系统的态矢量 $\Ket{\psi\left(t\right)}$ 随时间的演化遵循 Schr\"odinger 方程：
+\begin{equation}
+\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}t}\Ket{\psi\left(t\right)}
+=\hat H\left(t\right)\Ket{\psi\left(t\right)},
+\end{equation}
+其中 $\hat H\left(t\right)$ 是系统的哈密顿量算符\footnote{为简便起见，常将哈密顿量算符简称为哈密顿量。}。给定初始时刻的态矢量 $\Ket{\psi\left(t_0\right)}$，Schr\"odinger 方程唯一且确定地决定了此后任意时刻 $t>t_0$ 的量子态 $\Ket{\psi\left(t\right)}$。由此可见，量子力学的动力学演化是决定性的，而测量结果则呈现内在的统计随机性。
+
+\subsection{原理五：全同性原理}
+
+在三维空间中由 $N$ 个全同粒子组成的体系，其态矢量在坐标（与自旋）表象中记为多粒子波函数 $\psi\left(q_1,\ldots,q_i,\ldots,q_j,\ldots,q_N;t\right)$，其中 $q_k$ 代表第 $k$ 个粒子的全部自由度（包含空间坐标与自旋指标）。交换任意一对全同粒子的全部坐标，总波函数具有确定的交换对称性：
+\begin{equation}
+\psi\left(\ldots,q_i,\ldots,q_j,\ldots;t\right)
+=\begin{cases}
++\psi\left(\ldots,q_j,\ldots,q_i,\ldots;t\right),&\text{玻色子},\\
+-\psi\left(\ldots,q_j,\ldots,q_i,\ldots;t\right),&\text{费米子}.
+\end{cases}
+\end{equation}
+自旋为整数（$\hbar/2$ 的偶数倍）的粒子为玻色子（boson），服从 Bose--Einstein 统计；自旋为半整数（$\hbar/2$ 的奇数倍）的粒子为费米子（fermion），服从 Fermi--Dirac 统计。当体系的自旋态与空间波函数可分离时，二者各自交换对称性的乘积共同满足上述总波函数的对称或反对称要求。波函数正是抽象态矢量 $\Ket{\psi\left(t\right)}$ 在特定表象中的展开系数，下文将借助 Dirac 记号系统阐述这一联系。

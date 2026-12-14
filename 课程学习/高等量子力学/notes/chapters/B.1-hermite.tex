@@ -1,32 +1,34 @@
 \label{app:hermite}
-本附录采用物理学约定的 Hermite（厄米）多项式，整理谐振子波函数、相干态展开与传播子所需的性质。以下 $n,m$ 均为非负整数；证明中用到的 Gaussian 积分见附录\ref{app:gamma}。
+本附录采用物理学约定的 Hermite（厄米）多项式，系统整理谐振子定态波函数、相干态展开以及谐振子传播子所需的各项性质。以下约定 $n,n'$ 均为非负整数；证明中用到的 Gaussian 积分均引自附录\ref{app:gamma}。
 
 \section{物理学约定的 Hermite 多项式}
+
 \subsection{Rodrigues 公式与生成函数}
-定义
+
+物理学约定的 $n$ 阶 Hermite 多项式由 Rodrigues 公式定义为
 \begin{equation}
 \boxed{H_n\left(\xi\right)
 =\left(-1\right)^n\mathrm{e}^{\xi^2}
 \frac{\mathrm{d}^n}{\mathrm{d}\xi^n}\mathrm{e}^{-\xi^2}.}
 \label{eq:app-hermite-rodrigues}
 \end{equation}
-对 $\mathrm{e}^{-\left(\xi-s\right)^2}$ 在 $s=0$ 处作 Taylor 展开，再乘以
-$\mathrm{e}^{\xi^2}$，得到生成函数
+
+将函数 $f\left(\xi-s\right)=\mathrm{e}^{-\left(\xi-s\right)^2}$ 在 $s=0$ 处按 $s$ 作 Taylor 展开，利用 $\left.\frac{\partial^n}{\partial s^n}\mathrm{e}^{-\left(\xi-s\right)^2}\right|_{s=0}=\left(-1\right)^n\frac{\mathrm{d}^n}{\mathrm{d}\xi^n}\mathrm{e}^{-\xi^2}$，并在两边同乘 $\mathrm{e}^{\xi^2}$，得到 Hermite 多项式的生成函数：
 \begin{equation}
 \boxed{G\left(\xi,s\right)
-=\mathrm{e}^{2\xi s-s^2}
+\equiv\mathrm{e}^{2\xi s-s^2}
 =\sum_{n=0}^{\infty}\frac{H_n\left(\xi\right)}{n!}s^n.}
 \label{eq:app-hermite-generating}
 \end{equation}
-该级数对任意有限复数 $\xi,s$ 收敛。分别展开
-$\mathrm{e}^{2\xi s}$ 与 $\mathrm{e}^{-s^2}$，比较 $s^n$ 的系数可得
+由于 $\mathrm{e}^{2\xi s-s^2}$ 关于复变量 $\xi,s$ 均为整函数，该幂级数对任意有限复数 $\xi,s\in\mathbb{C}$ 均绝对收敛。
+
+将生成函数分解为 $\mathrm{e}^{2\xi s}\mathrm{e}^{-s^2}=\left[\sum_{j=0}^{\infty}\frac{\left(2\xi s\right)^j}{j!}\right]\left[\sum_{k=0}^{\infty}\frac{\left(-1\right)^k s^{2k}}{k!}\right]$ 并比较 $s^n$ 的系数，可得显式多项式展开：
 \begin{equation}
 H_n\left(\xi\right)
-=n!\sum_{k=0}^{\lfloor n/2\rfloor}
+=n!\sum_{k=0}^{\left\lfloor n/2\right\rfloor}
 \frac{\left(-1\right)^k\left(2\xi\right)^{n-2k}}{k!\left(n-2k\right)!}.
 \end{equation}
-因此 $H_n$ 的次数为 $n$，最高次项为 $2^n\xi^n$，且
-$H_n\left(-\xi\right)=\left(-1\right)^nH_n\left(\xi\right)$。前几项为
+由此可见，$H_n\left(\xi\right)$ 是 $n$ 次多项式，最高次项为 $2^n\xi^n$，且具有确定的宇称 $H_n\left(-\xi\right)=\left(-1\right)^nH_n\left(\xi\right)$。前几阶显式形式为
 \begin{align}
 H_0\left(\xi\right)&=1,& H_1\left(\xi\right)&=2\xi,\\
 H_2\left(\xi\right)&=4\xi^2-2,& H_3\left(\xi\right)&=8\xi^3-12\xi,\\
@@ -34,147 +36,156 @@ H_4\left(\xi\right)&=16\xi^4-48\xi^2+12.
 \end{align}
 
 \subsection{导数、递推关系与微分方程}
-对生成函数求导：
+
+对生成函数 $G\left(\xi,s\right)=\mathrm{e}^{2\xi s-s^2}$ 分别关于 $\xi$ 和 $s$ 求偏导：
 \begin{equation}
 \frac{\partial G}{\partial\xi}=2sG,
 \qquad
 \frac{\partial G}{\partial s}=\left(2\xi-2s\right)G.
 \end{equation}
-逐次比较 $s$ 的幂，得到
+将式\eqref{eq:app-hermite-generating}代入并逐次比较 $s^n$ 的系数，即得导数关系与三项递推关系：
 \begin{equation}
 \boxed{H_n'\left(\xi\right)=2nH_{n-1}\left(\xi\right),\qquad
 H_{n+1}\left(\xi\right)=2\xi H_n\left(\xi\right)-2nH_{n-1}\left(\xi\right).}
 \label{eq:app-hermite-recurrence}
 \end{equation}
-第一式用于 $n\geq1$；初值为 $H_0=1$、$H_1=2\xi$。
-对递推式求导并再次使用导数公式，可以消去低阶多项式，得到
+其中第一式适用于 $n\geq 1$（且 $H_0'=0$），递推初值为 $H_0=1$、$H_1=2\xi$。
+
+将第一式代入第二式可写成 $H_{n+1}\left(\xi\right)=2\xi H_n\left(\xi\right)-H_n'\left(\xi\right)$。对其求导并用 $H_{n+1}'\left(\xi\right)=2\left(n+1\right)H_n\left(\xi\right)$ 消去 $H_{n+1}$，立即得到 Hermite 微分方程：
 \begin{equation}
 \boxed{H_n''\left(\xi\right)-2\xi H_n'\left(\xi\right)+2nH_n\left(\xi\right)=0.}
 \label{eq:app-hermite-ode}
 \end{equation}
-这也是把谐振子波函数中的 Gaussian 因子提出后所满足的方程。
+这正是将一维谐振子定态 Schr\"odinger 方程中的 Gaussian 渐近因子分离之后所满足的二阶常微分方程。
 
 \subsection{正交性与归一化}
-定义带权内积
+
+考虑带权内积
 \begin{equation}
-I_{mn}=\int_{\mathbb{R}}\mathrm{e}^{-\xi^2}H_m\left(\xi\right)H_n\left(\xi\right)\,\mathrm{d}\xi.
+I_{n'n}\equiv\int_{\mathbb{R}}\mathrm{e}^{-\xi^2}H_{n'}\left(\xi\right)H_n\left(\xi\right)\,\mathrm{d}\xi.
 \end{equation}
-用 Rodrigues 公式替换带权的 $H_n$，再分部积分 $n$ 次：
+由对称性不妨设 $n'\leq n$。用 Rodrigues 公式\eqref{eq:app-hermite-rodrigues}替换 $\mathrm{e}^{-\xi^2}H_n\left(\xi\right)$，并进行 $n$ 次分部积分：
 \begin{equation}
-I_{mn}
-=\int_{\mathbb{R}}\frac{\mathrm{d}^nH_m\left(\xi\right)}{\mathrm{d}\xi^n}
-\mathrm{e}^{-\xi^2}\,\mathrm{d}\xi.
+I_{n'n}
+=\left(-1\right)^n\int_{\mathbb{R}}H_{n'}\left(\xi\right)
+\frac{\mathrm{d}^n}{\mathrm{d}\xi^n}\left(\mathrm{e}^{-\xi^2}\right)\,\mathrm{d}\xi
+=\int_{\mathbb{R}}\frac{\mathrm{d}^n H_{n'}\left(\xi\right)}{\mathrm{d}\xi^n}
+\mathrm{e}^{-\xi^2}\,\mathrm{d}\xi,
 \end{equation}
-边界项均为多项式乘 Gaussian，在无穷远处为零。
-若 $m<n$，多项式的 $n$ 阶导数为零；若 $m>n$，交换指标使用同一论证。
-若 $m=n$，最高次项给出 $H_n^{\left(n\right)}=2^n n!$，所以
+每次分部积分产生的边界项均为多项式与 $\mathrm{e}^{-\xi^2}$ 的乘积，在 $\xi\to\pm\infty$ 处均趋于零。若 $n'<n$，则 $n'$ 次多项式的 $n$ 阶导数恒为零，故 $I_{n'n}=0$；若 $n'=n$，则最高次项 $2^n\xi^n$ 给出常数 $n$ 阶导数 $H_n^{\left(n\right)}\left(\xi\right)=2^n n!$，乘以 $\int_{\mathbb{R}}\mathrm{e}^{-\xi^2}\,\mathrm{d}\xi=\sqrt\pi$，从而得到正交归一化关系：
 \begin{equation}
-\boxed{\int_{\mathbb{R}}\mathrm{e}^{-\xi^2}H_m\left(\xi\right)H_n\left(\xi\right)\,\mathrm{d}\xi
-=\sqrt\pi\,2^n n!\delta_{mn}.}
+\boxed{\int_{\mathbb{R}}\mathrm{e}^{-\xi^2}H_{n'}\left(\xi\right)H_n\left(\xi\right)\,\mathrm{d}\xi
+=\sqrt\pi\,2^n n!\delta_{n'n}.}
 \label{eq:app-hermite-orthogonality}
 \end{equation}
 
 \section{在谐振子与相干态中的应用}
+
 \subsection{谐振子波函数及阶梯关系}
-取振子长度 $x_0=\sqrt{\hbar/\left(m\omega\right)}$，令 $\xi=x/x_0$。
-归一化 Hermite 函数为
+
+记振子特征长度为 $x_0=\sqrt{\hbar/\left(m\omega\right)}$，无量纲坐标为 $\xi=x/x_0$。定义无量纲归一化 Hermite 函数：
 \begin{equation}
-\varphi_n\left(\xi\right)=
+\varphi_n\left(\xi\right)\equiv
 \frac{H_n\left(\xi\right)\mathrm{e}^{-\xi^2/2}}{\pi^{1/4}\sqrt{2^n n!}}.
 \end{equation}
-由式\eqref{eq:app-hermite-orthogonality}，
-$\int_{\mathbb{R}}\varphi_m^*\varphi_n\,\mathrm{d}\xi=\delta_{mn}$。
-实际坐标波函数还需补上长度因子：
+由式\eqref{eq:app-hermite-orthogonality}立得 $\int_{\mathbb{R}}\varphi_{n'}^*\left(\xi\right)\varphi_n\left(\xi\right)\,\mathrm{d}\xi=\delta_{n'n}$。恢复有量纲坐标 $x=x_0\xi$（$\mathrm{d}x=x_0\,\mathrm{d}\xi$），谐振子定态坐标波函数为
 \begin{equation}
-\psi_n\left(x\right)=\frac{1}{\sqrt{x_0}}\varphi_n\left(\frac{x}{x_0}\right).
+\psi_n\left(x\right)=\frac{1}{\sqrt{x_0}}\varphi_n\left(\frac{x}{x_0}\right),
+\qquad
+\int_{\mathbb{R}}\psi_{n'}^*\left(x\right)\psi_n\left(x\right)\,\mathrm{d}x=\delta_{n'n}.
 \end{equation}
-因为 $\mathrm{d}x=x_0\,\mathrm{d}\xi$，它才满足
-$\int_{\mathbb{R}}\psi_m^*\psi_n\,\mathrm{d}x=\delta_{mn}$。
 
-对 $\varphi_n$ 求导，并使用式\eqref{eq:app-hermite-recurrence}，得到
+对 $\varphi_n\left(\xi\right)$ 求导并代入递推关系\eqref{eq:app-hermite-recurrence}，直接验证升降算符的坐标表示：
 \begin{align}
-\frac{1}{\sqrt2}\left(\xi+\frac{\mathrm{d}}{\mathrm{d}\xi}\right)\varphi_n
-&=\sqrt n\,\varphi_{n-1},\\
-\frac{1}{\sqrt2}\left(\xi-\frac{\mathrm{d}}{\mathrm{d}\xi}\right)\varphi_n
-&=\sqrt{n+1}\,\varphi_{n+1}.
+\frac{1}{\sqrt2}\left(\xi+\frac{\mathrm{d}}{\mathrm{d}\xi}\right)\varphi_n\left(\xi\right)
+&=\frac{H_n'\left(\xi\right)\mathrm{e}^{-\xi^2/2}}{\pi^{1/4}\sqrt{2^{n+1}n!}}
+=\sqrt n\,\varphi_{n-1}\left(\xi\right),\\
+\frac{1}{\sqrt2}\left(\xi-\frac{\mathrm{d}}{\mathrm{d}\xi}\right)\varphi_n\left(\xi\right)
+&=\frac{\left[2\xi H_n\left(\xi\right)-H_n'\left(\xi\right)\right]\mathrm{e}^{-\xi^2/2}}{\pi^{1/4}\sqrt{2^{n+1}n!}}
+=\sqrt{n+1}\,\varphi_{n+1}\left(\xi\right),
 \end{align}
-第一式在 $n=0$ 时右侧理解为零。这与正文的湮灭、产生算符完全一致。
-反复使用第二式，还得到正文所用的等价定义
+其中第一式在 $n=0$ 时右端为零。从 $\varphi_0\left(\xi\right)=\pi^{-1/4}\mathrm{e}^{-\xi^2/2}$ 出发反复应用第二式，便得到正文第 1.4 节所使用的等价公式：
 \begin{equation}
 H_n\left(\xi\right)=\mathrm{e}^{\xi^2/2}
 \left(\xi-\frac{\mathrm{d}}{\mathrm{d}\xi}\right)^n\mathrm{e}^{-\xi^2/2}.
 \end{equation}
-将 $\varphi_n=CH_n\mathrm{e}^{-\xi^2/2}$ 代入无量纲定态方程，
-式\eqref{eq:app-hermite-ode}给出
+同时，由式\eqref{eq:app-hermite-ode}可直接验证 $\varphi_n\left(\xi\right)$ 满足无量纲定态 Schr\"odinger 方程
 \begin{equation}
-\left(-\frac12\frac{\mathrm{d}^2}{\mathrm{d}\xi^2}+\frac12\xi^2\right)\varphi_n
-=\left(n+\frac12\right)\varphi_n,
+\left(-\frac12\frac{\mathrm{d}^2}{\mathrm{d}\xi^2}+\frac12\xi^2\right)\varphi_n\left(\xi\right)
+=\left(n+\frac12\right)\varphi_n\left(\xi\right),
 \end{equation}
-即 $E_n=\hbar\omega\left(n+1/2\right)$。
+对应能量本征值 $E_n=\hbar\omega\left(n+1/2\right)$。
 
 \subsection{相干态波函数的求和}
-把数态波函数代入相干态展开，
+
+将数态坐标波函数代入相干态的数态展开式，并在生成函数\eqref{eq:app-hermite-generating}中取复参数 $s=\alpha/\sqrt2$：
 \begin{align}
 \psi_\alpha\left(x\right)
 &=\frac{\mathrm{e}^{-\left|\alpha\right|^2/2-\xi^2/2}}{\pi^{1/4}\sqrt{x_0}}
 \sum_{n=0}^{\infty}\frac{H_n\left(\xi\right)}{n!}
-\left(\frac{\alpha}{\sqrt2}\right)^n\\
+\left(\frac{\alpha}{\sqrt2}\right)^n\notag\\
 &=\frac{1}{\pi^{1/4}\sqrt{x_0}}
-\exp\left[-\frac{\xi^2}{2}+\sqrt2\alpha\xi
--\frac{\alpha^2}{2}-\frac{\left|\alpha\right|^2}{2}\right].
+\exp\left(-\frac{\xi^2}{2}+\sqrt2\,\alpha\xi
+-\frac{\alpha^2}{2}-\frac{\left|\alpha\right|^2}{2}\right).
 \end{align}
-这里直接在生成函数中取 $s=\alpha/\sqrt2$。
-即使 $\alpha$ 是复数也可使用这一公式，且须区分 $\alpha^2$ 与
-$\left|\alpha\right|^2$；前者一般具有非零虚部。
-所得结果与正文式\eqref{eq:coherent-wavefunction}采用相同的整体相位约定。
+由于生成函数对任意复参数 $s$ 均成立，该求和直接适用于复数 $\alpha\in\mathbb{C}$；配平方整理时需区分 $\alpha^2$ 与 $\left|\alpha\right|^2$，由此得到的相位与正文式\eqref{eq:coherent-wavefunction}完全一致。
 
 \subsection{Mehler 公式与谐振子传播子}
-对实数 $\xi,\eta$ 与 $\left|r\right|<1$，Mehler 公式为
+
+对实数 $\xi,\eta\in\mathbb{R}$ 及满足 $\left|r\right|<1$ 的复参数 $r$，Hermite 多项式的双线性生成函数由 Mehler 公式给出：
 \begin{equation}
 \boxed{\sum_{n=0}^{\infty}\frac{r^n}{2^n n!}
 H_n\left(\xi\right)H_n\left(\eta\right)
 =\frac{1}{\sqrt{1-r^2}}
-\exp\left[\frac{2r\xi\eta-r^2\left(\xi^2+\eta^2\right)}{1-r^2}\right].}
+\exp\left[\frac{2r\xi\eta-r^2\left(\xi^2+\eta^2\right)}{1-r^2}\right],}
 \label{eq:app-mehler}
 \end{equation}
-复数 $r$ 时，平方根取在 $r=0$ 等于 $1$ 的解析分支。
-下面给出一种由 Gaussian 积分得到的证明。
-由式\eqref{eq:app-shifted-gaussian}与生成函数比较系数，可得积分表示
+其中平方根取在 $r=0$ 处等于 $1$ 的解析分支。
+
+下面利用 Gaussian 积分证明式\eqref{eq:app-mehler}。在附录\ref{app:gamma}式\eqref{eq:app-shifted-gaussian}中取 $a=1$、$b=2\mathrm{i}s$，得 $\mathrm{e}^{-s^2}=\frac{1}{\sqrt\pi}\int_{\mathbb{R}}\mathrm{e}^{-u^2+2\mathrm{i}su}\,\mathrm{d}u$。两端同乘 $\mathrm{e}^{2\xi s}$ 并展开指数 $\mathrm{e}^{2s\left(\xi+\mathrm{i}u\right)}$：
+\begin{equation}
+\mathrm{e}^{2\xi s-s^2}
+=\frac{1}{\sqrt\pi}\int_{\mathbb{R}}\mathrm{e}^{2s\left(\xi+\mathrm{i}u\right)}\mathrm{e}^{-u^2}\,\mathrm{d}u
+=\sum_{n=0}^{\infty}\frac{s^n}{n!}
+\left[\frac{2^n}{\sqrt\pi}\int_{\mathbb{R}}\left(\xi+\mathrm{i}u\right)^n\mathrm{e}^{-u^2}\,\mathrm{d}u\right].
+\end{equation}
+与生成函数\eqref{eq:app-hermite-generating}逐项比较系数，即得 Hermite 多项式的积分表示：
 \begin{equation}
 H_n\left(\xi\right)
 =\frac{2^n}{\sqrt\pi}\int_{\mathbb{R}}
 \left(\xi+\mathrm{i}u\right)^n\mathrm{e}^{-u^2}\,\mathrm{d}u.
 \end{equation}
-将两个积分表示代入级数并求和，对于实数 $\left|r\right|<1$，得到
+
+先设 $r\in\left(-1,1\right)$ 为实数。将 $H_n\left(\xi\right)$ 与 $H_n\left(\eta\right)$ 的积分表示代入级数并交换求和与积分次序，得到二维 Gaussian 积分：
 \begin{align}
 \sum_{n=0}^{\infty}\frac{r^nH_n\left(\xi\right)H_n\left(\eta\right)}{2^n n!}
+&=\frac{1}{\pi}\int_{\mathbb{R}^2}\exp\left[-u^2-v^2+2r\left(\xi+\mathrm{i}u\right)\left(\eta+\mathrm{i}v\right)\right]\,\mathrm{d}u\,\mathrm{d}v\notag\\
 &=\frac{\mathrm{e}^{2r\xi\eta}}{\pi}
-\int_{\mathbb{R}^2}\exp\left[-u^2-v^2-2ruv
-+2\mathrm{i}r\eta u+2\mathrm{i}r\xi v\right]\,\mathrm{d}u\,\mathrm{d}v.
+\int_{\mathbb{R}^2}\exp\left(-\bm w^{\mathsf T}M\bm w+\mathrm{i}\bm b^{\mathsf T}\bm w\right)\,\mathrm{d}u\,\mathrm{d}v,
 \end{align}
-二次型的矩阵与逆矩阵为
+其中 $\bm w=\left(\begin{matrix}u\\v\end{matrix}\right)$、$\bm b=2r\left(\begin{matrix}\eta\\\xi\end{matrix}\right)$，正定对称矩阵 $M$ 及其逆矩阵分别为
 \begin{equation}
 M=\left(\begin{matrix}1&r\\r&1\end{matrix}\right),
 \qquad
 M^{-1}=\frac{1}{1-r^2}
-\left(\begin{matrix}1&-r\\-r&1\end{matrix}\right).
+\left(\begin{matrix}1&-r\\-r&1\end{matrix}\right),
+\qquad
+\det M=1-r^2.
 \end{equation}
-对实数 $\left|r\right|<1$，$M$ 正定。依次完成平方并进行两个 Gaussian 积分，
-前因子为 $1/\sqrt{1-r^2}$，附加指数为
-$-r^2\left(\xi^2+\eta^2-2r\xi\eta\right)/\left(1-r^2\right)$。
-与原有 $2r\xi\eta$ 合并即得式\eqref{eq:app-mehler}；
-解析延拓给出单位圆盘内的复数情形。
+对二次型配平方（或将 $M$ 正交对角化后应用式\eqref{eq:app-shifted-gaussian}），二维 Gaussian 积分给出
+\begin{align}
+\frac{1}{\pi}\int_{\mathbb{R}^2}\exp\left(-\bm w^{\mathsf T}M\bm w+\mathrm{i}\bm b^{\mathsf T}\bm w\right)\,\mathrm{d}u\,\mathrm{d}v
+&=\frac{1}{\sqrt{\det M}}\exp\left(-\frac14\bm b^{\mathsf T}M^{-1}\bm b\right)\notag\\
+&=\frac{1}{\sqrt{1-r^2}}
+\exp\left[-\frac{r^2\left(\xi^2+\eta^2-2r\xi\eta\right)}{1-r^2}\right].
+\end{align}
+再乘以因子 $\mathrm{e}^{2r\xi\eta}$ 并合并指数，即得式\eqref{eq:app-mehler}；利用单位圆盘 $\left|r\right|<1$ 内的解析延拓，结果立即推广至一般复数 $\left|r\right|<1$。
 
-乘上 Hermite 函数的 Gaussian 因子后，公式变为
+在式\eqref{eq:app-mehler}两边同乘 $\mathrm{e}^{-\left(\xi^2+\eta^2\right)/2}/\sqrt\pi$，即得归一化 Hermite 函数的双线性求和公式：
 \begin{equation}
 \sum_{n=0}^{\infty}r^n\varphi_n\left(\xi\right)\varphi_n\left(\eta\right)
 =\frac{1}{\sqrt{\pi\left(1-r^2\right)}}
 \exp\left[-\frac{\left(1+r^2\right)\left(\xi^2+\eta^2\right)-4r\xi\eta}
 {2\left(1-r^2\right)}\right].
 \end{equation}
-对谐振子传播子，令 $T=t-t_0$，先取
-$r=\mathrm{e}^{-\epsilon-\mathrm{i}\omega T}$、$\epsilon>0$，
-再令 $\epsilon\to0^+$，即可把上述求和用于定态谱展开。
-同时计入零点能的相位 $\mathrm{e}^{-\mathrm{i}\omega T/2}$ 和长度因子
-$1/x_0$，便得到正文式\eqref{eq:oscillator-propagator}。
-这一极限应按传播子核的分布意义理解；它也固定了跨越焦散时的相位延续。
+在第二章计算谐振子传播子时，令 $T=t-t_0$，先取带正则化衰减因子的 $r=\mathrm{e}^{-\varepsilon-\mathrm{i}\omega T}$（$\varepsilon>0$），计入零点能相位 $\mathrm{e}^{-\mathrm{i}\omega T/2}$ 与长度因子 $1/x_0$，最后在分布意义下取 $\varepsilon\to 0^+$ 极限，即可由定态谱展开直接导出正文式\eqref{eq:oscillator-propagator}，同时自动确定跨越经典焦散点时的相位延续。

@@ -1,125 +1,90 @@
-% 本节原有偏迹推导保留；课堂例题来源：1013-10.pdf 第 17--23 页。
 \section{偏迹与约化密度矩阵}
-\subsection{复合系统与偏迹的定义}
-考虑由两个子系统 $A$、$B$ 组成的有限维系统，其 Hilbert 空间为
-\begin{equation}
-\mathcal H_{AB}=\mathcal H_A\otimes\mathcal H_B,
-\qquad \dim\mathcal H_A=d_A,\qquad \dim\mathcal H_B=d_B.
-\end{equation}
-大系统的状态由密度算符 $\hat\rho_{AB}$ 描述，满足
-\begin{equation}
-\hat\rho_{AB}^\dagger=\hat\rho_{AB},\qquad
-\hat\rho_{AB}\geq0,\qquad \mathrm{Tr}_{AB}\,\hat\rho_{AB}=1.
-\end{equation}
-半正定是指对任意态 $\Ket{\Psi}$ 都有 $\Braket{\Psi|\hat\rho_{AB}|\Psi}\geq0$。
-纯态对应 $\hat\rho_{AB}=\Ket{\Psi}\Bra{\Psi}$；一般统计系综对应
-$\hat\rho_{AB}=\sum_s p_s\Ket{\Psi_s}\Bra{\Psi_s}$，其中各态归一化，$p_s\geq0$ 且 $\sum_s p_s=1$。
-以下计算同时适用于纯态和混合态，不要求大系统的状态能够分解为两个子系统状态的张量积。
+在复合系统 $\mathcal H_{AB}=\mathcal H_A\otimes\mathcal H_B$ 中，如果我们只对子系统 $A$ 进行观测而忽略子系统 $B$ 的自由度，应当如何描述 $A$ 的状态？本节建立偏迹与约化密度算符的定义，给出矩阵元求和、分块计算与矩阵乘法三种等价的计算方法，并证明约化密度矩阵精确再现所有局域观测量的期望值。
 
-选取两个子系统的正交归一基底
+\subsection{偏迹的定义}
+延续上一节的记号，设有限维复合系统 $\mathcal H_{AB}=\mathcal H_A\otimes\mathcal H_B$（维数分别为 $d_A,d_B$）处于一般密度算符 $\hat\rho_{AB}$（纯态或混合态均可），子系统正交归一基底记为
 \begin{equation}
-\left\{\Ket{i}_A\right\}_{i=1}^{d_A},\qquad
-\left\{\Ket{\mu}_B\right\}_{\mu=1}^{d_B},\qquad
-\Ket{i,\mu}=\Ket{i}_A\otimes\Ket{\mu}_B.
+\left\{\Ket{u_i}_A\right\}_{i=1}^{d_A},\qquad
+\left\{\Ket{v_\mu}_B\right\}_{\mu=1}^{d_B},\qquad
+\Ket{u_i,v_\mu}=\Ket{u_i}_A\otimes\Ket{v_\mu}_B.
 \end{equation}
-记 $\hat I_A$、$\hat I_B$ 为各子系统的单位算符。对子系统 $B$ 取偏迹，定义 $A$ 的约化密度算符为
+对子系统 $B$ 取偏迹，定义子系统 $A$ 的约化密度算符为
 \begin{equation}
 \boxed{\hat\rho_A=\mathrm{Tr}_B\,\hat\rho_{AB}
 =\sum_{\mu=1}^{d_B}
-\left(\hat I_A\otimes\Bra{\mu}_B\right)
+\left(\hat I_A\otimes\Bra{v_\mu}_B\right)
 \hat\rho_{AB}
-\left(\hat I_A\otimes\Ket{\mu}_B\right).}
+\left(\hat I_A\otimes\Ket{v_\mu}_B\right).}
 \label{eq:partial-trace-definition}
 \end{equation}
-这里 $\hat I_A\otimes\Ket{\mu}_B$ 将 $\mathcal H_A$ 映射到 $\mathcal H_{AB}$，其共轭转置将 $\mathcal H_{AB}$ 映射回 $\mathcal H_A$：
+其中算符 $\hat I_A\otimes\Ket{v_\mu}_B$ 将 $\mathcal H_A$ 映射到 $\mathcal H_{AB}$，其伴随 $\hat I_A\otimes\Bra{v_\mu}_B$ 将 $\mathcal H_{AB}$ 映射回 $\mathcal H_A$：
 \begin{align}
-\left(\hat I_A\otimes\Ket{\mu}_B\right)\Ket{j}_A
-&=\Ket{j}_A\otimes\Ket{\mu}_B=\Ket{j,\mu},\\
-\left(\hat I_A\otimes\Bra{\mu}_B\right)\Ket{j,\nu}
-&=\Braket{\mu|\nu}_B\Ket{j}_A=\delta_{\mu\nu}\Ket{j}_A.
+\left(\hat I_A\otimes\Ket{v_\mu}_B\right)\Ket{u_j}_A
+&=\Ket{u_j}_A\otimes\Ket{v_\mu}_B=\Ket{u_j,v_\mu},\\
+\left(\hat I_A\otimes\Bra{v_\mu}_B\right)\Ket{u_j,v_\nu}
+&=\Braket{v_\mu|v_\nu}_B\Ket{u_j}_A=\delta_{\mu\nu}\Ket{u_j}_A.
 \end{align}
-所以式\eqref{eq:partial-trace-definition}中的每一项都是作用在 $\mathcal H_A$ 上的算符，求和后仍是 $A$ 的算符。
-
-\subsection{从狄拉克定义到矩阵元关系}
-在上述直积基底中，把大系统密度算符的矩阵表示记为 $M$；把约化密度算符在各自基底中的矩阵表示记为 $\rho_A$、$\rho_B$：
-\begin{align}
-M_{i\mu,j\nu}&=\Braket{i,\mu|\hat\rho_{AB}|j,\nu},\\
-\left(\rho_A\right)_{ij}&=\Braket{i|\hat\rho_A|j}_A,\qquad
-\left(\rho_B\right)_{\mu\nu}=\Braket{\mu|\hat\rho_B|\nu}_B.
-\end{align}
-这里 $i\mu$ 和 $j\nu$ 分别表示复合的行、列指标，不表示两个数的乘积。
-在式\eqref{eq:partial-trace-definition}两侧取 $A$ 基底中的矩阵元。利用
+因此式\eqref{eq:partial-trace-definition}中的每一项以及总和都是作用在 $\mathcal H_A$ 上的线性算符，且容易验证它不依赖于子系统 $B$ 正交归一基底的选择。对称地，对 $A$ 取偏迹定义子系统 $B$ 的约化密度算符：
 \begin{equation}
-\Bra{i}_A\left(\hat I_A\otimes\Bra{\mu}_B\right)
-=\Bra{i}_A\otimes\Bra{\mu}_B=\Bra{i,\mu},
+\hat\rho_B=\mathrm{Tr}_A\,\hat\rho_{AB}
+=\sum_{i=1}^{d_A}
+\left(\Bra{u_i}_A\otimes\hat I_B\right)
+\hat\rho_{AB}
+\left(\Ket{u_i}_A\otimes\hat I_B\right).
 \end{equation}
-以及前面右矢的映射关系，逐步得到
+
+\subsection{从 Dirac 定义到矩阵元关系}
+在直积基底 $\left\{\Ket{u_i,v_\mu}\right\}$ 中，记整体密度矩阵为 $M$，两约化密度矩阵为 $\rho_A$、$\rho_B$：
+\begin{align}
+M_{i\mu,j\nu}&=\Braket{u_i,v_\mu|\hat\rho_{AB}|u_j,v_\nu},\\
+\left(\rho_A\right)_{ij}&=\Braket{u_i|\hat\rho_A|u_j}_A,\qquad
+\left(\rho_B\right)_{\mu\nu}=\Braket{v_\mu|\hat\rho_B|v_\nu}_B,
+\end{align}
+其中 $i\mu$ 与 $j\nu$ 分别表示复合行、列指标。在式\eqref{eq:partial-trace-definition}两侧取 $A$ 基底中的矩阵元，并利用 $\Bra{u_i}_A\left(\hat I_A\otimes\Bra{v_\mu}_B\right)=\Bra{u_i,v_\mu}$，逐步得到
 \begin{align}
 \left(\rho_A\right)_{ij}
-&=\Bra{i}_A\hat\rho_A\Ket{j}_A\notag\\
+&=\Bra{u_i}_A\hat\rho_A\Ket{u_j}_A\notag\\
 &=\sum_{\mu=1}^{d_B}
-\Bra{i}_A\left(\hat I_A\otimes\Bra{\mu}_B\right)
+\Bra{u_i}_A\left(\hat I_A\otimes\Bra{v_\mu}_B\right)
 \hat\rho_{AB}
-\left(\hat I_A\otimes\Ket{\mu}_B\right)\Ket{j}_A\notag\\
-&=\sum_{\mu=1}^{d_B}
-\left(\Bra{i}_A\otimes\Bra{\mu}_B\right)
-\hat\rho_{AB}
-\left(\Ket{j}_A\otimes\Ket{\mu}_B\right)\notag\\
-&=\sum_{\mu=1}^{d_B}\Braket{i,\mu|\hat\rho_{AB}|j,\mu}
+\left(\hat I_A\otimes\Ket{v_\mu}_B\right)\Ket{u_j}_A\notag\\
+&=\sum_{\mu=1}^{d_B}\Braket{u_i,v_\mu|\hat\rho_{AB}|u_j,v_\mu}
 =\boxed{\sum_{\mu=1}^{d_B}M_{i\mu,j\mu}.}
 \label{eq:partial-trace-elements-A}
 \end{align}
-这就是偏迹的矩阵元关系：固定保留的子系统 $A$ 的行、列指标 $i,j$，对被取迹的子系统 $B$ 的相同行、列指标 $\mu$ 求和。
-取迹只要求 $B$ 的两个指标相同，不要求 $i=j$，因此 $\rho_A$ 的非对角元也由该公式计算。
-若保留 $B$，则对 $A$ 取偏迹：
-\begin{equation}
-\hat\rho_B=\sum_{i=1}^{d_A}
-\left(\Bra{i}_A\otimes\hat I_B\right)
-\hat\rho_{AB}
-\left(\Ket{i}_A\otimes\hat I_B\right).
-\end{equation}
-在 $B$ 的基底中取矩阵元，将左右的张量积分别合并为 $\Bra{i,\mu}$ 和 $\Ket{i,\nu}$，得到
+即固定所保留子系统 $A$ 的行列指标 $i,j$（包括 $i\neq j$ 的非对角元），对被迹去子系统 $B$ 的相同指标 $\mu$ 求和。完全类似地，对 $A$ 取偏迹给出
 \begin{equation}
 \boxed{\left(\rho_B\right)_{\mu\nu}
-=\sum_{i=1}^{d_A}\Braket{i,\mu|\hat\rho_{AB}|i,\nu}
+=\sum_{i=1}^{d_A}\Braket{u_i,v_\mu|\hat\rho_{AB}|u_i,v_\nu}
 =\sum_{i=1}^{d_A}M_{i\mu,i\nu}.}
 \label{eq:partial-trace-elements-B}
 \end{equation}
 
 \subsection{普通矩阵索引与分块计算}
-要把复合指标变为普通矩阵的行列编号，必须先规定基底排列。采用 $B$ 的指标变化更快的顺序：
+采用第 2.7 节中 $B$ 指标变化更快的基底排序：
 \begin{equation}
-\Ket{1,1},\ldots,\Ket{1,d_B},\quad
-\Ket{2,1},\ldots,\Ket{2,d_B},\quad\ldots,\quad
-\Ket{d_A,1},\ldots,\Ket{d_A,d_B}.
+\Ket{u_1,v_1},\ldots,\Ket{u_1,v_{d_B}},\quad
+\Ket{u_2,v_1},\ldots,\Ket{u_2,v_{d_B}},\quad\ldots,\quad
+\Ket{u_{d_A},v_1},\ldots,\Ket{u_{d_A},v_{d_B}}.
 \end{equation}
-所有矩阵编号从 $1$ 开始，复合指标对应的行列编号为
-\begin{equation}
- r\left(i,\mu\right)=\left(i-1\right)d_B+\mu,
-\qquad M_{i\mu,j\nu}=M_{r\left(i,\mu\right),r\left(j,\nu\right)}.
-\end{equation}
-于是任意有限维数下的直接计算公式为
-\begin{equation}
-\boxed{\left(\rho_A\right)_{ij}
-=\sum_{\mu=1}^{d_B}M_{\left(i-1\right)d_B+\mu,\,\left(j-1\right)d_B+\mu},}
-\qquad i,j=1,\ldots,d_A,
-\end{equation}
-\begin{equation}
-\boxed{\left(\rho_B\right)_{\mu\nu}
-=\sum_{i=1}^{d_A}M_{\left(i-1\right)d_B+\mu,\,\left(i-1\right)d_B+\nu},}
+复合指标对应的普通矩阵行列编号（从 $1$ 计）为 $I\left(i,\mu\right)=\left(i-1\right)d_B+\mu$，由此得到任意有限维数下的显式索引公式：
+\begin{align}
+\left(\rho_A\right)_{ij}
+&=\sum_{\mu=1}^{d_B}M_{\left(i-1\right)d_B+\mu,\,\left(j-1\right)d_B+\mu},
+\qquad i,j=1,\ldots,d_A,\\
+\left(\rho_B\right)_{\mu\nu}
+&=\sum_{i=1}^{d_A}M_{\left(i-1\right)d_B+\mu,\,\left(i-1\right)d_B+\nu},
 \qquad \mu,\nu=1,\ldots,d_B.
-\end{equation}
-按上述顺序，把 $M$ 分成 $d_A\times d_A$ 个矩阵块，每个块大小为 $d_B\times d_B$：
+\end{align}
+按此排序，将 $M$ 自然划分为 $d_A\times d_A$ 个大小为 $d_B\times d_B$ 的子块 $R_{ij}$，满足 $\left(R_{ij}\right)_{\mu\nu}=M_{i\mu,j\nu}$：
 \begin{equation}
 M=\left(\begin{matrix}
 R_{11}&\cdots&R_{1d_A}\\
 \vdots&\ddots&\vdots\\
 R_{d_A1}&\cdots&R_{d_Ad_A}
-\end{matrix}\right),\qquad
-\left(R_{ij}\right)_{\mu\nu}=M_{i\mu,j\nu}.
+\end{matrix}\right).
 \end{equation}
-由式\eqref{eq:partial-trace-elements-A}，固定 $i,j$ 后对 $\mu$ 求和恰好是对第 $\left(i,j\right)$ 个块取迹；
-由式\eqref{eq:partial-trace-elements-B}，固定 $\mu,\nu$ 后对 $i$ 求和恰好是对角块相加。因此
+对照式\eqref{eq:partial-trace-elements-A}与式\eqref{eq:partial-trace-elements-B}立即看出：求 $\rho_A$ 是对每个子块分别取迹，求 $\rho_B$ 是将全部对角子块相加：
 \begin{equation}
 \boxed{\rho_A=\left(\begin{matrix}
 \mathrm{Tr}\,R_{11}&\cdots&\mathrm{Tr}\,R_{1d_A}\\
@@ -129,99 +94,86 @@ R_{d_A1}&\cdots&R_{d_Ad_A}
 \rho_B=\sum_{i=1}^{d_A}R_{ii}.}
 \label{eq:partial-trace-blocks}
 \end{equation}
-即保留 $A$ 时对每个块取迹，保留 $B$ 时把对角块相加。这里的分块大小与求和规则适用于任意 $d_A,d_B$，并不限于二能级系统。
 
 \subsection{用矩阵乘法实现偏迹}
-令 $e_\mu\in\mathbb{C}^{d_B}$ 为 $B$ 的第 $\mu$ 个标准基列向量，其分量为 $\left(e_\mu\right)_\nu=\delta_{\mu\nu}$。
-记 $I_{d_A}$ 为 $d_A$ 阶单位矩阵，定义
+设 $e_\mu\in\mathbb{C}^{d_B}$ 为 $B$ 的第 $\mu$ 个标准基列向量，定义 $d_A\times\left(d_Ad_B\right)$ 矩阵 $P_\mu=I_{d_A}\otimes e_\mu^\dag$，它正是映射 $\hat I_A\otimes\Bra{v_\mu}_B$ 在所选基底中的矩阵表示；同理令 $f_i\in\mathbb{C}^{d_A}$ 为 $A$ 的标准基列向量，定义 $Q_i=f_i^\dag\otimes I_{d_B}$。则偏迹直接化为普通矩阵乘法：
 \begin{equation}
-P_\mu=I_{d_A}\otimes e_\mu^\dagger,
-\qquad P_\mu\in\mathbb{C}^{d_A\times d_Ad_B}.
-\end{equation}
-这是算符映射 $\hat I_A\otimes\Bra{\mu}_B$ 在所选基底中的矩阵表示；其共轭转置是 $\hat I_A\otimes\Ket{\mu}_B$ 的矩阵表示。
-所以偏迹定义直接变成普通矩阵乘法与求和：
-\begin{equation}
-\boxed{\rho_A=\sum_{\mu=1}^{d_B}P_\mu M P_\mu^\dagger
+\boxed{\rho_A=\sum_{\mu=1}^{d_B}P_\mu M P_\mu^\dag
 =\sum_{\mu=1}^{d_B}
-\left(I_{d_A}\otimes e_\mu^\dagger\right)
-M\left(I_{d_A}\otimes e_\mu\right).}
+\left(I_{d_A}\otimes e_\mu^\dag\right)
+M\left(I_{d_A}\otimes e_\mu\right),}
+\qquad
+\boxed{\rho_B=\sum_{i=1}^{d_A}Q_i M Q_i^\dag.}
 \end{equation}
-若 $f_i\in\mathbb{C}^{d_A}$ 为 $A$ 的第 $i$ 个标准基列向量，则保留 $B$ 的对应形式为
-\begin{equation}
-Q_i=f_i^\dagger\otimes I_{d_B},\qquad
-Q_i\in\mathbb{C}^{d_B\times d_Ad_B},\qquad
-\boxed{\rho_B=\sum_{i=1}^{d_A}Q_i M Q_i^\dagger.}
-\end{equation}
-矩阵元求和、分块计算和上述矩阵乘法是同一个偏迹操作的三种写法。
-若原矩阵采用了其他排列顺序，应先重排到已声明的顺序；若原矩阵是在非直积基底中给出的，例如大系统的某组能量本征基底，则须先利用基底间的变换矩阵转到直积基底。
-仅知道矩阵大小而不知道它所对应的基底及子系统划分，不能确定应如何取偏迹。
+矩阵元求和、分块法则与上述矩阵乘法是同一偏迹运算的三种等价表达，均以直积基底及给定排序为前提（若矩阵原在非直积基底中给出，先作基底变换转入直积基即可）。
 
 \subsection{约化态的性质与物理意义}
-从矩阵乘法形式可直接检查约化态的半正定性。对任意 $v\in\mathbb{C}^{d_A}$，
+利用矩阵乘法形式可简洁地验证约化密度矩阵的合法性：
+\begin{enumerate}
+\item \textbf{厄米性与半正定性。}由 $M^\dag=M$ 知 $\rho_A^\dag=\rho_A$；对任意向量 $\xi\in\mathbb{C}^{d_A}$，
 \begin{equation}
-v^\dagger\rho_Av
+\xi^\dag\rho_A\xi
 =\sum_{\mu=1}^{d_B}
-\left(P_\mu^\dagger v\right)^\dagger M
-\left(P_\mu^\dagger v\right)\geq0.
+\left(P_\mu^\dag\xi\right)^\dag M
+\left(P_\mu^\dag\xi\right)\geq 0.
 \end{equation}
-由于 $M^\dagger=M$，每项 $P_\mu M P_\mu^\dagger$ 都是厄米矩阵。归一化则由对角元求和得到
+\item \textbf{迹为一。}由式\eqref{eq:partial-trace-elements-A}直接得
 \begin{equation}
 \mathrm{Tr}\,\rho_A
 =\sum_{i=1}^{d_A}\sum_{\mu=1}^{d_B}M_{i\mu,i\mu}
 =\mathrm{Tr}\,M=1.
 \end{equation}
-因此偏迹确实给出一个合法的子系统密度矩阵。
-设 $\hat O_A$ 是只作用于 $A$ 的可观测量，其矩阵元为 $O_{ij}=\Braket{i|\hat O_A|j}_A$。
-由于 $\hat I_B$ 的矩阵元为 $\delta_{\nu\mu}$，大系统中的期望值可写成
+\end{enumerate}
+
+最重要的是，约化密度算符精确再现子系统 $A$ 上一切局域观测量的期望值。设 $\hat O_A$ 仅作用于 $A$，矩阵元为 $O_{ij}=\Braket{u_i|\hat O_A|u_j}_A$，则
 \begin{align}
 \mathrm{Tr}_{AB}\left[\hat\rho_{AB}\left(\hat O_A\otimes\hat I_B\right)\right]
 &=\sum_{i,j=1}^{d_A}\sum_{\mu,\nu=1}^{d_B}
 M_{i\mu,j\nu}O_{ji}\delta_{\nu\mu}\notag\\
-&=\sum_{i,j=1}^{d_A}\left(\sum_{\mu=1}^{d_B}M_{i\mu,j\mu}\right)O_{ji}\notag\\
-&=\mathrm{Tr}_A\left(\hat\rho_A\hat O_A\right).
+&=\sum_{i,j=1}^{d_A}\left(\sum_{\mu=1}^{d_B}M_{i\mu,j\mu}\right)O_{ji}
+=\mathrm{Tr}_A\left(\hat\rho_A\hat O_A\right).
 \end{align}
-这说明约化态保留了对子系统 $A$ 单独进行测量所需的全部统计信息。
-偏迹对应忽略 $B$ 的自由度并求和，而不是将 $B$ 投影到某个指定态后再归一化；后者描述的是带有特定测量结果的条件态。
-即使整体处于纯态，约化态也可能是混合态，因此计算子系统状态时不能直接截取大矩阵的某个子块。
+这赋予了偏迹明确的物理意义：$\hat\rho_A$ 包含了对子系统 $A$ 单独作任意测量所需的全部统计信息，对应于对未观测子系统 $B$ 的所有可能结果求和（而非将 $B$ 投影到某一特定测量结果的条件态）。
 
-\subsection{纯态系数与课堂例题}
-若 $\Ket{\Psi}=\sum_{i,\mu}C_{i\mu}\Ket{i,\mu}$，则
-$M_{i\mu,j\nu}=C_{i\mu}C_{j\nu}^*$。代入偏迹公式，得到
-\begin{align}
-\left(\rho_A\right)_{ij}&=\sum_\mu C_{i\mu}C_{j\mu}^*,\\
-\left(\rho_B\right)_{\mu\nu}&=\sum_i C_{i\mu}C_{i\nu}^*.
-\end{align}
-若把 $C$ 视作 $d_A\times d_B$ 矩阵，这意味着
+\subsection{纯态系数矩阵公式与例题}
+当整体系统处于归一化纯态 $\Ket{\Psi}=\sum_{i,\mu}C_{i\mu}\Ket{u_i,v_\mu}$ 时，有 $M_{i\mu,j\nu}=C_{i\mu}C_{j\nu}^*$。代入式\eqref{eq:partial-trace-elements-A}与式\eqref{eq:partial-trace-elements-B}得
 \begin{equation}
-\rho_A=CC^\dagger,\qquad\rho_B=C^{\mathsf T}C^*.
+\left(\rho_A\right)_{ij}=\sum_{\mu=1}^{d_B}C_{i\mu}C_{j\mu}^*,\qquad
+\left(\rho_B\right)_{\mu\nu}=\sum_{i=1}^{d_A}C_{i\mu}C_{i\nu}^*.
 \end{equation}
-第二式的转置与共轭由我们将 $B$ 的态系数写在右侧的约定决定，不应直接写成 $C^\dagger C$。
+将 $C$ 视为 $d_A\times d_B$ 矩阵，上述两式写成紧凑的矩阵乘积：
+\begin{equation}
+\boxed{\rho_A=CC^\dag,\qquad \rho_B=C^{\mathsf T}C^*.}
+\end{equation}
+这里 $\rho_B$ 为 $C^{\mathsf T}C^*=\left(C^\dag C\right)^{\mathsf T}$，与系数矩阵 $C_{i\mu}$ 中 $B$ 指标置于列位置的约定一致。
 
 \begin{example}[对整体纯态取偏迹]
-对式\eqref{eq:composite-example-state}，系数矩阵及两个约化矩阵为
+承接第 2.7 节的整体纯态\eqref{eq:composite-example-state}及其密度矩阵\eqref{eq:composite-example-density}。写出 $2\times 2$ 系数矩阵并用分块法则\eqref{eq:partial-trace-blocks}或 $\rho_A=CC^\dag$、$\rho_B=C^{\mathsf T}C^*$ 计算，均得
 \begin{equation}
-C=\left(\begin{matrix}1/\sqrt2&1/2\\0&1/2\end{matrix}\right),\quad
-\rho_A=\left(\begin{matrix}3/4&1/4\\1/4&1/4\end{matrix}\right),\quad
-\rho_B=\left(\begin{matrix}1/2&\sqrt2/4\\\sqrt2/4&1/2\end{matrix}\right).
+C=\left(\begin{matrix}1/\sqrt{2}&1/2\\0&1/2\end{matrix}\right),\qquad
+\rho_A=\left(\begin{matrix}3/4&1/4\\1/4&1/4\end{matrix}\right),\qquad
+\rho_B=\left(\begin{matrix}1/2&\sqrt{2}/4\\\sqrt{2}/4&1/2\end{matrix}\right).
 \end{equation}
-例如 $\left(\rho_A\right)_{12}=M_{1,3}+M_{2,4}=0+1/4$。
-两个约化态的迹均为一，纯度均为 $3/4<1$，所以整体纯态是纠缠态。整体的纯度仍为一，不能与约化态的纯度混淆。
+例如按分块法则，右上子块的迹给出 $\left(\rho_A\right)_{12}=M_{1,3}+M_{2,4}=0+\frac{1}{4}=\frac{1}{4}$。两个约化态的迹均为 $1$，纯度均为
+\begin{equation}
+\mathrm{Tr}\,\rho_A^2=\mathrm{Tr}\,\rho_B^2=\frac{3}{4}<1.
+\end{equation}
+可见虽然整体处于纯态（$\mathrm{Tr}\,M^2=1$），两个子系统的约化态都是混合态，表明 $\Ket{\Psi}$ 是纠缠态。
 \end{example}
 
 \begin{example}[自旋单态的约化态]
-取 $\Ket{\Psi_-}=\left(\Ket{\uparrow\downarrow}-\Ket{\downarrow\uparrow}\right)/\sqrt2$。其密度算符为
-\begin{align}
-\hat\rho_{AB}=\frac12\left[\vphantom{\Ket{\uparrow\downarrow}}\right.&
-\Ket{\uparrow\downarrow}\Bra{\uparrow\downarrow}
-+\Ket{\downarrow\uparrow}\Bra{\downarrow\uparrow}\notag\\
-&\left.{}-\Ket{\uparrow\downarrow}\Bra{\downarrow\uparrow}
--\Ket{\downarrow\uparrow}\Bra{\uparrow\downarrow}\right].
-\end{align}
-对 $B$ 取迹时，交叉项因 $\Braket{\uparrow|\downarrow}=0$ 消失，因此
+考虑自旋单态 $\Ket{\Psi_-}=\frac{1}{\sqrt{2}}\left(\Ket{\uparrow\downarrow}-\Ket{\downarrow\uparrow}\right)$。其整体密度算符为
 \begin{equation}
-\hat\rho_A=\frac12\left(\Ket{\uparrow}\Bra{\uparrow}+\Ket{\downarrow}\Bra{\downarrow}\right)=\frac{\hat I_A}{2},\qquad
+\hat\rho_{AB}=\frac{1}{2}\left(
+\Ket{\uparrow\downarrow}\Bra{\uparrow\downarrow}
++\Ket{\downarrow\uparrow}\Bra{\downarrow\uparrow}
+-\Ket{\uparrow\downarrow}\Bra{\downarrow\uparrow}
+-\Ket{\downarrow\uparrow}\Bra{\uparrow\downarrow}\right).
+\end{equation}
+对子系统 $B$ 取偏迹时，两交叉项因 $\Braket{\uparrow|\downarrow}=0$ 消失，余下
+\begin{equation}
+\hat\rho_A=\frac{1}{2}\left(\Ket{\uparrow}\Bra{\uparrow}+\Ket{\downarrow}\Bra{\downarrow}\right)=\frac{\hat I_A}{2},\qquad
 \hat\rho_B=\frac{\hat I_B}{2}.
 \end{equation}
-每个子系统单独看都是最大混合态，而整体是纯态。局域态无法显示完整的两体关联，例如单态满足
-$\Braket{\Psi_-|\hat S_z\otimes\hat S_z|\Psi_-}=-\hbar^2/4$，但各自的平均自旋为零。
+单个自旋的约化态都是最大混合态（平均自旋为零、局域信息完全丧失），而整体态却是纯态且包含完美的反平行自旋关联 $\Braket{\Psi_-|\hat S_z\otimes\hat S_z|\Psi_-}=-\frac{\hbar^2}{4}$。这正是最大纠缠态的核心特征：信息完全储存在两体关联之中。
 \end{example}

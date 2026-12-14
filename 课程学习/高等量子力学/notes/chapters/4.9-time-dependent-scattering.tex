@@ -1,180 +1,225 @@
 % 来源：高量讲义完整版.pdf，第 731--750、757--759 页。
 \section{含时形式的散射理论}
 
-\subsection{推迟与超前 Green 算符}
-为描述远过去与远未来的自由态，引入绝热开关
-$\hat V_\eta\left(t\right)=\hat V\,\mathrm{e}^{-\eta\left|t\right|/\hbar}$，$\eta>0$ 具有能量量纲。
-设 $\hat H_\eta\left(t\right)=\hat H_0+\hat V_\eta\left(t\right)$，
-自由态 $\Ket{\bm k,t}=\mathrm{e}^{-\mathrm{i}E_kt/\hbar}\Ket{\bm k}$ 满足
-$\left(\mathrm{i}\hbar\partial_t-\hat H_0\right)\Ket{\bm k,t}=0$。
-推迟解 $\Ket{\psi_{\bm k,\eta}^{+}\left(t\right)}$ 在远过去趋近自由态，超前解
-$\Ket{\psi_{\bm k,\eta}^{-}\left(t\right)}$ 在远未来趋近自由态。
-此处的趋近指散射波包与相应自由演化波包之差趋零。
+前面八节一直在定态框架下求解散射问题。然而从物理图景上看，散射本质上是一个含时演化过程：波包在远过去（$t\to -\infty$）作为自由态接近散射中心，在 $t\sim 0$ 附近与势场相互作用，随后在远未来（$t\to +\infty$）再次作为自由波包远离。本节建立\textbf{含时形式的散射理论}：先构造含时推迟与超前 Green 算符并通过绝热开关导出定态 Lippmann--Schwinger 方程，再借助相互作用绘景赋予 M\o ller 波算符与散射算符 $\hat S$ 以明确的时间演化含义，最后通过有限时间窗的跃迁速率（Fermi 黄金规则）重新导出微分散射截面，完成定态理论与含时理论的闭环统一。
 
-令 $\tau=t-t'$。对自由动力学，两个 Green 算符为
+\subsection{推迟与超前 Green 算符}
+为使静态散射势 $\hat V$ 在远过去与远未来平滑关闭，引入\textbf{绝热开关}（adiabatic switching）：
+\begin{equation}
+\hat H_\varepsilon\left(t\right)=\hat H_0+\hat V_\varepsilon\left(t\right),
+\qquad
+\hat V_\varepsilon\left(t\right)=\hat V\,\mathrm{e}^{-\varepsilon\left|t\right|/\hbar},
+\end{equation}
+其中 $\varepsilon>0$ 具有能量量纲，最终需在动力学计算之后取绝热极限 $\varepsilon\to 0^+$。自由粒子含时态 $\Ket{\bm k,t}=\mathrm{e}^{-\mathrm{i}E_k t/\hbar}\Ket{\bm k}$ 满足自由含时 Schrödinger 方程 $\left(\mathrm{i}\hbar\partial_t-\hat H_0\right)\Ket{\bm k,t}=0$。在绝热开关下，推迟散射解 $\Ket{\psi_{\bm k,\varepsilon}^+\left(t\right)}$ 在远过去 $t\to -\infty$ 趋近自由态 $\Ket{\bm k,t}$，而超前散射解 $\Ket{\psi_{\bm k,\varepsilon}^-\left(t\right)}$ 在远未来 $t\to +\infty$ 趋近自由态 $\Ket{\bm k,t}$。
+
+记时间差 $\tau=t-t'$。定义自由体系的\textbf{推迟（$+$）与超前（$-$）Green 算符}：
 \begin{align}
 \hat{\mathcal G}_0^+\left(\tau\right)
-&=-\frac{\mathrm{i}}{\hbar}\theta\left(\tau\right)\mathrm{e}^{-\mathrm{i}\hat H_0\tau/\hbar},\\
+&=-\frac{\mathrm{i}}{\hbar}\Theta\left(\tau\right)\mathrm{e}^{-\mathrm{i}\hat H_0\tau/\hbar},\\
 \hat{\mathcal G}_0^-\left(\tau\right)
-&=\frac{\mathrm{i}}{\hbar}\theta\left(-\tau\right)\mathrm{e}^{-\mathrm{i}\hat H_0\tau/\hbar}.
+&=\frac{\mathrm{i}}{\hbar}\Theta\left(-\tau\right)\mathrm{e}^{-\mathrm{i}\hat H_0\tau/\hbar},
 \end{align}
-Heaviside 函数 $\theta\left(\tau\right)$ 在 $\tau>0$ 时为 $1$、在 $\tau<0$ 时为 $0$，
-分布导数为 $\delta\left(\tau\right)$。其频率积分为
+其中 $\Theta\left(\tau\right)$ 为 Heaviside 阶跃函数（$\tau>0$ 时为 $1$，$\tau<0$ 时为 $0$），其分布导数为 $\mathrm{d}\Theta\left(\tau\right)/\mathrm{d}\tau=\delta\left(\tau\right)$。阶跃函数具有如下常用的频率积分表示（$\varepsilon>0$）：
 \begin{equation}
-\theta\left(\tau\right)=\lim_{\epsilon\downarrow0}
-\frac{\mp1}{2\pi\mathrm{i}}\int_{\mathbb R}
-\frac{\mathrm{e}^{\mp\mathrm{i}\omega\tau}}{\omega\pm\mathrm{i}\epsilon}\,\mathrm{d}\omega ,
-\qquad \epsilon>0.
+\Theta\left(\tau\right)=\lim_{\varepsilon\to 0^+}\frac{\mp 1}{2\pi\mathrm{i}}
+\int_{-\infty}^{\infty}\frac{\mathrm{e}^{\mp\mathrm{i}\omega\tau}}{\omega\pm\mathrm{i}\varepsilon}\,\mathrm{d}\omega.
 \end{equation}
-取上方符号时，对 $\tau>0$ 沿下半平面顺时针闭合，得到 $-2\pi\mathrm{i}$ 乘以极点
-$-\mathrm{i}\epsilon$ 的留数 $\mathrm{e}^{-\epsilon\tau}$。
-$\tau<0$ 时改用上半平面，积分为零。下方符号对应复共轭。
-对积分微分，将 $\omega/\left(\omega\pm\mathrm{i}\epsilon\right)$ 写成
-$1\mp\mathrm{i}\epsilon/\left(\omega\pm\mathrm{i}\epsilon\right)$，可得
-$\delta\left(\tau\right)-\epsilon\theta\left(\tau\right)\mathrm{e}^{-\epsilon\tau}$，
-在极限中即为 $\delta\left(\tau\right)$。
+以上方符号为例可由留数定理直接验证：被积函数的唯一极点位于下半平面 $\omega=-\mathrm{i}\varepsilon$。当 $\tau>0$ 时，$\mathrm{e}^{-\mathrm{i}\omega\tau}$ 在下半平面衰减，沿下半平面大圆弧顺时针闭合围入该极点，得 $\left(-\frac{1}{2\pi\mathrm{i}}\right)\left(-2\pi\mathrm{i}\right)\mathrm{e}^{-\varepsilon\tau}=\mathrm{e}^{-\varepsilon\tau}\to 1$；当 $\tau<0$ 时沿上半平面闭合，围道内无极点，积分为零。下方符号为其复共轭。对其关于 $\tau$ 求导并拆写 $\frac{\omega}{\omega\pm\mathrm{i}\varepsilon}=1\mp\frac{\mathrm{i}\varepsilon}{\omega\pm\mathrm{i}\varepsilon}$，立得 $\frac{\mathrm{d}\Theta\left(\tau\right)}{\mathrm{d}\tau}=\lim_{\varepsilon\to 0^+}\left[\delta\left(\tau\right)-\varepsilon\Theta\left(\tau\right)\mathrm{e}^{-\varepsilon\tau}\right]=\delta\left(\tau\right)$。
 
-对 $\hat{\mathcal G}_0^\pm$ 作用 $\mathrm{i}\hbar\partial_t-\hat H_0$ 时，
-指数的导数抵消 $\hat H_0$ 项，阶跃函数的导数在 $\tau=0$ 处留下
-$\delta\left(\tau\right)\hat I$。因此含时 Schrödinger 方程的两个积分解满足
+对 $\hat{\mathcal G}_0^\pm\left(t-t'\right)$ 作用微分算符 $\mathrm{i}\hbar\partial_t-\hat H_0$，指数求导项恰好与 $-\hat H_0$ 相消，仅留阶跃函数导数，故满足
 \begin{equation}
-\Ket{\psi_{\bm k,\eta}^\pm\left(t\right)}
-=\Ket{\bm k,t}+\int_{\mathbb R}\hat{\mathcal G}_0^\pm\left(t-t'\right)
-\hat V_\eta\left(t'\right)\Ket{\psi_{\bm k,\eta}^\pm\left(t'\right)}\,\mathrm{d}t'.
+\left(\mathrm{i}\hbar\frac{\partial}{\partial t}-\hat H_0\right)\hat{\mathcal G}_0^\pm\left(t-t'\right)
+=\delta\left(t-t'\right)\hat I.
 \end{equation}
-用微分算符作用于该式时，第一项为零，第二项中的 delta 函数给出
-$\hat V_\eta\left(t\right)\Ket{\psi_{\bm k,\eta}^\pm\left(t\right)}$。
-推迟核使积分只包含 $t'<t$，超前核只包含 $t'>t$。
-对有界势与固定 $\eta>0$，相应时间尾部的积分范数受 $\mathrm{e}^{-\eta\left|t\right|/\hbar}$ 控制，
-因此分别给出远过去与远未来的自由边界条件。
+据此，含时 Schrödinger 方程 $\left(\mathrm{i}\hbar\partial_t-\hat H_0\right)\Ket{\psi_{\bm k,\varepsilon}^\pm\left(t\right)}=\hat V_\varepsilon\left(t\right)\Ket{\psi_{\bm k,\varepsilon}^\pm\left(t\right)}$ 可等价改写为推迟与超前积分方程：
+\begin{equation}
+\Ket{\psi_{\bm k,\varepsilon}^\pm\left(t\right)}
+=\Ket{\bm k,t}+\int_{-\infty}^{\infty}\hat{\mathcal G}_0^\pm\left(t-t'\right)
+\hat V_\varepsilon\left(t'\right)\Ket{\psi_{\bm k,\varepsilon}^\pm\left(t'\right)}\,\mathrm{d}t'.
+\label{eq:scattering-td-int1}
+\end{equation}
+由于 $\hat{\mathcal G}_0^+$ 只在 $t'<t$ 时非零，在 $t\to -\infty$ 时绝热因子 $\mathrm{e}^{\varepsilon t'/\hbar}$ 令积分项趋于零，从而自动满足远过去边界条件 $\Ket{\psi_{\bm k,\varepsilon}^+\left(t\right)}\to\Ket{\bm k,t}$；同理 $\hat{\mathcal G}_0^-$ 只在 $t'>t$ 时非零，自动保证远未来边界条件。
 
-时间核的 Fourier 变换联系着第 4.5 节的能量 Green 算符：
+以下 $\varepsilon>0$ 为绝热衰减的小量，最终取 $\varepsilon\to 0^+$。含时自由 Green 算符与第 4.5 节的能量自由 Green 算符 $\hat G_0^\pm\left(E\right)=\left(E-\hat H_0\pm\mathrm{i}\varepsilon\right)^{-1}$ 互为 Fourier 变换：
 \begin{align}
 \hat G_0^\pm\left(E\right)
-&=\lim_{\eta\downarrow0}\int_{\mathbb R}\mathrm{e}^{\mathrm{i}E\tau/\hbar}
-\mathrm{e}^{-\eta\left|\tau\right|/\hbar}\hat{\mathcal G}_0^\pm\left(\tau\right)\,\mathrm{d}\tau
-=\left(E-\hat H_0\pm\mathrm{i}0\right)^{-1},\\
+&=\lim_{\varepsilon\to 0^+}\int_{-\infty}^{\infty}\mathrm{e}^{\mathrm{i}E\tau/\hbar}
+\mathrm{e}^{-\varepsilon\left|\tau\right|/\hbar}\hat{\mathcal G}_0^\pm\left(\tau\right)\,\mathrm{d}\tau
+=\left(E-\hat H_0\pm\mathrm{i}\varepsilon\right)^{-1},\\
 \hat{\mathcal G}_0^\pm\left(\tau\right)
-&=\frac1{2\pi\hbar}\int_{\mathbb R}
-\mathrm{e}^{-\mathrm{i}E\tau/\hbar}\hat G_0^\pm\left(E\right)\,\mathrm{d}E .
+&=\frac{1}{2\pi\hbar}\int_{-\infty}^{\infty}\mathrm{e}^{-\mathrm{i}E\tau/\hbar}
+\hat G_0^\pm\left(E\right)\,\mathrm{d}E.
 \end{align}
-例如推迟核的积分只取 $\tau>0$，在 $\hat H_0$ 谱分量 $E'$ 上积分
-$-\mathrm{i}\mathrm{e}^{\left[\mathrm{i}\left(E-E'\right)-\eta\right]\tau/\hbar}/\hbar$，
-得到 $\left(E-E'+\mathrm{i}\eta\right)^{-1}$。超前核在 $\tau<0$ 上给出相反的虚部。
-
-全 Hamilton 算符的时间 Green 核在有限开关时依赖两个时间。记
-$\hat U_\eta\left(t,t'\right)$ 为 $\hat H_\eta\left(t\right)$ 的演化算符，则
+以推迟核为例直接积分验证：
 \begin{align}
-\hat{\mathcal G}_\eta^+\left(t,t'\right)
-&=-\frac{\mathrm{i}}{\hbar}\theta\left(t-t'\right)\hat U_\eta\left(t,t'\right),\\
-\hat{\mathcal G}_\eta^-\left(t,t'\right)
-&=\frac{\mathrm{i}}{\hbar}\theta\left(t'-t\right)\hat U_\eta\left(t,t'\right).
+\int_{-\infty}^{\infty}\mathrm{e}^{\left(\mathrm{i}E\tau-\varepsilon\left|\tau\right|\right)/\hbar}
+\hat{\mathcal G}_0^+\left(\tau\right)\,\mathrm{d}\tau
+&=-\frac{\mathrm{i}}{\hbar}\int_0^\infty
+\mathrm{e}^{\mathrm{i}\left(E-\hat H_0+\mathrm{i}\varepsilon\right)\tau/\hbar}\,\mathrm{d}\tau\nonumber\\
+&=\left.\frac{-1}{E-\hat H_0+\mathrm{i}\varepsilon}
+\mathrm{e}^{\mathrm{i}\left(E-\hat H_0+\mathrm{i}\varepsilon\right)\tau/\hbar}\right|_0^\infty
+=\frac{1}{E-\hat H_0+\mathrm{i}\varepsilon},
 \end{align}
-对 $\Ket{\psi_{\bm k,\eta}^\pm\left(t\right)}-\Ket{\bm k,t}$ 作用
-$\mathrm{i}\hbar\partial_t-\hat H_\eta\left(t\right)$，得到源
-$\hat V_\eta\left(t\right)\Ket{\bm k,t}$，所以第二种积分形式为
-\begin{equation}
-\Ket{\psi_{\bm k,\eta}^\pm\left(t\right)}
-=\Ket{\bm k,t}+\int_{\mathbb R}\hat{\mathcal G}_\eta^\pm\left(t,t'\right)
-\hat V_\eta\left(t'\right)\Ket{\bm k,t'}\,\mathrm{d}t'.
-\end{equation}
-对静态 $\hat H=\hat H_0+\hat V$，同样的核把 $\hat U_\eta\left(t,t'\right)$ 换成
-$\mathrm{e}^{-\mathrm{i}\hat H\left(t-t'\right)/\hbar}$。
-这时核只依赖 $\tau$，可作上面的 Fourier 变换，得到
-$\hat G^\pm\left(E\right)=\left(E-\hat H\pm\mathrm{i}0\right)^{-1}$。
+取 $\varepsilon\to 0^+$ 即得 $\hat G_0^+\left(E\right)$；超前核在 $\left(-\infty,0\right)$ 上积分则给出相反的虚部符号，得到 $\hat G_0^-\left(E\right)$。
 
-\subsection{相互作用绘景与绝热开关}
-令 $\Ket{\psi\left(t\right)}_{\mathrm I}=\mathrm{e}^{\mathrm{i}\hat H_0t/\hbar}\Ket{\psi\left(t\right)}$，
-并用同一幺正共轭变换定义 $\hat A_{\mathrm I}\left(t\right)$ 与 $\hat V_{\eta,\mathrm I}\left(t\right)$。
-两绘景在 $t=0$ 重合。相互作用绘景演化算符满足
+同样，记 $\hat U_\varepsilon\left(t,t'\right)$ 为含时总 Hamilton 算符 $\hat H_\varepsilon\left(t\right)$ 生成的精确时间演化算符，定义含时\textbf{全推迟与全超前 Green 算符}：
 \begin{align}
-\mathrm{i}\hbar\partial_t\hat U_{\eta,\mathrm I}\left(t,t'\right)
-&=\hat V_{\eta,\mathrm I}\left(t\right)\hat U_{\eta,\mathrm I}\left(t,t'\right),\\
-\hat U_{\eta,\mathrm I}\left(t,t'\right)
-&=\mathrm{e}^{\mathrm{i}\hat H_0t/\hbar}\hat U_\eta\left(t,t'\right)
-\mathrm{e}^{-\mathrm{i}\hat H_0t'/\hbar}.
+\hat{\mathcal G}_\varepsilon^+\left(t,t'\right)
+&=-\frac{\mathrm{i}}{\hbar}\Theta\left(t-t'\right)\hat U_\varepsilon\left(t,t'\right),\\
+\hat{\mathcal G}_\varepsilon^-\left(t,t'\right)
+&=\frac{\mathrm{i}}{\hbar}\Theta\left(t'-t\right)\hat U_\varepsilon\left(t,t'\right).
 \end{align}
-它在等时为 $\hat I$，交换两个时间即得逆算符，亦即伴随。
-对 $t\ge t'$，解可写成时间有序指数，其中 $\mathcal T$ 将较晚时间的算符排在左边：
+它们满足 $\left(\mathrm{i}\hbar\partial_t-\hat H_\varepsilon\left(t\right)\right)\hat{\mathcal G}_\varepsilon^\pm\left(t,t'\right)=\delta\left(t-t'\right)\hat I$。对 $\Ket{\psi_{\bm k,\varepsilon}^\pm\left(t\right)}-\Ket{\bm k,t}$ 作用 $\mathrm{i}\hbar\partial_t-\hat H_\varepsilon\left(t\right)$ 得到源项 $\hat V_\varepsilon\left(t\right)\Ket{\bm k,t}$，从而给出含时散射的第二种积分形式：
 \begin{equation}
-\hat U_{\eta,\mathrm I}\left(t,t'\right)
-=\mathcal T\exp\left[-\frac{\mathrm{i}}{\hbar}
-\int_{t'}^t\hat V_{\eta,\mathrm I}\left(t_1\right)\,\mathrm{d}t_1\right].
+\Ket{\psi_{\bm k,\varepsilon}^\pm\left(t\right)}
+=\Ket{\bm k,t}+\int_{-\infty}^{\infty}\hat{\mathcal G}_\varepsilon^\pm\left(t,t'\right)
+\hat V_\varepsilon\left(t'\right)\Ket{\bm k,t'}\,\mathrm{d}t'.
 \end{equation}
-在相互作用绘景下，$\Ket{\bm k,t}$ 的时间相位恰被抵消，远过去入射条件变成 $\Ket{\bm k}$。
-故把推迟解在 $t=0$ 写成
-\begin{align}
-\hat U_{\eta,\mathrm I}\left(0,-\infty\right)\Ket{\bm k}
-&=\Ket{\bm k}-\frac{\mathrm{i}}{\hbar}
-\int_{-\infty}^{0}\hat V_{\eta,\mathrm I}\left(t_1\right)\Ket{\bm k}\,\mathrm{d}t_1\\
-&\quad-\frac1{\hbar^2}\int_{-\infty}^{0}\mathrm{d}t_1\int_{-\infty}^{t_1}\mathrm{d}t_2\,
-\hat V_{\eta,\mathrm I}\left(t_1\right)\hat V_{\eta,\mathrm I}\left(t_2\right)\Ket{\bm k}
-+\cdots.
-\end{align}
-有序积分已经限制在 $t_2<t_1$，所以二阶项的系数为 $-1/\hbar^2$。
-一阶项用 $\hat H_0\Ket{\bm k}=E_k\Ket{\bm k}$ 计算，得到
-$\hat G_0\left(E_k+\mathrm{i}\eta\right)\hat V\Ket{\bm k}$。
-二阶项可令 $s=t_1-t_2\ge0$，开关因子成为 $\mathrm{e}^{\eta\left(2t_1-s\right)/\hbar}$。
-对 $s$ 积分先生成右侧 Green 算符，再对 $t_1<0$ 积分生成左侧 Green 算符。二阶项为
-\begin{equation}
-\hat G_0\left(E_k+2\mathrm{i}\eta\right)\hat V
-\hat G_0\left(E_k+\mathrm{i}\eta\right)\hat V\Ket{\bm k}.
-\end{equation}
-逐阶取边界值后，这些项与 $\Ket{\bm k}+\hat G^+\left(E_k\right)\hat V\Ket{\bm k}$ 的 Dyson 展开一致。
-超前解从 $+\infty$ 逆向传播至零，对应入射型的 $\hat G^-\left(E_k\right)$ 边界值。
-这里开关计算按波包的边界值或逐阶微扰理解。
+在静态势（$\hat H=\hat H_0+\hat V$）下，$\hat U\left(t,t'\right)=\mathrm{e}^{-\mathrm{i}\hat H\left(t-t'\right)/\hbar}$ 仅依赖时间差 $\tau=t-t'$，经上述同一 Fourier 变换即给出静态全 Green 算符 $\hat G^\pm\left(E\right)=\left(E-\hat H\pm\mathrm{i}\varepsilon\right)^{-1}$。
 
-\subsection{波算符的时间意义}
-对静态相互作用，假设波算符的强极限存在。
-在对整个系统恢复自由演化相位的相互作用绘景中，静态演化为
-$\hat U_{\mathrm I}\left(t,t'\right)=\mathrm{e}^{\mathrm{i}\hat H_0t/\hbar}
-\mathrm{e}^{-\mathrm{i}\hat H\left(t-t'\right)/\hbar}\mathrm{e}^{-\mathrm{i}\hat H_0t'/\hbar}$。
-于是波算符可写为
+此外，从式 \eqref{eq:scattering-td-int1} 可直观看出它与定态 Lippmann--Schwinger 方程的直接联系。当绝热参数 $\varepsilon\to 0^+$ 时，势场在宏观时间内几乎恒定，散射态按近似定态方式随时间演化 $\Ket{\psi_{\bm k,\varepsilon}^+\left(t\right)}\simeq\mathrm{e}^{-\mathrm{i}E_k t/\hbar}\Ket{\psi_{\bm k}^+}$。将其代入式 \eqref{eq:scattering-td-int1} 并令 $t=0$，由于 $\Theta\left(-t'\right)$ 将积分限制在 $t'\in\left(-\infty,0\right)$（此时 $\left|t'\right|=-t'$），立即得到
+\begin{align}
+\Ket{\psi_{\bm k}^+}
+&=\Ket{\bm k}-\frac{\mathrm{i}}{\hbar}\int_{-\infty}^{0}
+\mathrm{e}^{-\mathrm{i}\left(E_k-\hat H_0+\mathrm{i}\varepsilon\right)t'/\hbar}\,\mathrm{d}t'\,
+\hat V\Ket{\psi_{\bm k}^+}\nonumber\\
+&=\Ket{\bm k}+\frac{1}{E_k-\hat H_0+\mathrm{i}\varepsilon}\hat V\Ket{\psi_{\bm k}^+}.
+\end{align}
+取 $\varepsilon\to 0^+$ 恰好重现式 \eqref{eq:scattering-ls-free}；同理，由超前积分方程与全 Green 算符形式可分别还原全部四种 Lippmann--Schwinger 方程。
+
+\subsection{相互作用绘景与绝热开关的微扰展开}
+为了精确检验上述绝热极限，转入\textbf{相互作用绘景}：
 \begin{equation}
-\hat\Omega^+=\mathop{\mathrm{s}\!-\!\lim}_{t'\to-\infty}\hat U_{\mathrm I}\left(0,t'\right),
+\Ket{\psi\left(t\right)}_{\mathrm I}=\mathrm{e}^{\mathrm{i}\hat H_0 t/\hbar}\Ket{\psi\left(t\right)},
 \qquad
-\hat\Omega^-=\mathop{\mathrm{s}\!-\!\lim}_{t'\to+\infty}\hat U_{\mathrm I}\left(0,t'\right).
+\hat V_{\varepsilon,\mathrm I}\left(t\right)=\mathrm{e}^{\mathrm{i}\hat H_0 t/\hbar}\hat V_\varepsilon\left(t\right)\mathrm{e}^{-\mathrm{i}\hat H_0 t/\hbar},
 \end{equation}
-上式中的强极限指算符作用于每个自由波包后取范数极限。
-由演化的组合规则，散射算符
-$\hat S=\left(\hat\Omega^-\right)^\dag\hat\Omega^+$ 将远过去的自由波包变成远未来的自由波包，
-即讲义简写的 $\hat U_{\mathrm I}\left(+\infty,-\infty\right)$。
-对入射波包，$t=0$ 的态为 $\hat\Omega^+$ 作用的结果，去掉远未来的自由相位后则得到 $\hat S$ 作用的结果。
-在自由波矢基，跃迁振幅的分布核为
+两绘景在 $t=0$ 时刻重合。相互作用绘景中的时间演化算符为
+\begin{equation}
+\hat U_{\varepsilon,\mathrm I}\left(t,t'\right)
+=\mathrm{e}^{\mathrm{i}\hat H_0 t/\hbar}\hat U_\varepsilon\left(t,t'\right)\mathrm{e}^{-\mathrm{i}\hat H_0 t'/\hbar},
+\end{equation}
+它满足初值 $\hat U_{\varepsilon,\mathrm I}\left(t',t'\right)=\hat I$ 与演化方程
+\begin{equation}
+\mathrm{i}\hbar\frac{\partial}{\partial t}\hat U_{\varepsilon,\mathrm I}\left(t,t'\right)
+=\hat V_{\varepsilon,\mathrm I}\left(t\right)\hat U_{\varepsilon,\mathrm I}\left(t,t'\right),
+\end{equation}
+以及幺正与合成性质 $\hat U_{\varepsilon,\mathrm I}^\dag\left(t,t'\right)=\hat U_{\varepsilon,\mathrm I}^{-1}\left(t,t'\right)=\hat U_{\varepsilon,\mathrm I}\left(t',t\right)$。对 $t\ge t'$，方程的解可写成时间有序指数（Dyson 级数），其中编时算符 $\mathcal T$ 将较晚时刻的算符排在左侧：
+\begin{equation}
+\hat U_{\varepsilon,\mathrm I}\left(t,t'\right)
+=\mathcal T\exp\left[-\frac{\mathrm{i}}{\hbar}
+\int_{t'}^{t}\hat V_{\varepsilon,\mathrm I}\left(t_1\right)\,\mathrm{d}t_1\right].
+\end{equation}
+
+在相互作用绘景中，自由态 $\Ket{\bm k,t}$ 的时间相位被完全消去，成为不随时间变化的常矢量 $\Ket{\bm k}$。因此推迟解在远过去满足初始条件 $\Ket{\psi_{\bm k,\varepsilon}^+\left(-\infty\right)}_{\mathrm I}=\Ket{\bm k}$，它在 $t=0$ 时刻的态（与 Schrödinger 绘景重合）按时间有序级数展开为
+\begin{align}
+\hat U_{\varepsilon,\mathrm I}\left(0,-\infty\right)\Ket{\bm k}
+&=\Ket{\bm k}-\frac{\mathrm{i}}{\hbar}\int_{-\infty}^{0}\mathrm{d}t_1\,\hat V_{\varepsilon,\mathrm I}\left(t_1\right)\Ket{\bm k}\nonumber\\
+&\quad+\left(-\frac{\mathrm{i}}{\hbar}\right)^2\int_{-\infty}^{0}\mathrm{d}t_1\int_{-\infty}^{t_1}\mathrm{d}t_2\,
+\hat V_{\varepsilon,\mathrm I}\left(t_1\right)\hat V_{\varepsilon,\mathrm I}\left(t_2\right)\Ket{\bm k}+\cdots.
+\end{align}
+注意二阶项已在三角形有序积分区 $t_2<t_1<0$ 上展开，因此不再有 $1/2!$ 因子。下面逐阶显式计算一阶与二阶项：
+\begin{itemize}
+\item \textbf{一阶项}：利用 $\mathrm{e}^{-\mathrm{i}\hat H_0 t_1/\hbar}\Ket{\bm k}=\mathrm{e}^{-\mathrm{i}E_k t_1/\hbar}\Ket{\bm k}$ 且 $t_1<0$ 时 $\left|t_1\right|=-t_1$，直接积分得
+\begin{align}
+-\frac{\mathrm{i}}{\hbar}\int_{-\infty}^{0}
+\mathrm{e}^{-\mathrm{i}\left(E_k-\hat H_0+\mathrm{i}\varepsilon\right)t_1/\hbar}\,\mathrm{d}t_1\,\hat V\Ket{\bm k}
+&=\frac{1}{E_k-\hat H_0+\mathrm{i}\varepsilon}\hat V\Ket{\bm k}\nonumber\\
+&=\hat G_0\left(E_k+\mathrm{i}\varepsilon\right)\hat V\Ket{\bm k}.
+\end{align}
+
+\item \textbf{二阶项}：代入 $\hat V_{\varepsilon,\mathrm I}\left(t_1\right)$ 与 $\hat V_{\varepsilon,\mathrm I}\left(t_2\right)$，作变量代换 $\tau=t_1-t_2\in\left[0,\infty\right)$，则 $t_2=t_1-\tau$，开关因子化为 $\mathrm{e}^{\varepsilon\left(t_1+t_2\right)/\hbar}=\mathrm{e}^{2\varepsilon t_1/\hbar}\mathrm{e}^{-\varepsilon\tau/\hbar}$。先对 $\tau$ 积分、再对 $t_1\in\left(-\infty,0\right)$ 积分：
+\begin{align}
+&-\frac{1}{\hbar^2}\int_{-\infty}^{0}\mathrm{d}t_1\,\mathrm{e}^{-\mathrm{i}\left(E_k-\hat H_0+2\mathrm{i}\varepsilon\right)t_1/\hbar}
+\hat V\left(\int_0^\infty\mathrm{d}\tau\,\mathrm{e}^{\mathrm{i}\left(E_k-\hat H_0+\mathrm{i}\varepsilon\right)\tau/\hbar}\right)\hat V\Ket{\bm k}\nonumber\\
+&\qquad=\hat G_0\left(E_k+2\mathrm{i}\varepsilon\right)\hat V\hat G_0\left(E_k+\mathrm{i}\varepsilon\right)\hat V\Ket{\bm k}.
+\end{align}
+\end{itemize}
+一般地，第 $n$ 阶项给出 $\hat G_0\left(E_k+n\mathrm{i}\varepsilon\right)\hat V\cdots\hat G_0\left(E_k+\mathrm{i}\varepsilon\right)\hat V\Ket{\bm k}$。逐阶取边界极限 $\varepsilon\to 0^+$ 后，整个级数与定态散射态 $\Ket{\psi_{\bm k}^+}=\Ket{\bm k}+\hat G^+\left(E_k\right)\hat V\Ket{\bm k}$ 的 Dyson 展开完全吻合。同理，超前解由 $t=+\infty$ 逆向演化至 $t=0$，逐阶重现入射边界态 $\Ket{\psi_{\bm k}^-}=\Ket{\bm k}+\hat G^-\left(E_k\right)\hat V\Ket{\bm k}$。
+
+\subsection{波算符与散射算符的时间演化意义}
+对于静态短程相互作用 $\hat H=\hat H_0+\hat V$，相互作用绘景中的静态演化算符为
+\begin{equation}
+\hat U_{\mathrm I}\left(t,t'\right)
+=\mathrm{e}^{\mathrm{i}\hat H_0 t/\hbar}
+\mathrm{e}^{-\mathrm{i}\hat H\left(t-t'\right)/\hbar}
+\mathrm{e}^{-\mathrm{i}\hat H_0 t'/\hbar}.
+\end{equation}
+在自由波包构成的 Hilbert 空间上，第 4.5 节引入的 M\o ller 波算符 $\hat W^\pm$ 正是 $\hat U_{\mathrm I}\left(0,t'\right)$ 在远过去与远未来的强算符极限（即作用于任意归一化自由波包后在范数意义下收敛）：
+\begin{align}
+\hat W^+&=\mathop{\mathrm{s}\!-\!\lim}_{t'\to -\infty}\hat U_{\mathrm I}\left(0,t'\right)
+=\mathop{\mathrm{s}\!-\!\lim}_{t'\to -\infty}\mathrm{e}^{\mathrm{i}\hat H t'/\hbar}\mathrm{e}^{-\mathrm{i}\hat H_0 t'/\hbar},\\
+\hat W^-&=\mathop{\mathrm{s}\!-\!\lim}_{t'\to +\infty}\hat U_{\mathrm I}\left(0,t'\right)
+=\mathop{\mathrm{s}\!-\!\lim}_{t'\to +\infty}\mathrm{e}^{\mathrm{i}\hat H t'/\hbar}\mathrm{e}^{-\mathrm{i}\hat H_0 t'/\hbar}.
+\end{align}
+据此，散射演化的完整时间图像一目了然：
+\begin{enumerate}
+\item 在远过去 $t\to -\infty$，体系制备于自由入射波包 $\Ket{\phi_{\mathrm{in}}}$；
+\item 演化至碰撞时刻 $t=0$，相互作用绘景态（亦即 Schrödinger 态）成为 $\Ket{\psi\left(0\right)}=\hat W^+\Ket{\phi_{\mathrm{in}}}$；
+\item 继续演化至远未来 $t\to +\infty$，相互作用再次消失，相互作用绘景态（已扣除自由演化相位）趋近于出射自由波包：
+\begin{equation}
+\Ket{\phi_{\mathrm{out}}}
+=\hat U_{\mathrm I}\left(+\infty,0\right)\Ket{\psi\left(0\right)}
+=\left(\hat W^-\right)^\dag\hat W^+\Ket{\phi_{\mathrm{in}}}
+=\hat S\Ket{\phi_{\mathrm{in}}}.
+\end{equation}
+\end{enumerate}
+因此散射算符 $\hat S=\left(\hat W^-\right)^\dag\hat W^+$ 正是相互作用绘景的全时间演化算符 $\hat U_{\mathrm I}\left(+\infty,-\infty\right)$。在自由波矢基中，矩阵元
 \begin{equation}
 S_{\mathrm{fi}}=\Braket{\bm k_{\mathrm f}|\hat S|\bm k_{\mathrm i}}
 =\Braket{\psi_{\bm k_{\mathrm f}}^-|\psi_{\bm k_{\mathrm i}}^+}.
 \end{equation}
-实际测得某个末波矢范围的概率时，先用归一化的入射波包与此核卷积，再对出射范围积分模平方。
+作为分布核，完全决定了任意入射波包经散射后进入给定末态动量范围的跃迁概率。
 
-\subsection{由跃迁速率得到截面}
-完整版第 757--759 页接续含时散射。记 $T_{\mathrm{fi}}=\Braket{\bm k_{\mathrm f}|\hat T^+\left(E_{\mathrm i}\right)|\bm k_{\mathrm i}}$。
-对 $\bm k_{\mathrm f}\ne\bm k_{\mathrm i}$ 的散射贡献，式 \eqref{eq:scattering-s-t} 只含跃迁项。
-以长度为 $2T$ 的时间窗表示能量 delta 函数，
+\subsection{由跃迁速率导出微分散射截面}
+最后，我们从含时跃迁概率出发重新计算微分散射截面，验证它与定态结果的一致性。记在壳跃迁矩阵元 $T_{\mathrm{fi}}=\Braket{\bm k_{\mathrm f}|\hat T^+\left(E_{\mathrm i}\right)|\bm k_{\mathrm i}}$。对于非前向散射（$\bm k_{\mathrm f}\ne\bm k_{\mathrm i}$），式 \eqref{eq:scattering-s-t} 中的直通项为零，只剩跃迁项
 \begin{equation}
-\delta_T\left(\Delta E\right)=\frac{1}{2\pi\hbar}\int_{-T}^T
-\mathrm{e}^{\mathrm{i}\Delta E\,t/\hbar}\,\mathrm{d}t
-=\frac{\sin\left(T\Delta E/\hbar\right)}{\pi\Delta E},
-\qquad \Delta E=E_{\mathrm f}-E_{\mathrm i}.
+S_{\mathrm{fi}}=-2\pi\mathrm{i}\,\delta\left(E_{\mathrm f}-E_{\mathrm i}\right)T_{\mathrm{fi}}.
 \end{equation}
-平方时应先保留有限时间，再除以 $2T$ 并取分布极限。
-改用 $x=T\Delta E/\hbar$ 积分。由 $\int_{\mathbb R}\sin^2x/x^2\,\mathrm{d}x=\pi$ 可知，
-$\delta_T^2/\left(2T\right)$ 的积分质量为 $1/\left(2\pi\hbar\right)$，
-且在任意远离零的能区趋于零。因此有跃迁速率密度
+计算跃迁概率 $\left|S_{\mathrm{fi}}\right|^2$ 时会出现能量 delta 函数的平方，为此先在有限相互作用时间窗 $\left[-\tau_0,\tau_0\right]$（总时长 $2\tau_0$）内计算，随后除以总时间 $2\tau_0$ 并取长时极限 $\tau_0\to\infty$。将时间窗内的能量因子记为
 \begin{equation}
-\lim_{T\to\infty}\frac{4\pi^2}{2T}\left|T_{\mathrm{fi}}\right|^2\delta_T^2
+\delta_{\tau_0}\left(\Delta E\right)
+=\frac{1}{2\pi\hbar}\int_{-\tau_0}^{\tau_0}\mathrm{e}^{\mathrm{i}\Delta E\,t/\hbar}\,\mathrm{d}t
+=\frac{\sin\left(\tau_0\Delta E/\hbar\right)}{\pi\Delta E},
+\qquad
+\Delta E=E_{\mathrm f}-E_{\mathrm i}.
+\end{equation}
+考查 $\delta_{\tau_0}^2\left(\Delta E\right)/\left(2\tau_0\right)$ 的积分性质：作代换 $x=\tau_0\Delta E/\hbar$，利用标准积分 $\int_{-\infty}^{\infty}\frac{\sin^2 x}{x^2}\,\mathrm{d}x=\pi$，得
+\begin{equation}
+\int_{-\infty}^{\infty}\frac{\delta_{\tau_0}^2\left(\Delta E\right)}{2\tau_0}\,\mathrm{d}\left(\Delta E\right)
+=\frac{1}{2\pi^2\hbar}\int_{-\infty}^{\infty}\frac{\sin^2 x}{x^2}\,\mathrm{d}x
+=\frac{1}{2\pi\hbar}.
+\end{equation}
+当 $\tau_0\to\infty$ 时，在任何远离 $\Delta E=0$ 的区间上 $\delta_{\tau_0}^2\left(\Delta E\right)/\left(2\tau_0\right)$ 均趋于零，而总积分恒为 $1/\left(2\pi\hbar\right)$，因而在分布意义下有
+\begin{equation}
+\lim_{\tau_0\to\infty}\frac{\delta_{\tau_0}^2\left(\Delta E\right)}{2\tau_0}
+=\frac{1}{2\pi\hbar}\delta\left(\Delta E\right).
+\end{equation}
+由此得到单位时间内由初态 $\Ket{\bm k_{\mathrm i}}$ 跃迁到末态 $\Ket{\bm k_{\mathrm f}}$ 的\textbf{跃迁速率密度}（即推广到精确 $\hat T^+$ 矩阵元的 Fermi 黄金规则）：
+\begin{equation}
+w_{\mathrm{fi}}
+=\lim_{\tau_0\to\infty}\frac{4\pi^2\delta_{\tau_0}^2\left(E_{\mathrm f}-E_{\mathrm i}\right)}{2\tau_0}\left|T_{\mathrm{fi}}\right|^2
 =\frac{2\pi}{\hbar}\left|T_{\mathrm{fi}}\right|^2\delta\left(E_{\mathrm f}-E_{\mathrm i}\right).
 \end{equation}
-该式用于在末态波矢上积分。由
-$k_{\mathrm f}^2\mathrm{d}k_{\mathrm f}=\mu k_{\mathrm f}\,\mathrm{d}E_{\mathrm f}/\hbar^2$，
-单位时间散入 $\mathrm{d}\Omega_{\mathrm f}$ 的粒子数为
-$2\pi\mu k_{\mathrm i}\left|T_{\mathrm{fi}}\right|^2\,\mathrm{d}\Omega_{\mathrm f}/\hbar^3$，
-其中矩阵元取在能壳上。
-同一波矢归一化下，入射流密度为 $J_{\mathrm{in}}=\hbar k_{\mathrm i}/\left[\mu\left(2\pi\right)^3\right]$。
-除以入射流后得到
+
+将 $w_{\mathrm{fi}}$ 对沿探测方向 $\left(\theta,\varphi\right)$ 的立体角元 $\mathrm{d}\Omega_{\mathrm f}$ 内的全部末态波矢大小 $k_{\mathrm f}$ 积分，利用球坐标相空间测度 $k_{\mathrm f}^2\,\mathrm{d}k_{\mathrm f}=\frac{\mu k_{\mathrm f}}{\hbar^2}\,\mathrm{d}E_{\mathrm f}$，得到单位时间散射进入 $\mathrm{d}\Omega_{\mathrm f}$ 的粒子数：
+\begin{align}
+\mathrm{d}N
+&=\mathrm{d}\Omega_{\mathrm f}\int_0^\infty k_{\mathrm f}^2\,\mathrm{d}k_{\mathrm f}\,w_{\mathrm{fi}}
+=\mathrm{d}\Omega_{\mathrm f}\int_0^\infty\frac{\mu k_{\mathrm f}}{\hbar^2}\,\mathrm{d}E_{\mathrm f}
+\cdot\frac{2\pi}{\hbar}\left|T_{\mathrm{fi}}\right|^2\delta\left(E_{\mathrm f}-E_{\mathrm i}\right)\nonumber\\
+&=\frac{2\pi\mu k_{\mathrm i}}{\hbar^3}\left.\left|T_{\mathrm{fi}}\right|^2\right|_{E_{\mathrm f}=E_{\mathrm i}}\,\mathrm{d}\Omega_{\mathrm f}.
+\end{align}
+在与本节波矢归一化 $\Braket{\bm r|\bm k_{\mathrm i}}=\mathrm{e}^{\mathrm{i}\bm k_{\mathrm i}\cdot\bm r}/\left(2\pi\right)^{3/2}$ 相一致的约定下，入射平面波的概率流密度为
 \begin{equation}
-\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}
-=\left(\frac{4\pi^2\mu}{\hbar^2}\right)^2\left|T_{\mathrm{fi}}\right|^2
-=\left|f\right|^2 ,
+J_{\mathrm{in}}=\frac{1}{\left(2\pi\right)^3}\frac{\hbar k_{\mathrm i}}{\mu}.
 \end{equation}
-与定态方法一致。
+用 $\mathrm{d}N$ 除以 $J_{\mathrm{in}}\,\mathrm{d}\Omega_{\mathrm f}$，结合第 4.5 节的跃迁矩阵元与散射振幅关系式 \eqref{eq:scattering-t-amplitude}（$f\left(\bm k_{\mathrm f},\bm k_{\mathrm i}\right)=-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_{\mathrm f}|\hat T^+\left(E_{\mathrm i}\right)|\bm k_{\mathrm i}}$），立即得到
+\begin{equation}
+\sigma\left(\theta,\varphi\right)
+=\frac{\mathrm{d}N}{J_{\mathrm{in}}\,\mathrm{d}\Omega_{\mathrm f}}
+=\left(\frac{4\pi^2\mu}{\hbar^2}\right)^2
+\left.\left|\Braket{\bm k_{\mathrm f}|\hat T^+\left(E_{\mathrm i}\right)|\bm k_{\mathrm i}}\right|^2\right|_{E_{\mathrm f}=E_{\mathrm i}}
+=\left|f\left(\theta,\varphi\right)\right|^2.
+\end{equation}
+含时散射理论与定态散射理论给出了完全一致的微分散射截面公式。至此，从定态坐标表象的 Green 函数、Born 近似与分波法，到抽象的 $T$/$S$ 算符与光学定理，再到多粒子全同性、自旋耦合、非弹性通道与含时演化图像，非相对论量子散射理论的完整体系已经建立。

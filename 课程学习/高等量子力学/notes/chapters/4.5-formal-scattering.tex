@@ -1,25 +1,46 @@
 % 来源：高量讲义完整版.pdf，第 636--697 页。
 \section{形式散射理论}
 
-\subsection{Lippmann--Schwinger 方程}
-令 $\hat H=\hat H_0+\hat V$，$\hat H_0=\hat{\bm p}^{\,2}/\left(2\mu\right)$。
-自由态 $\Ket{\bm k}$ 与散射态 $\Ket{\psi_{\bm k}^\pm}$ 的能量都是
-$E_k=\hbar^2k^2/\left(2\mu\right)$。采用波矢归一化
-$\Braket{\bm k'|\bm k}=\delta^{\left(3\right)}\left(\bm k'-\bm k\right)$，
-故 $\Braket{\bm r|\bm k}=\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}/\left(2\pi\right)^{3/2}$。
+前四节在坐标表象中围绕无自旋粒子的单通道势散射展开讨论。然而，一旦推广到非局域势、多粒子体系、自旋耦合或非弹性散射，依赖具体坐标波函数的推导便显得繁琐。本节建立表象无关的\textbf{形式散射理论}：在 Hilbert 空间中用算符语言重写散射积分方程（Lippmann--Schwinger 方程），引入 Green 算符、跃迁算符 $\hat T$、M\o ller 波算符 $\hat W^\pm$ 与散射算符 $\hat S$，随后在能量归一化角动量表象中与分波法严密对接，并从多角度证明反映概率守恒的光学定理。
 
-从总体系与自由体系的本征方程相减，得到两种写法
+\subsection{Lippmann--Schwinger 方程}
+将体系的 Hamilton 算符分解为自由部分与相互作用部分：
+\begin{equation}
+\hat H=\hat H_0+\hat V,
+\qquad
+\hat H_0=\frac{\hat{\bm p}^{\,2}}{2\mu}.
+\end{equation}
+自由动量（波矢）本征态 $\Ket{\bm k}$ 与相应的精确散射态 $\Ket{\psi_{\bm k}^\pm}$ 共享同一连续谱能量 $E_k=\hbar^2 k^2/\left(2\mu\right)$：
+\begin{equation}
+\hat H_0\Ket{\bm k}=E_k\Ket{\bm k},
+\qquad
+\hat H\Ket{\psi_{\bm k}^\pm}=E_k\Ket{\psi_{\bm k}^\pm},
+\end{equation}
+其中上标 $+$、$-$ 分别对应出射和入射球面波边界条件。本节统一采用波矢空间的 delta 归一化：
+\begin{equation}
+\Braket{\bm k'|\bm k}=\delta^{\left(3\right)}\left(\bm k'-\bm k\right),
+\qquad
+\Braket{\bm r|\bm k}=\frac{\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}}{\left(2\pi\right)^{3/2}}.
+\end{equation}
+
+将总本征方程与自由本征方程作差，可整理为关于散射态修正 $\Ket{\psi_{\bm k}^\pm}-\Ket{\bm k}$ 的两种等价形式：
 \begin{align}
 \left(E_k-\hat H_0\right)\left(\Ket{\psi_{\bm k}^\pm}-\Ket{\bm k}\right)
- &=\hat V\Ket{\psi_{\bm k}^\pm},\\
+&=\hat V\Ket{\psi_{\bm k}^\pm},\\
 \left(E_k-\hat H\right)\left(\Ket{\psi_{\bm k}^\pm}-\Ket{\bm k}\right)
- &=\hat V\Ket{\bm k}.
+&=\hat V\Ket{\bm k}.
 \end{align}
-$E_k$ 在连续谱内。引入 $z=E_k\pm\mathrm{i}\eta$（$\eta>0$）后定义自由与全 Green 算符
-$\hat G_0\left(z\right)=\left(z-\hat H_0\right)^{-1}$、
-$\hat G\left(z\right)=\left(z-\hat H\right)^{-1}$，
-并用 $\hat G_0^\pm\left(E_k\right)$、$\hat G^\pm\left(E_k\right)$ 表示 $\eta\downarrow0$ 的出射或入射边界值。
-广义本征态的等式在波包或分布意义下理解。于是
+由于 $E_k$ 位于 $\hat H_0$ 与 $\hat H$ 的连续谱内，$\left(E_k-\hat H_0\right)$ 与 $\left(E_k-\hat H\right)$ 不能直接求逆。为此引入复能量参数 $z\in\mathbb C\setminus\mathbb R$，定义自由与全\textbf{Green 算符}（又称预解算符）：
+\begin{equation}
+\hat G_0\left(z\right)=\left(z-\hat H_0\right)^{-1},
+\qquad
+\hat G\left(z\right)=\left(z-\hat H\right)^{-1}.
+\end{equation}
+令 $z=E_k\pm\mathrm{i}\varepsilon$（$\varepsilon>0$），并记实轴上下两侧的边界值
+\begin{equation}
+\hat G_0^\pm\left(E_k\right)=\lim_{\varepsilon\to 0^+}\hat G_0\left(E_k\pm\mathrm{i}\varepsilon\right),\qquad
+\hat G^\pm\left(E_k\right)=\lim_{\varepsilon\to 0^+}\hat G\left(E_k\pm\mathrm{i}\varepsilon\right).
+\end{equation}以下凡出现 $\pm\mathrm{i}\varepsilon$ 处，均指 $\varepsilon>0$，且最终取极限 $\varepsilon\to 0^+$。在复能量 $z$ 处先构造正则化态 $\Ket{\psi_{\bm k}\left(z\right)}=\Ket{\bm k}+\hat G\left(z\right)\hat V\Ket{\bm k}$，它严格满足 $\left(z-\hat H\right)\Ket{\psi_{\bm k}\left(z\right)}=\left(z-E_k\right)\Ket{\bm k}$。随后取边界值极限 $\varepsilon\to 0^+$（广义本征态等式均在波包或分布意义下成立），即得\textbf{Lippmann--Schwinger 方程}的两种标准形式：
 \begin{align}
 \Ket{\psi_{\bm k}^\pm}
 &=\Ket{\bm k}+\hat G_0^\pm\left(E_k\right)\hat V\Ket{\psi_{\bm k}^\pm},
@@ -28,307 +49,436 @@ $\hat G\left(z\right)=\left(z-\hat H\right)^{-1}$，
 &=\Ket{\bm k}+\hat G^\pm\left(E_k\right)\hat V\Ket{\bm k}.
 \label{eq:scattering-ls-full}
 \end{align}
-可以先在 $\eta>0$ 时定义 $\Ket{\psi_{\bm k}\left(z\right)}
-=\Ket{\bm k}+\hat G\left(z\right)\hat V\Ket{\bm k}$，再取边界值。
-这时 $\left(z-\hat H\right)\Ket{\psi_{\bm k}\left(z\right)}=\left(z-E_k\right)\Ket{\bm k}$，
-所以加入虚部后仍有明确定义的正则化方程。以下假设势满足所用边界值和散射态存在的条件。
+式 \eqref{eq:scattering-ls-free} 是关于未知散射态的隐式积分方程，适合微扰迭代；式 \eqref{eq:scattering-ls-full} 则通过全 Green 算符将散射态显式表为自由态的线性变换。
 
-\subsection{Green 算符的 Dyson 方程}
-在逆算符存在且乘积有定义时，
-\begin{equation}
-\left(\hat A+\hat B\right)^{-1}
-=\hat A^{-1}\left[\left(\hat A+\hat B\right)-\hat B\right]\left(\hat A+\hat B\right)^{-1}
-=\hat A^{-1}-\hat A^{-1}\hat B\left(\hat A+\hat B\right)^{-1}.
-\end{equation}
-也可将中间的差放在两个逆算符之间，得到
-\begin{equation}
-\left(\hat A+\hat B\right)^{-1}
-=\hat A^{-1}-\left(\hat A+\hat B\right)^{-1}\hat B\hat A^{-1}.
-\end{equation}
-令 $\hat A=z-\hat H_0$、$\hat B=-\hat V$，并保持算符次序，得到 Dyson 方程的两种形式
-\begin{equation}
-\hat G=\hat G_0+\hat G_0\hat V\hat G
-=\hat G_0+\hat G\hat V\hat G_0 .
-\end{equation}
-同一式中各 Green 算符的能量参数相同。第一种形式也把式 \eqref{eq:scattering-ls-full} 直接化成式 \eqref{eq:scattering-ls-free}。
-迭代给出
-$\hat G=\hat G_0+\hat G_0\hat V\hat G_0+\hat G_0\hat V\hat G_0\hat V\hat G_0+\cdots$。
-讲义图示中，单箭头代表 $\hat G_0$，双箭头代表 $\hat G$，圈叉代表势插入 $\hat V$：
-\begin{equation*}
-\Rightarrow=\rightarrow+\rightarrow\!\otimes\!\Rightarrow
-=\rightarrow+\rightarrow\!\otimes\!\rightarrow
-+\rightarrow\!\otimes\!\rightarrow\!\otimes\!\rightarrow+\cdots .
-\end{equation*}
-将每个含势的项最右端的 $\hat V\hat G_0$ 提出，余下整列重新求和为 $\hat G$，便得到第二种 Dyson 形式。
-当级数收敛时可以按此重组，逐阶计算时则把它理解为形式展开。
-
-散射态满足 $\hat H\Ket{\psi_{\bm k}^\pm}=E_k\Ket{\psi_{\bm k}^\pm}$。
-它们在同一边界条件下保持自由态的 delta 归一化。
-为看到抵消关系，对式 \eqref{eq:scattering-ls-full} 取伴随并作用到 $\Ket{\psi_{\bm k}^\pm}$，
-谱因子变为 $\left(E_{k'}-E_k\mp\mathrm{i}0\right)^{-1}$。
-同时用式 \eqref{eq:scattering-ls-free} 展开第一项 $\Braket{\bm k'|\psi_{\bm k}^\pm}$，得到
+\subsection{Dyson 方程与散射态的正交归一性}
+对于一般可逆算符 $\hat A$ 与 $\hat A+\hat B$，有两条基本的算符恒等式：
 \begin{align}
-\Braket{\psi_{\bm k'}^\pm|\psi_{\bm k}^\pm}-\Braket{\bm k'|\bm k}
-&=\left[\frac{1}{E_{k'}-E_k\mp\mathrm{i}0}
-+\frac{1}{E_k-E_{k'}\pm\mathrm{i}0}\right]
-\Braket{\bm k'|\hat V|\psi_{\bm k}^\pm}=0.
+\left(\hat A+\hat B\right)^{-1}
+&=\hat A^{-1}\left[\left(\hat A+\hat B\right)-\hat B\right]\left(\hat A+\hat B\right)^{-1}
+=\hat A^{-1}-\hat A^{-1}\hat B\left(\hat A+\hat B\right)^{-1},\\
+\left(\hat A+\hat B\right)^{-1}
+&=\left(\hat A+\hat B\right)^{-1}\left[\left(\hat A+\hat B\right)-\hat B\right]\hat A^{-1}
+=\hat A^{-1}-\left(\hat A+\hat B\right)^{-1}\hat B\hat A^{-1}.
 \end{align}
-两项相消依赖伴随把出射和入射的边界处方互换。
+取 $\hat A=z-\hat H_0$、$\hat B=-\hat V$，即得全 Green 算符与自由 Green 算符之间的\textbf{Dyson 方程}（同式中能量参数 $z$ 相同）：
+\begin{equation}
+\hat G\left(z\right)=\hat G_0\left(z\right)+\hat G_0\left(z\right)\hat V\hat G\left(z\right)
+=\hat G_0\left(z\right)+\hat G\left(z\right)\hat V\hat G_0\left(z\right).
+\end{equation}
+将第一种 Dyson 方程右乘 $\hat V\Ket{\bm k}$ 并结合式 \eqref{eq:scattering-ls-full}，立即看出式 \eqref{eq:scattering-ls-full} 与式 \eqref{eq:scattering-ls-free} 完全等价。
+
+对 Dyson 方程反复迭代，可生成全 Green 算符的微扰级数：
+\begin{equation}
+\hat G=\hat G_0+\hat G_0\hat V\hat G_0
++\hat G_0\hat V\hat G_0\hat V\hat G_0+\cdots.
+\end{equation}
+若以单箭头 $\rightarrow$ 代表自由传播子 $\hat G_0$，双箭头 $\Rightarrow$ 代表全传播子 $\hat G$，圈叉 $\otimes$ 代表一次相互作用势插入 $\hat V$，上述方程和展开可形象地记为
+\begin{equation*}
+\Rightarrow\;=\;\rightarrow+\rightarrow\!\otimes\!\Rightarrow
+\;=\;\rightarrow+\rightarrow\!\otimes\!\rightarrow
++\rightarrow\!\otimes\!\rightarrow\!\otimes\!\rightarrow+\cdots.
+\end{equation*}
+从级数中提出每一含势项最右端的 $\hat V\hat G_0$，余下无穷级数重新求和为 $\hat G$，便直观地得到第二种 Dyson 形式 $\hat G=\hat G_0+\hat G\hat V\hat G_0$。
+
+下面证明，同一边界条件下的散射态 $\Ket{\psi_{\bm k}^\pm}$ 保持与自由态完全相同的 delta 正交归一性：
+\begin{equation}
+\Braket{\psi_{\bm k'}^\pm|\psi_{\bm k}^\pm}
+=\Braket{\bm k'|\bm k}=\delta^{\left(3\right)}\left(\bm k'-\bm k\right).
+\end{equation}
+事实上，由于 $\hat V$ 自伴且 $\left[\hat G\left(z\right)\right]^\dag=\hat G\left(z^*\right)$，对式 \eqref{eq:scattering-ls-full} 取伴随给出
+\begin{equation}
+\Bra{\psi_{\bm k'}^\pm}
+=\Bra{\bm k'}+\Bra{\bm k'}\hat V\hat G^\mp\left(E_{k'}\right).
+\end{equation}
+将其与 $\Ket{\psi_{\bm k}^\pm}$ 作内积，右侧第一项 $\Braket{\bm k'|\psi_{\bm k}^\pm}$ 用式 \eqref{eq:scattering-ls-free} 展开，而第二项利用 $\hat H\Ket{\psi_{\bm k}^\pm}=E_k\Ket{\psi_{\bm k}^\pm}$ 算出 $\hat G^\mp\left(E_{k'}\right)\Ket{\psi_{\bm k}^\pm}=\left(E_{k'}-E_k\mp\mathrm{i}\varepsilon\right)^{-1}\Ket{\psi_{\bm k}^\pm}$，于是
+\begin{align}
+\Braket{\psi_{\bm k'}^\pm|\psi_{\bm k}^\pm}
+&=\Braket{\bm k'|\psi_{\bm k}^\pm}
++\Braket{\bm k'|\hat V\hat G^\mp\left(E_{k'}\right)|\psi_{\bm k}^\pm}\nonumber\\
+&=\Braket{\bm k'|\bm k}
++\Braket{\bm k'|\hat G_0^\pm\left(E_k\right)\hat V|\psi_{\bm k}^\pm}
++\frac{1}{E_{k'}-E_k\mp\mathrm{i}\varepsilon}\Braket{\bm k'|\hat V|\psi_{\bm k}^\pm}\nonumber\\
+&=\Braket{\bm k'|\bm k}
++\left[\frac{1}{E_k-E_{k'}\pm\mathrm{i}\varepsilon}+\frac{1}{E_{k'}-E_k\mp\mathrm{i}\varepsilon}\right]
+\Braket{\bm k'|\hat V|\psi_{\bm k}^\pm}\nonumber\\
+&=\Braket{\bm k'|\bm k}.
+\end{align}
+关键在于取伴随同时翻转了虚部的符号，使得括号内两项的实部与虚部均精确抵消。
 
 \subsection{跃迁算符、散射振幅与 Born 级数}
-在固定复能量 $z$ 定义 $\hat T\left(z\right)=\hat V+\hat V\hat G\left(z\right)\hat V$。
-式 \eqref{eq:scattering-ls-full} 蕴含
-$\hat T^\pm\left(E_k\right)\Ket{\bm k}=\hat V\Ket{\psi_{\bm k}^\pm}$。
-因此在自由态上，左乘 $\hat V$ 的式 \eqref{eq:scattering-ls-free} 给出第一个下式。
-在固定 $z$ 上，两式也直接由 Green 算符的两种 Dyson 方程得出：
+在式 \eqref{eq:scattering-ls-free} 中，势算符总是以组合 $\hat V\Ket{\psi_{\bm k}^\pm}$ 出现。为了把对散射态的依赖全部吸收到算符中，在固定复能量 $z$ 定义\textbf{跃迁算符}（$T$ 算符）：
 \begin{equation}
-\hat T=\hat V+\hat V\hat G_0\hat T
-=\hat V+\hat T\hat G_0\hat V,\qquad
-\hat V\hat G=\hat T\hat G_0,\qquad
+\hat T\left(z\right)=\hat V+\hat V\hat G\left(z\right)\hat V.
+\end{equation}
+记其边界值为 $\hat T^\pm\left(E\right)=\lim_{\varepsilon\to 0^+}\hat T\left(E\pm\mathrm{i}\varepsilon\right)$。由式 \eqref{eq:scattering-ls-full} 立即得到
+\begin{equation}
+\hat T^\pm\left(E_k\right)\Ket{\bm k}
+=\hat V\left[\hat I+\hat G^\pm\left(E_k\right)\hat V\right]\Ket{\bm k}
+=\hat V\Ket{\psi_{\bm k}^\pm}.
+\end{equation}
+利用 Dyson 方程可直接导出 $\hat T\left(z\right)$ 满足的一组重要算符恒等式（同一式中共享复能量参数 $z$）：
+\begin{equation}
+\hat T=\hat V+\hat V\hat G_0\hat T=\hat V+\hat T\hat G_0\hat V,
+\qquad
+\hat V\hat G=\hat T\hat G_0,
+\qquad
 \hat G\hat V=\hat G_0\hat T.
 \end{equation}
-例如 $\hat V\hat G=\hat V\hat G_0+\hat V\hat G\hat V\hat G_0=\hat T\hat G_0$。
-若在 $\Ket{\bm k}$ 上逐态使用这些关系，参数 $E_k$ 随分量改变。
-对含不同能量的任意态作叠加时，每个 $\Ket{\bm k}$ 都带自己的 $\hat T^\pm\left(E_k\right)$ 和 $\hat G_0^\pm\left(E_k\right)$。
+例如，$\hat V\hat G=\hat V\left(\hat G_0+\hat G\hat V\hat G_0\right)=\left(\hat V+\hat V\hat G\hat V\right)\hat G_0=\hat T\hat G_0$，再右乘 $\hat V$ 并加上 $\hat V$ 即得 $\hat T=\hat V+\hat T\hat G_0\hat V$。需注意，上述恒等式对固定复能量 $z$ 严格成立；若逐态作用在能量不同的自由态 $\Ket{\bm k}$ 上，各分量对应的能量参数 $E_k$ 随波矢而变。
 
-Born 级数是 $\hat T=\hat V+\hat V\hat G_0\hat V+\hat V\hat G_0\hat V\hat G_0\hat V+\cdots$。
-以 $\bigotimes$ 表示全跃迁顶点，讲义的图示可写为
+对 $\hat T=\hat V+\hat V\hat G_0\hat T$ 逐次迭代，得到算符形式的\textbf{Born 级数}：
+\begin{equation}
+\hat T=\hat V+\hat V\hat G_0\hat V+\hat V\hat G_0\hat V\hat G_0\hat V+\cdots.
+\end{equation}
+用 $\bigotimes$ 表示全跃迁算符 $\hat T$，其微扰展开可形象地记为
 \begin{equation*}
-\bigotimes=\otimes+\otimes\!\rightarrow\!\bigotimes
-=\otimes+\otimes\!\rightarrow\!\otimes
-+\otimes\!\rightarrow\!\otimes\!\rightarrow\!\otimes+\cdots .
+\bigotimes\;=\;\otimes+\otimes\!\rightarrow\!\bigotimes
+\;=\;\otimes+\otimes\!\rightarrow\!\otimes
++\otimes\!\rightarrow\!\otimes\!\rightarrow\!\otimes+\cdots.
 \end{equation*}
-提出两端的裸势顶点，内部自由传播和反复势插入重新组成全 Green 算符，
-对应 $\hat T=\hat V+\hat V\hat G\hat V$。
+提出首尾两次裸势散射顶点 $\otimes$ 后，中间所有自由传播与重复势散射之和恰好重构为全传播子 $\hat G$，正对应 $\hat T=\hat V+\hat V\hat G\hat V$。
 
-在 $\hat G_0^\pm$ 的坐标矩阵元中插入自由波矢完备关系，有
+下面将 $\hat T^+$ 的矩阵元与坐标表象的散射振幅联系起来。在 $\hat G_0^\pm\left(E_k\right)$ 的坐标矩阵元中插入自由波矢完备关系，并对比第 4.2 节的 Helmholtz 基本解 $G_0^\pm\left(\bm r\right)$，它满足
+\begin{equation}
+\left(\nabla^2+k^2\right)G_0^\pm\left(\bm r\right)=\delta^{\left(3\right)}\left(\bm r\right),
+\end{equation}
+其中 $k$ 为给定的入射波数。预解算符的坐标核与之相差因子 $2\mu/\hbar^2$，即
+\begin{equation}
+\Braket{\bm r|\hat G_0^\pm\left(E_k\right)|\bm r'}=\frac{2\mu}{\hbar^2}G_0^\pm\left(\bm r-\bm r'\right),
+\end{equation}
+推导如下：
 \begin{align}
 \Braket{\bm r|\hat G_0^\pm\left(E_k\right)|\bm r'}
-&=\frac{1}{\left(2\pi\right)^3}\int_{\mathbb R^3}
-\frac{\mathrm{e}^{\mathrm{i}\bm q\cdot\left(\bm r-\bm r'\right)}}
-{E_k-\hbar^2q^2/\left(2\mu\right)\pm\mathrm{i}0}\,\mathrm{d}^3q\\
-&=\frac{2\mu}{\hbar^2}G_0^\pm\left(k,\bm r-\bm r'\right)
-=-\frac{\mu}{2\pi\hbar^2}
-\frac{\mathrm{e}^{\pm\mathrm{i}k\left|\bm r-\bm r'\right|}}{\left|\bm r-\bm r'\right|}.
+&=\int\Braket{\bm r|\bm q}\frac{1}{E_k-\hbar^2 q^2/\left(2\mu\right)\pm\mathrm{i}\varepsilon}\Braket{\bm q|\bm r'}\,\mathrm{d}^3\bm q\nonumber\\
+&=\frac{2\mu}{\hbar^2}\cdot\frac{1}{\left(2\pi\right)^3}\int
+\frac{\mathrm{e}^{\mathrm{i}\bm q\cdot\left(\bm r-\bm r'\right)}}{k^2-q^2\pm\mathrm{i}\varepsilon}\,\mathrm{d}^3\bm q\nonumber\\
+&=\frac{2\mu}{\hbar^2}G_0^\pm\left(\bm r-\bm r'\right)
+=-\frac{\mu}{2\pi\hbar^2}\frac{\mathrm{e}^{\pm\mathrm{i}k\left|\bm r-\bm r'\right|}}{\left|\bm r-\bm r'\right|}.
 \end{align}
-对式 \eqref{eq:scattering-ls-free} 左乘 $\Bra{\bm r}$，把 $\hat V\Ket{\psi_{\bm k_{\mathrm i}}^+}$ 写成
-$\hat T^+\left(E_k\right)\Ket{\bm k_{\mathrm i}}$ 并插入位置完备关系。取远场，散射部分领先项为
+对式 \eqref{eq:scattering-ls-free}（取 $+$ 号、入射波矢 $\bm k_{\mathrm i}$）左乘 $\Bra{\bm r}$，用 $\hat V\Ket{\psi_{\bm k_{\mathrm i}}^+}=\hat T^+\left(E_k\right)\Ket{\bm k_{\mathrm i}}$ 并插入位置完备关系，得到
 \begin{equation}
--\frac{\mu}{2\pi\hbar^2}\frac{\mathrm{e}^{\mathrm{i}kr}}r
-\int_{\mathbb R^3}\mathrm{e}^{-\mathrm{i}\bm k_{\mathrm f}\cdot\bm r'}
-\Braket{\bm r'|\hat T^+\left(E_k\right)|\bm k_{\mathrm i}}\,\mathrm{d}^3r' ,
-\qquad \bm k_{\mathrm f}=k\hat{\bm r}.
+\Braket{\bm r|\psi_{\bm k_{\mathrm i}}^+}
+=\frac{\mathrm{e}^{\mathrm{i}\bm k_{\mathrm i}\cdot\bm r}}{\left(2\pi\right)^{3/2}}
+-\frac{\mu}{2\pi\hbar^2}\int
+\frac{\mathrm{e}^{\mathrm{i}k\left|\bm r-\bm r'\right|}}{\left|\bm r-\bm r'\right|}
+\Braket{\bm r'|\hat T^+\left(E_k\right)|\bm k_{\mathrm i}}\,\mathrm{d}^3\bm r'.
 \end{equation}
-用 $\mathrm{e}^{-\mathrm{i}\bm k_{\mathrm f}\cdot\bm r'}=\left(2\pi\right)^{3/2}\Braket{\bm k_{\mathrm f}|\bm r'}$
-并提出入射波的归一化系数 $\left(2\pi\right)^{-3/2}$，得到
+在远场 $r\to\infty$ 下按第 4.2 节展开球面波核，记 $\bm k_{\mathrm f}=k\bm e_r$，利用 $\mathrm{e}^{-\mathrm{i}\bm k_{\mathrm f}\cdot\bm r'}=\left(2\pi\right)^{3/2}\Braket{\bm k_{\mathrm f}|\bm r'}$：
+\begin{align}
+\Braket{\bm r|\psi_{\bm k_{\mathrm i}}^+}
+&\sim\frac{1}{\left(2\pi\right)^{3/2}}\left[
+\mathrm{e}^{\mathrm{i}\bm k_{\mathrm i}\cdot\bm r}
+-\frac{4\pi^2\mu}{\hbar^2}
+\left(\int\Braket{\bm k_{\mathrm f}|\bm r'}
+\Braket{\bm r'|\hat T^+\left(E_k\right)|\bm k_{\mathrm i}}\,\mathrm{d}^3\bm r'\right)
+\frac{\mathrm{e}^{\mathrm{i}kr}}{r}
+\right]\nonumber\\
+&=\frac{1}{\left(2\pi\right)^{3/2}}\left[
+\mathrm{e}^{\mathrm{i}\bm k_{\mathrm i}\cdot\bm r}
+-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_{\mathrm f}|\hat T^+\left(E_k\right)|\bm k_{\mathrm i}}
+\frac{\mathrm{e}^{\mathrm{i}kr}}{r}
+\right].
+\end{align}
+与远场渐近式 \eqref{eq:scattering-far-field}（$\psi\left(\bm r\right)=\mathrm{e}^{\mathrm{i}\bm k_{\mathrm i}\cdot\bm r}+f\left(\bm k_{\mathrm f},\bm k_{\mathrm i}\right)\frac{\mathrm{e}^{\mathrm{i}kr}}{r}+o\left(r^{-1}\right)$）比较，即得散射振幅的精确算符表达式（满足在壳条件 $\left|\bm k_{\mathrm f}\right|=\left|\bm k_{\mathrm i}\right|=k$）：
 \begin{equation}
 f\left(\bm k_{\mathrm f},\bm k_{\mathrm i}\right)
-=-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_{\mathrm f}|\hat T^+\left(E_k\right)|\bm k_{\mathrm i}} .
+=-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_{\mathrm f}|\hat T^+\left(E_k\right)|\bm k_{\mathrm i}}.
 \label{eq:scattering-t-amplitude}
 \end{equation}
-将 $\hat T^+$ 的级数代入并按势的次数记 $f=\sum_{n\ge1}f_n$，
-其中 $f_1$、$f_2$ 分别用 $\hat V$、$\hat V\hat G_0^+\left(E_k\right)\hat V$ 替代上式中的 $\hat T^+$。
-一阶 Born 近似保留 $f_1$，二阶保留 $f_1+f_2$。
-对局域势，$\Braket{\bm r|\hat V|\bm r'}=V\left(\bm r\right)\delta^{\left(3\right)}\left(\bm r-\bm r'\right)$，
-因此插入位置完备关系便有
+将 $\hat T^+$ 的 Born 级数代入式 \eqref{eq:scattering-t-amplitude}，即可按势的幂次将散射振幅展开为 $f=\sum_{n=1}^{\infty}f^{\left(n\right)}$，其中一阶和二阶贡献分别为
+\begin{equation}
+f^{\left(1\right)}=-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_{\mathrm f}|\hat V|\bm k_{\mathrm i}},
+\qquad
+f^{\left(2\right)}=-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_{\mathrm f}|\hat V\hat G_0^+\left(E_k\right)\hat V|\bm k_{\mathrm i}}.
+\end{equation}
+对局域势 $\Braket{\bm r|\hat V|\bm r'}=V\left(\bm r\right)\delta^{\left(3\right)}\left(\bm r-\bm r'\right)$，插入位置完备基得
 \begin{equation}
 \Braket{\bm k_{\mathrm f}|\hat V|\bm k_{\mathrm i}}
-=\frac{1}{\left(2\pi\right)^3}\int_{\mathbb R^3}
+=\frac{1}{\left(2\pi\right)^3}\int
 \mathrm{e}^{-\mathrm{i}\left(\bm k_{\mathrm f}-\bm k_{\mathrm i}\right)\cdot\bm r}
-V\left(\bm r\right)\,\mathrm{d}^3r .
+V\left(\bm r\right)\,\mathrm{d}^3\bm r,
 \end{equation}
-这与第 4.3 节的 Born 振幅一致。
+代入 $f^{\left(1\right)}$ 后恰好恢复第 4.3 节的一阶 Born 振幅公式。
 
-\subsection{波算符与散射算符}
-波算符把自由态映到相互作用的散射态，其定义、积分表示及伴随为
+\subsection{M\o ller 波算符与散射算符}
+为统一刻画自由态到散射态的映射，引入\textbf{M\o ller 波算符} $\hat W^\pm$，定义其在自由波矢基上的作用为
+\begin{equation}
+\hat W^\pm\Ket{\bm k}=\Ket{\psi_{\bm k}^\pm}.
+\end{equation}
+由此可直接写出波算符及其伴随的积分表示：
+\begin{equation}
+\hat W^\pm=\int\Ket{\psi_{\bm k}^\pm}\Bra{\bm k}\,\mathrm{d}^3\bm k,
+\qquad
+\left(\hat W^\pm\right)^\dag=\int\Ket{\bm k}\Bra{\psi_{\bm k}^\pm}\,\mathrm{d}^3\bm k.
+\end{equation}
+由 Lippmann--Schwinger 方程 \eqref{eq:scattering-ls-free}--\eqref{eq:scattering-ls-full}，波算符在单个动量态上满足
 \begin{align}
-\hat\Omega^\pm\Ket{\bm k}&=\Ket{\psi_{\bm k}^\pm},&
-\hat\Omega^\pm&=\int_{\mathbb R^3}\Ket{\psi_{\bm k}^\pm}\Bra{\bm k}\,\mathrm{d}^3k,&
-\left(\hat\Omega^\pm\right)^\dag&=\int_{\mathbb R^3}\Ket{\bm k}\Bra{\psi_{\bm k}^\pm}\,\mathrm{d}^3k .
+\hat W^\pm\Ket{\bm k}
+&=\left[\hat I+\hat G^\pm\left(E_k\right)\hat V\right]\Ket{\bm k}
+=\left[\hat I+\hat G_0^\pm\left(E_k\right)\hat T^\pm\left(E_k\right)\right]\Ket{\bm k},\\
+\hat V\hat W^\pm\Ket{\bm k}
+&=\hat T^\pm\left(E_k\right)\Ket{\bm k}.
 \end{align}
-第一种积分表示作用到 $\Ket{\bm k}$ 时由自由态的 delta 函数抽样。
-两个 Lippmann--Schwinger 方程还给出
+进一步，利用积分表示分别左乘 $\hat H$ 或右乘 $\hat H_0$，由于 $\hat H\Ket{\psi_{\bm k}^\pm}=E_k\Ket{\psi_{\bm k}^\pm}$ 且 $\Bra{\bm k}\hat H_0=E_k\Bra{\bm k}$，两者得到同一被积表达式，从而成立\textbf{交织关系}（intertwining relation）：
+\begin{equation}
+\hat H\hat W^\pm=\hat W^\pm\hat H_0.
+\end{equation}
+
+利用自由态与散射态各自的正交归一性，可以考察波算符的等距性与幺正性。首先，
 \begin{align}
-\hat\Omega^\pm\Ket{\bm k}
-&=\left[\hat I+\hat G^\pm\left(E_k\right)\hat V\right]\Ket{\bm k}\\
-&=\left[\hat I+\hat G_0^\pm\left(E_k\right)\hat T^\pm\left(E_k\right)\right]\Ket{\bm k},\\
-\hat V\hat\Omega^\pm\Ket{\bm k}&=\hat T^\pm\left(E_k\right)\Ket{\bm k}.
+\left(\hat W^\pm\right)^\dag\hat W^\pm
+&=\int\mathrm{d}^3\bm k'\int\mathrm{d}^3\bm k\,
+\Ket{\bm k'}\Braket{\psi_{\bm k'}^\pm|\psi_{\bm k}^\pm}\Bra{\bm k}\nonumber\\
+&=\int\Ket{\bm k}\Bra{\bm k}\,\mathrm{d}^3\bm k=\hat I,
 \end{align}
-对积分表示左乘 $\hat H$ 或右乘 $\hat H_0$，都在被积项中引入同一因子 $E_k$，故
-$\hat H\hat\Omega^\pm=\hat\Omega^\pm\hat H_0$。
+说明 $\hat W^\pm$ 是\textbf{等距算符}（保持任意两态的内积不变）。然而，逆序乘积给出的是散射态所张成子空间（连续谱子空间）的投影算符 $\hat P_{\mathrm{sc}}$：
+\begin{equation}
+\hat W^\pm\left(\hat W^\pm\right)^\dag
+=\int\Ket{\psi_{\bm k}^\pm}\Bra{\psi_{\bm k}^\pm}\,\mathrm{d}^3\bm k
+=\hat P_{\mathrm{sc}}.
+\end{equation}
+在散射态满足渐近完备性的常规情形下，$\hat W^+$ 与 $\hat W^-$ 具有相同的值域（均为全部连续谱散射子空间）。若总 Hamilton 算符 $\hat H$ 还存在束缚态 $\left\{\Ket{b_n}\right\}$，它们张成的束缚态投影算符记为 $\hat P_{\mathrm b}=\sum_n\Ket{b_n}\Bra{b_n}$，则全 Hilbert 空间的完备性关系给出
+\begin{equation}
+\hat W^\pm\left(\hat W^\pm\right)^\dag=\hat P_{\mathrm{sc}}=\hat I-\hat P_{\mathrm b}.
+\end{equation}
+由于束缚态与散射态正交，有 $\left(\hat W^\pm\right)^\dag\hat P_{\mathrm b}=0$。因此，只要体系存在束缚态，$\hat W^\pm$ 只是等距算符而非幺正算符；仅当无束缚态（$\hat P_{\mathrm b}=0$）时，$\hat W^\pm$ 才是幺正算符。
 
-在散射态渐近完备的假设下，两个波算符具有相同的值域，即散射子空间。
-令 $\hat P_{\mathrm{sc}}$ 为投影到该子空间的算符。由两种基底各自的正交性，
+\begin{remark}
+在有限维内积空间中，等距线性映射 $\hat{\mathcal V}^\dag\hat{\mathcal V}=\hat I$ 必为单射从而满射，因而自动幺正（$\hat{\mathcal V}\hat{\mathcal V}^\dag=\hat I$）。但在无限维 Hilbert 空间中，等距算符未必幺正。一个简洁的例子是谐振子数态基中的单边移位算符 $\hat{\mathcal V}=\sum_{n=0}^\infty\Ket{n+1}\Bra{n}$：直接计算得
+\begin{equation}
+\hat{\mathcal V}^\dag\hat{\mathcal V}=\sum_{n=0}^{\infty}\Ket{n}\Bra{n}=\hat I,
+\qquad
+\hat{\mathcal V}\hat{\mathcal V}^\dag=\sum_{n=0}^{\infty}\Ket{n+1}\Bra{n+1}=\hat I-\Ket{0}\Bra{0}\ne\hat I.
+\end{equation}
+这里缺失的真空态 $\Ket{0}$ 在结构上正类似于散射理论中波算符值域之外的束缚态子空间。
+\end{remark}
+
+定义\textbf{散射算符}（$S$ 算符）为
+\begin{equation}
+\hat S=\left(\hat W^-\right)^\dag\hat W^+.
+\end{equation}
+正如第 4.9 节的含时理论所揭示的，$\hat W^+$ 将远过去的入射自由波包映为相互作用散射态，而 $\left(\hat W^-\right)^\dag$ 再将该态投影回远未来的出射自由波包，故 $\hat S$ 直接描述从入射渐近态到出射渐近态的整体散射演化。利用 $\hat W^\pm$ 共享同一值域 $\hat P_{\mathrm{sc}}$ 及 $\hat P_{\mathrm{sc}}\hat W^\pm=\hat W^\pm$，立即证明即使存在束缚态，$\hat S$ 仍是严格的\textbf{幺正算符}：
 \begin{align}
-\left(\hat\Omega^\pm\right)^\dag\hat\Omega^\pm
-&=\int_{\mathbb R^3}\Ket{\bm k}\Bra{\bm k}\,\mathrm{d}^3k=\hat I,\\
-\hat\Omega^\pm\left(\hat\Omega^\pm\right)^\dag
-&=\int_{\mathbb R^3}\Ket{\psi_{\bm k}^\pm}\Bra{\psi_{\bm k}^\pm}\,\mathrm{d}^3k
-=\hat P_{\mathrm{sc}} .
+\hat S^\dag\hat S
+&=\left(\hat W^+\right)^\dag\hat W^-\left(\hat W^-\right)^\dag\hat W^+
+=\left(\hat W^+\right)^\dag\hat P_{\mathrm{sc}}\hat W^+
+=\left(\hat W^+\right)^\dag\hat W^+=\hat I,\\
+\hat S\hat S^\dag
+&=\left(\hat W^-\right)^\dag\hat W^+\left(\hat W^+\right)^\dag\hat W^-
+=\left(\hat W^-\right)^\dag\hat P_{\mathrm{sc}}\hat W^-
+=\left(\hat W^-\right)^\dag\hat W^-=\hat I.
 \end{align}
-若全空间由散射谱和束缚态 $\Ket{b_n}$ 张成，则
-$\hat P_{\mathrm{sc}}=\hat I-\hat B$，其中 $\hat B=\sum_n\Ket{b_n}\Bra{b_n}$。
-束缚态与散射态正交，故 $\left(\hat\Omega^\pm\right)^\dag\hat B=0$。
+幺正性体现了散射过程中的总概率守恒，并保证 $\hat S$ 的所有本征值均具有单位模长。此外，由交织关系可得
+\begin{equation}
+\hat S\hat H_0=\left(\hat W^-\right)^\dag\hat H\hat W^+=\hat H_0\hat S,
+\end{equation}
+即 $\left[\hat S,\hat H_0\right]=0$，反映弹性散射中渐近自由能量守恒。若 $\hat V$ 为中心势，则 $\hat H_0,\hat V,\hat H$ 均为转动标量，进而 $\hat G^\pm,\hat T^\pm,\hat W^\pm$ 都在转动下不变，故 $\hat S$ 也与轨道角动量算符 $\hat{\bm L}$ 的各分量对易：$\left[\hat S,\hat{\bm L}\right]=\bm 0$。
 
-一般线性等距算符 $\hat W$ 保持任意两态的内积，即 $\hat W^\dag\hat W=\hat I$。
-幺正还要求 $\hat W\hat W^\dag=\hat I$，相当于等距映射满射。
-在有限维空间中，等距的自映射必为单射，从而满射。
-无限维的例子是谐振子数态基中的移位
-$\hat W=\sum_{n\ge0}\Ket{n+1}\Bra{n}$。乘积中的数态内积给出
-$\hat W^\dag\hat W=\sum_{n\ge0}\Ket{n}\Bra{n}=\hat I$，
-而 $\hat W\hat W^\dag=\sum_{n\ge0}\Ket{n+1}\Bra{n+1}=\hat I-\Ket{0}\Bra{0}$。
-
-散射算符取
-$\hat S=\left(\hat\Omega^-\right)^\dag\hat\Omega^+$，
-即将入射的自由波包经相互作用演化后，以出射的自由波包表示。
-由于两种波算符的值域相同，
-\begin{align}
-\hat S^\dag\hat S&=\left(\hat\Omega^+\right)^\dag\hat P_{\mathrm{sc}}\hat\Omega^+=\hat I,\\
-\hat S\hat S^\dag&=\left(\hat\Omega^-\right)^\dag\hat P_{\mathrm{sc}}\hat\Omega^-=\hat I.
-\end{align}
-从交织关系又有
-$\hat S\hat H_0=\left(\hat\Omega^-\right)^\dag\hat H\hat\Omega^+=\hat H_0\hat S$，
-表示散射算符保持自由能量。幺正性要求其本征值的模为一。
-若势为中心势，则 $\hat H,\hat H_0,\hat V$ 均为转动标量。
-Green 算符、跃迁算符和波算符也保持相应转动关系，故 $\hat S$ 与轨道角动量各分量对易。
-
-计算 $\hat S$ 的波矢矩阵元时，由波算符的定义先得到
-$\Braket{\bm k_{\mathrm f}|\hat S|\bm k_{\mathrm i}}=\Braket{\psi_{\bm k_{\mathrm f}}^-|\psi_{\bm k_{\mathrm i}}^+}$。
-加减 $\Braket{\psi_{\bm k_{\mathrm f}}^+|\psi_{\bm k_{\mathrm i}}^+}$，并用式 \eqref{eq:scattering-ls-full} 的伴随，
-剩下的 bra 之差为 $\Bra{\bm k_{\mathrm f}}\hat V
-\left[\hat G^+\left(E_{\mathrm f}\right)-\hat G^-\left(E_{\mathrm f}\right)\right]$。
-它作用到能量为 $E_{\mathrm i}$ 的散射 ket 时，Green 函数之差变为
-$\left(E_{\mathrm f}-E_{\mathrm i}+\mathrm{i}0\right)^{-1}
--\left(E_{\mathrm f}-E_{\mathrm i}-\mathrm{i}0\right)^{-1}$。
-由 $\lim_{\eta\downarrow0}\eta/\left(x^2+\eta^2\right)=\pi\delta\left(x\right)$ 得
+现在计算散射算符在自由波矢基中的矩阵元（$S$ 矩阵元）$S_{\mathrm{fi}}=\Braket{\bm k_{\mathrm f}|\hat S|\bm k_{\mathrm i}}$。由波算符定义得
+\begin{equation}
+\Braket{\bm k_{\mathrm f}|\hat S|\bm k_{\mathrm i}}
+=\Braket{\psi_{\bm k_{\mathrm f}}^-|\psi_{\bm k_{\mathrm i}}^+}.
+\end{equation}
+加减 $\Braket{\psi_{\bm k_{\mathrm f}}^+|\psi_{\bm k_{\mathrm i}}^+}=\delta^{\left(3\right)}\left(\bm k_{\mathrm f}-\bm k_{\mathrm i}\right)$，并利用式 \eqref{eq:scattering-ls-full} 的伴随式给出
+\begin{equation}
+\Bra{\psi_{\bm k_{\mathrm f}}^-}-\Bra{\psi_{\bm k_{\mathrm f}}^+}
+=\Bra{\bm k_{\mathrm f}}\hat V\left[\hat G^+\left(E_{\mathrm f}\right)-\hat G^-\left(E_{\mathrm f}\right)\right],
+\end{equation}
+其中 $E_{\mathrm i}=E_{k_{\mathrm i}}$、$E_{\mathrm f}=E_{k_{\mathrm f}}$。将其作用在满足 $\hat H\Ket{\psi_{\bm k_{\mathrm i}}^+}=E_{\mathrm i}\Ket{\psi_{\bm k_{\mathrm i}}^+}$ 的右矢上，并利用分布恒等式
+\begin{equation}
+\lim_{\varepsilon\to 0^+}\left(\frac{1}{x+\mathrm{i}\varepsilon}-\frac{1}{x-\mathrm{i}\varepsilon}\right)
+=\lim_{\varepsilon\to 0^+}\frac{-2\mathrm{i}\varepsilon}{x^2+\varepsilon^2}=-2\pi\mathrm{i}\,\delta\left(x\right),
+\end{equation}
+可得
 \begin{align}
 \Braket{\bm k_{\mathrm f}|\hat S|\bm k_{\mathrm i}}
-&=\delta^{\left(3\right)}\left(\bm k_{\mathrm f}-\bm k_{\mathrm i}\right)\\
-&\quad-2\pi\mathrm{i}\,\delta\left(E_{\mathrm f}-E_{\mathrm i}\right)
-\Braket{\bm k_{\mathrm f}|\hat T^+\left(E_{\mathrm i}\right)|\bm k_{\mathrm i}} .
+&=\Braket{\psi_{\bm k_{\mathrm f}}^+|\psi_{\bm k_{\mathrm i}}^+}
++\Braket{\bm k_{\mathrm f}|\hat V\left[\hat G^+\left(E_{\mathrm f}\right)-\hat G^-\left(E_{\mathrm f}\right)\right]|\psi_{\bm k_{\mathrm i}}^+}\nonumber\\
+&=\delta^{\left(3\right)}\left(\bm k_{\mathrm f}-\bm k_{\mathrm i}\right)
++\left(\frac{1}{E_{\mathrm f}-E_{\mathrm i}+\mathrm{i}\varepsilon}-\frac{1}{E_{\mathrm f}-E_{\mathrm i}-\mathrm{i}\varepsilon}\right)
+\Braket{\bm k_{\mathrm f}|\hat V|\psi_{\bm k_{\mathrm i}}^+}\nonumber\\
+&=\delta^{\left(3\right)}\left(\bm k_{\mathrm f}-\bm k_{\mathrm i}\right)
+-2\pi\mathrm{i}\,\delta\left(E_{\mathrm f}-E_{\mathrm i}\right)
+\Braket{\bm k_{\mathrm f}|\hat T^+\left(E_{\mathrm i}\right)|\bm k_{\mathrm i}}.
 \label{eq:scattering-s-t}
 \end{align}
-其中 $E_{\mathrm i}=E_{k_{\mathrm i}}$、$E_{\mathrm f}=E_{k_{\mathrm f}}$。能量 delta 函数把跃迁矩阵元限制在能壳上。
+式 \eqref{eq:scattering-s-t} 是形式散射理论的核心关系之一：第一项 $\delta^{\left(3\right)}\left(\bm k_{\mathrm f}-\bm k_{\mathrm i}\right)$ 代表未受散射的直通波，第二项中的能量 delta 函数 $\delta\left(E_{\mathrm f}-E_{\mathrm i}\right)$ 严格保证能量守恒，并将跃迁算符限制在能壳 $E_{\mathrm f}=E_{\mathrm i}$ 上。
 
-\subsection{能量归一化的角动量基}
-对自由 Hamilton 算符，取共同广义本征基 $\Ket{E,\ell,m}$，
-其中 $E=\hbar^2k^2/\left(2\mu\right)>0$，$\hat L^2,\hat L_z$ 的无量纲本征值分别为 $\ell\left(\ell+1\right)$ 和 $m$。
-相应的正交及完备关系为
+\subsection{能量归一化的角动量表象与分波 \texorpdfstring{$S$}{S} 矩阵}
+当相互作用为中心势时，$\hat H_0,\hat L^2,\hat L_z$ 构成一组完备对易力学量，且它们全部与 $\hat S$ 对易。因此，在它们的共同广义本征基 $\Ket{E,l,m}$（能量 $E=\hbar^2 k^2/\left(2\mu\right)>0$）中，$\hat S$ 必然对角化。该基底采用能量 delta 归一化，正交与完备关系为
 \begin{align}
-\Braket{E',\ell',m'|E,\ell,m}&=\delta\left(E'-E\right)\delta_{\ell'\ell}\delta_{m'm},\\
-\sum_{\ell,m}\int_0^\infty\Ket{E,\ell,m}\Bra{E,\ell,m}\,\mathrm{d}E&=\hat I.
+\Braket{E',l',m'|E,l,m}&=\delta\left(E'-E\right)\delta_{l'l}\delta_{m'm},\\
+\sum_{l=0}^{\infty}\sum_{m=-l}^{l}\int_0^\infty\Ket{E,l,m}\Bra{E,l,m}\,\mathrm{d}E&=\hat I.
 \end{align}
-取位置矩阵元后，两式分别给出波函数的空间正交关系和重建位置 delta 函数的完备关系。
-自由径向方程的正则解与 $j_\ell\left(kr\right)$ 成正比。选相位 $\mathrm{i}^\ell$，
-\begin{equation}
-\Braket{\bm r|E,\ell,m}=C_\ell\left(k\right)j_\ell\left(kr\right)Y_{\ell m}\left(\hat{\bm r}\right),
-\qquad C_\ell\left(k\right)=\mathrm{i}^\ell\sqrt{\frac{2\mu k}{\pi\hbar^2}}.
-\end{equation}
-为验证归一化，先用球谐正交性消去不同 $\ell,m$ 的项，再用径向分布恒等式
-\begin{equation}
-\int_0^\infty \left[krj_\ell\left(kr\right)\right]
-\left[k'rj_\ell\left(k'r\right)\right]\,\mathrm{d}r=\frac{\pi}{2}\delta\left(k-k'\right).
-\end{equation}
-留下 $\left|C_\ell\left(k\right)\right|^2\pi\delta\left(k'-k\right)/\left(2k^2\right)$。
-由 $\mathrm{d}E/\mathrm{d}k=\hbar^2k/\mu$，这恰为 $\delta\left(E'-E\right)$。
-完备性也可从下述波矢表象看出。
 
-球谐加法公式把 Rayleigh 展开写成
+自由径向方程在原点的正则解正比于 $j_l\left(kr\right)$。选取相位约定 $\mathrm{i}^l$，令坐标波函数为
+\begin{equation}
+\Braket{\bm r|E,l,m}=C_l\left(k\right)j_l\left(kr\right)Y_{l m}\left(\bm e_r\right),
+\qquad
+C_l\left(k\right)=\mathrm{i}^l\sqrt{\frac{2\mu k}{\pi\hbar^2}}.
+\end{equation}
+验证其归一化：先由球谐函数的正交性得 $\delta_{l'l}\delta_{m'm}$，再借助球 Bessel 函数的径向正交恒等式
+\begin{equation}
+\int_0^\infty\left[kr j_l\left(kr\right)\right]\left[k'r j_l\left(k'r\right)\right]\,\mathrm{d}r
+=\frac{\pi}{2}\delta\left(k'-k\right),
+\end{equation}
+并由 $\mathrm{d}E/\mathrm{d}k=\hbar^2 k/\mu$ 得 $\delta\left(k'-k\right)=\left(\hbar^2 k/\mu\right)\delta\left(E'-E\right)$，从而
 \begin{align}
-\sum_m Y_{\ell m}\left(\hat{\bm r}\right)Y_{\ell m}^*\left(\hat{\bm k}\right)
-&=\frac{2\ell+1}{4\pi}P_\ell\left(\hat{\bm k}\cdot\hat{\bm r}\right),\\
+\Braket{E',l',m'|E,l,m}
+&=\delta_{l'l}\delta_{m'm} C_l^*\left(k'\right)C_l\left(k\right)
+\frac{\pi}{2kk'}\delta\left(k'-k\right)\nonumber\\
+&=\delta_{l'l}\delta_{m'm}\frac{2\mu k}{\pi\hbar^2}\cdot\frac{\pi}{2k^2}\cdot\frac{\hbar^2 k}{\mu}\delta\left(E'-E\right)
+=\delta\left(E'-E\right)\delta_{l'l}\delta_{m'm}.
+\end{align}
+
+下面求能量角动量基与自由波矢基之间的变换矩阵元 $\Braket{\bm k'|E,l,m}$。结合球谐加法定理 $\frac{2l+1}{4\pi}P_l\left(\bm e_{\bm k}\cdot\bm e_r\right)=\sum_m Y_{l m}\left(\bm e_r\right)Y_{l m}^*\left(\bm e_{\bm k}\right)$，平面波的 Rayleigh 展开及其复共轭为
+\begin{align}
 \mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}
-&=4\pi\sum_{\ell,m}\mathrm{i}^{\ell}j_\ell\left(kr\right)
-Y_{\ell m}\left(\hat{\bm r}\right)Y_{\ell m}^*\left(\hat{\bm k}\right).
+&=4\pi\sum_{l,m}\mathrm{i}^l j_l\left(kr\right)
+Y_{l m}\left(\bm e_r\right)Y_{l m}^*\left(\bm e_{\bm k}\right),\\
+\mathrm{e}^{-\mathrm{i}\bm k'\cdot\bm r}
+&=4\pi\sum_{l',m'}\left(-\mathrm{i}\right)^{l'}j_{l'}\left(k'r\right)
+Y_{l'm'}^*\left(\bm e_r\right)Y_{l'm'}\left(\bm e_{\bm k'}\right).
 \end{align}
-在 $\Braket{\bm k'|E,\ell,m}$ 中插入位置完备关系，用上式的复共轭表示 Fourier 核。
-球谐正交性只留下给定的 $\ell,m$，随后径向正交积分给出
+将上式代入 $\Braket{\bm k'|E,l,m}=\int\Braket{\bm k'|\bm r}\Braket{\bm r|E,l,m}\,\mathrm{d}^3\bm r$，球谐函数正交性仅保留 $\left(l',m'\right)=\left(l,m\right)$，相位 $\left(-\mathrm{i}\right)^l$ 与 $C_l\left(k\right)$ 中的 $\mathrm{i}^l$ 恰好抵消：
 \begin{align}
-\Braket{\bm k'|E,\ell,m}
-&=\frac{4\pi C_\ell\left(k\right)\left(-\mathrm{i}\right)^\ell}{\left(2\pi\right)^{3/2}}
-Y_{\ell m}\left(\hat{\bm k}'\right)\frac{\pi}{2kk'}\,\delta\left(k'-k\right)\\
-&=\sqrt{\frac{\hbar^2}{\mu k}}\,\delta\left(E_{k'}-E\right)
-Y_{\ell m}\left(\hat{\bm k}'\right).
+\Braket{\bm k'|E,l,m}
+&=\frac{4\pi}{\left(2\pi\right)^{3/2}}\left(-\mathrm{i}\right)^l C_l\left(k\right)
+Y_{l m}\left(\bm e_{\bm k'}\right)\int_0^\infty r^2 j_l\left(k'r\right)j_l\left(kr\right)\,\mathrm{d}r\nonumber\\
+&=\frac{4\pi}{\left(2\pi\right)^{3/2}}\sqrt{\frac{2\mu k}{\pi\hbar^2}}\,
+Y_{l m}\left(\bm e_{\bm k'}\right)\frac{\pi}{2kk'}\delta\left(k'-k\right)\nonumber\\
+&=\sqrt{\frac{\hbar^2}{\mu k}}\,\delta\left(E_{k'}-E\right)Y_{l m}\left(\bm e_{\bm k'}\right).
 \end{align}
-这一步的 $\left(-\mathrm{i}\right)^\ell$ 与所选的 $\mathrm{i}^\ell$ 抵消。
-波矢表象的径向 Jacobian 为 $k^2\mathrm{d}k=\left(\mu k/\hbar^2\right)\mathrm{d}E$。
-因此在各能量上对球谐函数求和，径向 Jacobian 与上述系数的平方相消，得到波矢空间的完备关系。
+反过来，注意到波矢空间径向体积元满足 $k^2\,\mathrm{d}k=\left(\mu k/\hbar^2\right)\mathrm{d}E$，直接对上式作积分求和即可验证 $\Ket{E,l,m}$ 的完备性。
 
-对中心势，$\hat S$ 与 $\hat H_0$ 及全部转动对易。
-各 $E,\ell$ 的转动表示不可约，故 $\hat S$ 在该子空间内是与 $m$ 无关的标量：
+对中心势，$\hat S$ 与 $\hat H_0$ 及全部转动算符对易。由于每个固定 $\left(E,l\right)$ 子空间承载转动群的不可约表示，由 Schur 引理可知 $\hat S$ 在该子空间内必为与磁量子数 $m$ 无关的标量倍数：
 \begin{equation}
-\Braket{E',\ell',m'|\hat S|E,\ell,m}
-=S_\ell\left(E\right)\delta\left(E'-E\right)\delta_{\ell'\ell}\delta_{m'm}.
+\Braket{E',l',m'|\hat S|E,l,m}
+=S_l\left(E\right)\delta\left(E'-E\right)\delta_{l'l}\delta_{m'm}.
 \end{equation}
-在 $\Braket{\bm k_{\mathrm f}|\hat S-\hat I|\bm k_{\mathrm i}}$ 中插入两次角动量基完备关系。
-角动量 delta 函数合并两组求和，能量 delta 函数合并两次积分中的能量参数。
-再用波矢矩阵元，一个能量 delta 函数完成积分，另一个留下 $\delta\left(E_{\mathrm f}-E_{\mathrm i}\right)$，
-从而
-\begin{equation}
+在 $\Braket{\bm k_{\mathrm f}|\hat S-\hat I|\bm k_{\mathrm i}}$ 中插入两次 $\Ket{E,l,m}$ 完备关系，利用变换核 $\Braket{\bm k|E,l,m}$ 完成能量积分：
+\begin{align}
 \Braket{\bm k_{\mathrm f}|\hat S-\hat I|\bm k_{\mathrm i}}
-=\frac{\hbar^2\delta\left(E_{\mathrm f}-E_{\mathrm i}\right)}{\mu k_{\mathrm i}}
-\sum_{\ell,m}Y_{\ell m}\left(\hat{\bm k}_{\mathrm f}\right)
-Y_{\ell m}^*\left(\hat{\bm k}_{\mathrm i}\right)\left[S_\ell\left(E_{\mathrm i}\right)-1\right].
-\end{equation}
-与式 \eqref{eq:scattering-s-t} 比较，得 $\hat T^+$ 在能壳上的矩阵元
+&=\sum_{l,m}\int_0^\infty\mathrm{d}E\,
+\Braket{\bm k_{\mathrm f}|E,l,m}\left[S_l\left(E\right)-1\right]\Braket{E,l,m|\bm k_{\mathrm i}}\nonumber\\
+&=\frac{\hbar^2}{\mu k_{\mathrm i}}\delta\left(E_{\mathrm f}-E_{\mathrm i}\right)
+\sum_{l,m}Y_{l m}\left(\bm e_{\bm k_{\mathrm f}}\right)Y_{l m}^*\left(\bm e_{\bm k_{\mathrm i}}\right)
+\left[S_l\left(E_{\mathrm i}\right)-1\right].
+\end{align}
+与式 \eqref{eq:scattering-s-t} 比较能壳上的系数，得到跃迁算符的在壳矩阵元：
 \begin{equation}
 \Braket{\bm k_{\mathrm f}|\hat T^+\left(E_{\mathrm i}\right)|\bm k_{\mathrm i}}
 =\frac{\mathrm{i}\hbar^2}{2\pi\mu k_{\mathrm i}}
-\sum_{\ell,m}Y_{\ell m}\left(\hat{\bm k}_{\mathrm f}\right)
-Y_{\ell m}^*\left(\hat{\bm k}_{\mathrm i}\right)\left[S_\ell\left(E_{\mathrm i}\right)-1\right].
+\sum_{l,m}Y_{l m}\left(\bm e_{\bm k_{\mathrm f}}\right)Y_{l m}^*\left(\bm e_{\bm k_{\mathrm i}}\right)
+\left[S_l\left(E_{\mathrm i}\right)-1\right].
 \end{equation}
-代入式 \eqref{eq:scattering-t-amplitude} 并用球谐加法公式，可得
-$f\left(\theta\right)=\left(2\mathrm{i}k\right)^{-1}\sum_\ell
-\left(2\ell+1\right)\left[S_\ell\left(E_k\right)-1\right]P_\ell\left(\cos\theta\right)$。
-由于 $\hat S$ 幺正，$\left|S_\ell\right|=1$。
-令 $S_\ell=\mathrm{e}^{2\mathrm{i}\delta_\ell}$ 就恢复式 \eqref{eq:scattering-partial-amplitude}，
-说明相移是同一分波的散射本征相位的一半。
+代入式 \eqref{eq:scattering-t-amplitude}，再利用球谐加法定理对 $m$ 求和（设 $\theta$ 为 $\bm e_{\bm k_{\mathrm f}}$ 与 $\bm e_{\bm k_{\mathrm i}}$ 的夹角），立得
+\begin{equation}
+f\left(\theta\right)
+=\frac{1}{2\mathrm{i}k}\sum_{l=0}^{\infty}\left(2l+1\right)
+\left[S_l\left(E_k\right)-1\right]P_l\left(\cos\theta\right).
+\end{equation}
+由 $\hat S$ 的幺正性必有 $\left|S_l\left(E_k\right)\right|=1$，因此可参数化为 $S_l\left(E_k\right)=\mathrm{e}^{2\mathrm{i}\delta_l}$，其中 $\delta_l$ 为实数。代入上式并利用 $\mathrm{e}^{2\mathrm{i}\delta_l}-1=2\mathrm{i}\,\mathrm{e}^{\mathrm{i}\delta_l}\sin\delta_l$，精确恢复第 4.4 节的分波散射振幅 \eqref{eq:scattering-partial-amplitude}：
+\begin{equation}
+f\left(\theta\right)=\frac{1}{k}\sum_{l=0}^{\infty}\left(2l+1\right)\mathrm{e}^{\mathrm{i}\delta_l}\sin\delta_l\,P_l\left(\cos\theta\right).
+\end{equation}
+由此可见，分波相移 $\delta_l$ 正是散射算符 $\hat S$ 在角动量本征通道中本征相位的一半。
 
 \subsection{光学定理}
-对于实势的单通道弹性散射，固定入射波矢 $\bm k$，光学定理将前向振幅和总截面联系起来：
+对于实势（厄米势 $\hat V^\dag=\hat V$）的单通道弹性散射，概率守恒在任意非中心或中心势中都导出一条深刻的普适恒等式——\textbf{光学定理}（optical theorem）：
 \begin{equation}
-\operatorname{Im}f\left(\bm k,\bm k\right)=\frac{k}{4\pi}\sigma_{\mathrm T},
-\qquad \sigma_{\mathrm T}=\int_{4\pi}\left|f\left(k\hat{\bm k}',\bm k\right)\right|^2\,\mathrm{d}\Omega'.
+\operatorname{Im}f\left(\bm k,\bm k\right)=\frac{k}{4\pi}\sigma_{\mathrm{t}},
+\qquad
+\sigma_{\mathrm{t}}=\int_{4\pi}\left|f\left(k\bm e_{\bm k'},\bm k\right)\right|^2\,\mathrm{d}\Omega'.
 \end{equation}
-由自由 Green 算符形式的 Lippmann--Schwinger 方程取伴随，得到
+它将前向散射振幅（$\theta=0$，即 $\bm k_{\mathrm f}=\bm k_{\mathrm i}=\bm k$）的虚部与全空间的总散射截面直接联系起来。下面分别从算符恒等式、分波展开与概率流守恒三个视角阐明这一定理。
+
+\paragraph{1. 形式散射理论的严格证明}
+由自由 Green 算符形式的 Lippmann--Schwinger 方程 \eqref{eq:scattering-ls-free}（$\Ket{\psi_{\bm k}^+}=\Ket{\bm k}+\hat G_0^+\left(E_k\right)\hat V\Ket{\psi_{\bm k}^+}$）取伴随，整理出自由左矢：
 \begin{equation}
 \Bra{\bm k}=\Bra{\psi_{\bm k}^+}-\Bra{\psi_{\bm k}^+}\hat V\hat G_0^-\left(E_k\right).
 \end{equation}
-用它计算 $\Braket{\bm k|\hat T^+\left(E_k\right)|\bm k}$，
-再把 $\hat T^+\Ket{\bm k}$ 换成 $\hat V\Ket{\psi_{\bm k}^+}$。
-把自由 Green 算符展开为主值与 delta 两部分，
+据此计算前向跃迁矩阵元 $\Braket{\bm k|\hat T^+\left(E_k\right)|\bm k}=\Braket{\bm k|\hat V|\psi_{\bm k}^+}$：
 \begin{equation}
-\hat G_0^-\left(E_k\right)=\operatorname{PV}\left(E_k-\hat H_0\right)^{-1}
-+\mathrm{i}\pi\delta\left(E_k-\hat H_0\right).
+\Braket{\bm k|\hat T^+\left(E_k\right)|\bm k}
+=\Braket{\psi_{\bm k}^+|\hat V|\psi_{\bm k}^+}
+-\Braket{\psi_{\bm k}^+|\hat V\hat G_0^-\left(E_k\right)\hat V|\psi_{\bm k}^+}.
 \end{equation}
-由于 $\hat V$ 自伴，势的对角矩阵元和主值部分为实数。由剩下的 delta 项得到
+应用 Sokhotski--Plemelj 分布公式，将 $\hat G_0^-\left(E_k\right)=\left(E_k-\hat H_0-\mathrm{i}\varepsilon\right)^{-1}$ 分解为主值与 delta 两部分：
+\begin{equation}
+\hat G_0^-\left(E_k\right)
+=\operatorname{PV}\left(E_k-\hat H_0\right)^{-1}+\mathrm{i}\pi\delta\left(E_k-\hat H_0\right).
+\end{equation}
+由于 $\hat V$ 与 $\operatorname{PV}\left(E_k-\hat H_0\right)^{-1}$ 均为厄米算符，其对角期望值均为实数。因此前向跃迁矩阵元的虚部完全来自 delta 项：
 \begin{align}
 \operatorname{Im}\Braket{\bm k|\hat T^+\left(E_k\right)|\bm k}
-&=-\pi\Braket{\psi_{\bm k}^+|\hat V\delta\left(E_k-\hat H_0\right)\hat V|\psi_{\bm k}^+}\\
-&=-\pi\int_{\mathbb R^3}
-\left|\Braket{\bm k'|\hat T^+\left(E_k\right)|\bm k}\right|^2
-\delta\left(E_k-E_{k'}\right)\,\mathrm{d}^3k'\\
-&=-\frac{\pi\mu k}{\hbar^2}\int_{4\pi}
-\left|\Braket{k\hat{\bm k}'|\hat T^+\left(E_k\right)|\bm k}\right|^2\,\mathrm{d}\Omega'.
+&=-\pi\Braket{\psi_{\bm k}^+|\hat V\delta\left(E_k-\hat H_0\right)\hat V|\psi_{\bm k}^+}\nonumber\\
+&=-\pi\int\Braket{\psi_{\bm k}^+|\hat V|\bm k'}\delta\left(E_k-E_{k'}\right)\Braket{\bm k'|\hat V|\psi_{\bm k}^+}\,\mathrm{d}^3\bm k'\nonumber\\
+&=-\pi\int\left|\Braket{\bm k'|\hat T^+\left(E_k\right)|\bm k}\right|^2
+\delta\left(E_k-E_{k'}\right)\,\mathrm{d}^3\bm k'.
 \end{align}
-第二式插入自由态完备关系，第三式用
-$\delta\left(E_k-E_{k'}\right)=\mu\delta\left(k'-k\right)/\left(\hbar^2k\right)$。
-将振幅与跃迁矩阵元之间的系数代入，角积分化为总截面，得到光学定理。
-
-中心势下还可直接验证。由 $P_\ell\left(1\right)=1$，
-前向振幅的虚部为 $k^{-1}\sum_\ell\left(2\ell+1\right)\sin^2\delta_\ell$，
-逐项等于相应分波总截面的 $k/\left(4\pi\right)$ 倍。
-
-也可从概率流守恒理解这一结果。定态实势散射解满足 $\int_{4\pi}r^2J_r\,\mathrm{d}\Omega=0$。
-入射平面波的净通量为零，纯散射项的净通量趋于 $\hbar k\sigma_{\mathrm T}/\mu$，
-因而必须保留两者的干涉。令 $x=1-\cos\theta$，并写
-$g\left(x\right)=\left(2-x\right)\int_0^{2\pi}f\left(\theta,\varphi\right)\,\mathrm{d}\varphi$。
-直接在径向流中代入式 \eqref{eq:scattering-far-field} 的领先波，干涉通量的领先项为
+在球坐标下写入 $\mathrm{d}^3\bm k'=k'^2\,\mathrm{d}k'\,\mathrm{d}\Omega'$ 并利用 $\delta\left(E_k-E_{k'}\right)=\frac{\mu}{\hbar^2 k}\delta\left(k'-k\right)$ 完成径向积分：
 \begin{equation}
-\frac{\hbar kr}{\mu}\operatorname{Re}\int_0^2
-g\left(x\right)\mathrm{e}^{\mathrm{i}krx}\,\mathrm{d}x .
+\operatorname{Im}\Braket{\bm k|\hat T^+\left(E_k\right)|\bm k}
+=-\frac{\pi\mu k}{\hbar^2}\int_{4\pi}
+\left|\Braket{k\bm e_{\bm k'}|\hat T^+\left(E_k\right)|\bm k}\right|^2\,\mathrm{d}\Omega'.
 \end{equation}
-因 $g\left(2\right)=0$，对角积分分部积分后只余前向端点 $\mathrm{i}g\left(0\right)/\left(kr\right)$，
-另有 $o\left(r^{-1}\right)$ 的振荡积分余项。这里假设振幅足够光滑并具有通常的短程远场展开，
-使次阶干涉项的角积分趋零。用 $g\left(0\right)=4\pi f\left(\bm k,\bm k\right)$，
-净干涉通量即 $-4\pi\hbar\operatorname{Im}f\left(\bm k,\bm k\right)/\mu$，与纯散射通量相消。
+最后代入关系式 \eqref{eq:scattering-t-amplitude}（即 $\Braket{\bm k'|\hat T^+\left(E_k\right)|\bm k}=-\frac{\hbar^2}{4\pi^2\mu}f\left(\bm k',\bm k\right)$），即得
+\begin{equation}
+-\frac{\hbar^2}{4\pi^2\mu}\operatorname{Im}f\left(\bm k,\bm k\right)
+=-\frac{\pi\mu k}{\hbar^2}\left(\frac{\hbar^2}{4\pi^2\mu}\right)^2
+\int_{4\pi}\left|f\left(k\bm e_{\bm k'},\bm k\right)\right|^2\,\mathrm{d}\Omega'
+=-\frac{\hbar^2 k}{16\pi^3\mu}\sigma_{\mathrm{t}},
+\end{equation}
+两边消去公因子即证得 $\operatorname{Im}f\left(\bm k,\bm k\right)=\frac{k}{4\pi}\sigma_{\mathrm{t}}$。
+
+\paragraph{2. 中心势的分波验证}
+对中心势，由 $P_l\left(1\right)=1$ 直接对式 \eqref{eq:scattering-partial-amplitude} 取 $\theta=0$ 的虚部：
+\begin{equation}
+\operatorname{Im}f\left(0\right)
+=\frac{1}{k}\sum_{l=0}^{\infty}\left(2l+1\right)\sin^2\delta_l
+=\frac{k}{4\pi}\sum_{l=0}^{\infty}\frac{4\pi}{k^2}\left(2l+1\right)\sin^2\delta_l
+=\frac{k}{4\pi}\sigma_{\mathrm{t}}.
+\end{equation}
+值得一提的是，一阶 Born 近似给出的实中心势振幅 $f_{\mathrm B}\left(\theta\right)$ 纯为实数，故 $\operatorname{Im}f_{\mathrm B}\left(0\right)=0$，而 $\sigma_{\mathrm{t}}^{\mathrm B}>0$。这并不矛盾：因为 $\sigma_{\mathrm{t}}$ 起始于势的二阶 $O\left(V^2\right)$，光学定理把一阶截面的积分与\textbf{二阶} Born 振幅的虚部 $\operatorname{Im}f^{\left(2\right)}\left(0\right)$ 联系在一起。
+
+\paragraph{3. 远场概率流守恒的物理阐释}
+物理上，光学定理源于入射波与前向散射波之间的相消干涉（“阴影效应”）：被靶散射到各个方向的总粒子流，必须恰好由前向入射束的减弱来补偿。定量地，对实势定态散射解，概率守恒要求通过半径 $r\to\infty$ 大球面的净径向概率流为零：
+\begin{equation}
+\Phi_{\mathrm{tot}}=\lim_{r\to\infty}\int_{4\pi}J_r\,r^2\,\mathrm{d}\Omega=0.
+\end{equation}
+将远场渐近波函数 \eqref{eq:scattering-far-field}（$\psi\simeq\mathrm{e}^{\mathrm{i}kr\cos\theta}+f\left(\theta,\varphi\right)\mathrm{e}^{\mathrm{i}kr}/r$）代入 $J_r=\frac{\hbar}{\mu}\operatorname{Im}\left(\psi^*\partial_r\psi\right)$，通量拆为三部分：入射平面波的净通量 $\Phi_{\mathrm{in}}=0$；纯散射球面波的净通量 $\Phi_{\mathrm s}=\frac{\hbar k}{\mu}\sigma_{\mathrm{t}}$；以及入射波与散射波的干涉通量 $\Phi_{\mathrm{int}}$。
+
+计算干涉流密度 $J_{r,\mathrm{int}}$ 的领先项（$O\left(r^{-1}\right)$）：
+\begin{align}
+J_{r,\mathrm{int}}
+&=\frac{\hbar}{\mu}\operatorname{Im}\left[
+\mathrm{e}^{-\mathrm{i}kr\cos\theta}\left(\mathrm{i}k f\frac{\mathrm{e}^{\mathrm{i}kr}}{r}\right)
+\right.\nonumber\\
+&\qquad\qquad\left.
++f^*\frac{\mathrm{e}^{-\mathrm{i}kr}}{r}
+\left(\mathrm{i}k\cos\theta\,\mathrm{e}^{\mathrm{i}kr\cos\theta}\right)
+\right]+O\left(r^{-2}\right)\nonumber\\
+&=\frac{\hbar k}{\mu r}\operatorname{Re}\left[
+\left(1+\cos\theta\right)f\left(\theta,\varphi\right)\mathrm{e}^{\mathrm{i}kr\left(1-\cos\theta\right)}
+\right]+O\left(r^{-2}\right),
+\end{align}
+其中最后一步用到了复数的实部满足 $\operatorname{Re}\left(w^*\right)=\operatorname{Re}\left(w\right)$。令 $x=1-\cos\theta\in\left[0,2\right]$（从而 $\mathrm{d}x=\sin\theta\,\mathrm{d}\theta$ 且 $1+\cos\theta=2-x$），并定义平滑角平均函数 $g\left(x\right)=\left(2-x\right)\int_0^{2\pi}f\left(\theta,\varphi\right)\,\mathrm{d}\varphi$，于是干涉通量的领先项为
+\begin{equation}
+\Phi_{\mathrm{int}}=\frac{\hbar kr}{\mu}\operatorname{Re}\int_0^2 g\left(x\right)\mathrm{e}^{\mathrm{i}krx}\,\mathrm{d}x.
+\end{equation}
+对 $x$ 作分部积分，注意到背向端点 $g\left(2\right)=0$：
+\begin{equation}
+\int_0^2 g\left(x\right)\mathrm{e}^{\mathrm{i}krx}\,\mathrm{d}x
+=\left.\frac{g\left(x\right)\mathrm{e}^{\mathrm{i}krx}}{\mathrm{i}kr}\right|_0^2
+-\frac{1}{\mathrm{i}kr}\int_0^2 g'\left(x\right)\mathrm{e}^{\mathrm{i}krx}\,\mathrm{d}x
+=\frac{\mathrm{i}g\left(0\right)}{kr}+o\left(r^{-1}\right),
+\end{equation}
+其中余项在 $kr\to\infty$ 时由快速振荡抵消（Riemann--Lebesgue 引理）。由于在 $\theta=0$ 处 $g\left(0\right)=2\cdot 2\pi f\left(\bm k,\bm k\right)=4\pi f\left(\bm k,\bm k\right)$，代入上式立即得到
+\begin{equation}
+\lim_{r\to\infty}\Phi_{\mathrm{int}}
+=\frac{\hbar}{\mu}\operatorname{Re}\left[\mathrm{i}g\left(0\right)\right]
+=-\frac{4\pi\hbar}{\mu}\operatorname{Im}f\left(\bm k,\bm k\right).
+\end{equation}
+由 $\Phi_{\mathrm s}+\Phi_{\mathrm{int}}=0$ 同样得出 $\frac{\hbar k}{\mu}\sigma_{\mathrm{t}}=\frac{4\pi\hbar}{\mu}\operatorname{Im}f\left(\bm k,\bm k\right)$，再一次清晰揭示了光学定理的概率守恒本质。

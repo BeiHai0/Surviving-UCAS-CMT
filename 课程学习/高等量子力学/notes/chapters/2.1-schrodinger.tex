@@ -1,68 +1,93 @@
 \section{含时 Schr\"odinger 方程}
+第一章建立了量子力学的运动学框架，用 Hilbert 空间中的态矢量、厄米算符与表象描述系统在某一时刻的状态与测量统计。本章研究量子系统的时间演化规律，即量子动力学：从纯态的 Schr\"odinger 方程、时间演化算符与三种动力学绘景出发，引入传播子与 Feynman 路径积分，再将形式体系推广至混合态、复合系统与纠缠结构，最后讨论含时参量缓慢变化时的绝热演化与 Berry 几何相位。
+
 \subsection{状态的时间演化}
-设 $t_0$ 时刻系统处于归一化态 $\Ket{\psi\left(t_0\right)}$。量子态随时间的演化由含时 Schr\"odinger 方程决定：
+设系统在初始时刻 $t_0$ 处于归一化态 $\Ket{\psi\left(t_0\right)}$。在非相对论量子力学中，孤立或外场驱动的纯态随时间的演化由含时 Schr\"odinger 方程支配：
 \begin{equation}
 \boxed{\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}t}\Ket{\psi\left(t\right)}
 =\hat H\left(t\right)\Ket{\psi\left(t\right)}.}
 \label{eq:tdse-ket}
 \end{equation}
-这里 $\hat H\left(t\right)$ 是 Hamilton 算符；以下假设它在所讨论的定义域上自伴，并且方程的初值问题存在唯一解。
+其中 $\hat H\left(t\right)$ 是体系的 Hamilton 算符，在所讨论的定义域上自伴（特别地满足厄米性 $\hat H^\dag\left(t\right)=\hat H\left(t\right)$）。含时 Schr\"odinger 方程具有三条基本性质：
 
-式\eqref{eq:tdse-ket}关于态矢量是线性的。若 $\Ket{\psi_1\left(t\right)}$ 与
-$\Ket{\psi_2\left(t\right)}$ 都是同一 Hamilton 算符对应的解，则对任意常数
-$c_1,c_2\in\mathbb{C}$，
+\begin{enumerate}
+\item \textbf{时间一阶性与演化唯一性。}式\eqref{eq:tdse-ket}关于时间 $t$ 是一阶微分方程，因此在给定的初值条件 $\Ket{\psi\left(t_0\right)}$ 下，系统在任意时刻的态 $\Ket{\psi\left(t\right)}$ 由方程唯一确定。
+
+\item \textbf{线性齐次性与叠加原理。}式\eqref{eq:tdse-ket}对态矢量是线性齐次的。若 $\Ket{\psi_1\left(t\right)}$ 与 $\Ket{\psi_2\left(t\right)}$ 都是同一 Hamilton 算符对应的解，则对任意复常数 $c_1,c_2\in\mathbb{C}$，线性叠加
 \begin{equation}
 \Ket{\psi\left(t\right)}=c_1\Ket{\psi_1\left(t\right)}
 +c_2\Ket{\psi_2\left(t\right)}
 \end{equation}
-仍然是解。这是叠加原理在时间演化中的体现。
+仍是方程的解。这是态叠加原理在动力学演化中的直接体现。
 
-对式\eqref{eq:tdse-ket}取伴随，得到
+\item \textbf{总概率守恒。}对式\eqref{eq:tdse-ket}取厄米共轭，利用 $\hat H^\dag\left(t\right)=\hat H\left(t\right)$，得到左矢的演化方程
 \begin{equation}
 -\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}t}\Bra{\psi\left(t\right)}
 =\Bra{\psi\left(t\right)}\hat H\left(t\right).
 \end{equation}
-因而
+由此计算态矢量模平方的时间导数：
 \begin{align}
 \frac{\mathrm{d}}{\mathrm{d}t}\Braket{\psi\left(t\right)|\psi\left(t\right)}
-&=\Braket{\dot\psi\left(t\right)|\psi\left(t\right)}
-+\Braket{\psi\left(t\right)|\dot\psi\left(t\right)}\notag\\
+&=\left(\frac{\mathrm{d}}{\mathrm{d}t}\Bra{\psi\left(t\right)}\right)\Ket{\psi\left(t\right)}
++\Bra{\psi\left(t\right)}\left(\frac{\mathrm{d}}{\mathrm{d}t}\Ket{\psi\left(t\right)}\right)\notag\\
 &=\frac{\mathrm{i}}{\hbar}\Braket{\psi\left(t\right)|\hat H\left(t\right)|\psi\left(t\right)}
 -\frac{\mathrm{i}}{\hbar}\Braket{\psi\left(t\right)|\hat H\left(t\right)|\psi\left(t\right)}=0.
 \end{align}
-所以归一化在演化中保持不变，概率总和守恒。
+\end{enumerate}
+因此，只要初态归一化，态矢量在任意时刻都保持归一化，非相对论量子力学中的总概率（粒子数）在演化过程中守恒。
 
-\subsection{坐标表象与连续性方程}
-对单粒子 Hamilton 算符
+\subsection{坐标表象与概率连续性方程}
+考虑一维单粒子在实势场 $V\left(x,t\right)$ 中运动，其 Hamilton 算符为
 \begin{equation}
-\hat H\left(t\right)=\frac{\hat p^2}{2m}+V\left(\hat x,t\right)
+\hat H\left(t\right)=\frac{\hat p^2}{2m}+V\left(\hat x,t\right).
 \end{equation}
-取坐标表象，并使用 $\hat p=-\mathrm{i}\hbar\partial_x$，可得
+将式\eqref{eq:tdse-ket}左乘位置左矢 $\Bra{x}$，利用波函数定义 $\psi\left(x,t\right)=\Braket{x|\psi\left(t\right)}$ 以及动量算符的坐标表示 $\Braket{x|\hat p|\psi\left(t\right)}=-\mathrm{i}\hbar\frac{\partial}{\partial x}\psi\left(x,t\right)$，得到坐标表象中的含时 Schr\"odinger 方程：
 \begin{equation}
 \boxed{\mathrm{i}\hbar\frac{\partial}{\partial t}\psi\left(x,t\right)
 =\left[-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}+V\left(x,t\right)\right]
 \psi\left(x,t\right).}
 \label{eq:tdse-position}
 \end{equation}
-当 $V$ 为实函数时，把该式与其复共轭分别乘以 $\psi^*$、$\psi$ 后相减，得到连续性方程
+
+为进一步揭示概率守恒的局域形式，将式\eqref{eq:tdse-position}左乘 $\psi^*\left(x,t\right)$，同时对其复共轭式
+\begin{equation}
+-\mathrm{i}\hbar\frac{\partial}{\partial t}\psi^*\left(x,t\right)
+=\left[-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}+V\left(x,t\right)\right]
+\psi^*\left(x,t\right)
+\end{equation}
+左乘 $\psi\left(x,t\right)$，两式相减后实势能项 $V\left(x,t\right)\left|\psi\right|^2$ 消去，得到
+\begin{equation}
+\mathrm{i}\hbar\frac{\partial}{\partial t}\left(\psi^*\psi\right)
+=-\frac{\hbar^2}{2m}\left(\psi^*\frac{\partial^2\psi}{\partial x^2}
+-\psi\frac{\partial^2\psi^*}{\partial x^2}\right)
+=-\frac{\hbar^2}{2m}\frac{\partial}{\partial x}
+\left(\psi^*\frac{\partial\psi}{\partial x}-\psi\frac{\partial\psi^*}{\partial x}\right).
+\end{equation}
+两边除以 $\mathrm{i}\hbar$，便得到概率连续性方程
 \begin{equation}
 \frac{\partial\rho}{\partial t}+\frac{\partial j}{\partial x}=0,
 \qquad
-\rho=\left|\psi\right|^2,
+\rho\left(x,t\right)=\left|\psi\left(x,t\right)\right|^2,
 \qquad
-j=\frac{\hbar}{2m\mathrm{i}}
+j\left(x,t\right)=\frac{\hbar}{2m\mathrm{i}}
 \left(\psi^*\frac{\partial\psi}{\partial x}-\psi\frac{\partial\psi^*}{\partial x}\right).
 \end{equation}
-若波函数在无穷远处衰减，使边界概率流为零，则对全空间积分再次得到总概率守恒。
+其中 $\rho\left(x,t\right)$ 是概率密度，$j\left(x,t\right)$ 是概率流密度。连续性方程表明，某空间区域内总概率的减少速率等于流出该区域边界的概率通量。对无穷远处波函数衰减、概率流为零的束缚态或局域波包，对全空间积分即再次给出 $\frac{\mathrm{d}}{\mathrm{d}t}\int_{-\infty}^{\infty}\rho\left(x,t\right)\,\mathrm{d}x=0$。
 
-\subsection{不含时 Hamilton 算符}
-若 $\hat H$ 不显含时间，取能量本征态
+\subsection{不含时 Hamilton 算符与定态演化}
+当 $\hat H$ 不显含时间时，时间演化问题可化归为定态本征值问题。设 $\hat H$ 具有正交完备的能量本征基 $\left\{\Ket{n}\right\}$，满足
 \begin{equation}
-\hat H\Ket{n}=E_n\Ket{n},
+\hat H\Ket{n}=E_n\Ket{n},\qquad \Braket{n'|n}=\delta_{n'n},\qquad \sum_n\Ket{n}\Bra{n}=\hat I.
 \end{equation}
-则初态 $\Ket{\psi\left(t_0\right)}=\sum_n c_n\Ket{n}$ 的演化为
+若初态按该基展开为 $\Ket{\psi\left(t_0\right)}=\sum_n c_n\Ket{n}$，其中 $c_n=\Braket{n|\psi\left(t_0\right)}$，则将
 \begin{equation}
 \Ket{\psi\left(t\right)}
-=\sum_n c_n\mathrm{e}^{-\mathrm{i}E_n\left(t-t_0\right)/\hbar}\Ket{n}.
+=\sum_n c_n\mathrm{e}^{-\mathrm{i}E_n\left(t-t_0\right)/\hbar}\Ket{n}
 \end{equation}
-能量本征态只获得相位，因此其能量概率分布不随时间改变；一般叠加态中不同能级的相对相位随时间变化，从而产生可观测的动力学。
+代入式\eqref{eq:tdse-ket}即可验证它满足方程与初值条件（若存在连续谱，对相应部分将求和替换为积分）。在坐标表象中，记本征波函数为 $\psi_n\left(x\right)=\Braket{x|n}$，相应的波函数演化为
+\begin{equation}
+\psi\left(x,t\right)
+=\sum_n c_n\mathrm{e}^{-\mathrm{i}E_n\left(t-t_0\right)/\hbar}\psi_n\left(x\right).
+\end{equation}
+
+从上式可见，单个能量本征态在演化中仅乘以整体相位因子 $\mathrm{e}^{-\mathrm{i}E_n\left(t-t_0\right)/\hbar}$，因此任何不显含时间的可观测量的概率分布和期望值均不随时间变化，故称为定态。对于不同能级的叠加态，各项之间的相对相位 $\mathrm{e}^{-\mathrm{i}\left(E_n-E_{n'}\right)\left(t-t_0\right)/\hbar}$ 随时间振荡，正是这种能级间干涉产生了可观测的量子动力学。
