@@ -259,7 +259,7 @@ D&\approx\left(r_0\gamma_1\right)\left(-\frac{1}{x^2}\right)-\frac{2}{x^2}
 =\frac{x^3}{3}\left[\frac{3 j_1\left(\alpha\right)}{\alpha j_0\left(\alpha\right)}-1\right]
 =\frac{\left(kr_0\right)^3}{3}\left(\frac{3}{\alpha^2}-\frac{3\cot\alpha}{\alpha}-1\right).
 \end{equation}
-因低能下 $\tan\delta_1\ll 1$，分母 $1-\mathrm{i}\tan\delta_1\approx 1$，代回 $\alpha=\frac{r_0\sqrt{2\mu V_0}}{\hbar}$，即得 $p$ 波散射振幅：
+因低能下 $\tan\delta_1\ll 1$，分母 $1-\mathrm{i}\tan\delta_1\approx 1$，代回 $\alpha=\frac{r_0\sqrt{2\mu V_0}}{\hbar}$，得到 p 波散射振幅：
 \begin{equation}
 \boxed{
 \begin{aligned}
@@ -268,13 +268,13 @@ f^{\left(p\right)}\left(\theta\right)&\approx k^2 r_0^3\left[\frac{3\hbar^2}{2\m
 }
 \end{equation}
 
-\item \textbf{相移的 Born 近似。}
-直接应用相移的一阶 Born 近似公式：
+\item
+相移的一阶 Born 近似公式：
 \begin{equation}
 \delta_l^{\mathrm B}\left(k\right)
 =-\frac{2\mu k}{\hbar^2}\int_0^\infty r^2 V\left(r\right)j_l^2\left(kr\right)\,\mathrm{d}r.
 \end{equation}
-对 $p$ 波（$l=1$），在积分区间 $0\le r\le r_0$ 内 $kr\le kr_0\ll 1$，取领头项 $j_1\left(kr\right)\approx\frac{kr}{3}$ 代入积分：
+对 p 波（$l=1$），在积分区间 $0\leqslant r\le r_0$ 内 $kr\leqslant kr_0\ll 1$，取近似 $j_1\left(kr\right)\approx\frac{kr}{3}$ 代入积分：
 \begin{equation}
 \delta_1^{\mathrm B}\left(k\right)
 =\frac{2\mu k V_0}{\hbar^2}\int_0^{r_0}r^2 j_1^2\left(kr\right)\,\mathrm{d}r
@@ -284,13 +284,14 @@ f^{\left(p\right)}\left(\theta\right)&\approx k^2 r_0^3\left[\frac{3\hbar^2}{2\m
 在小相移近似下 $\mathrm{e}^{\mathrm{i}\delta_1}\sin\delta_1\approx\delta_1^{\mathrm B}$，于是
 \begin{equation}
 \boxed{
-f_1^{\mathrm B}\left(k\right)\approx\frac{2\mu V_0 k^2 r_0^5}{45\hbar^2},\qquad
-f_{\mathrm B}^{\left(p\right)}\left(\theta\right)\approx\frac{2\mu V_0 k^2 r_0^5}{15\hbar^2}\cos\theta.
+f_{\mathrm B}^{\left(p\right)}\left(\theta\right)
+=\frac{3 }{k } \mathrm{e}^{\mathrm{B}}_1 \sin(\delta^{\mathrm{B}_1})\cos\theta
+\approx\frac{2\mu V_0 k^2 r_0^5}{15\hbar^2}\cos\theta.
 }
 \end{equation}
 
-\item \textbf{弱势极限（$\alpha\ll 1$）下验证重合。}
-当 $V_0$ 为小量时，$\alpha^2=\frac{2\mu V_0 r_0^2}{\hbar^2}\ll 1$。由于 $\frac{3}{\alpha^2}-\frac{3\cot\alpha}{\alpha}-1$ 中 $\alpha^{-2}$ 项与常数项会连续抵消，将 $\cot\alpha$ 展至 $\alpha^3$ 阶。利用 $\frac{1}{1-u}\approx 1+u+u^2$：
+\item
+当 $V_0$ 为小量时，$\alpha^2=\frac{2\mu V_0 r_0^2}{\hbar^2}\ll 1$。将 $\cot\alpha$ 展至 $\alpha^3$ 阶。利用 $\frac{1}{1-u}\approx 1+u+u^2$：
 \begin{align}
 \cot\alpha
 &=\frac{\cos\alpha}{\sin\alpha}
@@ -299,19 +300,18 @@ f_{\mathrm B}^{\left(p\right)}\left(\theta\right)\approx\frac{2\mu V_0 k^2 r_0^5
 \left(1+\frac{\alpha^2}{6}+\frac{7\alpha^4}{360}\right)
 \approx\frac{1}{\alpha}-\frac{\alpha}{3}-\frac{\alpha^3}{45}.
 \end{align}
-代入 (a) 中的系数括号，前两阶精确抵消：
+代入 (a) 中的系数括号：
 \begin{equation}
 \frac{3}{\alpha^2}-\frac{3\cot\alpha}{\alpha}-1
 \approx\frac{3}{\alpha^2}-\frac{3}{\alpha}\left(\frac{1}{\alpha}-\frac{\alpha}{3}-\frac{\alpha^3}{45}\right)-1
 =\frac{\alpha^2}{15}.
 \end{equation}
-代回 (a) 的 $p$ 波散射振幅并利用 $\alpha^2=\frac{2\mu V_0 r_0^2}{\hbar^2}$，得到
+代回 (a) 的 p 波散射振幅并利用 $\alpha^2=\frac{2\mu V_0 r_0^2}{\hbar^2}$，得到
 \begin{equation}
 f^{\left(p\right)}\left(\theta\right)
 \approx k^2 r_0^3\cdot\frac{\alpha^2}{15}\cos\theta
 =\frac{2\mu V_0 k^2 r_0^5}{15\hbar^2}\cos\theta,
 \end{equation}
-与 (b) 中相移 Born 近似所得结果完全重合。
 \end{enumerate}
 \end{answer}
 \clearpage
@@ -321,7 +321,7 @@ f^{\left(p\right)}\left(\theta\right)
 假设低能极限 $kr_0\ll1$，利用分波法求总散射截面 $\sigma_t$。
 \end{problem}
 \begin{answer}
-无限高排斥势要求波函数在硬球表面为零。球外径向解为
+无限高球势垒要求波函数在球面为零。球外波函数径向解为
 \begin{equation}
 R_l(r)=C_l[\cos\delta_l\,j_l(kr)-\sin\delta_l\,n_l(kr)].
 \end{equation}
@@ -329,28 +329,26 @@ R_l(r)=C_l[\cos\delta_l\,j_l(kr)-\sin\delta_l\,n_l(kr)].
 \begin{equation}
 \tan\delta_l=\frac{j_l(x)}{n_l(x)}.
 \end{equation}
-低能时 $j_l(x)\sim x^l/(2l+1)!!$，$n_l(x)\sim-(2l-1)!!/x^{l+1}$，
-所以 $\delta_l=O(x^{2l+1})$（相移模 $\pi$ 理解），$l\ge1$ 的贡献受抑制。
-对于 $l=0$，使用 $j_0(x)=\sin x/x$、$n_0(x)=-\cos x/x$，得到
+对于 $l=0$，利用 $j_0(x)=\sin x/x$、$n_0(x)=-\cos x/x$，得到
 \begin{equation}
 \tan\delta_0=-\tan x,\qquad \delta_0=-x
 \end{equation}
-（选取从 $k=0$ 连续的相移分支）。对分波振幅积分，利用
 \begin{equation}
-\int P_l(\cos\theta)P_{l'}(\cos\theta)\,\mathrm{d}\Omega
-=\frac{4\pi}{2l+1}\delta_{ll'},
+|f(\theta)|^2 = \frac{1}{k^2} \sum_{l=0}^{\infty} \sum_{l'=0}^{\infty} (2l+1)(2l'+1) \mathrm{e}^{\mathrm{i}(\delta_l - \delta_{l'})} \sin\delta_l \sin\delta_{l'} \, P_l(\cos\theta) P_{l'}(\cos\theta)
 \end{equation}
-总截面为
+对立体角积分，利用勒让德多项式的正交关系
 \begin{equation}
-\sigma_t=\frac{4\pi}{k^2}\sum_{l=0}^{\infty}(2l+1)\sin^2\delta_l.
+\int P_l(\cos\theta) P_{l'}(\cos\theta) \, \mathrm{d}\Omega = \frac{4\pi}{2l+1} \delta_{ll'},
 \end{equation}
-s 波给出 $4\pi\sin^2(kr_0)/k^2$；p 波因 $\delta_1\sim-x^3/3$，
-对截面的首项为 $4\pi k^4r_0^6/3$。因此
+积分后，所有 $l \neq l'$ 的交叉项全部消失；只剩下 $l = l'$ 的对角项，此时 $\mathrm{e}^{\mathrm{i}(\delta_l - \delta_l)} = 1$，而且 $(2l+1)^2$ 与分母上的 $(2l+1)$ 约掉一个，得到总散射截面：
 \begin{equation}
-\sigma_t=4\pi r_0^2\left[1-\frac{(kr_0)^2}{3}+O((kr_0)^4)\right],
-\qquad \boxed{\sigma_t\xrightarrow{k\to0}4\pi r_0^2.}
+\sigma_t
+=\frac{4\pi}{k^2} \sum_{l=0}^{\infty} (2l+1) \sin^2\delta_l
+\approx \frac{4\pi }{k^2 }\sin^2\delta_0
+\approx\frac{4\pi }{k^2 } \delta_0^2
+=\frac{4\pi x^2 }{k^2 }   
+=4\pi r_0^2.
 \end{equation}
-低能散射长度为 $r_0$，振幅趋于 $-r_0$。总截面是经典几何截面 $\pi r_0^2$ 的四倍。
 \end{answer}
 \clearpage
 
@@ -362,8 +360,6 @@ s 波给出 $4\pi\sin^2(kr_0)/k^2$；p 波因 $\delta_1\sim-x^3/3$，
 \end{enumerate}
 \end{problem}
 \begin{answer}
-本题按\textbf{相移的一阶 Born 近似}求解；(b) 给定的相移正是这一近似下的形式。
-对一般强度的高斯势，(a) 的精确相移需解径向方程，不能把下面的 Born 表达式视为精确结果。
 \begin{enumerate}
 \item 利用 $j_0(kr)=\sin(kr)/(kr)$，得到
 \begin{align}\label{eq:s-born}
@@ -385,32 +381,21 @@ F(b)=\sqrt{\frac\pi a}\mathrm{e}^{-b^2/(4a)}.
 \end{align}
 因此
 \begin{equation}
-\boxed{\delta_0^{\mathrm B}(k)=-\frac{\mu V_0r_0}{k\hbar^2}\sqrt{\frac\pi2}
-\left(1-\mathrm{e}^{-2k^2r_0^2}\right).}
+\delta_0^{\mathrm B}(k)=-\frac{\mu V_0r_0}{k\hbar^2}\sqrt{\frac\pi2}
+\left(1-\mathrm{e}^{-2k^2r_0^2}\right).
 \end{equation}
-$\sigma_0$ 表示 s 波的积分截面。其精确相移表达式为
-$\sigma_0=4\pi\sin^2\delta_0/k^2$。
-在与一阶振幅相容的最低非零势强度阶数上，
+由于 $\sigma_0=4\pi\sin^2\delta_0/k^2$，于是
 \begin{equation}
-\boxed{\sigma_0^{\mathrm B}(k)=\frac{4\pi}{k^2}(\delta_0^{\mathrm B})^2
+\sigma_0^{\mathrm B}(k)\approx\frac{4\pi}{k^2}(\delta_0^{\mathrm B})^2
 =\frac{2\pi^2\mu^2V_0^2r_0^2}{\hbar^4k^4}
-\left(1-\mathrm{e}^{-2k^2r_0^2}\right)^2.}
+\left(1-\mathrm{e}^{-2k^2r_0^2}\right)^2.
 \end{equation}
-若仅把 Born 相移代入精确截面形式，也可写成
+低能时 $1-\mathrm{e}^{-2k^2r_0^2}\approx 2k^2r_0^2$，故
 \begin{equation}
-\sigma_0(k)\approx\frac{4\pi}{k^2}
-\sin^2\left[\frac{\mu V_0r_0}{k\hbar^2}\sqrt{\frac\pi2}
-\left(1-\mathrm{e}^{-2k^2r_0^2}\right)\right],
-\end{equation}
-但其中保留的高阶项不构成受控的高阶 Born 计算。
-低能时 $1-\mathrm{e}^{-2k^2r_0^2}\simeq2k^2r_0^2$，故
-\begin{equation}
-\delta_0^{\mathrm B}\simeq-\sqrt{2\pi}\frac{\mu V_0r_0^3}{\hbar^2}k,\qquad
-\sigma_0^{\mathrm B}(0)=\frac{8\pi^2\mu^2V_0^2r_0^6}{\hbar^4}.
+\sigma_0^{\mathrm B}(0)\approx\frac{8\pi^2\mu^2V_0^2r_0^6}{\hbar^4}.
 \end{equation}
 
-\item 不只通过辨认结果，还可直接反演余弦变换。
-假设 $V$ 为半轴上可积的普通短程势，定义
+\item 定义
 \begin{equation}
 C(q)=\int_0^\infty V(r)\cos(qr)\,\mathrm{d}r,\qquad
 A=\mu V_0r_0\sqrt{\pi/2}/\hbar^2.
@@ -420,22 +405,18 @@ A=\mu V_0r_0\sqrt{\pi/2}/\hbar^2.
 C(0)-C(2k)=-\frac{k\hbar^2}{\mu}\delta_0^{\mathrm B}(k)
 =\frac{\hbar^2A}{\mu}(1-\mathrm{e}^{-2k^2r_0^2}).
 \end{equation}
-可积函数的 Fourier 变换在无穷远趋于零（Riemann--Lebesgue 引理），故令 $k\to\infty$ 得
-$C(0)=\hbar^2A/\mu$。再令 $q=2k$，便有
+令 $k\to\infty$ 得
+$C(0)=\hbar^2A/\mu$。再令 $q=2k$，则有
 \begin{equation}
 C(q)=V_0r_0\sqrt{\frac\pi2}\,\mathrm{e}^{-q^2r_0^2/2}.
 \end{equation}
-在余弦变换反演成立的通常正则条件下，
+于是
 \begin{align}
-V(r)&=\frac2\pi\int_0^\infty C(q)\cos(qr)\,\mathrm{d}q\\
-&=\frac2\pi V_0r_0\sqrt{\frac\pi2}
-\frac1{r_0}\sqrt{\frac\pi2}\mathrm{e}^{-r^2/(2r_0^2)}.
+V(r)&=\frac2\pi\int_0^\infty C(q)\cos(qr)\,\mathrm{d}q
+=\frac2\pi V_0r_0\sqrt{\frac\pi2}
+\frac1{r_0}\sqrt{\frac\pi2}\mathrm{e}^{-r^2/(2r_0^2)}
+=V_0\mathrm{e}^{-r^2/(2r_0^2)}
 \end{align}
-因此
-\begin{equation}
-\boxed{V(r)=V_0\mathrm{e}^{-r^2/(2r_0^2)}.}
-\end{equation}
-这一反演确定的是给定相移在一阶 Born 关系下对应的势。
 \end{enumerate}
 \end{answer}
 \end{document}

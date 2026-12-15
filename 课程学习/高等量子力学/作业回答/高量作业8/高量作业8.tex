@@ -95,49 +95,26 @@
 不要利用关系式 $\hat H\hat\Omega^{\pm}=\hat\Omega^{\pm}\hat H_0$。
 \end{problem}
 \begin{answer}
-设 $\hat H=\hat H_0+\hat V$，自由态满足
-$\hat H_0\Ket{\bm k}=E_k\Ket{\bm k}$，其中 $E_k=\hbar^2k^2/(2\mu)$。
-从规定入射、出射边界条件的 Lippmann--Schwinger 方程出发：
-\begin{equation}\label{eq:ls}
-\Ket{\psi_{\bm k}^{\pm}}=\Ket{\bm k}
-+\hat G_0^{\pm}(E_k)\hat V\Ket{\psi_{\bm k}^{\pm}},\qquad
-\hat G_0^{\pm}(E)=\lim_{\eta\downarrow0}(E-\hat H_0\pm\mathrm{i}\eta)^{-1}.
-\end{equation}
-这里假设势满足散射态及 Green 算符边界值存在的条件。散射态是广义本征态，
-以下等式在分布意义下，或与适当测试波包配对后理解。
-
-首先说明不能直接把有限的 $\eta$ 当成零。对于 $\eta>0$，逆算符恒等式为
+定态散射态 $|\psi_k^\pm\rangle$ 满足 Lippmann--Schwinger 方程（$\epsilon \to 0^+$）：
 \begin{equation}
-(E_k-\hat H_0)(E_k-\hat H_0\pm\mathrm{i}\eta)^{-1}
-=\hat I\mp\mathrm{i}\eta(E_k-\hat H_0\pm\mathrm{i}\eta)^{-1}.
+|\psi_k^\pm\rangle = |\bm{k}\rangle + \frac{1}{E_k - \hat{H}_0 \pm \mathrm{i}\epsilon}\hat{V}|\psi_k^\pm\rangle .
 \end{equation}
-在自由动量表象中，取 $x=E_k-E_q$。由分布公式
+用算符 $(E_k - \hat{H}_0 \pm \mathrm{i}\epsilon)$ 左乘方程两边，得
 \begin{equation}
-\frac1{x\pm\mathrm{i}0}=\mathcal P\frac1x\mp\mathrm{i}\pi\delta(x)
+(E_k - \hat{H}_0 \pm \mathrm{i}\epsilon)|\psi_k^\pm\rangle = (E_k - \hat{H}_0 \pm \mathrm{i}\epsilon)|\bm{k}\rangle + \hat{V}|\psi_k^\pm\rangle .
 \end{equation}
-可知
+由于自由态 $|\bm{k}\rangle$ 满足 $\hat{H}_0|\bm{k}\rangle = E_k|\bm{k}\rangle$，即 $(E_k - \hat{H}_0)|\bm{k}\rangle = 0$，上式化为
 \begin{equation}
-\frac{x}{x\pm\mathrm{i}0}
-=x\mathcal P\frac1x\mp\mathrm{i}\pi x\delta(x)=1.
+(E_k - \hat{H}_0 \pm \mathrm{i}\epsilon)|\psi_k^\pm\rangle = \pm\mathrm{i}\epsilon|\bm{k}\rangle + \hat{V}|\psi_k^\pm\rangle .
 \end{equation}
-因为 $x\delta(x)=0$，而 $x\mathcal P(1/x)$ 对任意测试函数的作用与常数分布 $1$ 相同。
-因此自由 Green 算符满足边界值恒等式
+将 $\hat{V}|\psi_k^\pm\rangle$ 移至等号左边，并利用总哈密顿量 $\hat{H} = \hat{H}_0 + \hat{V}$，整理得
 \begin{equation}
-(E_k-\hat H_0)\hat G_0^{\pm}(E_k)=\hat I.
+\hat{H}|\psi_k^\pm\rangle = E_k|\psi_k^\pm\rangle \pm \mathrm{i}\epsilon\left(|\psi_k^\pm\rangle - |\bm{k}\rangle\right) .
 \end{equation}
-现在用 $E_k-\hat H_0$ 左乘式 \eqref{eq:ls}：
-\begin{align}
-(E_k-\hat H_0)\Ket{\psi_{\bm k}^{\pm}}
-&=(E_k-\hat H_0)\Ket{\bm k}
-+(E_k-\hat H_0)\hat G_0^{\pm}(E_k)\hat V\Ket{\psi_{\bm k}^{\pm}}\\
-&=0+\hat V\Ket{\psi_{\bm k}^{\pm}}.
-\end{align}
-移项并使用 $\hat H=\hat H_0+\hat V$，即得
+取极限 $\epsilon \to 0^+$ 得
 \begin{equation}
-\boxed{\hat H\Ket{\psi_{\bm k}^{\pm}}=E_k\Ket{\psi_{\bm k}^{\pm}}.}
+\hat{H}|\psi_k^\pm\rangle = E_k|\psi_k^\pm\rangle .
 \end{equation}
-两个符号规定不同的散射边界条件，但都满足同一个定态薛定谔方程。
-证明中只使用自由态的本征方程及 Green 算符的定义，没有使用波算符的交织关系。
 \end{answer}
 \clearpage
 
@@ -152,60 +129,55 @@ $\hat\rho_2=\tfrac12\Ket{\uparrow}\Bra{\uparrow}+\tfrac12\Ket{\downarrow}\Bra{\d
 用 Born 近似求散射后入射粒子自旋仍向下的概率。
 \end{problem}
 \begin{answer}
-按 $\Ket{s_1s_2}=\Ket{s_1}_1\otimes\Ket{s_2}_2$ 记自旋直积态；
-第一个箭头始终指入射粒子。重靶极限下约化质量取 $\mu\simeq m$，
-且无外场引起的自旋能级劈裂，各自旋通道具有相同的末态波数。
-本题的 $\delta(\bm r)$ 按三维 delta 函数理解，在题设的一阶 Born 近似中
-$\int\delta^{(3)}(\bm r)\mathrm{e}^{-\mathrm{i}\bm q\cdot\bm r}\,\mathrm{d}^3r=1$。
-故自旋空间上的散射振幅算符为
+由于靶粒子质量远大于入射粒子质量，约化质量 $\mu \approx m$。一阶 Born 近似的散射振幅为
 \begin{equation}
-\hat F=-\frac{m}{2\pi\hbar^2}\int\mathrm{e}^{-\mathrm{i}\bm q\cdot\bm r}
-\hat V(\bm r)\,\mathrm{d}^3r
-=c\hat A,\qquad c=-\frac{mV_0}{2\pi\hbar^2},\quad
-\hat A=\hat I+\hat{\bm\sigma}_1\cdot\hat{\bm\sigma}_2.
+f_{\omega_f, \omega_i}(\theta, \varphi) = -\frac{4\pi^2 \mu}{\hbar^2}\langle\bm{k}_f, \omega_f|\hat{V}(\hat{\bm{r}}, \hat{\bm{s}}_1, \hat{\bm{s}}_2)|\bm{k}_i, \omega_i\rangle = f_0 \langle\omega_f|(1 + \hat{\bm{\sigma}}_1 \cdot \hat{\bm{\sigma}}_2)|\omega_i\rangle ,
 \end{equation}
-为求矩阵元，定义 $\hat\sigma_{a\pm}=(\hat\sigma_{ax}\pm\mathrm{i}\hat\sigma_{ay})/2$。
-由 Pauli 矩阵的作用 $\hat\sigma_+\Ket{\downarrow}=\Ket{\uparrow}$、
-$\hat\sigma_-\Ket{\uparrow}=\Ket{\downarrow}$，以及相反方向作用为零，得到
+其中空间部分
 \begin{equation}
-\hat{\bm\sigma}_1\cdot\hat{\bm\sigma}_2
-=\hat\sigma_{1z}\hat\sigma_{2z}
-+2(\hat\sigma_{1+}\hat\sigma_{2-}+\hat\sigma_{1-}\hat\sigma_{2+}).
+f_0 \equiv -\frac{4\pi^2 m}{\hbar^2}\int \mathrm{d}^3 r\, \frac{\mathrm{e}^{-\mathrm{i}\bm{k}_f\cdot\bm{r}}}{(2\pi)^{3/2}} V_0\delta^{(3)}(\bm{r}) \frac{\mathrm{e}^{\mathrm{i}\bm{k}_i\cdot\bm{r}}}{(2\pi)^{3/2}} = -\frac{m V_0}{2\pi\hbar^2} .
 \end{equation}
-分别作用于四个基底态：
-\begin{align}
-\hat A\Ket{\uparrow\uparrow}&=2\Ket{\uparrow\uparrow},&
-\hat A\Ket{\downarrow\downarrow}&=2\Ket{\downarrow\downarrow},\\
-\hat A\Ket{\uparrow\downarrow}&=2\Ket{\downarrow\uparrow},&
-\hat A\Ket{\downarrow\uparrow}&=2\Ket{\uparrow\downarrow}.
-\end{align}
-其中反平行态上 $\hat I$ 与 $\hat\sigma_{1z}\hat\sigma_{2z}$ 两项相消，只有翻转项留下。
-也就是说 $\hat A=2\hat P_{12}^{\mathrm{spin}}$，这里 $\hat P_{12}^{\mathrm{spin}}$
-是交换两个自旋因子的算符，并不是交换粒子的空间坐标。
 
-初态密度算符为
+初始自旋密度算符为
 \begin{equation}
-\hat\rho_{\mathrm i}=\frac12\Ket{\downarrow\uparrow}\Bra{\downarrow\uparrow}
-+\frac12\Ket{\downarrow\downarrow}\Bra{\downarrow\downarrow}.
+\hat{\rho}_i = |\downarrow\rangle_1\langle\downarrow|_1 \otimes \left(\frac{1}{2}|\uparrow\rangle_2\langle\uparrow|_2 + \frac{1}{2}|\downarrow\rangle_2\langle\downarrow|_2\right) = \frac{1}{2}|\downarrow\uparrow\rangle\langle\downarrow\uparrow| + \frac{1}{2}|\downarrow\downarrow\rangle\langle\downarrow\downarrow| ,
 \end{equation}
-散射后的未归一化自旋密度算符是
+即系统以等概率 $P_1 = P_2 = \frac{1}{2}$ 分别处于纯初态 $|\omega_{i,1}\rangle = |\downarrow\uparrow\rangle$ 与 $|\omega_{i,2}\rangle = |\downarrow\downarrow\rangle$ 中。
+
+对于两自旋 $\frac{1}{2}$ 粒子，在耦合表象 $\{|S, M\rangle\}$ 中有 $\hat{\bm{\sigma}}_1 \cdot \hat{\bm{\sigma}}_2 |1, M\rangle = |1, M\rangle$ 与 $\hat{\bm{\sigma}}_1 \cdot \hat{\bm{\sigma}}_2 |0, 0\rangle = -3|0, 0\rangle$，故
 \begin{equation}
-\hat F\hat\rho_{\mathrm i}\hat F^\dag
-=2|c|^2\left(\Ket{\uparrow\downarrow}\Bra{\uparrow\downarrow}
-+\Ket{\downarrow\downarrow}\Bra{\downarrow\downarrow}\right).
+(1 + \hat{\bm{\sigma}}_1 \cdot \hat{\bm{\sigma}}_2)|1, M\rangle = 2|1, M\rangle, \qquad (1 + \hat{\bm{\sigma}}_1 \cdot \hat{\bm{\sigma}}_2)|0, 0\rangle = -2|0, 0\rangle .
 \end{equation}
-其迹为不分辨末态自旋的微分截面 $4|c|^2$。要计算已经发生散射后的条件概率，
-必须先以该迹归一化。用投影算符
-$\hat\Pi_{1\downarrow}=\Ket{\downarrow}_1\Bra{\downarrow}_1\otimes\hat I_2$，得到
+取末态自旋完备基为非耦合表象 $\{|\uparrow\uparrow\rangle, |\uparrow\downarrow\rangle, |\downarrow\uparrow\rangle, |\downarrow\downarrow\rangle\}$，其中入射粒子仍保持“向下”的末态为 $|\downarrow\uparrow\rangle$ 与 $|\downarrow\downarrow\rangle$。分别计算两个初态分支：
+
+\begin{enumerate}
+\item 初态 $|\omega_{i,1}\rangle = |\downarrow\uparrow\rangle = \frac{1}{\sqrt{2}}\left(|1,0\rangle - |0,0\rangle\right)$（权重 $P_1 = \frac{1}{2}$）：
 \begin{equation}
-\boxed{P(\downarrow\mid\text{已散射})=
-\frac{\mathrm{Tr}(\hat\Pi_{1\downarrow}\hat F\hat\rho_{\mathrm i}\hat F^\dag)}
-{\mathrm{Tr}(\hat F\hat\rho_{\mathrm i}\hat F^\dag)}
-=\frac{2|c|^2}{4|c|^2}=\frac12.}
+(1 + \hat{\bm{\sigma}}_1 \cdot \hat{\bm{\sigma}}_2)|\downarrow\uparrow\rangle = \frac{1}{\sqrt{2}}\left(2|1,0\rangle + 2|0,0\rangle\right) = 2|\uparrow\downarrow\rangle .
 \end{equation}
-此处默认 $V_0\ne0$，使条件事件具有非零散射截面。
-两个初始靶自旋分支具有相同的散射强度；靶向上时入射粒子翻转，靶向下时保持向下。
-振幅与角度无关，所以固定方向探测与对散射方向积分均给出同一个概率。
+由此得非零散射振幅仅为 $f_{\uparrow\downarrow, \downarrow\uparrow} = 2f_0$，故该分支的总微分散射截面与入射粒子保持“向下”的分截面分别为
+\begin{equation}
+\sigma_1 = \sum_{\omega_f}|f_{\omega_f, \downarrow\uparrow}|^2 = 4|f_0|^2, \qquad \sigma_{1,\downarrow} = |f_{\downarrow\uparrow, \downarrow\uparrow}|^2 + |f_{\downarrow\downarrow, \downarrow\uparrow}|^2 = 0 .
+\end{equation}
+
+\item 初态 $|\omega_{i,2}\rangle = |\downarrow\downarrow\rangle = |1,-1\rangle$（权重 $P_2 = \frac{1}{2}$）：
+\begin{equation}
+(1 + \hat{\bm{\sigma}}_1 \cdot \hat{\bm{\sigma}}_2)|\downarrow\downarrow\rangle = 2|\downarrow\downarrow\rangle .
+\end{equation}
+由此得非零散射振幅仅为 $f_{\downarrow\downarrow, \downarrow\downarrow} = 2f_0$，故该分支的总微分散射截面与入射粒子保持“向下”的分截面分别为
+\begin{equation}
+\sigma_2 = \sum_{\omega_f}|f_{\omega_f, \downarrow\downarrow}|^2 = 4|f_0|^2, \qquad \sigma_{2,\downarrow} = |f_{\downarrow\uparrow, \downarrow\downarrow}|^2 + |f_{\downarrow\downarrow, \downarrow\downarrow}|^2 = 4|f_0|^2 .
+\end{equation}
+\end{enumerate}
+
+对两个初态分支按权重加权平均，得混合态的总微分散射截面与入射粒子保持“向下”的微分散射截面：
+\begin{equation}
+\sigma = \frac{1}{2}\sigma_1 + \frac{1}{2}\sigma_2 = 4|f_0|^2, \qquad \sigma_{\downarrow} = \frac{1}{2}\sigma_{1,\downarrow} + \frac{1}{2}\sigma_{2,\downarrow} = 2|f_0|^2 .
+\end{equation}
+因截面与散射方向无关，故粒子被散射后其自旋仍保持“向下”的概率为
+\begin{equation}
+P(\downarrow_1) = \frac{\sigma_{\downarrow}}{\sigma} = \frac{2|f_0|^2}{4|f_0|^2} = \frac{1}{2} .
+\end{equation}
 \end{answer}
 \clearpage
 
@@ -219,43 +191,36 @@ $\hat\Pi_{1\downarrow}=\Ket{\downarrow}_1\Bra{\downarrow}_1\otimes\hat I_2$，�
 求微分散射截面 $\sigma_{\mathrm i}$。
 \end{problem}
 \begin{answer}
-沿用上题的 $c=-mV_0/(2\pi\hbar^2)$ 和 $\hat F=c\hat A$。
-末态自旋未指定，故须对全部正交末态求和，并按初态的混合概率平均：
+\textbf{解：}沿用上题结果，靶粒子很重故约化质量 $\mu \approx m$，一阶 Born 近似下从自旋初态 $|\chi\rangle$ 散射到自旋末态 $|\omega_f\rangle$ 的散射振幅为
 \begin{equation}
-\sigma_{\mathrm i}(\theta)\equiv\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}
-=\frac13\sum_f|\Braket{f|\hat F|\chi_1}|^2
-+\frac23\sum_f|\Braket{f|\hat F|\chi_2}|^2.
+f_{\omega_f, \chi}(\theta, \varphi) = f_0 \langle\omega_f|(1 + \hat{\bm{\sigma}}_1 \cdot \hat{\bm{\sigma}}_2)|\chi\rangle, \qquad f_0 = -\frac{m V_0}{2\pi\hbar^2} .
 \end{equation}
-这是非相干混合，不能先把两个初态的振幅按概率相加再取模平方。
-由前题计算的算符作用，
+选取两粒子总自旋耦合表象 $\{|1,1\rangle, |1,0\rangle, |1,-1\rangle, |0,0\rangle\}$ 作为末态完备基，利用本征值关系
 \begin{equation}
-\hat F\Ket{\chi_1}=2c\Ket{\uparrow\uparrow},\qquad
-\hat F\Ket{\chi_2}=2c\Ket{\downarrow\uparrow}.
+(1 + \hat{\bm{\sigma}}_1 \cdot \hat{\bm{\sigma}}_2)|1, M\rangle = 2|1, M\rangle \quad (M = 1, 0, -1), \qquad (1 + \hat{\bm{\sigma}}_1 \cdot \hat{\bm{\sigma}}_2)|0, 0\rangle = -2|0, 0\rangle ,
 \end{equation}
-因此两个初态各自的末态求和均为 $4|c|^2$，从而
+分别计算混合初态 $\hat{\rho}_m = \frac{1}{3}|\chi_1\rangle\langle\chi_1| + \frac{2}{3}|\chi_2\rangle\langle\chi_2|$ 中两个纯态分支对应的微分散射截面：
+
+\begin{enumerate}
+\item 初态 $|\chi_1\rangle = |\uparrow\rangle_1|\uparrow\rangle_2 = |1, 1\rangle$（权重 $P_1 = \frac{1}{3}$）：非零散射振幅仅为 $f_{|1,1\rangle, \chi_1} = 2f_0$，其余基矢振幅均为零，故
 \begin{equation}
-\boxed{\sigma_{\mathrm i}(\theta)=\left(\frac13+\frac23\right)4|c|^2
-=\frac{m^2|V_0|^2}{\pi^2\hbar^4}.}
+\sigma_1 = \sum_{\omega_f}|f_{\omega_f, \chi_1}|^2 = |2f_0|^2 = 4|f_0|^2 .
 \end{equation}
-该微分截面为常数，散射是各向同性的。
-分别选取两个可能末态，得到
+
+\item 初态 $|\chi_2\rangle = |\uparrow\rangle_1|\downarrow\rangle_2 = \frac{1}{\sqrt{2}}\left(|1,0\rangle + |0,0\rangle\right)$（权重 $P_2 = \frac{2}{3}$）：非零散射振幅为
 \begin{equation}
-\frac{\mathrm{d}\sigma_{\uparrow\uparrow}}{\mathrm{d}\Omega}
-=\frac43|c|^2,\qquad
-\frac{\mathrm{d}\sigma_{\downarrow\uparrow}}{\mathrm{d}\Omega}
-=\frac83|c|^2,
+f_{|1,0\rangle, \chi_2} = \frac{2f_0}{\sqrt{2}} = \sqrt{2}f_0, \qquad f_{|0,0\rangle, \chi_2} = \frac{-2f_0}{\sqrt{2}} = -\sqrt{2}f_0 ,
 \end{equation}
-其他末态的截面为零，二者相加与总的微分截面一致。
-还可由 $\hat A=2\hat P_{12}^{\mathrm{spin}}$ 直接核对。自旋交换算符是幺正算符，即
+其余基矢振幅均为零，故
 \begin{equation}
-(\hat P_{12}^{\mathrm{spin}})^\dag\hat P_{12}^{\mathrm{spin}}=\hat I.
+\sigma_2 = \sum_{\omega_f}|f_{\omega_f, \chi_2}|^2 = |\sqrt{2}f_0|^2 + |-\sqrt{2}f_0|^2 = 4|f_0|^2 .
 \end{equation}
-因此
+\end{enumerate}
+
+对两个纯态分支按初始混合态权重加权求和，得到微分散射截面
 \begin{equation}
-\hat F^\dag\hat F=4|c|^2\hat I,\qquad
-\mathrm{Tr}(\hat F\hat\rho_m\hat F^\dag)=4|c|^2\mathrm{Tr}\hat\rho_m=4|c|^2.
+\sigma_i = \frac{1}{3}\sigma_1 + \frac{2}{3}\sigma_2 = \frac{1}{3}\left(4|f_0|^2\right) + \frac{2}{3}\left(4|f_0|^2\right) = 4|f_0|^2 = \frac{m^2 V_0^2}{\pi^2\hbar^4} .
 \end{equation}
-因此对本题的特殊相互作用，只要末态自旋不分辨，归一化初始自旋密度算符的具体选择不影响微分截面。
 \end{answer}
 \clearpage
 
@@ -267,66 +232,49 @@ $\hat\Pi_{1\downarrow}=\Ket{\downarrow}_1\Bra{\downarrow}_1\otimes\hat I_2$，�
 \end{enumerate}
 \end{problem}
 \begin{answer}
-这里 $\sigma_S,\sigma_A$ 分别指\textbf{空间波函数}对称、反对称时的微分截面。
-取质心系，以 $f(\theta)$ 表示暂把粒子当成可区分时的散射振幅。
-对中心相互作用，交换两个末态粒子使相对坐标 $\bm r\mapsto-\bm r$，
-等价于 $\theta\mapsto\pi-\theta$。于是
-\begin{equation}
-\sigma_S(\theta)=|f(\theta)+f(\pi-\theta)|^2,\qquad
-\sigma_A(\theta)=|f(\theta)-f(\pi-\theta)|^2.
-\end{equation}
-对一般角分布，将 $f(\pi-\theta)$ 替换为交换后的方向振幅即可，以下自旋计数不变。
+\textbf{证明：}由于两全同粒子间的相互作用与自旋无关，系统总波函数可分离为轨道波函数与自旋波函数的乘积，且在交换两粒子全部坐标时具有交换本征值 $(-1)^{2s}$。
 
-\textbf{自旋对称子空间的维数。}
-单粒子自旋空间维数为 $d=2s+1$，取正交基 $\Ket{m}$，$m=-s,-s+1,\ldots,s$。
-两粒子自旋空间维数为 $d^2$。交换对称子空间的一组正交基由两类态组成：
+两自旋大小为 $s$ 的粒子，其自旋希尔伯特空间总维数为 $(2s+1)^2$。采用总自旋耦合表象 $\{|s, s; S, M\rangle\}$（$S = 0, 1, \dots, 2s$；$M = -S, \dots, S$），每个总自旋 $S$ 对应 $(2S+1)$ 个正交基态，且在两粒子自旋交换算符 $\hat{P}_{12}^{\mathrm{spin}}$ 下满足
 \begin{equation}
-\Ket{m,m}\quad(d\text{ 个}),\qquad
-\frac{\Ket{m,n}+\Ket{n,m}}{\sqrt2}\quad(m<n).
+\hat{P}_{12}^{\mathrm{spin}}|s, s; S, M\rangle = (-1)^{S - 2s}|s, s; S, M\rangle .
 \end{equation}
-不同指标的无序配对共有 $d(d-1)/2$ 个，因此
+结合总波函数的交换对称性 $(-1)^{2s}$，可得对应的轨道波函数在交换两粒子空间坐标时的本征值为
 \begin{equation}
-N_+=d+\frac{d(d-1)}2=\frac{d(d+1)}2=(2s+1)(s+1).
+\frac{(-1)^{2s}}{(-1)^{S - 2s}} = (-1)^{4s - S} = (-1)^S .
 \end{equation}
-交换反对称子空间的基底为
-\begin{equation}
-\frac{\Ket{m,n}-\Ket{n,m}}{\sqrt2}\quad(m<n),\qquad
-N_-=\frac{d(d-1)}2=(2s+1)s.
-\end{equation}
-两者相加为 $d^2$，因此没有遗漏自旋态。
+因此，无论对玻色子还是费米子，当总自旋 $S$ 为偶数时，轨道波函数对称，对应微分散射截面 $\sigma_S$；当 $S$ 为奇数时，轨道波函数反对称，对应微分散射截面 $\sigma_A$。
 
-非极化散射通常指两粒子初始自旋独立且各自完全混合，即
+非极化散射对应两粒子自旋空间全部 $(2s+1)^2$ 个基态的等权重混合态，每个基态出现的概率均为 $\frac{1}{(2s+1)^2}$。记所有偶数 $S$ 与奇数 $S$ 对应的自旋基态总数分别为 $N_{\mathrm{even}}$ 与 $N_{\mathrm{odd}}$，则非极化微分散射截面为
 \begin{equation}
-\hat\rho_{\mathrm{spin}}=\frac{\hat I_d}{d}\otimes\frac{\hat I_d}{d}
-=\frac{\hat I_{d^2}}{d^2}.
+\sigma = \frac{N_{\mathrm{even}}}{(2s+1)^2}\sigma_S + \frac{N_{\mathrm{odd}}}{(2s+1)^2}\sigma_A .
 \end{equation}
-故进入自旋对称与反对称子空间的概率分别为
-\begin{equation}
-w_+=\frac{N_+}{d^2}=\frac{s+1}{2s+1},\qquad
-w_-=\frac{N_-}{d^2}=\frac{s}{2s+1}.
-\end{equation}
-这里的无关联条件不可省略：只有单粒子约化密度算符非极化，并不保证上述权重，
-例如自旋单态也有非极化的单粒子约化态。
 
-\textbf{总态的交换对称性。}
-空间部分与自旋部分的交换本征值之积，必须等于粒子统计所要求的符号。
-相互作用与自旋无关，因此在固定的空间交换对称性内，截面不依赖具体自旋基底态。
-两类自旋子空间相互正交，未分辨自旋时将其截面按概率相加。
 \begin{enumerate}
-\item 对玻色子，总态对称。自旋对称配空间对称，自旋反对称配空间反对称，故
+\item[(a)] \textbf{玻色子系统}（$s = 0, 1, 2, \dots$，$2s$ 为偶数）：
+偶数 $S$ 取 $S = 2n$（$n = 0, 1, \dots, s$），奇数 $S$ 取 $S = 2n+1$（$n = 0, 1, \dots, s-1$），其态数分别为
 \begin{equation}
-\boxed{\sigma=w_+\sigma_S+w_-\sigma_A
-=\frac{s+1}{2s+1}\sigma_S+\frac{s}{2s+1}\sigma_A.}
+N_{\mathrm{even}} = \sum_{n=0}^{s} [2(2n) + 1] = \sum_{n=0}^{s} (4n + 1) = 4 \cdot \frac{s(s+1)}{2} + (s+1) = (s+1)(2s+1) ,
 \end{equation}
-\item 对费米子，总态反对称。自旋对称配空间反对称，自旋反对称配空间对称，故
 \begin{equation}
-\boxed{\sigma=w_-\sigma_S+w_+\sigma_A
-=\frac{s}{2s+1}\sigma_S+\frac{s+1}{2s+1}\sigma_A.}
+N_{\mathrm{odd}} = \sum_{n=0}^{s-1} [2(2n+1) + 1] = \sum_{n=0}^{s-1} (4n + 3) = 4 \cdot \frac{(s-1)s}{2} + 3s = s(2s+1) .
+\end{equation}
+代入非极化微分散射截面表达式，得
+\begin{equation}
+\sigma = \frac{(s+1)(2s+1)}{(2s+1)^2}\sigma_S + \frac{s(2s+1)}{(2s+1)^2}\sigma_A = \frac{s+1}{2s+1}\sigma_S + \frac{s}{2s+1}\sigma_A .
+\end{equation}
+
+\item[(b)] \textbf{费米子系统}（$s = \frac{1}{2}, \frac{3}{2}, \frac{5}{2}, \dots$，$2s$ 为奇数）：
+令整数 $m \equiv s - \frac{1}{2}$（故 $2s = 2m + 1$，$m + 1 = \frac{2s+1}{2}$）。此时偶数 $S$ 取 $S = 2n$（$n = 0, 1, \dots, m$），奇数 $S$ 取 $S = 2n+1$（$n = 0, 1, \dots, m$），其态数分别为
+\begin{equation}
+N_{\mathrm{even}} = \sum_{n=0}^{m} (4n + 1) = (m+1)(2m+1) = \frac{2s+1}{2} \cdot 2s = s(2s+1) ,
+\end{equation}
+\begin{equation}
+N_{\mathrm{odd}} = \sum_{n=0}^{m} (4n + 3) = (m+1)(2m+3) = \frac{2s+1}{2} \cdot (2s+2) = (s+1)(2s+1) .
+\end{equation}
+代入非极化微分散射截面表达式，得
+\begin{equation}
+\sigma = \frac{s(2s+1)}{(2s+1)^2}\sigma_S + \frac{(s+1)(2s+1)}{(2s+1)^2}\sigma_A = \frac{s}{2s+1}\sigma_S + \frac{s+1}{2s+1}\sigma_A .
 \end{equation}
 \end{enumerate}
-例如 $s=0$ 的玻色子只有空间对称通道；$s=1/2$ 的费米子则为
-$\sigma=\tfrac14\sigma_S+\tfrac34\sigma_A$，分别对应一个自旋单态和三个自旋三重态。
-上述角分布采用全同粒子的通常探测约定；若计算每次碰撞只计一次的总截面，
-应在不重复计数的半球积分，或在全立体角积分后乘 $1/2$，这不改变自旋权重。
 \end{answer}
 \end{document}
