@@ -1,0 +1,596 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+% inline 选项用于启用 enumerate* 行内列表环境。
+\usepackage[inline]{enumitem}
+\usepackage{fancyhdr}
+
+% ============================================================
+% 基本信息：只需修改下面几项
+% ============================================================
+\newcommand{\coursename}{群论}
+\newcommand{\assignmentnumber}{第六章作业}
+\newcommand{\teachername}{\underline{\makebox[2.8cm][c]{}}}
+\newcommand{\studentname}{\underline{\makebox[2.8cm][c]{}}}
+\newcommand{\studentid}{\underline{\makebox[3.0cm][c]{}}}
+
+% ============================================================
+% 数学公式书写规范
+% ============================================================
+% 1. 行内公式使用一对美元符号。
+% 2. 独立成行的公式统一使用 equation / align 环境，不使用反斜杠方括号形式。
+% 3. 虚数单位 i、自然常数 e 和微分符号 d 均使用直立体 \mathrm。
+
+% ============================================================
+% 页面样式
+% ============================================================
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{\assignmentnumber}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+% 列表参数
+% ============================================================
+\setlist[enumerate,1]{
+  label=(\alph*),
+  leftmargin=3.2em,
+  itemsep=0.55em,
+  topsep=0.45em
+}
+
+\newlist{inlineenum}{enumerate*}{1}
+\setlist[inlineenum,1]{
+  label=(\alph*),
+  labelsep=0.5em,
+  itemjoin={；\quad},
+  itemjoin*={；\quad}
+}
+
+% ============================================================
+% 题目与回答环境
+% ============================================================
+\newcounter{problem}
+\newenvironment{problem}
+  {\refstepcounter{problem}%
+   \par\medskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 题目\chinese{problem}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{4pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 回答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\smallskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \coursename\quad \assignmentnumber}\par
+  \vspace{0.7em}
+  \small
+  教师：\teachername\qquad
+  姓名：\studentname\qquad
+  学号：\studentid
+\end{center}
+\vspace{0.4em}
+
+% ============================================================
+% 题目一（教材第 5 题第 (1) 小题）
+% ============================================================
+\begin{problem}
+（教材第 5 题第 (1) 小题）分别计算下列转动变换矩阵 $R$ 的欧拉角：
+\begin{equation*}
+  R(\alpha,\beta,\gamma)=\frac{1}{4}
+  \begin{pmatrix}
+    -\sqrt{3}-2 & \sqrt{3}-2 & -\sqrt{2} \\
+    \sqrt{3}-2 & -\sqrt{3}-2 & \sqrt{2} \\
+    -\sqrt{2} & \sqrt{2} & 2\sqrt{3}
+  \end{pmatrix}.
+\end{equation*}
+\end{problem}
+
+\begin{answer}
+按讲义约定，三维转动群 $\mathrm{SO}(3)$ 元素的欧拉角参数化定义为
+\begin{equation*}
+  R(\alpha,\beta,\gamma)=R(\vec{e}_3,\alpha)R(\vec{e}_2,\beta)R(\vec{e}_3,\gamma),
+\end{equation*}
+其中欧拉角的取值范围为 $-\pi\le\alpha\le\pi$，$0\le\beta\le\pi$，$-\pi\le\gamma\le\pi$。
+将三个基本转动矩阵相乘，得到 $R(\alpha,\beta,\gamma)$ 的显式矩阵形式为
+\begin{equation*}
+  R(\alpha,\beta,\gamma)=
+  \begin{pmatrix}
+    \cos\alpha\cos\beta\cos\gamma-\sin\alpha\sin\gamma &
+    -\cos\alpha\cos\beta\sin\gamma-\sin\alpha\cos\gamma &
+    \cos\alpha\sin\beta \\
+    \sin\alpha\cos\beta\cos\gamma+\cos\alpha\sin\gamma &
+    -\sin\alpha\cos\beta\sin\gamma+\cos\alpha\cos\gamma &
+    \sin\alpha\sin\beta \\
+    -\sin\beta\cos\gamma &
+    \sin\beta\sin\gamma &
+    \cos\beta
+  \end{pmatrix}.
+\end{equation*}
+
+下面逐一比较矩阵元以确定 $(\alpha,\beta,\gamma)$：
+\begin{enumerate}[label=\arabic*.]
+  \item 由第 3 行第 3 列矩阵元 $R_{33}$ 可得
+  \begin{equation*}
+    \cos\beta=\frac{2\sqrt{3}}{4}=\frac{\sqrt{3}}{2}.
+  \end{equation*}
+  因为 $0\le\beta\le\pi$，故唯一确定
+  \begin{equation*}
+    \beta=\frac{\pi}{6}, \qquad \sin\beta=\frac{1}{2}.
+  \end{equation*}
+
+  \item 由第 3 列矩阵元 $R_{13}$ 与 $R_{23}$ 可得
+  \begin{equation*}
+    \cos\alpha\sin\beta=-\frac{\sqrt{2}}{4}, \qquad
+    \sin\alpha\sin\beta=\frac{\sqrt{2}}{4}.
+  \end{equation*}
+  代入 $\sin\beta=\frac{1}{2}$，得
+  \begin{equation*}
+    \cos\alpha=-\frac{\sqrt{2}}{2}, \qquad
+    \sin\alpha=\frac{\sqrt{2}}{2}.
+  \end{equation*}
+  因为 $-\pi\le\alpha\le\pi$，故唯一确定
+  \begin{equation*}
+    \alpha=\frac{3\pi}{4}.
+  \end{equation*}
+
+  \item 由第 3 行矩阵元 $R_{31}$ 与 $R_{32}$ 可得
+  \begin{equation*}
+    -\sin\beta\cos\gamma=-\frac{\sqrt{2}}{4}, \qquad
+    \sin\beta\sin\gamma=\frac{\sqrt{2}}{4}.
+  \end{equation*}
+  代入 $\sin\beta=\frac{1}{2}$，得
+  \begin{equation*}
+    \cos\gamma=\frac{\sqrt{2}}{2}, \qquad
+    \sin\gamma=\frac{\sqrt{2}}{2}.
+  \end{equation*}
+  因为 $-\pi\le\gamma\le\pi$，故唯一确定
+  \begin{equation*}
+    \gamma=\frac{\pi}{4}.
+  \end{equation*}
+
+  \item 检验左上角 $2\times 2$ 子块以确认结果无误：
+  \begin{align*}
+    R_{11} &= \cos\alpha\cos\beta\cos\gamma-\sin\alpha\sin\gamma
+           = \left(-\tfrac{\sqrt{2}}{2}\right)\left(\tfrac{\sqrt{3}}{2}\right)\left(\tfrac{\sqrt{2}}{2}\right)
+             -\left(\tfrac{\sqrt{2}}{2}\right)\left(\tfrac{\sqrt{2}}{2}\right)
+           = \frac{-\sqrt{3}-2}{4}, \\
+    R_{12} &= -\cos\alpha\cos\beta\sin\gamma-\sin\alpha\cos\gamma
+           = -\left(-\tfrac{\sqrt{2}}{2}\right)\left(\tfrac{\sqrt{3}}{2}\right)\left(\tfrac{\sqrt{2}}{2}\right)
+             -\left(\tfrac{\sqrt{2}}{2}\right)\left(\tfrac{\sqrt{2}}{2}\right)
+           = \frac{\sqrt{3}-2}{4}, \\
+    R_{21} &= \sin\alpha\cos\beta\cos\gamma+\cos\alpha\sin\gamma
+           = \left(\tfrac{\sqrt{2}}{2}\right)\left(\tfrac{\sqrt{3}}{2}\right)\left(\tfrac{\sqrt{2}}{2}\right)
+             +\left(-\tfrac{\sqrt{2}}{2}\right)\left(\tfrac{\sqrt{2}}{2}\right)
+           = \frac{\sqrt{3}-2}{4}, \\
+    R_{22} &= -\sin\alpha\cos\beta\sin\gamma+\cos\alpha\cos\gamma
+           = -\left(\tfrac{\sqrt{2}}{2}\right)\left(\tfrac{\sqrt{3}}{2}\right)\left(\tfrac{\sqrt{2}}{2}\right)
+             +\left(-\tfrac{\sqrt{2}}{2}\right)\left(\tfrac{\sqrt{2}}{2}\right)
+           = \frac{-\sqrt{3}-2}{4}.
+  \end{align*}
+  全部矩阵元均与给定矩阵完全一致。
+\end{enumerate}
+
+因此，该转动变换矩阵的欧拉角为
+\begin{equation*}
+  \alpha=\frac{3\pi}{4}, \qquad \beta=\frac{\pi}{6}, \qquad \gamma=\frac{\pi}{4}.
+\end{equation*}
+\end{answer}
+
+% ============================================================
+% 题目二（教材第 6 题）
+% ============================================================
+\begin{problem}
+（教材第 6 题）分别计算下列转动变换 $R(\hat{\boldsymbol{n}},\omega)$ 的欧拉角：
+\begin{inlineenum}[label=(\arabic*)]
+  \item $R[(\vec{e}_1\sin\theta+\vec{e}_3\cos\theta),\pi]$
+  \item $R[(\vec{e}_1+\vec{e}_2+\vec{e}_3)/\sqrt{3},2\pi/3]$
+  \item $R[(\vec{e}_1\sin\theta+\vec{e}_2\cos\theta),\pi]$
+\end{inlineenum}
+\end{problem}
+
+\begin{answer}
+采用欧拉角约定 $R(\alpha,\beta,\gamma)=R(\vec{e}_3,\alpha)R(\vec{e}_2,\beta)R(\vec{e}_3,\gamma)$，其中 $-\pi\le\alpha\le\pi$，$0\le\beta\le\pi$，$-\pi\le\gamma\le\pi$。下面分别计算各小题的欧拉角。
+
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{计算 $R[(\vec{e}_1\sin\theta+\vec{e}_3\cos\theta),\pi]$ 的欧拉角：}
+
+  设 $\hat{\boldsymbol{n}}=\vec{e}_1\sin\theta+\vec{e}_3\cos\theta$（不妨取 $\theta\in[0,\pi]$）。注意到绕 $\vec{e}_2$ 轴转动 $\theta$ 角可将 $\vec{e}_3$ 转为 $\hat{\boldsymbol{n}}$，即
+  \begin{equation*}
+    R(\vec{e}_2,\theta)\vec{e}_3=\vec{e}_1\sin\theta+\vec{e}_3\cos\theta=\hat{\boldsymbol{n}}.
+  \end{equation*}
+  由相似变换关系 $R(\hat{\boldsymbol{n}},\omega)=S R(\vec{e}_3,\omega) S^{-1}$（其中 $S\vec{e}_3=\hat{\boldsymbol{n}}$），有
+  \begin{equation*}
+    R(\hat{\boldsymbol{n}},\pi)=R(\vec{e}_2,\theta)R(\vec{e}_3,\pi)R(\vec{e}_2,-\theta).
+  \end{equation*}
+  由于 $R(\vec{e}_3,\pi)=\mathrm{diag}(-1,-1,1)$ 将 $\vec{e}_1,\vec{e}_2$ 反向而保持 $\vec{e}_3$ 不变，在 $\mathrm{SO}(3)$ 中满足
+  \begin{equation*}
+    R(\vec{e}_3,\pi)R(\vec{e}_2,-\theta)R(\vec{e}_3,\pi)^{-1}=R(-\vec{e}_2,-\theta)=R(\vec{e}_2,\theta),
+  \end{equation*}
+  即 $R(\vec{e}_3,\pi)R(\vec{e}_2,-\theta)=R(\vec{e}_2,\theta)R(\vec{e}_3,\pi)$。将其代入上式，得
+  \begin{equation*}
+    R(\hat{\boldsymbol{n}},\pi)=R(\vec{e}_2,\theta)R(\vec{e}_2,\theta)R(\vec{e}_3,\pi)
+    =R(\vec{e}_3,0)R(\vec{e}_2,2\theta)R(\vec{e}_3,\pi).
+  \end{equation*}
+  为使 $\beta\in[0,\pi]$，分情况讨论如下：
+  \begin{itemize}
+    \item 当 $0\le\theta\le\frac{\pi}{2}$ 时，$0\le 2\theta\le\pi$，直接得到
+    \begin{equation*}
+      \alpha=0, \qquad \beta=2\theta, \qquad \gamma=\pi.
+    \end{equation*}
+    （特别地，当 $\theta=0$ 时 $\beta=0$，仅 $\alpha+\gamma=\pi$ 唯一确定；当 $\theta=\frac{\pi}{2}$ 时 $\beta=\pi$，仅 $\alpha-\gamma=-\pi$ 唯一确定。）
+    \item 当 $\frac{\pi}{2}<\theta\le\pi$ 时，$2\theta\in(\pi,2\pi]$。利用 $R(\vec{e}_2,2\theta)=R(\vec{e}_2,2\theta-2\pi)=R(\vec{e}_3,\pi)R(\vec{e}_2,2\pi-2\theta)R(\vec{e}_3,\pi)$ 及 $R(\vec{e}_3,\pi)^2=E$，有
+    \begin{equation*}
+      R(\hat{\boldsymbol{n}},\pi)=R(\vec{e}_3,\pi)R(\vec{e}_2,2\pi-2\theta)R(\vec{e}_3,0),
+    \end{equation*}
+    故此时
+    \begin{equation*}
+      \alpha=\pi, \qquad \beta=2\pi-2\theta, \qquad \gamma=0.
+    \end{equation*}
+  \end{itemize}
+
+  \item \textbf{计算 $R[(\vec{e}_1+\vec{e}_2+\vec{e}_3)/\sqrt{3},2\pi/3]$ 的欧拉角：}
+
+  这里 $\hat{\boldsymbol{n}}=\frac{1}{\sqrt{3}}(\vec{e}_1+\vec{e}_2+\vec{e}_3)$，$\omega=\frac{2\pi}{3}$，从而 $\cos\omega=-\frac{1}{2}$，$\sin\omega=\frac{\sqrt{3}}{2}$。
+  由罗德里格斯公式（讲义转动矩阵公式）
+  \begin{equation*}
+    R_{ij}(\hat{\boldsymbol{n}},\omega)=\delta_{ij}\cos\omega+n_i n_j(1-\cos\omega)-\sum_{k=1}^{3}\varepsilon_{ijk}n_k\sin\omega,
+  \end{equation*}
+  代入 $n_1=n_2=n_3=\frac{1}{\sqrt{3}}$，计算各矩阵元：
+  \begin{itemize}
+    \item 对角元：$R_{ii}=-\frac{1}{2}+\frac{1}{3}\cdot\frac{3}{2}=0$（$i=1,2,3$）；
+    \item 非对角元：$R_{21}=R_{32}=R_{13}=\frac{1}{3}\cdot\frac{3}{2}-(-1)\frac{1}{\sqrt{3}}\cdot\frac{\sqrt{3}}{2}=1$，
+    $R_{12}=R_{23}=R_{31}=\frac{1}{3}\cdot\frac{3}{2}-(+1)\frac{1}{\sqrt{3}}\cdot\frac{\sqrt{3}}{2}=0$。
+  \end{itemize}
+  （从几何上看，绕 $(1,1,1)$ 方向逆时针转动 $\frac{2\pi}{3}$ 正是将基矢循环置换 $\vec{e}_1\to\vec{e}_2\to\vec{e}_3\to\vec{e}_1$。）故转动矩阵为
+  \begin{equation*}
+    R\left(\frac{\vec{e}_1+\vec{e}_2+\vec{e}_3}{\sqrt{3}},\frac{2\pi}{3}\right)=
+    \begin{pmatrix}
+      0 & 0 & 1 \\
+      1 & 0 & 0 \\
+      0 & 1 & 0
+    \end{pmatrix}.
+  \end{equation*}
+  与欧拉角矩阵 $R(\alpha,\beta,\gamma)$ 逐元对比：
+  \begin{itemize}
+    \item $R_{33}=\cos\beta=0$ 且 $\beta\in[0,\pi]\implies\beta=\frac{\pi}{2}$，$\sin\beta=1$；
+    \item $R_{13}=\cos\alpha\sin\beta=1$，$R_{23}=\sin\alpha\sin\beta=0\implies\cos\alpha=1,\ \sin\alpha=0\implies\alpha=0$；
+    \item $R_{31}=-\sin\beta\cos\gamma=0$，$R_{32}=\sin\beta\sin\gamma=1\implies\cos\gamma=0,\ \sin\gamma=1\implies\gamma=\frac{\pi}{2}$。
+  \end{itemize}
+  代入检验左上角子块：$R_{11}=0$，$R_{12}=0$，$R_{21}=1$，$R_{22}=0$，完全吻合。因此欧拉角为
+  \begin{equation*}
+    \alpha=0, \qquad \beta=\frac{\pi}{2}, \qquad \gamma=\frac{\pi}{2}.
+  \end{equation*}
+
+  \item \textbf{计算 $R[(\vec{e}_1\sin\theta+\vec{e}_2\cos\theta),\pi]$ 的欧拉角：}
+
+  设 $\hat{\boldsymbol{n}}=\vec{e}_1\sin\theta+\vec{e}_2\cos\theta$。注意到绕 $\vec{e}_3$ 轴转动 $-\theta$ 角可将 $\vec{e}_2$ 转为 $\hat{\boldsymbol{n}}$：
+  \begin{equation*}
+    R(\vec{e}_3,-\theta)\vec{e}_2=
+    \begin{pmatrix}
+      \cos\theta & \sin\theta & 0 \\
+      -\sin\theta & \cos\theta & 0 \\
+      0 & 0 & 1
+    \end{pmatrix}
+    \begin{pmatrix}
+      0 \\ 1 \\ 0
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+      \sin\theta \\ \cos\theta \\ 0
+    \end{pmatrix}
+    =\hat{\boldsymbol{n}}.
+  \end{equation*}
+  由相似变换关系，立即得到
+  \begin{equation*}
+    R(\hat{\boldsymbol{n}},\pi)=R(\vec{e}_3,-\theta)R(\vec{e}_2,\pi)R(\vec{e}_3,\theta).
+  \end{equation*}
+  直接与 $R(\alpha,\beta,\gamma)=R(\vec{e}_3,\alpha)R(\vec{e}_2,\beta)R(\vec{e}_3,\gamma)$ 对比，可得一组欧拉角为
+  \begin{equation*}
+    \alpha=-\theta, \qquad \beta=\pi, \qquad \gamma=\theta
+  \end{equation*}
+  （由于 $\beta=\pi$ 处于欧拉角奇异点，实际上所有满足 $\alpha-\gamma\equiv -2\theta\pmod{2\pi}$ 且 $\beta=\pi$ 的 $(\alpha,\pi,\gamma)$ 都对应同一转动，必要时可将 $\alpha,\gamma$ 模 $2\pi$ 调整至 $[-\pi,\pi]$ 内）。
+\end{enumerate}
+\end{answer}
+
+% ============================================================
+% 题目三（教材第 8 题）
+% ============================================================
+\begin{problem}
+（教材第 8 题）试用 $\mathrm{SU}(2)$ 群的表示矩阵 $D^j(\vec{e}_3,\omega)$ 和 $d^j(\omega)$ 表出绕 $\hat{\boldsymbol{n}}$ 方向转动 $\omega$ 角元素的表示矩阵 $D^j(\hat{\boldsymbol{n}},\omega)$。提示：参看式 (4.13)。
+\end{problem}
+
+\begin{answer}
+设单位矢量 $\hat{\boldsymbol{n}}$ 的球坐标方位角为 $(\theta,\phi)$，即
+\begin{equation*}
+  \hat{\boldsymbol{n}}=(\sin\theta\cos\phi,\ \sin\theta\sin\phi,\ \cos\theta)^{\mathrm{T}}.
+\end{equation*}
+按照讲义中 $\mathrm{SU}(2)$ 群与 $\mathrm{SO}(3)$ 群的同态对应，引入将 $\vec{e}_3$ 转至 $\hat{\boldsymbol{n}}$ 的 $\mathrm{SU}(2)$ 群元
+\begin{equation*}
+  v(\phi,\theta)=u(\vec{e}_3,\phi)u(\vec{e}_2,\theta),
+\end{equation*}
+其逆元为
+\begin{equation*}
+  v^{-1}(\phi,\theta)=u(\vec{e}_2,-\theta)u(\vec{e}_3,-\phi).
+\end{equation*}
+由式 (4.13)（讲义中轴角转动的相似变换关系），绕 $\hat{\boldsymbol{n}}$ 方向转动 $\omega$ 角的 $\mathrm{SU}(2)$ 群元 $u(\hat{\boldsymbol{n}},\omega)$ 可表为
+\begin{equation*}
+  u(\hat{\boldsymbol{n}},\omega)=v(\phi,\theta)u(\vec{e}_3,\omega)v^{-1}(\phi,\theta)
+  =u(\vec{e}_3,\phi)u(\vec{e}_2,\theta)u(\vec{e}_3,\omega)u(\vec{e}_2,-\theta)u(\vec{e}_3,-\phi).
+\end{equation*}
+
+因为 $D^j$ 是 $\mathrm{SU}(2)$ 群的 $(2j+1)$ 维不可约表示，保持群乘法（同态性），且按讲义记号有 $D^j(\vec{e}_2,\theta)=d^j(\theta)$，故直接得到矩阵形式：
+\begin{equation*}
+  D^j(\hat{\boldsymbol{n}},\omega)
+  =D^j(\vec{e}_3,\phi)\,d^j(\theta)\,D^j(\vec{e}_3,\omega)\,d^j(-\theta)\,D^j(\vec{e}_3,-\phi).
+\end{equation*}
+
+进一步写出其矩阵元。由于 $D^j(\vec{e}_3,\omega)$ 是对角矩阵，其矩阵元为
+\begin{equation*}
+  D^j_{\mu\nu}(\vec{e}_3,\omega)=\mathrm{e}^{-\mathrm{i}\mu\omega}\delta_{\mu\nu},
+\end{equation*}
+且 $d^j(\theta)$ 为实正交矩阵，满足 $d^j(-\theta)=d^j(\theta)^{-1}=d^j(\theta)^{\mathrm{T}}$，即 $d^j_{\lambda\nu}(-\theta)=d^j_{\nu\lambda}(\theta)$。因此矩阵元 $D^j_{\mu\nu}(\hat{\boldsymbol{n}},\omega)$ 为
+\begin{align*}
+  D^j_{\mu\nu}(\hat{\boldsymbol{n}},\omega)
+  &= \sum_{\lambda_1,\lambda_2,\lambda_3,\lambda_4=-j}^{j}
+     D^j_{\mu\lambda_1}(\vec{e}_3,\phi)\,
+     d^j_{\lambda_1\lambda_2}(\theta)\,
+     D^j_{\lambda_2\lambda_3}(\vec{e}_3,\omega)\,
+     d^j_{\lambda_3\lambda_4}(-\theta)\,
+     D^j_{\lambda_4\nu}(\vec{e}_3,-\phi) \\
+  &= \sum_{\lambda=-j}^{j}
+     \mathrm{e}^{-\mathrm{i}\mu\phi}\,
+     d^j_{\mu\lambda}(\theta)\,
+     \mathrm{e}^{-\mathrm{i}\lambda\omega}\,
+     d^j_{\lambda\nu}(-\theta)\,
+     \mathrm{e}^{\mathrm{i}\nu\phi} \\
+  &= \mathrm{e}^{-\mathrm{i}(\mu-\nu)\phi}
+     \sum_{\lambda=-j}^{j} \mathrm{e}^{-\mathrm{i}\lambda\omega}\,
+     d^j_{\mu\lambda}(\theta)\,d^j_{\nu\lambda}(\theta).
+\end{align*}
+\end{answer}
+
+% ============================================================
+% 题目四（教材第 16 题）
+% ============================================================
+\begin{problem}
+（教材第 16 题）试由球函数 $\mathrm{Y}_m^\ell(\hat{\boldsymbol{n}})$（$\ell$ 固定）线性组合出轨道角动量沿 $\hat{\boldsymbol{m}}=(\vec{e}_1-\vec{e}_2)/\sqrt{2}$ 方向的本征值为 $m$ 的本征函数。
+\end{problem}
+
+\begin{answer}
+取自然单位制 $\hbar=1$（与讲义一致）。球谐函数 $\mathrm{Y}_m^\ell(\hat{\boldsymbol{n}})$（$m=-\ell,-\ell+1,\dots,\ell$）构成 $\mathrm{SO}(3)$ 群不可约表示 $D^\ell$ 的标准基，满足
+\begin{equation*}
+  L_3\,\mathrm{Y}_m^\ell(\hat{\boldsymbol{n}})=m\,\mathrm{Y}_m^\ell(\hat{\boldsymbol{n}}),
+  \qquad
+  P_R\,\mathrm{Y}_m^\ell(\hat{\boldsymbol{n}})=\sum_{m'=-\ell}^{\ell}\mathrm{Y}_{m'}^\ell(\hat{\boldsymbol{n}})\,D^\ell_{m'm}(R).
+\end{equation*}
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{确定将 $\vec{e}_3$ 转为 $\hat{\boldsymbol{m}}$ 的转动 $R$：}
+
+  写出 $\hat{\boldsymbol{m}}=\frac{1}{\sqrt{2}}(\vec{e}_1-\vec{e}_2)=\left(\frac{1}{\sqrt{2}},-\frac{1}{\sqrt{2}},0\right)^{\mathrm{T}}$ 的球坐标角 $(\theta,\phi)$：
+  \begin{equation*}
+    \cos\theta=0 \implies \theta=\frac{\pi}{2}; \qquad
+    \cos\phi=\frac{1}{\sqrt{2}},\ \sin\phi=-\frac{1}{\sqrt{2}} \implies \phi=-\frac{\pi}{4}.
+  \end{equation*}
+  选取欧拉角转动
+  \begin{equation*}
+    R=S\left(-\frac{\pi}{4},\frac{\pi}{2}\right)=R\left(\vec{e}_3,-\frac{\pi}{4}\right)R\left(\vec{e}_2,\frac{\pi}{2}\right)=R\left(-\frac{\pi}{4},\frac{\pi}{2},0\right),
+  \end{equation*}
+  则 $R\vec{e}_3=\hat{\boldsymbol{m}}$，即 $R_{k3}=\hat{m}_k$（$k=1,2,3$）。
+
+  \item \textbf{利用轨道角动量算符的伴随变换构造本征函数：}
+
+  由讲义中角动量算符在转动算符 $P_R$ 下的变换规律
+  \begin{equation*}
+    P_R L_j P_R^{-1}=\sum_{k=1}^{3} L_k R_{kj},
+  \end{equation*}
+  取 $j=3$，得到
+  \begin{equation*}
+    P_R L_3 P_R^{-1}=\sum_{k=1}^{3} L_k R_{k3}=\vec{L}\cdot(R\vec{e}_3)=\vec{L}\cdot\hat{\boldsymbol{m}}.
+  \end{equation*}
+  将上式两边作用于函数 $\Psi_m^\ell(\hat{\boldsymbol{n}})\equiv P_R\,\mathrm{Y}_m^\ell(\hat{\boldsymbol{n}})$，有
+  \begin{equation*}
+    (\vec{L}\cdot\hat{\boldsymbol{m}})\,\Psi_m^\ell(\hat{\boldsymbol{n}})
+    =P_R L_3 P_R^{-1}\left(P_R\,\mathrm{Y}_m^\ell(\hat{\boldsymbol{n}})\right)
+    =P_R L_3\,\mathrm{Y}_m^\ell(\hat{\boldsymbol{n}})
+    =m\,P_R\,\mathrm{Y}_m^\ell(\hat{\boldsymbol{n}})
+    =m\,\Psi_m^\ell(\hat{\boldsymbol{n}}).
+  \end{equation*}
+  可见 $\Psi_m^\ell(\hat{\boldsymbol{n}})=P_R\,\mathrm{Y}_m^\ell(\hat{\boldsymbol{n}})$ 正是 $\vec{L}\cdot\hat{\boldsymbol{m}}$ 对应于本征值 $m$ 的本征函数。
+
+  \item \textbf{展开为 $\mathrm{Y}_{m'}^\ell(\hat{\boldsymbol{n}})$ 的线性组合：}
+
+  利用表示矩阵 $D^\ell_{m'm}(\alpha,\beta,\gamma)=\mathrm{e}^{-\mathrm{i}m'\alpha}d^\ell_{m'm}(\beta)\mathrm{e}^{-\mathrm{i}m\gamma}$，代入 $(\alpha,\beta,\gamma)=\left(-\frac{\pi}{4},\frac{\pi}{2},0\right)$，得
+  \begin{align*}
+    \Psi_m^\ell(\hat{\boldsymbol{n}})
+    &= P_R\,\mathrm{Y}_m^\ell(\hat{\boldsymbol{n}})
+     = \sum_{m'=-\ell}^{\ell}\mathrm{Y}_{m'}^\ell(\hat{\boldsymbol{n}})\,D^\ell_{m'm}\left(-\frac{\pi}{4},\frac{\pi}{2},0\right) \\
+    &= \sum_{m'=-\ell}^{\ell}\mathrm{e}^{\mathrm{i}m'\pi/4}\,d^\ell_{m'm}\left(\frac{\pi}{2}\right)\mathrm{Y}_{m'}^\ell(\hat{\boldsymbol{n}}).
+  \end{align*}
+\end{enumerate}
+\end{answer}
+
+% ============================================================
+% 题目五（教材第 17 题）
+% ============================================================
+\begin{problem}
+（教材第 17 题）设函数 $\psi_m^\ell(x)$ 是属于 $\mathrm{SO}(3)$ 群不可约表示 $D^\ell$ $m$ 行的函数，试由 $\psi_m^\ell(x)^*$ 线性组合出轨道角动量沿 $\vec{e}_2$ 方向的本征值为 $m$ 的本征函数。提示：先利用式 (4.74)。
+\end{problem}
+
+\begin{answer}
+按讲义约定，函数 $\psi_m^\ell(x)$ 属于 $\mathrm{SO}(3)$ 群不可约表示 $D^\ell$ 的第 $m$ 个基函数（教材中称“$m$ 行”，讲义中按矩阵列作用写作“$m$ 列”），满足
+\begin{equation*}
+  P_R\,\psi_m^\ell(x)=\sum_{m'=-\ell}^{\ell}\psi_{m'}^\ell(x)\,D^\ell_{m'm}(R), \qquad R\in\mathrm{SO}(3).
+\end{equation*}
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{利用式 (4.74) 由 $\psi_m^\ell(x)^*$ 构造按 $D^\ell$ 变换的基函数：}
+
+  因为 $P_R\psi(x)=\psi(R^{-1}x)$ 是实空间坐标变换，与复共轭可交换，即 $(P_R\psi)^*=P_R(\psi^*)$。对上式两边取复共轭，得
+  \begin{equation*}
+    P_R\,\psi_m^\ell(x)^*=\sum_{m'=-\ell}^{\ell}\psi_{m'}^\ell(x)^*\,D^\ell_{m'm}(R)^*.
+  \end{equation*}
+  由讲义式 (4.74)（$D^\ell$ 与其复共轭表示的等价关系）：
+  \begin{equation*}
+    D^\ell(R)^*=d^\ell(\pi)^{-1}D^\ell(R)d^\ell(\pi),
+  \end{equation*}
+  其中 $d^\ell(\pi)$ 的矩阵元为 $d^\ell_{\nu\mu}(\pi)=(-1)^{\ell-\mu}\delta_{\nu,-\mu}$，且 $d^\ell(\pi)$ 为实正交矩阵，故 $d^\ell(\pi)^{-1}=d^\ell(\pi)^{\mathrm{T}}$，即
+  \begin{equation*}
+    \left[d^\ell(\pi)^{-1}\right]_{m_1 m}=d^\ell_{m m_1}(\pi)=(-1)^{\ell-m_1}\delta_{m,-m_1}=(-1)^{\ell+m}\delta_{m_1,-m}.
+  \end{equation*}
+  定义线性组合
+  \begin{equation*}
+    \phi_m^\ell(x)\equiv\sum_{m_1=-\ell}^{\ell}\psi_{m_1}^\ell(x)^*\left[d^\ell(\pi)^{-1}\right]_{m_1 m}=(-1)^{\ell+m}\psi_{-m}^\ell(x)^*=(-1)^{\ell-m}\psi_{-m}^\ell(x)^*
+  \end{equation*}
+  （最后一步利用了 $\ell$ 为整数，故 $(-1)^{\ell+m}=(-1)^{\ell-m}$）。检验 $\phi_m^\ell(x)$ 在 $P_R$ 下的变换规律：
+  \begin{align*}
+    P_R\,\phi_m^\ell(x)
+    &= \sum_{m_1=-\ell}^{\ell}\left(P_R\,\psi_{m_1}^\ell(x)^*\right)\left[d^\ell(\pi)^{-1}\right]_{m_1 m} \\
+    &= \sum_{m_1,m_2=-\ell}^{\ell}\psi_{m_2}^\ell(x)^*\,D^\ell_{m_2 m_1}(R)^*\left[d^\ell(\pi)^{-1}\right]_{m_1 m} \\
+    &= \sum_{m_2=-\ell}^{\ell}\psi_{m_2}^\ell(x)^*\left[D^\ell(R)^* d^\ell(\pi)^{-1}\right]_{m_2 m} \\
+    &= \sum_{m_2=-\ell}^{\ell}\psi_{m_2}^\ell(x)^*\left[d^\ell(\pi)^{-1}D^\ell(R)\right]_{m_2 m} \\
+    &= \sum_{m'=-\ell}^{\ell}\left(\sum_{m_2=-\ell}^{\ell}\psi_{m_2}^\ell(x)^*\left[d^\ell(\pi)^{-1}\right]_{m_2 m'}\right)D^\ell_{m'm}(R)
+     = \sum_{m'=-\ell}^{\ell}\phi_{m'}^\ell(x)\,D^\ell_{m'm}(R).
+  \end{align*}
+  因此，$\phi_m^\ell(x)=(-1)^{\ell-m}\psi_{-m}^\ell(x)^*$ 属于 $\mathrm{SO}(3)$ 群不可约表示 $D^\ell$ 的第 $m$ 个标准基函数，满足 $L_3\,\phi_m^\ell(x)=m\,\phi_m^\ell(x)$。
+
+  \item \textbf{构造 $L_2=\vec{L}\cdot\vec{e}_2$ 的本征值为 $m$ 的本征函数：}
+
+  $\vec{e}_2=(0,1,0)^{\mathrm{T}}$ 的球坐标角为 $\theta=\frac{\pi}{2}$，$\phi=\frac{\pi}{2}$。取欧拉角转动
+  \begin{equation*}
+    R=S\left(\frac{\pi}{2},\frac{\pi}{2}\right)=R\left(\vec{e}_3,\frac{\pi}{2}\right)R\left(\vec{e}_2,\frac{\pi}{2}\right)=R\left(\frac{\pi}{2},\frac{\pi}{2},0\right),
+  \end{equation*}
+  则 $R\vec{e}_3=\vec{e}_2$，从而
+  \begin{equation*}
+    P_R L_3 P_R^{-1}=\vec{L}\cdot(R\vec{e}_3)=\vec{L}\cdot\vec{e}_2=L_2.
+  \end{equation*}
+  于是 $\Phi_m^\ell(x)\equiv P_R\,\phi_m^\ell(x)$ 满足
+  \begin{equation*}
+    L_2\,\Phi_m^\ell(x)=P_R L_3 P_R^{-1}\left(P_R\,\phi_m^\ell(x)\right)=P_R L_3\,\phi_m^\ell(x)=m\,\Phi_m^\ell(x),
+  \end{equation*}
+  即为 $L_2$ 对应于本征值 $m$ 的本征函数。
+
+  \item \textbf{展开为 $\psi_{m'}^\ell(x)^*$ 的线性组合：}
+  \begin{align*}
+    \Phi_m^\ell(x)
+    &= P_R\,\phi_m^\ell(x)
+     = \sum_{m'=-\ell}^{\ell}\phi_{m'}^\ell(x)\,D^\ell_{m'm}\left(\frac{\pi}{2},\frac{\pi}{2},0\right) \\
+    &= \sum_{m'=-\ell}^{\ell}(-1)^{\ell-m'}\,\mathrm{e}^{-\mathrm{i}m'\pi/2}\,d^\ell_{m'm}\left(\frac{\pi}{2}\right)\psi_{-m'}^\ell(x)^*.
+  \end{align*}
+  令求和指标 $m''=-m'$，并注意到 $(-1)^{m''}\mathrm{e}^{\mathrm{i}m''\pi/2}=\mathrm{e}^{-\mathrm{i}m''\pi/2}=(-\mathrm{i})^{m''}$，上式也可写为
+  \begin{equation*}
+    \Phi_m^\ell(x)=(-1)^\ell\sum_{m''=-\ell}^{\ell}\mathrm{e}^{-\mathrm{i}m''\pi/2}\,d^\ell_{-m'',m}\left(\frac{\pi}{2}\right)\psi_{m''}^\ell(x)^*
+  \end{equation*}
+  （常数相因子 $(-1)^\ell$ 可略去，不影响本征函数性质）。
+\end{enumerate}
+\end{answer}
+
+% ============================================================
+% 题目六（教材第 18 题）
+% ============================================================
+\begin{problem}
+（教材第 18 题）试计算 $\left\{d^\ell(\theta)\left(I_3^\ell\right)^2 d^\ell(\theta)^{-1}\right\}_{mm}$，其中 $d^\ell(\theta)$ 是转动群的表示矩阵，$I_3^\ell$ 是该表示的第三个生成元。
+\end{problem}
+
+\begin{answer}
+首先利用矩阵乘法的结合律，将待求矩阵改写为
+\begin{equation*}
+  d^\ell(\theta)\left(I_3^\ell\right)^2 d^\ell(\theta)^{-1}
+  =\left[d^\ell(\theta)\,I_3^\ell\,d^\ell(\theta)^{-1}\right]^2.
+\end{equation*}
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{计算 $d^\ell(\theta)\,I_3^\ell\,d^\ell(\theta)^{-1}$：}
+
+  由讲义中转动群生成元在不可约表示 $D^\ell$ 下的伴随变换公式
+  \begin{equation*}
+    D^\ell(R)\,I_j^\ell\,D^\ell(R)^{-1}=\sum_{k=1}^{3} I_k^\ell\,R_{kj},
+  \end{equation*}
+  取 $R=R(\vec{e}_2,\theta)$，其矩阵形式为
+  \begin{equation*}
+    R(\vec{e}_2,\theta)=
+    \begin{pmatrix}
+      \cos\theta & 0 & \sin\theta \\
+      0 & 1 & 0 \\
+      -\sin\theta & 0 & \cos\theta
+    \end{pmatrix}.
+  \end{equation*}
+  此时 $D^\ell(R(\vec{e}_2,\theta))=d^\ell(\theta)$，且第 3 列矩阵元为 $R_{13}=\sin\theta$，$R_{23}=0$，$R_{33}=\cos\theta$。代入伴随变换公式，得
+  \begin{equation*}
+    d^\ell(\theta)\,I_3^\ell\,d^\ell(\theta)^{-1}=I_1^\ell\sin\theta+I_3^\ell\cos\theta.
+  \end{equation*}
+
+  \item \textbf{平方并取 $(m,m)$ 对角矩阵元：}
+
+  将上式两边平方，展开得
+  \begin{equation*}
+    d^\ell(\theta)\left(I_3^\ell\right)^2 d^\ell(\theta)^{-1}
+    =\left(I_1^\ell\right)^2\sin^2\theta
+    +\left(I_1^\ell I_3^\ell+I_3^\ell I_1^\ell\right)\sin\theta\cos\theta
+    +\left(I_3^\ell\right)^2\cos^2\theta.
+  \end{equation*}
+  下面分别计算右边三项的 $(m,m)$ 矩阵元：
+  \begin{itemize}
+    \item 因为 $(I_3^\ell)_{m'm}=m\delta_{m'm}$，故
+    \begin{equation*}
+      \left[\left(I_3^\ell\right)^2\right]_{mm}=m^2.
+    \end{equation*}
+
+    \item 对于交叉项，由 $I_3^\ell$ 的对角性及 $(I_1^\ell)_{mm}=0$，有
+    \begin{equation*}
+      \left(I_1^\ell I_3^\ell+I_3^\ell I_1^\ell\right)_{mm}
+      =\sum_{m'}\left(I_1^\ell\right)_{mm'}\left(I_3^\ell\right)_{m'm}
+      +\sum_{m'}\left(I_3^\ell\right)_{mm'}\left(I_1^\ell\right)_{m'm}
+      =2m\left(I_1^\ell\right)_{mm}=0.
+    \end{equation*}
+
+    \item 对于 $\left[\left(I_1^\ell\right)^2\right]_{mm}$，引入升降算符 $I_\pm^\ell=I_1^\ell\pm\mathrm{i}I_2^\ell$，则 $I_1^\ell=\frac{1}{2}\left(I_+^\ell+I_-^\ell\right)$，从而
+    \begin{equation*}
+      \left(I_1^\ell\right)^2=\frac{1}{4}\left[\left(I_+^\ell\right)^2+\left(I_-^\ell\right)^2+I_+^\ell I_-^\ell+I_-^\ell I_+^\ell\right].
+    \end{equation*}
+    由于 $\left(I_\pm^\ell\right)^2$ 使磁量子数 $m$ 改变 $\pm 2$，其对角元恒为零；而
+    \begin{equation*}
+      I_+^\ell I_-^\ell+I_-^\ell I_+^\ell
+      =2\left[\left(I_1^\ell\right)^2+\left(I_2^\ell\right)^2\right]
+      =2\left[\left(\vec{I}^\ell\right)^2-\left(I_3^\ell\right)^2\right].
+    \end{equation*}
+    在不可约表示 $D^\ell$ 中，卡西米尔算符满足 $\left(\vec{I}^\ell\right)^2=\ell(\ell+1)E$，故
+    \begin{equation*}
+      \left[\left(I_1^\ell\right)^2\right]_{mm}
+      =\frac{1}{4}\cdot 2\left[\ell(\ell+1)-m^2\right]
+      =\frac{1}{2}\left[\ell(\ell+1)-m^2\right].
+    \end{equation*}
+  \end{itemize}
+
+  \item \textbf{合并结果：}
+
+  将以上三项代入，得到
+  \begin{equation*}
+    \left\{d^\ell(\theta)\left(I_3^\ell\right)^2 d^\ell(\theta)^{-1}\right\}_{mm}
+    =m^2\cos^2\theta+\frac{1}{2}\left[\ell(\ell+1)-m^2\right]\sin^2\theta.
+  \end{equation*}
+\end{enumerate}
+\end{answer}
+
+\end{document}

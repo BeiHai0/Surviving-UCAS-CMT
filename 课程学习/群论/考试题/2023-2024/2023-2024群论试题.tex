@@ -1,52 +1,954 @@
 % !TeX program = xelatex
 \documentclass[11pt,a4paper]{ctexart}
 \usepackage[margin=2.4cm]{geometry}
-\usepackage{amsmath,amssymb,braket,enumitem}
-\newcommand{\blank}{\par\vfill}
+\usepackage{amsmath,amssymb,braket,enumitem,booktabs,array,bm}
+
+\newenvironment{solution}
+  {\par\medskip\noindent\textbf{解：}\ignorespaces}
+  {\par\medskip}
+
+\newcommand{\ytab}[1]{%
+  {\renewcommand{\arraystretch}{1.15}\setlength{\arraycolsep}{4pt}#1}%
+}
+
 \begin{document}
-\begin{center}\Large\bfseries 2023—2024 群论考试题\\\normalsize 黄班\end{center}
+\begin{center}
+  {\Large\bfseries 2023—2024 群论考试题及详细解答}\\
+  \normalsize 黄班
+\end{center}
+据照片中“2023—2024 群论（黄班）”整理并补全详细解答。照片中未完整抄录的题干信息（如作业题题干、已知矩阵形式等）均据课程 PPT 与教材补注说明，全文记号与课程 PPT 保持一致。
+
+% ============================================================
 \section*{一、简答题}
-(1) 简述群的重排定理。\blank
-(2) 写出用 $D_3$ 群构造出的 I 型和 P 型非固有点群所有元素。\blank
-(3) 补全一个群的特征标表。\\
-\textit{整理说明：照片未提供群名及挖空后的表格。}\blank
-\newpage
-\section*{一、简答题（续）}
-(4) 写出 $\mathrm{SU}(2)$ 群绕 $\hat n=\frac{1}{\sqrt2}(\hat e_1+\hat e_2)$ 方向、转角 $\omega=\frac\pi3$ 的矩阵的具体形式。\blank
-(5) 写出 $S_6$ 的不可约表示 $[4,2]$ 关于子群 $S_3\otimes S_3$ 的分导表示向不可约表示的约化，并验证维数。\blank
-\newpage
+% ============================================================
+
+\noindent(1) 简述群的重排定理。
+
+\begin{solution}
+按课程 PPT 第一章第 13 页，把有限群部分元素的集合 $\{R_1,R_2,\dots,R_m\}$ 看作一个整体，称为\textbf{复元素}（不考虑所含元素的排列次序，且重复的元素只取一次；两复元素相等的充要条件是它们所包含的元素相同）。普通元素 $T$ 与复元素相乘定义为
+\begin{equation*}
+  T\{R_1,R_2,\dots,R_m\} = \{TR_1,TR_2,\dots,TR_m\}, \qquad
+  \{R_1,R_2,\dots,R_m\}T = \{R_1T,R_2T,\dots,R_mT\}.
+\end{equation*}
+
+\textbf{有限群的重排定理}：设 $T$ 是有限群 $G=\{E,R,S,\dots\}$ 中任一确定元素，则下面三个集合（复元素）与原群 $G$ 相同：
+\begin{equation*}
+  TG = \{T, TR, TS, \dots\}, \qquad
+  GT = \{T, RT, ST, \dots\}, \qquad
+  G^{-1} = \{E, R^{-1}, S^{-1}, \dots\},
+\end{equation*}
+即
+\begin{equation*}
+  TG = GT = G^{-1} = G.
+\end{equation*}
+由于 $G$ 为有限群，上述三个集合中每个元素恰好出现一次，仅是原群 $G$ 中元素次序的重新排列。
+
+\textbf{简要证明}：
+\begin{itemize}[topsep=2pt,itemsep=2pt]
+  \item 由群乘法的封闭性，$TG$ 中每一元素均属于 $G$，故 $TG \subset G$；反之，对任意 $R\in G$，有 $R = ER = (TT^{-1})R = T(T^{-1}R) \in TG$，故 $G \subset TG$。因此 $TG = G$。
+  \item 同理，由封闭性有 $GT \subset G$；对任意 $R\in G$，有 $R = (RT^{-1})T \in GT$，故 $G \subset GT$，从而 $GT = G$。
+  \item 由逆元存在性，$G^{-1}\subset G$；又对任意 $R\in G$，有 $R = (R^{-1})^{-1}\in G^{-1}$，故 $G\subset G^{-1}$，从而 $G^{-1}=G$。
+\end{itemize}
+\end{solution}
+
+\noindent(2) 写出用 $D_3$ 群构造出的 I 型和 P 型非固有点群所有元素。
+
+\begin{solution}
+记空间反演为 $I$（满足 $I^2=E$ 且与所有固有转动对易），反演群为 $V_2=\{E,I\}$。按课程 PPT 第一章第 19 页与第二章第 21—27 页记号，写正三角形固有对称群为
+\begin{equation*}
+  D_3 = \{E, T, T^2, S_0, S_1, S_2\},
+\end{equation*}
+其中 $T$ 为绕三次主轴转 $2\pi/3$ 的转动，$S_0,S_1,S_2$ 为绕三条二次轴转 $\pi$ 的转动；上述群元亦可记为 $\{E,D,F,A,B,C\}$。
+
+\begin{enumerate}[label=(\roman*),topsep=4pt,itemsep=4pt]
+  \item \textbf{I 型非固有点群（含空间反演 $I$）}：
+
+  取固有转动子群 $H = D_3$，作直乘群 $G' = H \cup I H = H \otimes V_2$，其全部 $12$ 个元素为：
+  \begin{equation*}
+    G' = D_3 \cup I D_3 = D_3 \otimes V_2
+    = \{E, T, T^2, S_0, S_1, S_2, I, IT, IT^2, IS_0, IS_1, IS_2\}
+  \end{equation*}
+  （若用 $\{E,D,F,A,B,C\}$ 记号，则为 $\{E,D,F,A,B,C,I,ID,IF,IA,IB,IC\}$）。该群阶数为 $12$，共 $6$ 个类，同构于 $D_6$，Sch\"onflies 符号记为 $D_{3\mathrm{d}}$。
+
+  \item \textbf{P 型非固有点群（不含空间反演 $I$）}：
+
+  按课程 PPT 第二章第 23、26—27 页，P 型非固有点群由含指数为 $2$ 的不变子群 $H$ 的固有点群 $G$ 经 $G' = H \cup \{IR \mid R\in G,\, R\notin H\}\approx G$ 构造。与 $D_3$ 相关的 P 型构造有两种情形：
+  \begin{itemize}[topsep=2pt,itemsep=2pt]
+    \item \textbf{情形一（以 $D_3$ 为指数为 $2$ 的不变子群 $H$，置于固有点群 $G=D_6$ 中）}：
+    记 $D_6 = \{E, U, U^2, U^3, U^4, U^5, S_0, S_1, S_2, S_3, S_4, S_5\}$，其中 $U$ 为绕六次主轴逆时针转 $\pi/3$ 的转动（$U^6=E$），$S_j = U^j S_0$（$j=0,1,\dots,5$）为绕六个水平面内二次轴转 $\pi$ 的转动。取 $H = D_3 = \{E, U^2, U^4, S_0, S_2, S_4\}$（即 $\{E,U^2,U^4,S_0,U^2S_0,U^4S_0\}$），其陪集为 $D_6\setminus D_3 = \{U, U^3, U^5, S_1, S_3, S_5\}$。将陪集元素左乘 $I$，得全部 $12$ 个元素：
+    \begin{align*}
+      G'_1 &= D_3 \cup \{IR \mid R\in D_6,\, R\notin D_3\} \\
+           &= \{E, U^2, U^4, S_0, S_2, S_4, IU, IU^3, IU^5, IS_1, IS_3, IS_5\} \\
+           &= \{E, U^2, U^4, S_0, U^2S_0, U^4S_0, IU, IU^3, IU^5, IUS_0, IU^3S_0, IU^5S_0\} \approx D_6.
+    \end{align*}
+    该群阶数为 $12$，共 $6$ 个类，含水平镜面反射 $IU^3=\sigma_{\mathrm{h}}$，Sch\"onflies 符号记为 $D_{3\mathrm{h}}$。
+
+    \item \textbf{情形二（以 $D_3$ 为原固有点群 $G$，取其指数为 $2$ 的不变子群 $H=C_3$）}：
+    取 $H = C_3 = \{E, T, T^2\}$，陪集 $D_3\setminus C_3 = \{S_0, S_1, S_2\}$，将陪集元素左乘 $I$，得全部 $6$ 个元素：
+    \begin{equation*}
+      G'_2 = C_3 \cup \{IR \mid R\in D_3,\, R\notin C_3\}
+      = \{E, T, T^2, IS_0, IS_1, IS_2\} \approx D_3.
+    \end{equation*}
+    该群阶数为 $6$，共 $3$ 个类，含三个铅垂镜面反射 $IS_0,IS_1,IS_2$，Sch\"onflies 符号记为 $C_{3\mathrm{v}}$。
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+
+\noindent(3) 补全一个群的特征标表。\\
+\textit{整理说明：照片未提供具体群名及挖空后的表格。下面给出按课程 PPT 第三章第 93 页补全任意有限群特征标表的通用方法，并列出课程最常考的四个点群（$D_3, D_4, T, O$）的完整特征标表以供核对。}
+
+\begin{solution}
+\textbf{一、补全有限群特征标表的通用法则（课程 PPT 第三章第 93 页）}：
+设有限群 $G$ 的阶数为 $g$，包含 $g_c$ 个共轭类 $C_1,C_2,\dots,C_{g_c}$，第 $\alpha$ 个类含 $n_\alpha$ 个元素（$\sum_{\alpha=1}^{g_c} n_\alpha = g$）。
+\begin{enumerate}[label=\arabic*.,topsep=2pt,itemsep=2pt]
+  \item \textbf{类数定理}：不等价不可约表示的个数等于共轭类的个数 $g_c$，故特征标表为 $g_c\times g_c$ 方阵。
+  \item \textbf{维数平方和定理}：各不等价不可约表示的维数 $d_\mu = \chi^\mu(E)$ 满足
+  \begin{equation*}
+    \sum_{\mu=1}^{g_c} d_\mu^2 = g.
+  \end{equation*}
+  \item \textbf{恒等表示行}：恒等表示 $A$（或 $A_1$）对所有共轭类的特征标恒为 $1$。
+  \item \textbf{行的正交关系（类空间正交性）}：对任意两个不可约表示 $\mu,\nu$，
+  \begin{equation*}
+    \sum_{\alpha=1}^{g_c} n_\alpha\,\chi^\mu(C_\alpha)^*\,\chi^\nu(C_\alpha) = g\,\delta_{\mu\nu}.
+  \end{equation*}
+  \item \textbf{列的正交关系（完备性）}：对任意两个共轭类 $C_\alpha,C_\beta$，
+  \begin{equation*}
+    \sum_{\mu=1}^{g_c} \chi^\mu(C_\alpha)^*\,\chi^\mu(C_\beta) = \frac{g}{n_\alpha}\,\delta_{\alpha\beta}.
+  \end{equation*}
+  \item \textbf{构造辅助技巧}：一维表示需满足群乘积关系（其值必为单位根）；若存在不变子群 $H$，商群 $G/H$ 的不可约表示直接给出原群的不可约表示；一维表示与不可约表示的直乘仍是不可约表示。
+\end{enumerate}
+
+\textbf{二、课程重点有限群特征标表汇总（与 PPT 第三章第 98、99、102、103 页记号一致）}：
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|ccc}
+  \toprule
+  $D_3$ & $E$ & $2C_3$ & $3C_2'$ \\
+  \midrule
+  $A$ & $1$ & $1$  & $1$  \\
+  $B$ & $1$ & $1$  & $-1$ \\
+  $E$ & $2$ & $-1$ & $0$  \\
+  \bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{c|ccccc}
+  \toprule
+  $D_4$ & $E$ & $2C_4$ & $C_4^2$ & $2C_2'$ & $2C_2''$ \\
+  \midrule
+  $A_1$ & $1$ & $1$  & $1$  & $1$  & $1$  \\
+  $A_2$ & $1$ & $1$  & $1$  & $-1$ & $-1$ \\
+  $B_1$ & $1$ & $-1$ & $1$  & $1$  & $-1$ \\
+  $B_2$ & $1$ & $-1$ & $1$  & $-1$ & $1$  \\
+  $E$   & $2$ & $0$  & $-2$ & $0$  & $0$  \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|cccc}
+  \toprule
+  $T$ & $E$ & $3C_2$ & $4C_3'$ & $4C_3'^2$ \\
+  \midrule
+  $A$  & $1$ & $1$  & $1$        & $1$        \\
+  $E$  & $1$ & $1$  & $\omega$   & $\omega^*$ \\
+  $E'$ & $1$ & $1$  & $\omega^*$ & $\omega$   \\
+  $T$  & $3$ & $-1$ & $0$        & $0$        \\
+  \bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{c|ccccc}
+  \toprule
+  $O$ & $E$ & $3C_4^2$ & $8C_3'$ & $6C_4$ & $6C_2''$ \\
+  \midrule
+  $A$   & $1$ & $1$  & $1$  & $1$  & $1$  \\
+  $B$   & $1$ & $1$  & $1$  & $-1$ & $-1$ \\
+  $E$   & $2$ & $2$  & $-1$ & $0$  & $0$  \\
+  $T_1$ & $3$ & $-1$ & $0$  & $1$  & $-1$ \\
+  $T_2$ & $3$ & $-1$ & $0$  & $-1$ & $1$  \\
+  \bottomrule
+\end{tabular}
+\end{center}
+其中 $T$ 群表中 $\omega = \mathrm{e}^{-\mathrm{i}2\pi/3}$。
+\end{solution}
+
+\noindent(4) 写出 $\mathrm{SU}(2)$ 群绕 $\hat n=\frac{1}{\sqrt{2}}(\hat e_1+\hat e_2)$ 方向、转角 $\omega=\frac{\pi}{3}$ 的矩阵的具体形式。
+
+\begin{solution}
+按课程 PPT 第六章第 14 页，$\mathrm{SU}(2)$ 群绕单位轴 $\hat n = n_1\hat e_1 + n_2\hat e_2 + n_3\hat e_3$ 转动 $\omega$ 角的矩阵为
+\begin{equation*}
+  u(\hat n,\omega) = \exp\!\left(-\mathrm{i}\omega\,\hat n\cdot\frac{\vec{\sigma}}{2}\right)
+  = \cos\frac{\omega}{2}\,E - \mathrm{i}(\vec{\sigma}\cdot\hat n)\sin\frac{\omega}{2},
+\end{equation*}
+其中 $\vec{\sigma}=(\sigma_1,\sigma_2,\sigma_3)$ 为 Pauli 矩阵：
+\begin{equation*}
+  \sigma_1 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+  \sigma_2 = \begin{pmatrix} 0 & -\mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix}, \qquad
+  \sigma_3 = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\end{equation*}
+（上述展开成立是因为 $(\vec{\sigma}\cdot\hat n)^2 = (n_1^2+n_2^2+n_3^2)E = E$。）
+
+题给单位矢量 $\hat n = \frac{1}{\sqrt{2}}(\hat e_1+\hat e_2)$，即 $n_1=\frac{1}{\sqrt{2}}$、$n_2=\frac{1}{\sqrt{2}}$、$n_3=0$，转角 $\omega=\frac{\pi}{3}$，故
+\begin{equation*}
+  \frac{\omega}{2} = \frac{\pi}{6}, \qquad
+  \cos\frac{\omega}{2} = \cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}, \qquad
+  \sin\frac{\omega}{2} = \sin\frac{\pi}{6} = \frac{1}{2}.
+\end{equation*}
+先计算 $\vec{\sigma}\cdot\hat n$：
+\begin{equation*}
+  \vec{\sigma}\cdot\hat n
+  = \frac{1}{\sqrt{2}}\sigma_1 + \frac{1}{\sqrt{2}}\sigma_2
+  = \frac{1}{\sqrt{2}}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+    + \frac{1}{\sqrt{2}}\begin{pmatrix} 0 & -\mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix}
+  = \frac{1}{\sqrt{2}}\begin{pmatrix} 0 & 1-\mathrm{i} \\ 1+\mathrm{i} & 0 \end{pmatrix}.
+\end{equation*}
+代入 $u(\hat n,\omega)$ 表达式逐步化简：
+\begin{align*}
+  u\!\left(\hat n,\frac{\pi}{3}\right)
+  &= \frac{\sqrt{3}}{2}\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}
+     - \mathrm{i}\cdot\frac{1}{2}\cdot\frac{1}{\sqrt{2}}\begin{pmatrix} 0 & 1-\mathrm{i} \\ 1+\mathrm{i} & 0 \end{pmatrix} \\
+  &= \begin{pmatrix}
+       \dfrac{\sqrt{3}}{2} & -\dfrac{\mathrm{i}(1-\mathrm{i})}{2\sqrt{2}} \\[8pt]
+       -\dfrac{\mathrm{i}(1+\mathrm{i})}{2\sqrt{2}} & \dfrac{\sqrt{3}}{2}
+     \end{pmatrix} \\
+  &= \begin{pmatrix}
+       \dfrac{\sqrt{3}}{2} & \dfrac{-1-\mathrm{i}}{2\sqrt{2}} \\[8pt]
+       \dfrac{1-\mathrm{i}}{2\sqrt{2}} & \dfrac{\sqrt{3}}{2}
+     \end{pmatrix}
+   = \begin{pmatrix}
+       \dfrac{\sqrt{3}}{2} & -\dfrac{\sqrt{2}}{4}(1+\mathrm{i}) \\[8pt]
+       \dfrac{\sqrt{2}}{4}(1-\mathrm{i}) & \dfrac{\sqrt{3}}{2}
+     \end{pmatrix}.
+\end{align*}
+\textbf{检验}：计算行列式 $\det u = \left(\frac{\sqrt{3}}{2}\right)^2 - \frac{(-1-\mathrm{i})(1-\mathrm{i})}{8} = \frac{3}{4} - \frac{-2}{8} = 1$；且 $u_{22}=u_{11}^*$、$u_{21}=-u_{12}^*$，满足幺正幺模条件 $u^\dag u = E$、$\det u = 1$；又 $\mathrm{Tr}\,u = \sqrt{3} = 2\cos\frac{\pi}{6} = 2\cos\frac{\omega}{2}$，验证无误。
+\end{solution}
+
+\noindent(5) 写出 $S_6$ 的不可约表示 $[4,2]$ 关于子群 $S_3\otimes S_3$ 的分导表示向不可约表示的约化，并验证维数。
+
+\begin{solution}
+按课程 PPT 第五章第 76、78 页，设 $S_6$ 的不可约表示 $[4,2]$ 限制到子群 $S_3\otimes S_3$ 的分导表示约化为
+\begin{equation*}
+  D^{[4,2]}(S_3\otimes S_3) \simeq \bigoplus_{\lambda,\mu} b_{\lambda\mu}^{[4,2]}\,D^{[\lambda]\otimes[\mu]}(S_3\otimes S_3).
+\end{equation*}
+由 Frobenius 定理，分导表示约化重数 $b_{\lambda\mu}^{[4,2]}$ 等于外积约化重数 $a_{\lambda\mu}^{[4,2]}$（即 $[\lambda]\odot[\mu]$ 中包含 $[4,2]$ 的重数）。因此可\textbf{逆向运用 Littlewood--Richardson 规则}：
+在杨图 $[4,2]$ 中填入 $3$ 个数字（代表第二个因子 $S_3$ 的不可约表示 $[\mu]$，其中第 $j$ 行格子填数字 $j$），使未填数字的 $3$ 个空格构成合法正则杨图 $[\lambda]$（代表第一个因子 $S_3$ 的不可约表示），且填入过程满足 Littlewood--Richardson 规则的三条要求：
+\textcircled{1} 逐行补完后每步均为正则杨图；
+\textcircled{2} 填相同数字的格子不能在同一列；
+\textcircled{3} 从第 $1$ 行起逐行自右向左读填入的数字，每一步读到的大数个数不大于小数个数。
+
+由于 $[4,2]$ 只有 $2$ 行，所填数字不可能含 $3$（否则需要至少 $3$ 行才能合法填入），且未填的 $3$ 格也最多占 $2$ 行。因此 $[\lambda]$ 与 $[\mu]$ 只能取自 $S_3$ 的 $[3]$ 或 $[2,1]$（不可能取 $[1^3]$）。下面按剩余空杨图 $[\lambda]$ 的两种可能逐一穷举：
+
+\begin{enumerate}[label=\arabic*.,topsep=2pt,itemsep=4pt]
+  \item \textbf{当 $[\lambda]=[3]$ 时}（第 $1$ 行前 $3$ 格为空，待填位置为第 $1$ 行第 $4$ 格和第 $2$ 行第 $1,2$ 格）：
+  \begin{itemize}[topsep=1pt,itemsep=2pt]
+    \item 若 $[\mu]=[3]$（填入三个 $1$）：三个待填格分别位于第 $4,1,2$ 列，互不同列，且构成正则杨图，合法：
+    \begin{equation*}
+      \ytab{\begin{array}{|c|c|c|c|} \hline \phantom{1} & \phantom{1} & \phantom{1} & 1 \\ \hline 1 & 1 & \multicolumn{2}{c}{} \\ \cline{1-2} \end{array}}
+      \;\Longrightarrow\; [3]\otimes[3].
+    \end{equation*}
+    \item 若 $[\mu]=[2,1]$（填入两个 $1$ 和一个 $2$）：由规则 \textcircled{3}，第 $1$ 行第 $4$ 格（最先被读到）必为 $1$；第 $2$ 行须先补 $1$ 再补 $2$ 以保持每步为正则杨图，故第 $2$ 行第 $1$ 格必为 $1$、第 $2$ 行第 $2$ 格必为 $2$。验证：两个 $1$ 在第 $1,4$ 列不同列；逐行自右向左读序为 $1,2,1$，每一步 $N_2\leqslant N_1$，合法且唯一：
+    \begin{equation*}
+      \ytab{\begin{array}{|c|c|c|c|} \hline \phantom{1} & \phantom{1} & \phantom{1} & 1 \\ \hline 1 & 2 & \multicolumn{2}{c}{} \\ \cline{1-2} \end{array}}
+      \;\Longrightarrow\; [3]\otimes[2,1].
+    \end{equation*}
+  \end{itemize}
+
+  \item \textbf{当 $[\lambda]=[2,1]$ 时}（第 $1$ 行前 $2$ 格与第 $2$ 行第 $1$ 格为空，待填位置为第 $1$ 行第 $3,4$ 格和第 $2$ 行第 $2$ 格）：
+  \begin{itemize}[topsep=1pt,itemsep=2pt]
+    \item 若 $[\mu]=[3]$（填入三个 $1$）：三个待填格分别位于第 $3,4,2$ 列，互不同列，合法：
+    \begin{equation*}
+      \ytab{\begin{array}{|c|c|c|c|} \hline \phantom{1} & \phantom{1} & 1 & 1 \\ \hline \phantom{1} & 1 & \multicolumn{2}{c}{} \\ \cline{1-2} \end{array}}
+      \;\Longrightarrow\; [2,1]\otimes[3].
+    \end{equation*}
+    \item 若 $[\mu]=[2,1]$（填入两个 $1$ 和一个 $2$）：第 $1$ 行第 $4$ 格必为 $1$（否则读序以 $2$ 开头违反 \textcircled{3}）；第 $1$ 行第 $3$ 格不能填 $2$（否则补完 $1$ 后第 $1$ 行第 $3$ 格空而第 $4$ 格有 $1$，不成正则杨图）。故唯一填法为第 $1$ 行第 $3,4$ 格填 $1$，第 $2$ 行第 $2$ 格填 $2$。验证：两个 $1$ 不同列，读序为 $1,1,2$，每一步 $N_2\leqslant N_1$，合法且唯一：
+    \begin{equation*}
+      \ytab{\begin{array}{|c|c|c|c|} \hline \phantom{1} & \phantom{1} & 1 & 1 \\ \hline \phantom{1} & 2 & \multicolumn{2}{c}{} \\ \cline{1-2} \end{array}}
+      \;\Longrightarrow\; [2,1]\otimes[2,1].
+    \end{equation*}
+  \end{itemize}
+\end{enumerate}
+
+综上所述，分导表示的不可约约化结果为：
+\begin{equation*}
+  D^{[4,2]}(S_3\otimes S_3)
+  \simeq \left([3]\otimes[3]\right) \oplus \left([3]\otimes[2,1]\right)
+         \oplus \left([2,1]\otimes[3]\right) \oplus \left([2,1]\otimes[2,1]\right).
+\end{equation*}
+
+\textbf{维数验证（钩形法则 $d_{[\lambda]}=n!/\prod h_{ij}$）}：
+\begin{itemize}[topsep=2pt,itemsep=2pt]
+  \item \textbf{左边维数}：$[4,2]$ 的钩形数杨表为
+  \begin{equation*}
+    \ytab{\begin{array}{|c|c|c|c|} \hline 5 & 4 & 2 & 1 \\ \hline 2 & 1 & \multicolumn{2}{c}{} \\ \cline{1-2} \end{array}}
+    \;\Longrightarrow\;
+    d_{[4,2]} = \frac{6!}{5\cdot 4\cdot 2\cdot 1\cdot 2\cdot 1} = \frac{720}{80} = 9.
+  \end{equation*}
+  \item \textbf{右边维数}：在 $S_3$ 群中，$d_{[3]} = \frac{3!}{3\cdot 2\cdot 1} = 1$，$d_{[2,1]} = \frac{3!}{3\cdot 1\cdot 1} = 2$，故右边总维数为
+  \begin{equation*}
+    d_{[3]}d_{[3]} + d_{[3]}d_{[2,1]} + d_{[2,1]}d_{[3]} + d_{[2,1]}d_{[2,1]}
+    = 1\times 1 + 1\times 2 + 2\times 1 + 2\times 2 = 1 + 2 + 2 + 4 = 9.
+  \end{equation*}
+\end{itemize}
+左右两边维数均为 $9$，验证无误。
+\end{solution}
+
+% ============================================================
 \section*{二、作业题}
-第二章作业题 15，不含第（6）问。\\
-\textit{整理说明：照片未提供该作业题的具体题干。}\blank
-\newpage
+% ============================================================
+
+\noindent 第二章作业题 15，不含第（6）问。\\
+\textit{整理说明：据课程 PPT 第一章第 45 页作业对照表，马中骐《物理学中的群论》（第二版）第二章第 15 题即第三版（有限群篇）第一章第 19 题。以下补录该题题干（第 (1)—(5) 问）并给出详细解答。}
+
+\medskip
+\noindent\textbf{补录题干}：群 $G$ 由 $12$ 个元素组成，它的乘法表如下（行元素左乘列元素）：
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{c|*{12}{c}}
+  \toprule
+  & $e$ & $a$ & $b$ & $c$ & $d$ & $f$ & $i$ & $j$ & $k$ & $l$ & $m$ & $n$ \\
+  \midrule
+  $e$ & $e$ & $a$ & $b$ & $c$ & $d$ & $f$ & $i$ & $j$ & $k$ & $l$ & $m$ & $n$ \\
+  $a$ & $a$ & $e$ & $f$ & $i$ & $j$ & $b$ & $c$ & $d$ & $m$ & $n$ & $k$ & $l$ \\
+  $b$ & $b$ & $f$ & $a$ & $k$ & $l$ & $e$ & $m$ & $n$ & $i$ & $j$ & $c$ & $d$ \\
+  $c$ & $c$ & $i$ & $l$ & $a$ & $k$ & $n$ & $e$ & $m$ & $j$ & $f$ & $d$ & $b$ \\
+  $d$ & $d$ & $j$ & $k$ & $l$ & $a$ & $m$ & $n$ & $e$ & $f$ & $i$ & $b$ & $c$ \\
+  $f$ & $f$ & $b$ & $e$ & $m$ & $n$ & $a$ & $k$ & $l$ & $c$ & $d$ & $i$ & $j$ \\
+  $i$ & $i$ & $c$ & $n$ & $e$ & $m$ & $l$ & $a$ & $k$ & $d$ & $b$ & $j$ & $f$ \\
+  $j$ & $j$ & $d$ & $m$ & $n$ & $e$ & $k$ & $l$ & $a$ & $b$ & $c$ & $f$ & $i$ \\
+  $k$ & $k$ & $m$ & $j$ & $f$ & $i$ & $d$ & $b$ & $c$ & $n$ & $e$ & $l$ & $a$ \\
+  $l$ & $l$ & $n$ & $i$ & $j$ & $f$ & $c$ & $d$ & $b$ & $e$ & $m$ & $a$ & $k$ \\
+  $m$ & $m$ & $k$ & $d$ & $b$ & $c$ & $j$ & $f$ & $i$ & $l$ & $a$ & $n$ & $e$ \\
+  $n$ & $n$ & $l$ & $c$ & $d$ & $b$ & $i$ & $j$ & $f$ & $a$ & $k$ & $e$ & $m$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\arabic*),topsep=2pt,itemsep=2pt]
+  \item 找出群 $G$ 各元素的逆元；
+  \item 指出哪些元素可与群中任一元素乘积对易；
+  \item 列出各元素的周期和阶；
+  \item 找出群 $G$ 各类包含的元素；
+  \item 找出群 $G$ 包含哪些不变子群，列出它们的陪集，并指出它们的商群与什么群同构。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}[label=(\arabic*),topsep=4pt,itemsep=5pt]
+  \item \textbf{各元素的逆元}：在乘法表中逐行查找恒元 $e$ 所在的列，由 $x y = e$ 得 $y = x^{-1}$：
+  \begin{equation*}
+    e\cdot e = a\cdot a = b\cdot f = c\cdot i = d\cdot j = k\cdot l = m\cdot n = e.
+  \end{equation*}
+  各元素逆元列表如下：
+  \begin{center}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{c|*{12}{c}}
+    \toprule
+    元素 $x$ & $e$ & $a$ & $b$ & $c$ & $d$ & $f$ & $i$ & $j$ & $k$ & $l$ & $m$ & $n$ \\
+    \midrule
+    逆元 $x^{-1}$ & $e$ & $a$ & $f$ & $i$ & $j$ & $b$ & $c$ & $d$ & $l$ & $k$ & $n$ & $m$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \item \textbf{与群中任一元素对易的元素（中心 $Z(G)$）}：元素 $x$ 与任一元素对易当且仅当乘法表中 $x$ 所在行与 $x$ 所在列对应元素完全相同。核对乘法表知：
+  \begin{itemize}[topsep=1pt,itemsep=1pt]
+    \item $e$ 行与 $e$ 列一致；$a$ 行与 $a$ 列均为 $(a,e,f,i,j,b,c,d,m,n,k,l)$，完全一致；
+    \item 其余各元素均存在不对易者（如 $bc=k\neq l=cb$，$bd=l\neq k=db$，$bk=i\neq j=kb$，$bl=j\neq i=lb$，$bm=c\neq d=mb$，$bn=d\neq c=nb$，$fc=m\neq n=cf$，$id=m\neq n=di$，$jb=m\neq n=bj$）。
+  \end{itemize}
+  故与群中任一元素乘积都对易的元素为 $e$ 和 $a$，即中心 $Z(G)=\{e,a\}$。
+
+  \item \textbf{各元素的周期和阶}：逐个查表计算连续幂次直至首次出现 $e$：
+  \begin{itemize}[topsep=1pt,itemsep=1pt]
+    \item $e^1=e$：周期 $\{e\}$，阶为 $1$；
+    \item $a^1=a,\; a^2=e$：周期 $\{a,e\}$，阶为 $2$；
+    \item $b^1=b,\; b^2=a,\; b^3=ba=f,\; b^4=bf=e$：周期 $\{b,a,f,e\}$，阶为 $4$；
+    \item $c^1=c,\; c^2=a,\; c^3=ca=i,\; c^4=ci=e$：周期 $\{c,a,i,e\}$，阶为 $4$；
+    \item $d^1=d,\; d^2=a,\; d^3=da=j,\; d^4=dj=e$：周期 $\{d,a,j,e\}$，阶为 $4$；
+    \item $f^1=f,\; f^2=a,\; f^3=fa=b,\; f^4=fb=e$：周期 $\{f,a,b,e\}$，阶为 $4$；
+    \item $i^1=i,\; i^2=a,\; i^3=ia=c,\; i^4=ic=e$：周期 $\{i,a,c,e\}$，阶为 $4$；
+    \item $j^1=j,\; j^2=a,\; j^3=ja=d,\; j^4=jd=e$：周期 $\{j,a,d,e\}$，阶为 $4$；
+    \item $k^1=k,\; k^2=n,\; k^3=kn=a,\; k^4=ka=m,\; k^5=km=l,\; k^6=kl=e$：周期 $\{k,n,a,m,l,e\}$，阶为 $6$；
+    \item $l^1=l,\; l^2=m,\; l^3=lm=a,\; l^4=la=n,\; l^5=ln=k,\; l^6=lk=e$：周期 $\{l,m,a,n,k,e\}$，阶为 $6$；
+    \item $m^1=m,\; m^2=n,\; m^3=mn=e$：周期 $\{m,n,e\}$，阶为 $3$；
+    \item $n^1=n,\; n^2=m,\; n^3=nm=e$：周期 $\{n,m,e\}$，阶为 $3$。
+  \end{itemize}
+
+  \item \textbf{群 $G$ 的共轭类}：利用中心元素各自成类、同类元素阶数相同以及直接计算共轭元素 $s x s^{-1}$：
+  \begin{itemize}[topsep=1pt,itemsep=1pt]
+    \item 中心元素 $e,a$ 各自成类：$\{e\}$、$\{a\}$。
+    \item 仅有的两个 $6$ 阶元素 $k,l$：查表得 $b k b^{-1} = b k f = i f = l$，故 $\{k,l\}$ 为一个完整的类。
+    \item 仅有的两个 $3$ 阶元素 $m,n$：查表得 $b m b^{-1} = b m f = c f = n$，故 $\{m,n\}$ 为一个完整的类。
+    \item 对 $4$ 阶元素 $b$：由于 $b$ 至少与自身的周期 $\langle b\rangle = \{e,a,b,f\}$（$4$ 个元素）对易，故其共轭类元素数目必整除 $12/4=3$。查表计算
+    \begin{equation*}
+      k b k^{-1} = k b l = j l = c, \qquad
+      l b l^{-1} = l b k = i k = d,
+    \end{equation*}
+    已得到 $3$ 个互异元素 $b,c,d$，且类元素数不超过 $3$，故 $\{b,c,d\}$ 构成一个完整的类。
+    \item 剩余 $3$ 个 $4$ 阶元素为 $f=b^{-1},\; i=c^{-1},\; j=d^{-1}$，恰好是 $\{b,c,d\}$ 的相逆类（亦直接满足 $k f k^{-1} = k f l = d l = i$，$l f l^{-1} = l f k = c k = j$），故 $\{f,i,j\}$ 构成一个完整的类。
+  \end{itemize}
+  综上，群 $G$ 共有 $6$ 个共轭类：
+  \begin{equation*}
+    \{e\},\qquad \{a\},\qquad \{k,l\},\qquad \{m,n\},\qquad \{b,c,d\},\qquad \{f,i,j\}.
+  \end{equation*}
+
+  \item \textbf{群 $G$ 的不变子群、陪集及商群}：不变子群 $N$ 必须含 $\{e\}$、由完整的共轭类并成，且其阶 $|N|$ 整除 $12$，即 $|N|\in\{1,2,3,4,6,12\}$。按阶数逐一检验（各类大小依次为 $1,1,2,2,3,3$）：
+  \begin{itemize}[topsep=2pt,itemsep=2pt]
+    \item $|N|=1$：平庸不变子群 $N_0=\{e\}$；陪集为 $12$ 个单元素集 $\{e\},\{a\},\dots,\{n\}$；商群 $G/N_0 \approx G$。
+    \item $|N|=2$：唯一可能为 $N_1=\{e,a\}$，由 $a^2=e$ 知封闭，确为不变子群。其 $6$ 个陪集为
+    \begin{align*}
+      H_0 &= \{e,a\}, & H_1 &= k N_1 = \{k,m\}, & H_2 &= l N_1 = \{l,n\}, \\
+      H_3 &= b N_1 = \{b,f\}, & H_4 &= c N_1 = \{c,i\}, & H_5 &= d N_1 = \{d,j\}.
+    \end{align*}
+    考察商群 $G/N_1$（阶为 $6$）的乘法：$H_1^2 = n N_1 = H_2$，$H_1^3 = a N_1 = H_0$；$H_3^2 = a N_1 = H_0$；且 $H_1 H_3 = (kb)N_1 = j N_1 = H_5$ 而 $H_3 H_1 = (bk)N_1 = i N_1 = H_4 \neq H_5$，故商群为 $6$ 阶非阿贝尔群，必有 $G/N_1 \approx D_3$（同构对应可取 $H_0\leftrightarrow E,\, H_1\leftrightarrow D,\, H_2\leftrightarrow F,\, H_3\leftrightarrow A,\, H_5\leftrightarrow B,\, H_4\leftrightarrow C$）。
+    \item $|N|=3$：$\{e,k,l\}$ 中 $k^2=n\notin\{e,k,l\}$ 不封闭；而 $N_2=\{e,m,n\}$ 满足 $m^2=n,\,n^2=m,\,mn=nm=e$，封闭，确为不变子群。其 $4$ 个陪集为
+    \begin{align*}
+      K_0 &= \{e,m,n\}, & K_1 &= b N_2 = \{b,c,d\}, \\
+      K_2 &= a N_2 = \{a,k,l\}, & K_3 &= f N_2 = \{f,i,j\}.
+    \end{align*}
+    计算陪集幂次：$K_1^2 = b^2 N_2 = a N_2 = K_2$，$K_1^3 = f N_2 = K_3$，$K_1^4 = e N_2 = K_0$，即商群由 $4$ 阶元素 $K_1$ 生成，故 $G/N_2 \approx C_4$。
+    \item $|N|=4$：所有大小之和为 $4$ 的类并 $\{e,b,c,d\}$（$b^2=a$）、$\{e,f,i,j\}$（$f^2=a$）、$\{e,a,k,l\}$（$k^2=n$）、$\{e,a,m,n\}$（$am=k$）均不封闭，故无 $4$ 阶不变子群。
+    \item $|N|=6$：凡含 $\{b,c,d\}$ 或 $\{f,i,j\}$ 而无 $\{a\}$ 者均因 $b^2=f^2=a$ 不封闭；唯一可能为 $N_3=\{e,a,k,l,m,n\}=\langle k\rangle$，它恰是 $k$ 的周期，对乘法封闭，确为不变子群。其 $2$ 个陪集为
+    \begin{equation*}
+      N_3 = \{e,a,k,l,m,n\}, \qquad b N_3 = \{b,c,d,f,i,j\}.
+    \end{equation*}
+    商群阶为 $2$，故 $G/N_3 \approx C_2$。
+    \item $|N|=12$：平庸不变子群 $N_4=G$，唯一陪集为 $G$，商群 $G/G \approx \{e\}$（$C_1$）。
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+
+% ============================================================
 \section*{三、$D_3$ 群的表示}
+% ============================================================
+
 类似于第三章作业题 17。$D_3$ 群的生成元选为
 \begin{equation*}
-F=\frac12\begin{pmatrix}-1&\sqrt3\\-\sqrt3&-1\end{pmatrix},\qquad
-A=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+  F=\frac{1}{2}\begin{pmatrix}-1&\sqrt{3}\\-\sqrt{3}&-1\end{pmatrix},\qquad
+  A=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
 \end{equation*}
 函数基底为
 \begin{equation*}
-\psi_1=x^2,\qquad\psi_2=-\sqrt2xy,\qquad\psi_3=y^2.
+  \psi_1=x^2,\qquad\psi_2=-\sqrt{2}\,xy,\qquad\psi_3=y^2.
 \end{equation*}
 \begin{enumerate}[label=(\arabic*)]
-\item 求生成元表示矩阵。
-\item 写出 $D_3$ 群特征标表，将题目给出的表示向不可约表示约化。
-\item 将基重新线性组合，得到承载不同不可约表示的基底。
-\end{enumerate}\blank
-\newpage
+  \item 求生成元表示矩阵。
+  \item 写出 $D_3$ 群特征标表，将题目给出的表示向不可约表示约化。
+  \item 将基重新线性组合，得到承载不同不可约表示的基底。
+\end{enumerate}
+
+\begin{solution}
+按课程 PPT 第三章第 15、18 页，坐标变换 $(x',y')^{\top}=R(x,y)^{\top}$ 诱导的标量函数变换算符 $P_R$ 满足
+\begin{equation*}
+  P_R \psi_\mu(x,y) = \psi_\mu\!\left(R^{-1}(x,y)\right) = \sum_{\nu=1}^{3} \psi_\nu(x,y)\,D_{\nu\mu}(R),
+\end{equation*}
+即 $P_R\psi_\mu$ 关于 $\{\psi_1,\psi_2,\psi_3\}$ 的展开系数构成 $D(R)$ 的第 $\mu$ 列。注意单项式与基底的关系为 $x^2=\psi_1$、$xy=-\frac{1}{\sqrt{2}}\psi_2$、$y^2=\psi_3$。
+
+\begin{enumerate}[label=(\arabic*),topsep=4pt,itemsep=6pt]
+  \item \textbf{求生成元 $F$ 与 $A$ 的表示矩阵}：
+
+  \textbf{(a) 求 $D(F)$}：因为 $F$ 是正交矩阵，$F^{-1}=F^{\top}=D=\frac{1}{2}\begin{pmatrix}-1&-\sqrt{3}\\\sqrt{3}&-1\end{pmatrix}$。记逆变换后的坐标为 $(x',y')^{\top}=F^{-1}(x,y)^{\top}$，即
+  \begin{equation*}
+    x' = \frac{-x-\sqrt{3}y}{2}, \qquad y' = \frac{\sqrt{3}x-y}{2}.
+  \end{equation*}
+  逐个计算 $P_F\psi_\mu$：
+  \begin{align*}
+    P_F\psi_1
+    &= x'^2 = \left(\frac{-x-\sqrt{3}y}{2}\right)^2
+     = \frac{1}{4}x^2 + \frac{\sqrt{3}}{2}xy + \frac{3}{4}y^2 \\
+    &= \frac{1}{4}\psi_1 + \frac{\sqrt{3}}{2}\left(-\frac{1}{\sqrt{2}}\psi_2\right) + \frac{3}{4}\psi_3
+     = \frac{1}{4}\psi_1 - \frac{\sqrt{6}}{4}\psi_2 + \frac{3}{4}\psi_3, \\[4pt]
+    P_F\psi_2
+    &= -\sqrt{2}\,x'y'
+     = -\sqrt{2}\left(\frac{-x-\sqrt{3}y}{2}\right)\left(\frac{\sqrt{3}x-y}{2}\right) \\
+    &= \frac{\sqrt{2}}{4}\left(\sqrt{3}x^2 + 2xy - \sqrt{3}y^2\right)
+     = \frac{\sqrt{6}}{4}x^2 + \frac{\sqrt{2}}{2}xy - \frac{\sqrt{6}}{4}y^2 \\
+    &= \frac{\sqrt{6}}{4}\psi_1 - \frac{1}{2}\psi_2 - \frac{\sqrt{6}}{4}\psi_3, \\[4pt]
+    P_F\psi_3
+    &= y'^2 = \left(\frac{\sqrt{3}x-y}{2}\right)^2
+     = \frac{3}{4}x^2 - \frac{\sqrt{3}}{2}xy + \frac{1}{4}y^2 \\
+    &= \frac{3}{4}\psi_1 + \frac{\sqrt{6}}{4}\psi_2 + \frac{1}{4}\psi_3.
+  \end{align*}
+  按列排列展开系数，得
+  \begin{equation*}
+    D(F) = \frac{1}{4}\begin{pmatrix}
+      1 & \sqrt{6} & 3 \\
+      -\sqrt{6} & -2 & \sqrt{6} \\
+      3 & -\sqrt{6} & 1
+    \end{pmatrix}.
+  \end{equation*}
+  （验证：$D(F)$ 各列模长平方均为 $\frac{1+6+9}{16}=\frac{6+4+6}{16}=1$，且任意两列内积为零，是实正交矩阵；直接乘方亦满足 $D(F)^3=E$。）
+
+  \textbf{(b) 求 $D(A)$}：由 $A^{-1}=A=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$，得 $x'=x,\; y'=-y$，故
+  \begin{equation*}
+    P_A\psi_1 = x^2 = \psi_1, \qquad
+    P_A\psi_2 = -\sqrt{2}\,x(-y) = \sqrt{2}\,xy = -\psi_2, \qquad
+    P_A\psi_3 = (-y)^2 = y^2 = \psi_3.
+  \end{equation*}
+  按列写出表示矩阵：
+  \begin{equation*}
+    D(A) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+  \end{equation*}
+
+  \item \textbf{写出 $D_3$ 群特征标表并将该表示约化}：
+
+  $D_3$ 群阶数为 $g=6$，分为 $3$ 个共轭类：$E=\{E\}$、$2C_3=\{D,F\}$、$3C_2'=\{A,B,C\}$，有 $2$ 个一维不可约表示（$A,B$）和 $1$ 个二维不可约表示（$E$）。按课程 PPT 第三章第 98 页，特征标表为：
+  \begin{center}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{c|ccc}
+    \toprule
+    $D_3$ & $E$ & $2C_3$ & $3C_2'$ \\
+    \midrule
+    $A$ & $1$ & $1$  & $1$  \\
+    $B$ & $1$ & $1$  & $-1$ \\
+    $E$ & $2$ & $-1$ & $0$  \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  计算所求三维表示 $D(D_3)$ 在三个类上的特征标：
+  \begin{align*}
+    \chi(E) &= \mathrm{Tr}\,D(E) = 3, \\
+    \chi(C_3) &= \mathrm{Tr}\,D(F) = \frac{1-2+1}{4} = 0, \\
+    \chi(C_2') &= \mathrm{Tr}\,D(A) = 1 - 1 + 1 = 1.
+  \end{align*}
+  由约化公式 $a_\mu = \frac{1}{g}\sum_\alpha n_\alpha \chi^{\mu}(C_\alpha)^*\chi(C_\alpha)$ 计算各不可约表示的重数：
+  \begin{align*}
+    a_A &= \frac{1}{6}\left(1\cdot 1\cdot 3 + 2\cdot 1\cdot 0 + 3\cdot 1\cdot 1\right) = \frac{6}{6} = 1, \\
+    a_B &= \frac{1}{6}\left(1\cdot 1\cdot 3 + 2\cdot 1\cdot 0 + 3\cdot(-1)\cdot 1\right) = \frac{0}{6} = 0, \\
+    a_E &= \frac{1}{6}\left(1\cdot 2\cdot 3 + 2\cdot(-1)\cdot 0 + 3\cdot 0\cdot 1\right) = \frac{6}{6} = 1.
+  \end{align*}
+  因此，该表示的不可约约化为
+  \begin{equation*}
+    D(D_3) \simeq D^{A}(D_3) \oplus D^{E}(D_3)
+    \qquad (\text{维数检验：}3 = 1 + 2).
+  \end{equation*}
+
+  \item \textbf{将基底重新线性组合，得到承载不同不可约表示的新基底}：
+
+  设新基底 $(\phi_1,\phi_2,\phi_3)$ 与原基底 $(\psi_1,\psi_2,\psi_3)$ 通过可逆矩阵 $X=(v_1,v_2,v_3)$ 联系：
+  \begin{equation*}
+    (\phi_1,\phi_2,\phi_3) = (\psi_1,\psi_2,\psi_3) X, \qquad
+    \text{即 }\phi_j = \sum_{i=1}^{3} \psi_i X_{ij}.
+  \end{equation*}
+  采用课程 PPT 第三章第 113 页中 $D_3$ 群不可约表示的标准形式：
+  \begin{equation*}
+    D^{A}(A) = 1,\quad D^{A}(F) = 1;\qquad
+    D^{E}(A) = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix},\quad
+    D^{E}(F) = \frac{1}{2}\begin{pmatrix} -1 & \sqrt{3} \\ -\sqrt{3} & -1 \end{pmatrix}.
+  \end{equation*}
+  要求相似变换满足 $X^{-1} D(R) X = D^{A}(R) \oplus D^{E}(R)$，等价于
+  \begin{equation*}
+    D(R) X = X\left(D^{A}(R) \oplus D^{E}(R)\right).
+  \end{equation*}
+  因为 $D_3$ 由生成元 $A, F$ 生成，只需对 $R=A,F$ 满足上式即可。写出分块对角矩阵：
+  \begin{equation*}
+    D^{A}(A)\oplus D^{E}(A) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix}, \qquad
+    D^{A}(F)\oplus D^{E}(F) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & -\frac{1}{2} & \frac{\sqrt{3}}{2} \\ 0 & -\frac{\sqrt{3}}{2} & -\frac{1}{2} \end{pmatrix}.
+  \end{equation*}
+  按列比较 $D(R)(v_1,v_2,v_3) = (v_1,v_2,v_3)\left(D^{A}(R)\oplus D^{E}(R)\right)$，得到 $6$ 条列向量方程：
+  \begin{align*}
+    \text{由 } R=A:\quad & D(A)v_1 = v_1, & D(A)v_2 &= v_2, & D(A)v_3 &= -v_3; \\
+    \text{由 } R=F:\quad & D(F)v_1 = v_1, & D(F)v_2 &= -\frac{1}{2}v_2 - \frac{\sqrt{3}}{2}v_3, & D(F)v_3 &= \frac{\sqrt{3}}{2}v_2 - \frac{1}{2}v_3.
+  \end{align*}
+  这 $6$ 条方程自然解耦为 $\{v_1\}$ 与 $\{v_2,v_3\}$ 两组独立方程，逐一求解如下：
+  \begin{itemize}[topsep=2pt,itemsep=4pt]
+    \item \textbf{第一步：求 $v_1$（承载 $D^{A}$ 的基）}。设 $v_1=(a_1,a_2,a_3)^{\top}$，先代入 $D(A)v_1=v_1$：
+    \begin{equation*}
+      \begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+      \begin{pmatrix} a_1 \\ a_2 \\ a_3 \end{pmatrix}
+      = \begin{pmatrix} a_1 \\ -a_2 \\ a_3 \end{pmatrix}
+      = \begin{pmatrix} a_1 \\ a_2 \\ a_3 \end{pmatrix}
+      \;\Longrightarrow\; a_2 = 0.
+    \end{equation*}
+    再将 $v_1=(a_1,0,a_3)^{\top}$ 代入 $D(F)v_1=v_1$：
+    \begin{equation*}
+      \frac{1}{4}\begin{pmatrix}
+        a_1 + 3a_3 \\
+        -\sqrt{6}\,a_1 + \sqrt{6}\,a_3 \\
+        3a_1 + a_3
+      \end{pmatrix}
+      = \begin{pmatrix} a_1 \\ 0 \\ a_3 \end{pmatrix}
+      \;\Longrightarrow\; a_1 = a_3.
+    \end{equation*}
+    故 $v_1 = a_1(1,0,1)^{\top}$，取归一化常数 $a_1=\frac{1}{\sqrt{2}}$，得
+    \begin{equation*}
+      v_1 = \left(\frac{1}{\sqrt{2}},\,0,\,\frac{1}{\sqrt{2}}\right)^{\top}, \qquad
+      \phi_1 = \frac{1}{\sqrt{2}}(\psi_1 + \psi_3) = \frac{1}{\sqrt{2}}(x^2 + y^2).
+    \end{equation*}
+
+    \item \textbf{第二步：先求 $v_3$（承载 $D^{E}$ 第 $2$ 列的基）}。在 $D(A)=\mathrm{diag}(1,-1,1)$ 的本征值中，$+1$ 是二重简并的（含 $v_1,v_2$），而 $-1$ 是非简并的，故先由 $D(A)v_3 = -v_3$ 即可一步锁死 $v_3$ 的方向。设 $v_3=(c_1,c_2,c_3)^{\top}$，由 $(c_1,-c_2,c_3)^{\top}=(-c_1,-c_2,-c_3)^{\top}$ 解得 $c_1=c_3=0$，即 $v_3=c_2(0,1,0)^{\top}$。取归一化常数 $c_2=1$，得
+    \begin{equation*}
+      v_3 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}
+      \;\Longrightarrow\; \phi_3 = \psi_2 = -\sqrt{2}\,xy.
+    \end{equation*}
+
+    \item \textbf{第三步：再求 $v_2$（承载 $D^{E}$ 第 $1$ 列的基）}。由 $D(F)v_3 = \frac{\sqrt{3}}{2}v_2 - \frac{1}{2}v_3$，右边仅含已知向量 $v_3$，直接移项解出 $v_2$：
+    \begin{equation*}
+      v_2 = \frac{2}{\sqrt{3}}\left(D(F)v_3 + \frac{1}{2}v_3\right).
+    \end{equation*}
+    代入计算（$D(F)v_3$ 即 $D(F)$ 的第 $2$ 列）：
+    \begin{align*}
+      D(F)v_3 &= \frac{1}{4}\begin{pmatrix} \sqrt{6} \\ -2 \\ -\sqrt{6} \end{pmatrix}, \\
+      D(F)v_3 + \frac{1}{2}v_3 &= \begin{pmatrix} \dfrac{\sqrt{6}}{4} \\[6pt] -\dfrac{1}{2}+\dfrac{1}{2} \\[6pt] -\dfrac{\sqrt{6}}{4} \end{pmatrix}
+       = \begin{pmatrix} \dfrac{\sqrt{6}}{4} \\[6pt] 0 \\[6pt] -\dfrac{\sqrt{6}}{4} \end{pmatrix}, \\
+      v_2 &= \frac{2}{\sqrt{3}}\begin{pmatrix} \dfrac{\sqrt{6}}{4} \\[6pt] 0 \\[6pt] -\dfrac{\sqrt{6}}{4} \end{pmatrix}
+       = \begin{pmatrix} \dfrac{1}{\sqrt{2}} \\[6pt] 0 \\[6pt] -\dfrac{1}{\sqrt{2}} \end{pmatrix}.
+    \end{align*}
+    其余两条方程 $D(A)v_2=v_2$ 与 $D(F)v_2=-\frac{1}{2}v_2-\frac{\sqrt{3}}{2}v_3$ 由群关系自动保证（易见 $v_2$ 第 $2$ 分量为 $0$，故 $D(A)v_2=v_2$，且 $v_2$ 已自动归一化）。对应新基函数为
+    \begin{equation*}
+      \phi_2 = \frac{1}{\sqrt{2}}(\psi_1 - \psi_3) = \frac{1}{\sqrt{2}}(x^2 - y^2).
+    \end{equation*}
+  \end{itemize}
+
+  综上，正交相似变换矩阵 $X$（满足 $X^{-1}=X^{\top}$）为
+  \begin{equation*}
+    X = \begin{pmatrix}
+      \dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{2}} & 0 \\[8pt]
+      0 & 0 & 1 \\[6pt]
+      \dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{2}} & 0
+    \end{pmatrix}.
+  \end{equation*}
+  \textit{注（关于 $X$ 的非唯一性）}：在固定 $D^{A}\oplus D^{E}$ 后，由 Schur 引理，$X$ 仍可右乘分块常数阵 $\mathrm{diag}(a,k,k)$（$a,k\neq 0$）；若进一步要求 $X$ 为正交阵（各新基矢归一化），则 $|a|=|k|=1$，仅差各不变子空间各自的整体正负号。
+
+  承载不同不可约表示的新基底为：
+  \begin{itemize}[topsep=2pt,itemsep=2pt]
+    \item 承载一维恒等表示 $D^{A}$：$\phi_1 = \dfrac{1}{\sqrt{2}}(\psi_1+\psi_3) = \dfrac{1}{\sqrt{2}}(x^2+y^2)$；
+    \item 承载二维不可约表示 $D^{E}$：
+    \begin{equation*}
+      \phi_2 = \frac{1}{\sqrt{2}}(\psi_1-\psi_3) = \frac{1}{\sqrt{2}}(x^2-y^2), \qquad
+      \phi_3 = \psi_2 = -\sqrt{2}\,xy.
+    \end{equation*}
+  \end{itemize}
+  \textbf{检验}：直接计算 $X^{\top}D(F)X$ 与 $X^{\top}D(A)X$：
+  \begin{align*}
+    X^{\top}D(F)X
+    &= \begin{pmatrix}
+         \dfrac{1}{\sqrt{2}} & 0 & \dfrac{1}{\sqrt{2}} \\[6pt]
+         \dfrac{1}{\sqrt{2}} & 0 & -\dfrac{1}{\sqrt{2}} \\[6pt]
+         0 & 1 & 0
+       \end{pmatrix}
+       \frac{1}{4}\begin{pmatrix}
+         1 & \sqrt{6} & 3 \\
+         -\sqrt{6} & -2 & \sqrt{6} \\
+         3 & -\sqrt{6} & 1
+       \end{pmatrix}
+       \begin{pmatrix}
+         \dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{2}} & 0 \\[6pt]
+         0 & 0 & 1 \\[6pt]
+         \dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{2}} & 0
+       \end{pmatrix} \\
+    &= \begin{pmatrix}
+         1 & 0 & 0 \\[4pt]
+         0 & -\dfrac{1}{2} & \dfrac{\sqrt{3}}{2} \\[8pt]
+         0 & -\dfrac{\sqrt{3}}{2} & -\dfrac{1}{2}
+       \end{pmatrix}
+     = D^{A}(F) \oplus D^{E}(F), \\
+    X^{\top}D(A)X &= \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix} = D^{A}(A) \oplus D^{E}(A),
+  \end{align*}
+  完全约化为标准块对角形式，验证无误。
+\end{enumerate}
+\end{solution}
+
+% ============================================================
 \section*{四、杨表与正交表示}
+% ============================================================
+
 考虑 $S_4$ 群不可约表示 $[3,1]$。
 
-(1) 写出最大杨表对应的杨算符，结果用无公共客体轮换来表示。\blank
-(2) 将元素 $(24)$ 写成相邻客体对换乘积形式，并求出在正交表示下 $(24)$ 的矩阵表示。\blank
-\newpage
+\noindent(1) 写出最大杨表对应的杨算符，结果用无公共客体轮换来表示。
+
+\begin{solution}
+对 $S_4$ 群的不可约表示 $[3,1]$，由钩形法则得其维数（即正则杨表个数）：
+\begin{equation*}
+  \ytab{\begin{array}{|c|c|c|} \hline 4 & 2 & 1 \\ \hline 1 & \multicolumn{2}{c}{} \\ \cline{1-1} \end{array}}
+  \;\Longrightarrow\;
+  d_{[3,1]} = \frac{4!}{4\cdot 2\cdot 1\cdot 1} = 3.
+\end{equation*}
+按课程 PPT 第五章第 24 页正则杨表大小比较规则（从第 $1$ 行起逐行自左向右比较填数，首次不同时填数大的正则杨表大），将 $[3,1]$ 的全部 $3$ 个正则杨表从小到大排列为：
+\begin{equation*}
+  \mathcal{Y}_1^{[3,1]} = \ytab{\begin{array}{|c|c|c|} \hline 1 & 2 & 3 \\ \hline 4 & \multicolumn{2}{c}{} \\ \cline{1-1} \end{array}}
+  \;<\;
+  \mathcal{Y}_2^{[3,1]} = \ytab{\begin{array}{|c|c|c|} \hline 1 & 2 & 4 \\ \hline 3 & \multicolumn{2}{c}{} \\ \cline{1-1} \end{array}}
+  \;<\;
+  \mathcal{Y}_3^{[3,1]} = \ytab{\begin{array}{|c|c|c|} \hline 1 & 3 & 4 \\ \hline 2 & \multicolumn{2}{c}{} \\ \cline{1-1} \end{array}}\;\;.
+\end{equation*}
+因此，最大正则杨表为
+\begin{equation*}
+  \mathcal{Y}_3^{[3,1]} = \ytab{\begin{array}{|c|c|c|} \hline 1 & 3 & 4 \\ \hline 2 & \multicolumn{2}{c}{} \\ \cline{1-1} \end{array}}\;\;.
+\end{equation*}
+按课程 PPT 第五章第 28—30 页构造横算符 $\mathcal{P}$、纵算符 $\mathcal{Q}$ 及杨算符 $\mathcal{Y}=\mathcal{P}\mathcal{Q}$：
+\begin{itemize}[topsep=2pt,itemsep=2pt]
+  \item \textbf{横算符 $\mathcal{P}$}：第 $1$ 行含数字 $\{1,3,4\}$，其横向置换子群 $P_1=\{E,(1\,3),(1\,4),(3\,4),(1\,3\,4),(1\,4\,3)\}$；第 $2$ 行只有一格，对应 $\{E\}$。故
+  \begin{equation*}
+    \mathcal{P} = E + (1\,3) + (1\,4) + (3\,4) + (1\,3\,4) + (1\,4\,3).
+  \end{equation*}
+  \item \textbf{纵算符 $\mathcal{Q}$}：第 $1$ 列含数字 $\{1,2\}$，其纵向置换子群 $Q_1=\{E,(1\,2)\}$；第 $2,3$ 列各仅一格，对应 $\{E\}$。考虑置换宇称 $\delta(E)=+1,\;\delta(1\,2)=-1$，得
+  \begin{equation*}
+    \mathcal{Q} = E - (1\,2).
+  \end{equation*}
+  \item \textbf{杨算符 $\mathcal{Y}_3^{[3,1]} = \mathcal{P}\mathcal{Q}$}：
+  \begin{equation*}
+    \mathcal{Y}_3^{[3,1]} = \left\{E + (1\,3) + (1\,4) + (3\,4) + (1\,3\,4) + (1\,4\,3)\right\}\left\{E - (1\,2)\right\}.
+  \end{equation*}
+\end{itemize}
+按置换右乘先作用的约定，逐项化简为无公共客体轮换：
+\begin{align*}
+  E(1\,2) &= (1\,2), \\
+  (1\,3)(1\,2) &: 1\to 2\to 2,\; 2\to 1\to 3,\; 3\to 3\to 1 \implies (1\,2\,3), \\
+  (1\,4)(1\,2) &: 1\to 2\to 2,\; 2\to 1\to 4,\; 4\to 4\to 1 \implies (1\,2\,4), \\
+  (3\,4)(1\,2) &= (1\,2)(3\,4) \quad (\text{无公共客体}), \\
+  (1\,3\,4)(1\,2) &: 1\to 2\to 2,\; 2\to 1\to 3,\; 3\to 3\to 4,\; 4\to 4\to 1 \implies (1\,2\,3\,4), \\
+  (1\,4\,3)(1\,2) &: 1\to 2\to 2,\; 2\to 1\to 4,\; 4\to 4\to 3,\; 3\to 3\to 1 \implies (1\,2\,4\,3).
+\end{align*}
+于是，用无公共客体轮换表示的杨算符最终结果为（共 $6\times 2 = 12$ 项互异置换）：
+\begin{align*}
+  \mathcal{Y}_3^{[3,1]}
+  &= E + (1\,3) + (1\,4) + (3\,4) + (1\,3\,4) + (1\,4\,3) \\
+  &\quad - (1\,2) - (1\,2\,3) - (1\,2\,4) - (1\,2)(3\,4) - (1\,2\,3\,4) - (1\,2\,4\,3).
+\end{align*}
+\end{solution}
+
+\noindent(2) 将元素 $(2\,4)$ 写成相邻客体对换乘积形式，并求出在正交表示下 $(2\,4)$ 的矩阵表示。
+
+\begin{solution}
+\textbf{第一步：将 $(2\,4)$ 分解为相邻客体对换的乘积。}
+按右先作用规则直接验证：
+\begin{equation*}
+  (2\,4) = (2\,3)(3\,4)(2\,3),
+\end{equation*}
+核验各客体去向：$2\xrightarrow{(2\,3)}3\xrightarrow{(3\,4)}4\xrightarrow{(2\,3)}4$，$4\to 4\to 3\to 2$，$3\to 2\to 2\to 3$，$1\to 1$，确为 $(2\,4)$（注：亦可等价写作 $(3\,4)(2\,3)(3\,4)$）。
+
+\textbf{第二步：按正交表示规则求 $D^{[3,1]}(2\,3)$ 与 $D^{[3,1]}(3\,4)$。}
+按子群链 $S_4\supset S_3\supset S_2\supset S_1$（与第 (1) 问次序一致），取正交基矢 $\Ket{y_1}=\Ket{\mathcal{Y}_1^{[3,1]}}$、$\Ket{y_2}=\Ket{\mathcal{Y}_2^{[3,1]}}$、$\Ket{y_3}=\Ket{\mathcal{Y}_3^{[3,1]}}$：
+\begin{equation*}
+  \Ket{y_1} = \Ket{\ytab{\begin{array}{|c|c|c|} \hline 1 & 2 & 3 \\ \hline 4 & \multicolumn{2}{c}{} \\ \cline{1-1} \end{array}}}, \qquad
+  \Ket{y_2} = \Ket{\ytab{\begin{array}{|c|c|c|} \hline 1 & 2 & 4 \\ \hline 3 & \multicolumn{2}{c}{} \\ \cline{1-1} \end{array}}}, \qquad
+  \Ket{y_3} = \Ket{\ytab{\begin{array}{|c|c|c|} \hline 1 & 3 & 4 \\ \hline 2 & \multicolumn{2}{c}{} \\ \cline{1-1} \end{array}}}.
+\end{equation*}
+按课程 PPT 第五章第 55 页正交表示轴距公式（从 $k-1$ 走到 $k$，向左或向下计 $-1$，向右或向上计 $+1$，代数和记为轴距 $\mu$）：
+
+\begin{enumerate}[label=\arabic*.,topsep=2pt,itemsep=4pt]
+  \item \textbf{计算 $D^{[3,1]}(2\,3)$}：
+  \begin{itemize}[topsep=1pt,itemsep=2pt]
+    \item 在 $\mathcal{Y}_1$ 中，$2$ 与 $3$ 同行，向右 $1$ 格，$\mu=+1 \implies (2\,3)\Ket{y_1} = \Ket{y_1}$。
+    \item 在 $\mathcal{Y}_2$ 中，$2$ 在 $(1,2)$ 格，$3$ 在 $(2,1)$ 格，不同行不同列，且 $(2\,3)\mathcal{Y}_2 = \mathcal{Y}_3$。从 $2$ 到 $3$ 向左 $1$ 格、向下 $1$ 格，轴距 $\mu = -1-1 = -2$，故
+    \begin{equation*}
+      (2\,3)\Ket{y_2} = \frac{1}{-2}\Ket{y_2} + \frac{\sqrt{(-2)^2-1}}{|-2|}\Ket{y_3}
+      = -\frac{1}{2}\Ket{y_2} + \frac{\sqrt{3}}{2}\Ket{y_3}.
+    \end{equation*}
+    \item 在 $\mathcal{Y}_3$ 中，$2$ 在 $(2,1)$ 格，$3$ 在 $(1,2)$ 格，且 $(2\,3)\mathcal{Y}_3 = \mathcal{Y}_2$。从 $2$ 到 $3$ 向右 $1$ 格、向上 $1$ 格，轴距 $\mu = +1+1 = +2$，故
+    \begin{equation*}
+      (2\,3)\Ket{y_3} = \frac{1}{2}\Ket{y_3} + \frac{\sqrt{2^2-1}}{|2|}\Ket{y_2}
+      = \frac{\sqrt{3}}{2}\Ket{y_2} + \frac{1}{2}\Ket{y_3}.
+    \end{equation*}
+  \end{itemize}
+  按列写出表示矩阵：
+  \begin{equation*}
+    D^{[3,1]}(2\,3) = \begin{pmatrix}
+      1 & 0 & 0 \\[4pt]
+      0 & -\dfrac{1}{2} & \dfrac{\sqrt{3}}{2} \\[8pt]
+      0 & \dfrac{\sqrt{3}}{2} & \dfrac{1}{2}
+    \end{pmatrix}.
+  \end{equation*}
+
+  \item \textbf{计算 $D^{[3,1]}(3\,4)$}：
+  \begin{itemize}[topsep=1pt,itemsep=2pt]
+    \item 在 $\mathcal{Y}_1$ 中，$3$ 在 $(1,3)$ 格，$4$ 在 $(2,1)$ 格，不同行不同列，且 $(3\,4)\mathcal{Y}_1 = \mathcal{Y}_2$。从 $3$ 到 $4$ 向左 $2$ 格、向下 $1$ 格，轴距 $\mu = -2-1 = -3$，故
+    \begin{equation*}
+      (3\,4)\Ket{y_1} = \frac{1}{-3}\Ket{y_1} + \frac{\sqrt{(-3)^2-1}}{|-3|}\Ket{y_2}
+      = -\frac{1}{3}\Ket{y_1} + \frac{2\sqrt{2}}{3}\Ket{y_2}.
+    \end{equation*}
+    \item 在 $\mathcal{Y}_2$ 中，$3$ 在 $(2,1)$ 格，$4$ 在 $(1,3)$ 格，且 $(3\,4)\mathcal{Y}_2 = \mathcal{Y}_1$。从 $3$ 到 $4$ 向右 $2$ 格、向上 $1$ 格，轴距 $\mu = +2+1 = +3$，故
+    \begin{equation*}
+      (3\,4)\Ket{y_2} = \frac{1}{3}\Ket{y_2} + \frac{\sqrt{3^2-1}}{|3|}\Ket{y_1}
+      = \frac{2\sqrt{2}}{3}\Ket{y_1} + \frac{1}{3}\Ket{y_2}.
+    \end{equation*}
+    \item 在 $\mathcal{Y}_3$ 中，$3$ 与 $4$ 同行，向右 $1$ 格，$\mu = +1 \implies (3\,4)\Ket{y_3} = \Ket{y_3}$。
+  \end{itemize}
+  按列写出表示矩阵：
+  \begin{equation*}
+    D^{[3,1]}(3\,4) = \begin{pmatrix}
+      -\dfrac{1}{3} & \dfrac{2\sqrt{2}}{3} & 0 \\[8pt]
+      \dfrac{2\sqrt{2}}{3} & \dfrac{1}{3} & 0 \\[6pt]
+      0 & 0 & 1
+    \end{pmatrix}.
+  \end{equation*}
+\end{enumerate}
+
+\textbf{第三步：由矩阵乘法计算 $D^{[3,1]}(2\,4) = D^{[3,1]}(2\,3)\,D^{[3,1]}(3\,4)\,D^{[3,1]}(2\,3)$。}
+先算前两个矩阵的乘积：
+\begin{align*}
+  D^{[3,1]}(2\,3)\,D^{[3,1]}(3\,4)
+  &= \begin{pmatrix}
+       1 & 0 & 0 \\[4pt]
+       0 & -\dfrac{1}{2} & \dfrac{\sqrt{3}}{2} \\[8pt]
+       0 & \dfrac{\sqrt{3}}{2} & \dfrac{1}{2}
+     \end{pmatrix}
+     \begin{pmatrix}
+       -\dfrac{1}{3} & \dfrac{2\sqrt{2}}{3} & 0 \\[8pt]
+       \dfrac{2\sqrt{2}}{3} & \dfrac{1}{3} & 0 \\[6pt]
+       0 & 0 & 1
+     \end{pmatrix}
+   = \begin{pmatrix}
+       -\dfrac{1}{3} & \dfrac{2\sqrt{2}}{3} & 0 \\[8pt]
+       -\dfrac{\sqrt{2}}{3} & -\dfrac{1}{6} & \dfrac{\sqrt{3}}{2} \\[8pt]
+       \dfrac{\sqrt{6}}{3} & \dfrac{\sqrt{3}}{6} & \dfrac{1}{2}
+     \end{pmatrix}.
+\end{align*}
+再右乘 $D^{[3,1]}(2\,3)$：
+\begin{align*}
+  D^{[3,1]}(2\,4)
+  &= \begin{pmatrix}
+       -\dfrac{1}{3} & \dfrac{2\sqrt{2}}{3} & 0 \\[8pt]
+       -\dfrac{\sqrt{2}}{3} & -\dfrac{1}{6} & \dfrac{\sqrt{3}}{2} \\[8pt]
+       \dfrac{\sqrt{6}}{3} & \dfrac{\sqrt{3}}{6} & \dfrac{1}{2}
+     \end{pmatrix}
+     \begin{pmatrix}
+       1 & 0 & 0 \\[4pt]
+       0 & -\dfrac{1}{2} & \dfrac{\sqrt{3}}{2} \\[8pt]
+       0 & \dfrac{\sqrt{3}}{2} & \dfrac{1}{2}
+     \end{pmatrix} \\
+  &= \begin{pmatrix}
+       -\dfrac{1}{3} &
+       \dfrac{2\sqrt{2}}{3}\!\left(-\dfrac{1}{2}\right) &
+       \dfrac{2\sqrt{2}}{3}\!\left(\dfrac{\sqrt{3}}{2}\right) \\[10pt]
+       -\dfrac{\sqrt{2}}{3} &
+       \left(-\dfrac{1}{6}\right)\!\left(-\dfrac{1}{2}\right)+\dfrac{\sqrt{3}}{2}\cdot\dfrac{\sqrt{3}}{2} &
+       \left(-\dfrac{1}{6}\right)\!\left(\dfrac{\sqrt{3}}{2}\right)+\dfrac{\sqrt{3}}{2}\cdot\dfrac{1}{2} \\[10pt]
+       \dfrac{\sqrt{6}}{3} &
+       \dfrac{\sqrt{3}}{6}\!\left(-\dfrac{1}{2}\right)+\dfrac{1}{2}\cdot\dfrac{\sqrt{3}}{2} &
+       \dfrac{\sqrt{3}}{6}\cdot\dfrac{\sqrt{3}}{2}+\dfrac{1}{2}\cdot\dfrac{1}{2}
+     \end{pmatrix} \\
+  &= \begin{pmatrix}
+       -\dfrac{1}{3} & -\dfrac{\sqrt{2}}{3} & \dfrac{\sqrt{6}}{3} \\[8pt]
+       -\dfrac{\sqrt{2}}{3} & \dfrac{5}{6} & \dfrac{\sqrt{3}}{6} \\[8pt]
+       \dfrac{\sqrt{6}}{3} & \dfrac{\sqrt{3}}{6} & \dfrac{1}{2}
+     \end{pmatrix}.
+\end{align*}
+\textbf{检验}：该矩阵实对称；迹为 $-\frac{1}{3}+\frac{5}{6}+\frac{1}{2}=1=\mathrm{Tr}\,D^{[3,1]}(2\,3)=\mathrm{Tr}\,D^{[3,1]}(3\,4)$；各行模长平方依次为 $\frac{1+2+6}{9}=1$、$\frac{8+25+3}{36}=1$、$\frac{24+3+9}{36}=1$，且任意两行正交（如第 $1,2$ 行内积 $\frac{2\sqrt{2}-5\sqrt{2}+3\sqrt{2}}{18}=0$），故满足 $\left[D^{[3,1]}(2\,4)\right]^2=E$；按 $D^{[3,1]}(3\,4)D^{[3,1]}(2\,3)D^{[3,1]}(3\,4)$ 计算亦得完全相同矩阵，验证无误。
+\end{solution}
+
+% ============================================================
 \section*{五、球谐函数}
+% ============================================================
+
 给定 $\mathrm{SO}(3)$ 群 $d^1(\beta)$ 矩阵形式，用 $Y_1^1(\hat r)$、$Y_0^1(\hat r)$、$Y_{-1}^1(\hat r)$ 线性组合出沿
 \begin{equation*}
-\hat r'=\frac34\hat e_1+\frac{\sqrt3}{4}\hat e_2-\frac12\hat e_3
+  \hat r'=\frac{3}{4}\hat e_1+\frac{\sqrt{3}}{4}\hat e_2-\frac{1}{2}\hat e_3
 \end{equation*}
 方向、本征值为 $-1$ 的本征函数。
 
-\textit{整理说明：照片题干未展示给定的 $d^1(\beta)$ 矩阵。}\blank
+\textit{整理说明：按课程 PPT 第六章第 69 页，行、列指标依次按 $1,0,-1$ 排列的 $d^1(\beta)$ 矩阵为}
+\begin{equation*}
+  d^1(\beta) = \begin{pmatrix}
+    \cos^2\dfrac{\beta}{2} & -\dfrac{\sin\beta}{\sqrt{2}} & \sin^2\dfrac{\beta}{2} \\[8pt]
+    \dfrac{\sin\beta}{\sqrt{2}} & \cos\beta & -\dfrac{\sin\beta}{\sqrt{2}} \\[8pt]
+    \sin^2\dfrac{\beta}{2} & \dfrac{\sin\beta}{\sqrt{2}} & \cos^2\dfrac{\beta}{2}
+  \end{pmatrix}.
+\end{equation*}
+
+\begin{solution}
+\textbf{第一步：检验 $\hat r'$ 为单位矢量并求将 $\hat e_3$ 转至 $\hat r'$ 的欧拉角 $(\alpha,\beta,0)$。}
+验证模长：
+\begin{equation*}
+  |\hat r'|^2 = \left(\frac{3}{4}\right)^2 + \left(\frac{\sqrt{3}}{4}\right)^2 + \left(-\frac{1}{2}\right)^2
+  = \frac{9}{16} + \frac{3}{16} + \frac{4}{16} = 1.
+\end{equation*}
+按课程 PPT 第六章第 53—54 页，欧拉角转动 $R(\alpha,\beta,0)=R(\hat e_3,\alpha)R(\hat e_2,\beta)$ 将 $\hat e_3$ 轴转至单位方向 $\hat m(\beta,\alpha)=(\sin\beta\cos\alpha,\;\sin\beta\sin\alpha,\;\cos\beta)^{\top}$。令 $R(\alpha,\beta,0)\hat e_3 = \hat r'$，有
+\begin{equation*}
+  \begin{pmatrix} \sin\beta\cos\alpha \\ \sin\beta\sin\alpha \\ \cos\beta \end{pmatrix}
+  = \begin{pmatrix} \dfrac{3}{4} \\[6pt] \dfrac{\sqrt{3}}{4} \\[6pt] -\dfrac{1}{2} \end{pmatrix},
+  \qquad (0\leqslant\beta\leqslant\pi,\;\; -\pi\leqslant\alpha\leqslant\pi).
+\end{equation*}
+逐步求解：
+\begin{itemize}[topsep=2pt,itemsep=2pt]
+  \item 由 $\cos\beta = -\dfrac{1}{2}$ 且 $0\leqslant\beta\leqslant\pi$，得
+  \begin{equation*}
+    \beta = \frac{2\pi}{3}, \qquad
+    \sin\beta = \frac{\sqrt{3}}{2}, \qquad
+    \cos\frac{\beta}{2} = \cos\frac{\pi}{3} = \frac{1}{2}, \qquad
+    \sin\frac{\beta}{2} = \sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}.
+  \end{equation*}
+  \item 将 $\sin\beta = \dfrac{\sqrt{3}}{2}$ 代入前两式，得
+  \begin{equation*}
+    \cos\alpha = \frac{3/4}{\sqrt{3}/2} = \frac{\sqrt{3}}{2}, \qquad
+    \sin\alpha = \frac{\sqrt{3}/4}{\sqrt{3}/2} = \frac{1}{2},
+  \end{equation*}
+  结合 $-\pi\leqslant\alpha\leqslant\pi$，解得 $\alpha = \dfrac{\pi}{6}$。
+\end{itemize}
+
+\textbf{第二步：由转动算符 $P_{R(\alpha,\beta,0)}$ 构造 $\hat r'\cdot\bm{L}$ 本征值为 $-1$ 的本征函数。}
+已知 $Y_{-1}^1(\hat r)$ 是 $L_3 = \hat e_3\cdot\bm{L}$ 本征值为 $-1$ 的本征函数。由于在标量函数变换算符 $P_R$ 作用下算符按 $P_R L P_R^{-1}$ 变换（PPT 第三章第 17 页、第六章第 113 页），且转动 $R(\alpha,\beta,0)$ 将 $\hat e_3$ 变为 $\hat r'$，故有 $P_{R(\alpha,\beta,0)} L_3 P_{R(\alpha,\beta,0)}^{-1} = \hat r'\cdot\bm{L}$。将其作用于 $\psi(\hat r) \equiv P_{R(\alpha,\beta,0)}Y_{-1}^1(\hat r)$：
+\begin{align*}
+  (\hat r'\cdot\bm{L})\,\psi(\hat r)
+  &= \left(P_{R(\alpha,\beta,0)} L_3 P_{R(\alpha,\beta,0)}^{-1}\right) P_{R(\alpha,\beta,0)} Y_{-1}^1(\hat r) \\
+  &= P_{R(\alpha,\beta,0)} L_3 Y_{-1}^1(\hat r)
+   = -P_{R(\alpha,\beta,0)} Y_{-1}^1(\hat r)
+   = -\psi(\hat r),
+\end{align*}
+故 $\psi(\hat r) = P_{R(\alpha,\beta,0)}Y_{-1}^1(\hat r)$ 即为所求沿 $\hat r'$ 方向、本征值为 $-1$ 的归一化本征函数（任意一般 $\gamma$ 仅引入一整体相位因子 $\mathrm{e}^{\mathrm{i}\gamma}$）。
+
+按课程 PPT 第六章第 70、113 页，$Y_m^1(\hat r)$ 荷载 $\mathrm{SO}(3)$ 群不可约表示 $D^1$，变换规律为
+\begin{equation*}
+  \psi(\hat r) = P_{R(\alpha,\beta,0)}Y_{-1}^1(\hat r)
+  = \sum_{m'=-1}^{1} D^1_{m',-1}(\alpha,\beta,0)\,Y_{m'}^1(\hat r),
+\end{equation*}
+其中表示矩阵元为
+\begin{equation*}
+  D^1_{m',-1}(\alpha,\beta,0) = \mathrm{e}^{-\mathrm{i}m'\alpha}\,d^1_{m',-1}(\beta).
+\end{equation*}
+
+\textbf{第三步：逐项代入 $\alpha=\frac{\pi}{6},\;\beta=\frac{2\pi}{3}$ 计算组合系数。}
+由 $d^1(\beta)$ 的第 $3$ 列（$m=-1$ 列）：
+\begin{align*}
+  d^1_{1,-1}\!\left(\frac{2\pi}{3}\right)
+  &= \sin^2\frac{\pi}{3} = \left(\frac{\sqrt{3}}{2}\right)^2 = \frac{3}{4}, \\
+  d^1_{0,-1}\!\left(\frac{2\pi}{3}\right)
+  &= -\frac{\sin(2\pi/3)}{\sqrt{2}} = -\frac{\sqrt{3}/2}{\sqrt{2}} = -\frac{\sqrt{6}}{4}, \\
+  d^1_{-1,-1}\!\left(\frac{2\pi}{3}\right)
+  &= \cos^2\frac{\pi}{3} = \left(\frac{1}{2}\right)^2 = \frac{1}{4}.
+\end{align*}
+乘以 $\mathrm{e}^{-\mathrm{i}m'\pi/6}$ 得：
+\begin{align*}
+  D^1_{1,-1}\!\left(\frac{\pi}{6},\frac{2\pi}{3},0\right)
+  &= \frac{3}{4}\mathrm{e}^{-\mathrm{i}\frac{\pi}{6}} = \frac{3(\sqrt{3}-\mathrm{i})}{8}, \\
+  D^1_{0,-1}\!\left(\frac{\pi}{6},\frac{2\pi}{3},0\right)
+  &= -\frac{\sqrt{6}}{4}, \\
+  D^1_{-1,-1}\!\left(\frac{\pi}{6},\frac{2\pi}{3},0\right)
+  &= \frac{1}{4}\mathrm{e}^{\mathrm{i}\frac{\pi}{6}} = \frac{\sqrt{3}+\mathrm{i}}{8}.
+\end{align*}
+
+\textbf{最终结果}：所求沿 $\hat r'$ 方向、本征值为 $-1$ 的归一化本征函数为
+\begin{equation*}
+  \psi(\hat r)
+  = \frac{3}{4}\mathrm{e}^{-\mathrm{i}\frac{\pi}{6}}\,Y_1^1(\hat r)
+    - \frac{\sqrt{6}}{4}\,Y_0^1(\hat r)
+    + \frac{1}{4}\mathrm{e}^{\mathrm{i}\frac{\pi}{6}}\,Y_{-1}^1(\hat r)
+\end{equation*}
+（亦可将指数写成代数形式 $\frac{3(\sqrt{3}-\mathrm{i})}{8}Y_1^1(\hat r) - \frac{\sqrt{6}}{4}Y_0^1(\hat r) + \frac{\sqrt{3}+\mathrm{i}}{8}Y_{-1}^1(\hat r)$）。
+
+\textbf{检验}：
+\begin{enumerate}[label=(\roman*),topsep=2pt,itemsep=2pt]
+  \item 归一化：$\left|\frac{3}{4}\mathrm{e}^{-\mathrm{i}\pi/6}\right|^2 + \left|-\frac{\sqrt{6}}{4}\right|^2 + \left|\frac{1}{4}\mathrm{e}^{\mathrm{i}\pi/6}\right|^2 = \frac{9+6+1}{16}=1$。
+  \item 本征方程：利用 $L_3 Y_m^1 = m Y_m^1$、$L_\pm Y_m^1 = \sqrt{(1\mp m)(2\pm m)}\,Y_{m\pm 1}^1$（PPT 第六章第 113 页），以及
+  \begin{equation*}
+    \hat r'\cdot\bm{L}
+    = \frac{r'_1-\mathrm{i}r'_2}{2}L_+ + \frac{r'_1+\mathrm{i}r'_2}{2}L_- + r'_3 L_3
+    = \frac{\sqrt{3}}{4}\mathrm{e}^{-\mathrm{i}\frac{\pi}{6}} L_+
+      + \frac{\sqrt{3}}{4}\mathrm{e}^{\mathrm{i}\frac{\pi}{6}} L_-
+      - \frac{1}{2}L_3,
+  \end{equation*}
+  逐项作用在 $\psi(\hat r)$ 上：
+  \begin{align*}
+    (\hat r'\cdot\bm{L})\psi(\hat r)
+    &= \left(-\frac{1}{2}\cdot\frac{3}{4} - \frac{\sqrt{3}}{4}\cdot\sqrt{2}\cdot\frac{\sqrt{6}}{4}\right)\mathrm{e}^{-\mathrm{i}\frac{\pi}{6}} Y_1^1(\hat r)
+       + \left(\frac{\sqrt{3}}{4}\cdot\sqrt{2}\cdot\frac{3}{4} + \frac{\sqrt{3}}{4}\cdot\sqrt{2}\cdot\frac{1}{4}\right) Y_0^1(\hat r) \\
+    &\quad + \left(-\frac{\sqrt{3}}{4}\cdot\sqrt{2}\cdot\frac{\sqrt{6}}{4} + \frac{1}{2}\cdot\frac{1}{4}\right)\mathrm{e}^{\mathrm{i}\frac{\pi}{6}} Y_{-1}^1(\hat r) \\
+    &= -\frac{3}{4}\mathrm{e}^{-\mathrm{i}\frac{\pi}{6}} Y_1^1(\hat r)
+       + \frac{\sqrt{6}}{4} Y_0^1(\hat r)
+       - \frac{1}{4}\mathrm{e}^{\mathrm{i}\frac{\pi}{6}} Y_{-1}^1(\hat r)
+     = -\psi(\hat r),
+  \end{align*}
+  验证本征值确为 $-1$。
+\end{enumerate}
+\end{solution}
+
 \end{document}
