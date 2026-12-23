@@ -1,27 +1,21 @@
-% PRB / REVTeX 4.2 辅助宏包；版式由官方文档类控制。
+% 单栏中文理论物理小论文辅助宏包（适配 XeLaTeX + ctexart）
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{style}[2026/11/03 PRB REVTeX helpers with Chinese support]
+\ProvidesPackage{style}[2026/12/23 Single-column Chinese theoretical physics paper style]
 
-% 中文课程论文支持；plain 方案保留 REVTeX 的标题、摘要等样式。
-% 全英文稿可注释此行，改用 pdfLaTeX 编译。
-\RequirePackage[UTF8,scheme=plain,fontset=fandol]{ctex}
-% amsmath、amssymb 由主文件的文档类选项加载。
-\RequirePackage{mathtools}
+\RequirePackage[a4paper,margin=2.5cm]{geometry}
+\RequirePackage{amsmath,amssymb,mathtools}
 \RequirePackage{braket}
 \RequirePackage{bm}
 \RequirePackage{graphicx}
 \RequirePackage{booktabs,array}
-\RequirePackage{amsthm}
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}[theorem]{Proposition}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{example}[theorem]{Example}
-\theoremstyle{remark}
-\newtheorem*{remark}{Remark}
+\RequirePackage{xcolor}
+\RequirePackage{setspace}
+\RequirePackage[unicode,colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
-% 虚数单位、自然指数和微分：\mathrm{i}、\mathrm{e}、\mathrm{d}。
+\setstretch{1.25}
+\allowdisplaybreaks[2]
+
+% 数学记号约定：
+% 虚数单位、自然指数底与微分符号：\mathrm{i}、\mathrm{e}、\mathrm{d}。
 % Dirac 记号：\Bra、\Ket、\Braket；厄米共轭：^\dag。
-% 不加载 geometry、titling、caption、fancyhdr，以保留期刊版式。
-\RequirePackage[unicode,hidelinks]{hyperref}
 \endinput

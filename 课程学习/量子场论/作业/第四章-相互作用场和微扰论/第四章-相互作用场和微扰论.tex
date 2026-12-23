@@ -1,0 +1,1071 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+% inline 选项用于启用 enumerate* 行内列表环境。
+\usepackage[inline]{enumitem}
+\usepackage{fancyhdr}
+\usepackage{simpler-wick}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,decorations.markings}
+
+% ============================================================
+% 基本信息：只需修改下面几项
+% ============================================================
+\newcommand{\coursename}{量子场论}
+\newcommand{\assignmentnumber}{第四章习题}
+\newcommand{\teachername}{\underline{乔从丰、刘泽茏}}
+\newcommand{\studentname}{\underline{林照翔}}
+\newcommand{\studentid}{\underline{202628001207046}}
+
+% ============================================================
+% 数学公式书写规范
+% ============================================================
+% 1. 行内公式使用一对美元符号。
+% 2. 独立成行的公式统一使用 equation / align 环境，不使用反斜杠方括号形式。
+% 3. 虚数单位 i、自然常数 e 和微分符号 d 均使用直立体 \mathrm。
+% 4. 狄拉克符号统一使用 \Bra、\Ket、\Braket。
+
+% ============================================================
+% 页面样式
+% ============================================================
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{\assignmentnumber}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+% 列表参数
+% ============================================================
+\setlist[enumerate,1]{
+  label=(\arabic*),
+  leftmargin=3.2em,
+  itemsep=0.55em,
+  topsep=0.45em
+}
+
+\newlist{inlineenum}{enumerate*}{1}
+\setlist[inlineenum,1]{
+  label=(\arabic*),
+  labelsep=0.5em,
+  itemjoin={；\quad},
+  itemjoin*={；\quad}
+}
+
+% ============================================================
+% 题目、基础知识与回答环境
+% ============================================================
+\newcounter{problem}
+\newenvironment{problem}[1][]
+  {\refstepcounter{problem}%
+   \par\medskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 习题 #1}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+% prereq 环境用于在每道题解答之前列出所需基础知识。
+\newenvironment{prereq}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3pt}%
+   \setlength{\fboxrule}{0.6pt}%
+   \fcolorbox{black}{black!8}{\bfseries 解答所需基础知识}%
+   \endgroup
+   \par\smallskip}
+  {\par\medskip}
+
+% answer 环境用于书写详细解答。
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{4pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 解答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\smallskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+% ============================================================
+% 费曼图 TikZ 样式定义
+% ============================================================
+\tikzset{
+  scalar/.style={thick},
+  sigma/.style={double, double distance=1.6pt, thick},
+  fermion/.style={
+    thick,
+    postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}
+  },
+  midarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}
+  },
+  photon/.style={
+    thick,
+    decorate,
+    decoration={snake, amplitude=2pt, segment length=6pt}
+  },
+  vertex/.style={fill=black, circle, inner sep=1.2pt}
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \coursename\quad \assignmentnumber}\par
+  \vspace{0.7em}
+  \small
+  教师：\teachername\qquad
+  姓名：\studentname\qquad
+  学号：\studentid
+\end{center}
+\vspace{0.4em}
+
+% ============================================================
+% 习题 4.2
+% ============================================================
+\begin{problem}[4.2]
+\textbf{标量粒子的衰变（Decay of a scalar particle）。}
+考虑如下包含两个实标量场 $\Phi$ 与 $\phi$ 的拉格朗日量密度：
+\begin{equation}
+  \mathcal{L}
+  = \frac{1}{2}(\partial_\mu \Phi)^2 - \frac{1}{2}M^2\Phi^2
+  + \frac{1}{2}(\partial_\mu \phi)^2 - \frac{1}{2}m^2\phi^2
+  - \mu \Phi\phi\phi.
+\end{equation}
+最后一项为相互作用项，当满足 $M > 2m$ 时，该相互作用允许一个 $\Phi$ 粒子衰变为两个 $\phi$ 粒子。假设该条件成立，计算 $\Phi$ 粒子在耦合常数 $\mu$ 最低阶下的寿命。
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em,itemsep=0.35em,topsep=0.2em]
+  \item \textbf{自然单位制与度规约定}：采用 $\hbar = c = 1$ 与东海岸度规 $g_{\mu\nu}=\mathrm{diag}(+1,-1,-1,-1)$，四动量内积为 $p\cdot x = p^0 x^0 - \bm{p}\cdot\bm{x}$。
+  \item \textbf{自由实标量场的正则量子化与平面波展开}：相互作用绘景中的自由场 $\Phi_I(x)$、$\phi_I(x)$ 展开为
+  \begin{align}
+    \Phi_I(x) &= \int\frac{\mathrm{d}^3 q}{(2\pi)^3}\frac{1}{\sqrt{2E_{\bm{q}}^\Phi}}
+    \left(a_{\bm{q}}\mathrm{e}^{-\mathrm{i}q\cdot x} + a_{\bm{q}}^\dag\mathrm{e}^{\mathrm{i}q\cdot x}\right), \\
+    \phi_I(x) &= \int\frac{\mathrm{d}^3 q}{(2\pi)^3}\frac{1}{\sqrt{2E_{\bm{q}}^\phi}}
+    \left(b_{\bm{q}}\mathrm{e}^{-\mathrm{i}q\cdot x} + b_{\bm{q}}^\dag\mathrm{e}^{\mathrm{i}q\cdot x}\right),
+  \end{align}
+  其中 $E_{\bm{q}}^\Phi = \sqrt{|\bm{q}|^2+M^2}$，$E_{\bm{q}}^\phi = \sqrt{|\bm{q}|^2+m^2}$，产生湮灭算符满足 $[a_{\bm{p}},a_{\bm{q}}^\dag]=(2\pi)^3\delta^{(3)}(\bm{p}-\bm{q})$，$[b_{\bm{p}},b_{\bm{q}}^\dag]=(2\pi)^3\delta^{(3)}(\bm{p}-\bm{q})$，其余对易子为零。
+  \item \textbf{单粒子态的洛伦兹协变归一化}：$\Ket{\Phi(\bm{p})}=\sqrt{2E_{\bm{p}}^\Phi}\,a_{\bm{p}}^\dag\Ket{0}$，$\Ket{\phi(\bm{k})}=\sqrt{2E_{\bm{k}}^\phi}\,b_{\bm{k}}^\dag\Ket{0}$，满足 $\Braket{\bm{p}|\bm{q}}=2E_{\bm{p}}(2\pi)^3\delta^{(3)}(\bm{p}-\bm{q})$。
+  \item \textbf{$S$ 矩阵的戴森（Dyson）微扰展开与 $T$ 矩阵元}：
+  \begin{equation}
+    S = 1 + \mathrm{i}T = T\exp\left(-\mathrm{i}\int\mathrm{d}^4 x\,\mathcal{H}_I(x)\right),
+    \qquad
+    \Braket{f|\mathrm{i}T|i} = (2\pi)^4\delta^{(4)}(P_i - P_f)\,\mathrm{i}\mathcal{M}(i\to f).
+  \end{equation}
+  \item \textbf{两体衰变宽度与寿命公式}：对于质量为 $M$ 的粒子在其静止系中衰变为两个末态粒子的过程，衰变宽度为
+  \begin{equation}
+    \Gamma = \frac{1}{2M}\cdot\frac{1}{S_{\mathrm{sym}}}
+    \int\frac{\mathrm{d}^3 k_1}{(2\pi)^3 2E_1}\frac{\mathrm{d}^3 k_2}{(2\pi)^3 2E_2}
+    \left|\mathcal{M}\right|^2 (2\pi)^4\delta^{(4)}(p - k_1 - k_2),
+  \end{equation}
+  其中 $S_{\mathrm{sym}}$ 为末态全同粒子统计因子（对于两个全同玻色子，$S_{\mathrm{sym}}=2!=2$），粒子寿命为 $\tau = 1/\Gamma$。
+\end{enumerate}
+\end{prereq}
+
+\begin{answer}
+设初态 $\Phi$ 粒子四动量为 $p=(E_{\bm{p}}^\Phi,\bm{p})$，末态两个 $\phi$ 粒子的四动量分别为 $k_1=(E_1,\bm{k}_1)$ 和 $k_2=(E_2,\bm{k}_2)$，研究衰变过程 $\Phi(p)\to \phi(k_1)+\phi(k_2)$。
+
+\paragraph{第一步：求最低阶不变振幅 $\mathrm{i}\mathcal{M}$。}
+
+\subparagraph{方法一（戴森展开与威克定理）：}
+相互作用拉格朗日量密度 $\mathcal{L}_{\mathrm{int}} = -\mu\Phi\phi^2$ 不含场的时间导数，因此相互作用哈密顿量密度为
+\begin{equation}
+  \mathcal{H}_I(x) = -\mathcal{L}_{\mathrm{int}}(x) = \mu\Phi_I(x)\phi_I(x)\phi_I(x).
+\end{equation}
+将 $S$ 矩阵按 $\mu$ 展开至一阶：
+\begin{equation}
+  S = 1 - \mathrm{i}\mu\int\mathrm{d}^4 x\,T\{\Phi_I(x)\phi_I(x)\phi_I(x)\} + \mathcal{O}(\mu^2).
+\end{equation}
+初态与末态分别为
+\begin{equation}
+  \Ket{i} = \Ket{\Phi(\bm{p})} = \sqrt{2E_{\bm{p}}^\Phi}\,a_{\bm{p}}^\dag\Ket{0},
+  \qquad
+  \Ket{f} = \Ket{\phi(\bm{k}_1)\phi(\bm{k}_2)} = \sqrt{2E_1}\sqrt{2E_2}\,b_{\bm{k}_1}^\dag b_{\bm{k}_2}^\dag\Ket{0}.
+\end{equation}
+由于 $\Phi_I$ 与 $\phi_I$ 互相独立且均处于同一时空点 $x$，按威克定理（Wick's theorem），在树图（最低阶）下只需将场算符与外态缩并。记场的正频（湮灭）部分与负频（产生）部分分别为 $\Phi_I^+$、$\phi_I^-$：
+\begin{align}
+  \Phi_I^+(x)\Ket{\Phi(\bm{p})}
+  &= \int\frac{\mathrm{d}^3 q}{(2\pi)^3}\frac{\sqrt{2E_{\bm{p}}^\Phi}}{\sqrt{2E_{\bm{q}}^\Phi}}
+  \mathrm{e}^{-\mathrm{i}q\cdot x}[a_{\bm{q}}, a_{\bm{p}}^\dag]\Ket{0}
+  = \mathrm{e}^{-\mathrm{i}p\cdot x}\Ket{0}, \\
+  \Bra{\phi(\bm{k}_1)\phi(\bm{k}_2)}\phi_I^-(x)\phi_I^-(x)\Ket{0}
+  &= \int\frac{\mathrm{d}^3 q_1}{(2\pi)^3}\frac{\mathrm{d}^3 q_2}{(2\pi)^3}
+  \frac{\sqrt{2E_1}\sqrt{2E_2}}{\sqrt{2E_{\bm{q}_1}^\phi}\sqrt{2E_{\bm{q}_2}^\phi}}
+  \mathrm{e}^{\mathrm{i}(q_1+q_2)\cdot x}
+  \Braket{0|b_{\bm{k}_1}b_{\bm{k}_2}b_{\bm{q}_1}^\dag b_{\bm{q}_2}^\dag|0}.
+\end{align}
+利用对易关系计算真空期望值：
+\begin{align}
+  \Braket{0|b_{\bm{k}_1}b_{\bm{k}_2}b_{\bm{q}_1}^\dag b_{\bm{q}_2}^\dag|0}
+  &= \Braket{0|b_{\bm{k}_1}\left([b_{\bm{k}_2},b_{\bm{q}_1}^\dag]b_{\bm{q}_2}^\dag
+  + b_{\bm{q}_1}^\dag[b_{\bm{k}_2},b_{\bm{q}_2}^\dag]\right)|0} \nonumber\\
+  &= (2\pi)^6\left[\delta^{(3)}(\bm{k}_2-\bm{q}_1)\delta^{(3)}(\bm{k}_1-\bm{q}_2)
+  + \delta^{(3)}(\bm{k}_2-\bm{q}_2)\delta^{(3)}(\bm{k}_1-\bm{q}_1)\right].
+\end{align}
+这对应两个 $\phi_I^-(x)$ 场与末态两个 $\phi$ 粒子的 $2!=2$ 种缩并方式。将其代回动量积分得
+\begin{equation}
+  \Bra{\phi(\bm{k}_1)\phi(\bm{k}_2)}\phi_I^-(x)\phi_I^-(x)\Ket{0}
+  = \mathrm{e}^{\mathrm{i}(k_2+k_1)\cdot x} + \mathrm{e}^{\mathrm{i}(k_1+k_2)\cdot x}
+  = 2\mathrm{e}^{\mathrm{i}(k_1+k_2)\cdot x}.
+\end{equation}
+因此，一阶 $T$ 矩阵元为
+\begin{align}
+  \Braket{\phi(\bm{k}_1)\phi(\bm{k}_2)|\mathrm{i}T|\Phi(\bm{p})}
+  &= -\mathrm{i}\mu \cdot 2 \int\mathrm{d}^4 x\,\mathrm{e}^{\mathrm{i}(k_1+k_2-p)\cdot x} \nonumber\\
+  &= (-2\mathrm{i}\mu)(2\pi)^4\delta^{(4)}(p - k_1 - k_2).
+\end{align}
+与 $\Braket{f|\mathrm{i}T|i} = (2\pi)^4\delta^{(4)}(p-k_1-k_2)\,\mathrm{i}\mathcal{M}$ 比较，读出不变散射（衰变）振幅：
+\begin{equation}
+  \mathrm{i}\mathcal{M} = -2\mathrm{i}\mu
+  \implies \mathcal{M} = -2\mu,
+  \qquad |\mathcal{M}|^2 = 4\mu^2.
+\end{equation}
+
+\subparagraph{方法二（费曼图与费曼规则）：}
+也可直接写出该理论的动量空间费曼规则（用双线表示重标量场 $\Phi$，单线表示轻标量场 $\phi$）：
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em,itemsep=0.3em,topsep=0.2em]
+  \item \textbf{三点顶角}：相互作用项为 $\mathcal{L}_{\mathrm{int}} = -\mu\Phi\phi^2$，包含 $1$ 个 $\Phi$ 场与 $2$ 个全同 $\phi$ 场，将场与三条外线配对的组合数为 $1!\cdot 2! = 2$，故顶角因子为
+  \begin{equation}
+    \begin{tikzpicture}[baseline=-0.5ex, scale=0.65]
+      \draw[sigma] (-1.2,0) node[left] {$\Phi$} -- (0,0);
+      \draw[scalar] (0,0) -- (1.0,0.75) node[right] {$\phi$};
+      \draw[scalar] (0,0) -- (1.0,-0.75) node[right] {$\phi$};
+      \node[vertex] at (0,0) {};
+    \end{tikzpicture}
+    = \mathrm{i}(-\mu)\cdot 1!\cdot 2! = -2\mathrm{i}\mu.
+  \end{equation}
+  \item \textbf{外线因子}：每条实标量外线均贡献因子 $1$。
+  \item \textbf{动量守恒}：顶角处满足 $p = k_1 + k_2$（对应的 $(2\pi)^4\delta^{(4)}(p-k_1-k_2)$ 已按 $\mathrm{i}\mathcal{M}$ 的定义分离）。
+\end{enumerate}
+在 $\mathcal{O}(\mu)$ 阶，衰变过程 $\Phi(p)\to \phi(k_1)+\phi(k_2)$ 仅由一个树图贡献，且无内线与对称除数，直接读出
+\begin{equation}
+  \mathrm{i}\mathcal{M}
+  =
+  \begin{tikzpicture}[baseline=-0.5ex, scale=0.7]
+    \draw[sigma, midarrow] (-1.4,0) node[left] {$\Phi(p)$} -- (0,0);
+    \draw[scalar, midarrow] (0,0) -- (1.1,0.8) node[right] {$\phi(k_1)$};
+    \draw[scalar, midarrow] (0,0) -- (1.1,-0.8) node[right] {$\phi(k_2)$};
+    \node[vertex] at (0,0) {};
+  \end{tikzpicture}
+  = (-2\mathrm{i}\mu)\cdot 1\cdot 1\cdot 1 = -2\mathrm{i}\mu
+  \implies |\mathcal{M}|^2 = 4\mu^2,
+\end{equation}
+与方法一完全一致。需要注意：顶角处的 $2!$ 来自两个 $\phi$ 场算符与末态的两种缩并，不可与下一步全相空间积分中的末态全同粒子统计因子 $1/2!$ 混淆。
+
+\paragraph{第二步：计算静止系中的衰变宽度 $\Gamma$。}
+取 $\Phi$ 粒子的静止参考系，此时 $p=(M,\bm{0})$。由于末态为两个全同的实标量玻色子 $\phi$，对全相空间积分时必须除以统计因子 $2!=2$ 以避免重复计数（交换 $\bm{k}_1 \leftrightarrow \bm{k}_2$ 对应同一物理末态）：
+\begin{equation}
+  \Gamma
+  = \frac{1}{2M}\cdot\frac{1}{2!}
+  \int\frac{\mathrm{d}^3 k_1}{(2\pi)^3 2E_1}\frac{\mathrm{d}^3 k_2}{(2\pi)^3 2E_2}
+  (4\mu^2)(2\pi)^4\delta(M - E_1 - E_2)\delta^{(3)}(\bm{k}_1 + \bm{k}_2).
+\end{equation}
+化简前置常数：
+\begin{equation}
+  \frac{1}{2M}\cdot\frac{1}{2}\cdot 4\mu^2 \cdot \frac{(2\pi)^4}{(2\pi)^6}
+  = \frac{\mu^2}{4\pi^2 M}.
+\end{equation}
+先利用三维 $\delta$ 函数完成对 $\bm{k}_2$ 的积分，强迫 $\bm{k}_2 = -\bm{k}_1$，于是两末态粒子能量相等：
+\begin{equation}
+  E_2 = \sqrt{|\bm{k}_2|^2+m^2} = \sqrt{|\bm{k}_1|^2+m^2} = E_1 \equiv E.
+\end{equation}
+记 $k \equiv |\bm{k}_1|$，则 $E = \sqrt{k^2+m^2}$，代入上式得
+\begin{equation}
+  \Gamma = \frac{\mu^2}{4\pi^2 M}\int\mathrm{d}^3 k_1\,\frac{1}{4E^2}\,\delta(M - 2E).
+\end{equation}
+在球坐标下 $\mathrm{d}^3 k_1 = k^2\,\mathrm{d}k\,\mathrm{d}\Omega$。因为被积函数与方向无关，立体角积分给出 $\int\mathrm{d}\Omega = 4\pi$。再做变量代换：由 $E^2 = k^2 + m^2$ 微分得 $E\,\mathrm{d}E = k\,\mathrm{d}k$，即 $k^2\,\mathrm{d}k = kE\,\mathrm{d}E$，积分下限 $k=0$ 对应 $E=m$。同时利用 $\delta$ 函数的标度性质 $\delta(M-2E)=\frac{1}{2}\delta(E-M/2)$：
+\begin{align}
+  \Gamma
+  &= \frac{\mu^2}{4\pi^2 M}\cdot 4\pi \int_m^\infty \frac{kE\,\mathrm{d}E}{4E^2}\cdot\frac{1}{2}\delta\!\left(E-\frac{M}{2}\right) \nonumber\\
+  &= \frac{\mu^2}{8\pi M}\int_m^\infty \frac{\sqrt{E^2-m^2}}{E}\,\delta\!\left(E-\frac{M}{2}\right)\mathrm{d}E.
+\end{align}
+由题设 $M > 2m$，可知极点 $E = M/2 > m$ 落在积分区间 $(m,\infty)$ 内，因此直接读出积分值：
+\begin{equation}
+  \Gamma
+  = \frac{\mu^2}{8\pi M}\cdot\frac{\sqrt{(M/2)^2 - m^2}}{M/2}
+  = \frac{\mu^2}{8\pi M}\sqrt{1 - \frac{4m^2}{M^2}}.
+\end{equation}
+
+\paragraph{第三步：求 $\Phi$ 粒子的寿命。}
+粒子在其静止系中的平均寿命 $\tau$ 为总衰变宽度的倒数：
+\begin{equation}
+  \tau = \frac{1}{\Gamma}
+  = \frac{8\pi M}{\mu^2\sqrt{1 - 4m^2/M^2}}
+  = \frac{8\pi M^2}{\mu^2\sqrt{M^2 - 4m^2}}.
+\end{equation}
+\textbf{物理检验与讨论：}在自然单位制中，$[\mathcal{L}]=M^4$，$[\Phi]=[\phi]=M^1$，故 $[\mu]=M^1$，由此 $[\Gamma]=[\mu^2/M]=M^1$、$[\tau]=M^{-1}$，量纲正确。当 $M \to 2m^+$ 时，末态相空间因子 $\sqrt{1-4m^2/M^2}\to 0$，衰变宽度 $\Gamma\to 0$、寿命 $\tau\to\infty$，体现了阈能处的相空间压低效应。
+\end{answer}
+
+\clearpage
+
+% ============================================================
+% 习题 4.3
+% ============================================================
+\begin{problem}[4.3]
+\textbf{线性 $\sigma$ 模型（Linear sigma model）。}
+低能下 $\pi$ 介子的相互作用可用称为\emph{线性 $\sigma$ 模型}的唯象模型描述。该模型本质上由 $N$ 个实标量场 $\Phi^i(x)$（$i=1,\dots,N$）组成，它们通过具有 $N$ 维旋转对称性（$\mathrm{SO}(N)$ 对称性）的 $\phi^4$ 相互作用耦合，哈密顿量为
+\begin{equation}
+  H = \int\mathrm{d}^3 x\left(\frac{1}{2}(\Pi^i)^2 + \frac{1}{2}(\nabla\Phi^i)^2 + V(\Phi^2)\right),
+\end{equation}
+其中 $(\Phi^i)^2 = \bm{\Phi}\cdot\bm{\Phi} = \sum_{i=1}^N(\Phi^i)^2$，势能为
+\begin{equation}
+  V(\Phi^2) = \frac{1}{2}m^2(\Phi^i)^2 + \frac{\lambda}{4}\big((\Phi^i)^2\big)^2.
+\end{equation}
+（注：两味无质量夸克 $u,d$ 的量子色动力学具有手征对称性 $\mathrm{SU}(2)_L\times\mathrm{SU}(2)_R \cong \mathrm{SO}(4)$，故 $N=4$ 的线性 $\sigma$ 模型具有与强相互作用相同的对称群。）
+\begin{enumerate}[label=(\alph*),leftmargin=2.6em]
+  \item 分析 $m^2>0$ 的情形。注意到 $\lambda=0$ 时上述哈密顿量恰好是 $N$ 份独立的克莱茵--戈登（Klein--Gordon）哈密顿量，因此可按微扰参数 $\lambda$ 展开计算散射振幅。证明传播子为
+  \begin{equation}
+    \wick{\c\Phi^i(x)\c\Phi^j(y)} = \delta^{ij}D_F(x-y),
+  \end{equation}
+  其中 $D_F$ 为质量为 $m$ 的标准克莱茵--戈登费曼传播子；并证明模型只有一种四点顶角：
+  \begin{equation}
+    \begin{tikzpicture}[baseline=-0.5ex, scale=0.65]
+      \draw[scalar] (-1,-1) node[below left] {$i$} -- (1,1) node[above right] {$l$};
+      \draw[scalar] (-1,1) node[above left] {$k$} -- (1,-1) node[below right] {$j$};
+      \node[vertex] at (0,0) {};
+    \end{tikzpicture}
+    = -2\mathrm{i}\lambda(\delta^{ij}\delta^{kl} + \delta^{il}\delta^{jk} + \delta^{ik}\delta^{jl}).
+  \end{equation}
+  在 $\lambda$ 的领头阶下，计算质心系中如下三个散射过程的微分散射截面 $\mathrm{d}\sigma/\mathrm{d}\Omega$（表示为质心系总能量 $E_{\mathrm{cm}}$ 的函数）：
+  \begin{equation}
+    \Phi^1\Phi^2 \to \Phi^1\Phi^2,
+    \qquad
+    \Phi^1\Phi^1 \to \Phi^2\Phi^2,
+    \qquad
+    \Phi^1\Phi^1 \to \Phi^1\Phi^1.
+  \end{equation}
+  \item 考虑 $m^2 < 0$ 的情形，令 $m^2 = -\mu^2$。此时 $V$ 在 $\Phi^i=0$ 处为局域极大值而非极小值，基态应围绕 $V$ 的极小值展开。利用旋转不变性，可将平移方向取为第 $N$ 个分量：
+  \begin{equation}
+    \Phi^i(x) = \pi^i(x)\quad (i=1,\dots,N-1),
+    \qquad
+    \Phi^N(x) = v + \sigma(x),
+  \end{equation}
+  其中常数 $v$ 使 $V$ 取极小值。证明在这些新坐标下（并将 $v$ 用 $\lambda$ 和 $\mu$ 表示），理论描述一个有质量的 $\sigma$ 场和 $N-1$ 个\emph{无质量}的 $\pi$ 场，且所有三次与四次相互作用项在 $\lambda\to 0$ 时均趋于零。构造新理论的费曼规则，给出全部传播子与顶角的值。
+  \item 计算领头阶（$\mathcal{O}(\lambda)$）下过程
+  \begin{equation}
+    \pi^i(p_1)\pi^j(p_2) \to \pi^k(p_3)\pi^l(p_4)
+  \end{equation}
+  的散射振幅（包含三个 $\sigma$ 交换图与一个四点接触图）。证明在阈能处（$\bm{p}_a=\bm{0}$），这四个费曼图之和严格为零。进一步证明在 $N=2$（仅有一种 $\pi$ 粒子）的特殊情形下，$\mathcal{O}(p^2)$ 阶贡献也相互抵消。
+  \item 在势能 $V$ 中加入显式对称性破缺项 $\Delta V = -a\Phi^N$，其中 $a$ 为小常数。求使 $V$ 取极小值的新真空期望值 $v$，并在该极小值附近展开理论。证明 $\pi$ 粒子获得满足 $m_\pi^2 \sim a$ 的质量，且阈能处的 $\pi\pi$ 散射振幅不再为零，同样正比于 $a$。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em,itemsep=0.35em,topsep=0.2em]
+  \item \textbf{多分量实标量场的正则对易关系与费曼传播子}：对 $N$ 个独立实标量场，$[\Phi^i(t,\bm{x}),\Pi^j(t,\bm{y})]=\mathrm{i}\delta^{ij}\delta^{(3)}(\bm{x}-\bm{y})$，动量空间传播子为 $\frac{\mathrm{i}\delta^{ij}}{p^2-m^2+\mathrm{i}\epsilon}$。
+  \item \textbf{威克定理与顶角费曼规则}：由 $S=T\exp(-\mathrm{i}\int\mathrm{d}^4 x\,\mathcal{H}_I)$，相互作用项 $\mathcal{H}_I$ 对应的动量空间顶角因子等于 $-\mathrm{i}$ 乘以该项系数，再乘以所有等价缩并方式的计数（对称组合数）。
+  \item \textbf{质心系两体散射微分散射截面公式}：对 $1+2\to 3+4$ 过程，在质心系中
+  \begin{equation}
+    \left(\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}\right)_{\mathrm{CM}}
+    = \frac{|\mathcal{M}|^2}{64\pi^2 E_{\mathrm{cm}}^2}\frac{|\bm{p}_f|}{|\bm{p}_i|}.
+  \end{equation}
+  当四个粒子质量相同时，$|\bm{p}_f|=|\bm{p}_i|$。注意微分散射截面 $\mathrm{d}\sigma/\mathrm{d}\Omega$ 本身不包含末态全同粒子因子 $1/2!$，该因子仅在积分求总截面 $\sigma$ 时引入。
+  \item \textbf{自发对称性破缺与戈德斯通（Goldstone）定理}：若连续对称群 $G$ 自发破缺至子群 $H$，则产生 $\dim G - \dim H$ 个无质量标量粒子（戈德斯通玻色子）。对 $\mathrm{SO}(N)\to\mathrm{SO}(N-1)$，破缺生成元数为 $\frac{N(N-1)}{2}-\frac{(N-1)(N-2)}{2}=N-1$，恰好对应 $N-1$ 个无质量 $\pi$ 场。
+  \item \textbf{曼德尔斯塔姆（Mandelstam）变量}：对 $p_1+p_2\to p_3+p_4$，定义
+  \begin{equation}
+    s = (p_1+p_2)^2, \qquad t = (p_1-p_3)^2, \qquad u = (p_1-p_4)^2,
+  \end{equation}
+  满足恒等式 $s+t+u = p_1^2+p_2^2+p_3^2+p_4^2 = \sum_{a=1}^4 m_a^2$。
+\end{enumerate}
+\end{prereq}
+
+\begin{answer}
+\paragraph{(a) $m^2>0$ 时的费曼规则与散射截面。}
+
+\subparagraph{1. 传播子的推导：}
+当 $\lambda = 0$ 时，自由哈密顿量为
+\begin{equation}
+  H_0 = \sum_{i=1}^N \int\mathrm{d}^3 x\left(\frac{1}{2}(\Pi^i)^2 + \frac{1}{2}(\nabla\Phi^i)^2 + \frac{1}{2}m^2(\Phi^i)^2\right),
+\end{equation}
+它是 $N$ 份互不耦合、质量均为 $m$ 的自由克莱茵--戈登哈密顿量之和。各分量在相互作用绘景中各自满足自由克莱茵--戈登方程，平面波展开为
+\begin{equation}
+  \Phi^i(x) = \int\frac{\mathrm{d}^3 p}{(2\pi)^3}\frac{1}{\sqrt{2E_{\bm{p}}}}
+  \left(a_{\bm{p}}^i\mathrm{e}^{-\mathrm{i}p\cdot x} + a_{\bm{p}}^{i\dag}\mathrm{e}^{\mathrm{i}p\cdot x}\right),
+  \qquad E_{\bm{p}} = \sqrt{|\bm{p}|^2+m^2},
+\end{equation}
+产生湮灭算符满足 $[a_{\bm{p}}^i, a_{\bm{q}}^{j\dag}] = (2\pi)^3\delta^{ij}\delta^{(3)}(\bm{p}-\bm{q})$，其余对易子均为零。
+
+由威克缩并的定义，计算 $\wick{\c\Phi^i(x)\c\Phi^j(y)} = \Braket{0|T\{\Phi^i(x)\Phi^j(y)\}|0}$。当 $x^0 > y^0$ 时，只有正频部分与负频部分的对易子贡献非零真空期望值：
+\begin{align}
+  \Braket{0|\Phi^i(x)\Phi^j(y)|0}
+  &= \int\frac{\mathrm{d}^3 p}{(2\pi)^3}\frac{\mathrm{d}^3 q}{(2\pi)^3}\frac{1}{\sqrt{4E_{\bm{p}}E_{\bm{q}}}}
+  \mathrm{e}^{-\mathrm{i}p\cdot x+\mathrm{i}q\cdot y}\Braket{0|[a_{\bm{p}}^i,a_{\bm{q}}^{j\dag}]|0} \nonumber\\
+  &= \delta^{ij}\int\frac{\mathrm{d}^3 p}{(2\pi)^3 2E_{\bm{p}}}\mathrm{e}^{-\mathrm{i}p\cdot(x-y)}.
+\end{align}
+同理，当 $y^0 > x^0$ 时，只需交换 $(i,x)\leftrightarrow (j,y)$，得到 $\delta^{ij}\int\frac{\mathrm{d}^3 p}{(2\pi)^3 2E_{\bm{p}}}\mathrm{e}^{\mathrm{i}p\cdot(x-y)}$。合并两种时间顺序并改写为四维围道积分，即得
+\begin{equation}
+  \wick{\c\Phi^i(x)\c\Phi^j(y)} = \delta^{ij}D_F(x-y),
+  \qquad
+  D_F(x-y) = \int\frac{\mathrm{d}^4 p}{(2\pi)^4}\frac{\mathrm{i}}{p^2-m^2+\mathrm{i}\epsilon}\mathrm{e}^{-\mathrm{i}p\cdot(x-y)}.
+\end{equation}
+
+\subparagraph{2. 四点顶角的推导：}
+相互作用哈密顿量密度为
+\begin{equation}
+  \mathcal{H}_I(x) = \frac{\lambda}{4}\big((\Phi^a(x))^2\big)^2
+  = \frac{\lambda}{4}\sum_{a,b=1}^N \Phi^a(x)\Phi^a(x)\Phi^b(x)\Phi^b(x).
+\end{equation}
+在一阶 $S$ 矩阵 $-\mathrm{i}\int\mathrm{d}^4 x\,\mathcal{H}_I(x)$ 中，将四个外腿（分别携带味指标 $i,j,k,l$）与场算符 $\Phi^a\Phi^a\Phi^b\Phi^b$ 缩并。四个外腿分配给四个场算符共有 $4!=24$ 种全排列，按哪两个外腿落入同一对相同指标 $(a,a)$ 或 $(b,b)$ 可分为三类：
+\begin{itemize}[leftmargin=2em,itemsep=0.25em]
+  \item $i,j$ 配对，$k,l$ 配对：或者 $(i,j)$ 与两个 $\Phi^a$ 缩并（$2!=2$ 种）且 $(k,l)$ 与两个 $\Phi^b$ 缩并（$2!=2$ 种），共 $4$ 种；或者 $(i,j)$ 与两个 $\Phi^b$ 缩并且 $(k,l)$ 与两个 $\Phi^a$ 缩并，亦 $4$ 种。合计 $8$ 种，每一种对 $a,b$ 求和后给出 $\sum_{a,b}\delta^{ia}\delta^{ja}\delta^{kb}\delta^{lb}=\delta^{ij}\delta^{kl}$。
+  \item $i,l$ 配对，$j,k$ 配对：同理共 $8$ 种，求和后给出 $8\delta^{il}\delta^{jk}$。
+  \item $i,k$ 配对，$j,l$ 配对：同理共 $8$ 种，求和后给出 $8\delta^{ik}\delta^{jl}$。
+\end{itemize}
+（检验：$8+8+8=24=4!$，无遗漏无重复。）乘以前置因子 $-\mathrm{i}\frac{\lambda}{4}$，得到唯一的四点顶角费曼规则：
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.5ex, scale=0.65]
+    \draw[scalar] (-1,-1) node[below left] {$i$} -- (1,1) node[above right] {$l$};
+    \draw[scalar] (-1,1) node[above left] {$k$} -- (1,-1) node[below right] {$j$};
+    \node[vertex] at (0,0) {};
+  \end{tikzpicture}
+  = \left(-\mathrm{i}\frac{\lambda}{4}\right)\cdot 8\left(\delta^{ij}\delta^{kl}+\delta^{il}\delta^{jk}+\delta^{ik}\delta^{jl}\right)
+  = -2\mathrm{i}\lambda\left(\delta^{ij}\delta^{kl}+\delta^{il}\delta^{jk}+\delta^{ik}\delta^{jl}\right).
+\end{equation}
+
+\subparagraph{3. 领头阶微分散射截面：}
+在 $\mathcal{O}(\lambda)$ 阶，每个 $2\to 2$ 散射过程仅由单个四点接触图贡献，即 $\mathrm{i}\mathcal{M}$ 直接等于上述顶角因子。由于所有 $\Phi^i$ 粒子具有相同质量 $m$，在质心系中 $|\bm{p}_f|=|\bm{p}_i|$，微分散射截面为
+\begin{equation}
+  \left(\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}\right)_{\mathrm{CM}}
+  = \frac{|\mathcal{M}|^2}{64\pi^2 E_{\mathrm{cm}}^2}.
+\end{equation}
+分别代入三个过程的味指标：
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em,itemsep=0.35em]
+  \item $\Phi^1\Phi^2 \to \Phi^1\Phi^2$：取 $i=1,j=2,k=1,l=2$，有 $\delta^{12}\delta^{12}+\delta^{12}\delta^{21}+\delta^{11}\delta^{22} = 0+0+1=1$，故 $\mathrm{i}\mathcal{M}=-2\mathrm{i}\lambda$，$|\mathcal{M}|^2 = 4\lambda^2$，从而
+  \begin{equation}
+    \frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}(\Phi^1\Phi^2\to\Phi^1\Phi^2)
+    = \frac{4\lambda^2}{64\pi^2 E_{\mathrm{cm}}^2}
+    = \frac{\lambda^2}{16\pi^2 E_{\mathrm{cm}}^2}.
+  \end{equation}
+  \item $\Phi^1\Phi^1 \to \Phi^2\Phi^2$：取 $i=1,j=1,k=2,l=2$，有 $\delta^{11}\delta^{22}+\delta^{12}\delta^{12}+\delta^{12}\delta^{12} = 1+0+0=1$，故 $\mathrm{i}\mathcal{M}=-2\mathrm{i}\lambda$，$|\mathcal{M}|^2 = 4\lambda^2$，从而
+  \begin{equation}
+    \frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}(\Phi^1\Phi^1\to\Phi^2\Phi^2)
+    = \frac{4\lambda^2}{64\pi^2 E_{\mathrm{cm}}^2}
+    = \frac{\lambda^2}{16\pi^2 E_{\mathrm{cm}}^2}.
+  \end{equation}
+  \item $\Phi^1\Phi^1 \to \Phi^1\Phi^1$：取 $i=j=k=l=1$，有 $\delta^{11}\delta^{11}+\delta^{11}\delta^{11}+\delta^{11}\delta^{11} = 3$，故 $\mathrm{i}\mathcal{M}=-6\mathrm{i}\lambda$，$|\mathcal{M}|^2 = 36\lambda^2$，从而
+  \begin{equation}
+    \frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}(\Phi^1\Phi^1\to\Phi^1\Phi^1)
+    = \frac{36\lambda^2}{64\pi^2 E_{\mathrm{cm}}^2}
+    = \frac{9\lambda^2}{16\pi^2 E_{\mathrm{cm}}^2}.
+  \end{equation}
+\end{enumerate}
+（注：上述微分散射截面均与散射角无关，即各向同性；若进一步积分求总截面 $\sigma$，后两个过程因末态为两个全同粒子需对半立体角积分或乘以 $1/2!$。）
+
+\paragraph{(b) $m^2 = -\mu^2 < 0$ 时的对称性自发破缺与费曼规则。}
+
+\subparagraph{1. 求势能极小值 $v$：}
+此时势能为
+\begin{equation}
+  V(\Phi^2) = -\frac{1}{2}\mu^2 \Phi^2 + \frac{\lambda}{4}(\Phi^2)^2,
+  \qquad \Phi^2 \equiv \sum_{i=1}^N (\Phi^i)^2.
+\end{equation}
+极值条件为
+\begin{equation}
+  \frac{\partial V}{\partial \Phi^i} = \left(-\mu^2 + \lambda\Phi^2\right)\Phi^i = 0 \qquad (i=1,\dots,N).
+\end{equation}
+在 $\Phi^i=0$ 处，二阶导数矩阵 $\partial_i\partial_j V = -\mu^2\delta_{ij}$ 负定，故为局域极大值；势能的全局极小值位于 $(N-1)$ 维球面 $\Phi^2 = \mu^2/\lambda$ 上。利用 $\mathrm{SO}(N)$ 旋转不变性，不妨取真空期望值沿第 $N$ 方向且 $v>0$：
+\begin{equation}
+  v = \frac{\mu}{\sqrt{\lambda}}, \qquad \text{即}\quad \lambda v^2 = \mu^2.
+\end{equation}
+
+\subparagraph{2. 在新坐标下展开势能与哈密顿量：}
+代入 $\Phi^i(x) = \pi^i(x)$（$i=1,\dots,N-1$）与 $\Phi^N(x) = v + \sigma(x)$。由于 $v$ 是时空常数，动能与梯度项形式不变：
+\begin{equation}
+  \frac{1}{2}(\Pi^i)^2 + \frac{1}{2}(\nabla\Phi^i)^2
+  = \frac{1}{2}\Pi_\sigma^2 + \frac{1}{2}(\nabla\sigma)^2
+  + \sum_{i=1}^{N-1}\left(\frac{1}{2}\Pi_{\pi^i}^2 + \frac{1}{2}(\nabla\pi^i)^2\right).
+\end{equation}
+记 $\bm{\pi}^2 \equiv \sum_{i=1}^{N-1}(\pi^i)^2$，逐步展开 $\Phi^2$ 与 $(\Phi^2)^2$：
+\begin{align}
+  \Phi^2 &= \bm{\pi}^2 + (v+\sigma)^2 = v^2 + 2v\sigma + \sigma^2 + \bm{\pi}^2, \\
+  (\Phi^2)^2 &= \left[v^2 + (2v\sigma + \sigma^2 + \bm{\pi}^2)\right]^2 \nonumber\\
+  &= v^4 + 2v^2(2v\sigma + \sigma^2 + \bm{\pi}^2) + (2v\sigma + \sigma^2 + \bm{\pi}^2)^2 \nonumber\\
+  &= v^4 + 4v^3\sigma + 6v^2\sigma^2 + 2v^2\bm{\pi}^2
+   + 4v\sigma^3 + 4v\sigma\bm{\pi}^2 + \sigma^4 + 2\sigma^2\bm{\pi}^2 + (\bm{\pi}^2)^2.
+\end{align}
+将两式代入 $V(\Phi^2) = -\frac{1}{2}\mu^2\Phi^2 + \frac{\lambda}{4}(\Phi^2)^2$ 并利用 $\mu^2 = \lambda v^2$：
+\begin{align}
+  V &= -\frac{1}{2}\lambda v^2(v^2 + 2v\sigma + \sigma^2 + \bm{\pi}^2) \nonumber\\
+  &\quad + \frac{\lambda}{4}\left[v^4 + 4v^3\sigma + 6v^2\sigma^2 + 2v^2\bm{\pi}^2
+   + 4v\sigma^3 + 4v\sigma\bm{\pi}^2 + \sigma^4 + 2\sigma^2\bm{\pi}^2 + (\bm{\pi}^2)^2\right] \nonumber\\
+  &= -\frac{\lambda}{4}v^4
+   + (-\lambda v^3 + \lambda v^3)\sigma
+   + \left(-\frac{1}{2}\lambda v^2 + \frac{3}{2}\lambda v^2\right)\sigma^2
+   + \left(-\frac{1}{2}\lambda v^2 + \frac{1}{2}\lambda v^2\right)\bm{\pi}^2 \nonumber\\
+  &\quad + \lambda v\sigma^3 + \lambda v\sigma\bm{\pi}^2
+   + \frac{\lambda}{4}\sigma^4 + \frac{\lambda}{2}\sigma^2\bm{\pi}^2 + \frac{\lambda}{4}(\bm{\pi}^2)^2 \nonumber\\
+  &= -\frac{\mu^4}{4\lambda}
+   + \frac{1}{2}(2\mu^2)\sigma^2
+   + \sqrt{\lambda}\mu\,\sigma^3 + \sqrt{\lambda}\mu\,\sigma\bm{\pi}^2
+   + \frac{\lambda}{4}\sigma^4 + \frac{\lambda}{2}\sigma^2\bm{\pi}^2 + \frac{\lambda}{4}(\bm{\pi}^2)^2.
+\end{align}
+由此清晰读出粒子谱与相互作用性质：
+\begin{itemize}[leftmargin=2em,itemsep=0.25em]
+  \item 常数项 $-\mu^4/(4\lambda)$ 仅平移真空能零点，不影响动力学；$\sigma$ 的一次项因处于极小值而精确抵消；
+  \item $\sigma$ 场的二次项为 $\frac{1}{2}(2\mu^2)\sigma^2$，故 $\sigma$ 是质量为 $m_\sigma = \sqrt{2}\mu = \sqrt{2\lambda}\,v$ 的有质量实标量粒子；
+  \item $\pi^i$（$i=1,\dots,N-1$）的二次项系数精确为零，故存在 $N-1$ 个无质量标量粒子（即 $\mathrm{SO}(N)\to\mathrm{SO}(N-1)$ 自发破缺产生的戈德斯通玻色子）；
+  \item 所有三次相互作用项的耦合常数为 $\lambda v = \sqrt{\lambda}\mu \propto \sqrt{\lambda}$，所有四次相互作用项的耦合常数正比于 $\lambda$。在固定 $\mu$ 且 $\lambda \to 0$ 的极限下，全部相互作用项均趋于零，因此微扰论在弱耦合下成立。
+\end{itemize}
+
+\subparagraph{3. 动量空间费曼规则的构造：}
+用双线表示 $\sigma$ 场，单线表示 $\pi^i$ 场：
+\begin{itemize}[leftmargin=2em,itemsep=0.45em]
+  \item \textbf{传播子}：
+  \begin{align}
+    \wick{\c\sigma\c\sigma}
+    &\;=\;
+    \begin{tikzpicture}[baseline=-0.5ex]
+      \draw[sigma, midarrow] (0,0) -- (1.6,0) node[midway, above=2pt] {$p$};
+    \end{tikzpicture}
+    \;=\; \frac{\mathrm{i}}{p^2 - 2\mu^2 + \mathrm{i}\epsilon}, \\[4pt]
+    \wick{\c\pi^i\c\pi^j}
+    &\;=\;
+    \begin{tikzpicture}[baseline=-0.5ex]
+      \draw[scalar, midarrow] (0,0) node[left] {$i$} -- (1.6,0) node[midway, above=2pt] {$p$} node[right] {$j$};
+    \end{tikzpicture}
+    \;=\; \frac{\mathrm{i}\delta^{ij}}{p^2 + \mathrm{i}\epsilon}.
+  \end{align}
+  \item \textbf{三次顶角}：
+  \begin{itemize}[leftmargin=1.5em,itemsep=0.3em]
+    \item 由 $\mathcal{H}_I \supset \lambda v\sigma\bm{\pi}^2 = \sqrt{\lambda}\mu\,\sigma\sum_a(\pi^a)^2$：两个 $\pi^a$ 场与外腿 $i,j$ 有 $2!=2$ 种缩并方式，单个 $\sigma$ 场有 $1!$ 种方式，故
+    \begin{equation}
+      \begin{tikzpicture}[baseline=-0.5ex, scale=0.6]
+        \draw[sigma] (0,0) -- (0,1.1);
+        \draw[scalar] (0,0) -- (-0.95,-0.65) node[below left] {$i$};
+        \draw[scalar] (0,0) -- (0.95,-0.65) node[below right] {$j$};
+        \node[vertex] at (0,0) {};
+      \end{tikzpicture}
+      = (-\mathrm{i}\lambda v)\cdot 2!\,\delta^{ij}
+      = -2\mathrm{i}\lambda v\,\delta^{ij}
+      = -2\mathrm{i}\sqrt{\lambda}\mu\,\delta^{ij}.
+    \end{equation}
+    \item 由 $\mathcal{H}_I \supset \lambda v\sigma^3 = \sqrt{\lambda}\mu\,\sigma^3$：三个 $\sigma$ 场有 $3!=6$ 种缩并方式，故
+    \begin{equation}
+      \begin{tikzpicture}[baseline=-0.5ex, scale=0.6]
+        \draw[sigma] (0,0) -- (0,1.1);
+        \draw[sigma] (0,0) -- (-0.95,-0.65);
+        \draw[sigma] (0,0) -- (0.95,-0.65);
+        \node[vertex] at (0,0) {};
+      \end{tikzpicture}
+      = (-\mathrm{i}\lambda v)\cdot 3!
+      = -6\mathrm{i}\lambda v
+      = -6\mathrm{i}\sqrt{\lambda}\mu.
+    \end{equation}
+  \end{itemize}
+  \item \textbf{四次顶角}：
+  \begin{itemize}[leftmargin=1.5em,itemsep=0.3em]
+    \item 由 $\mathcal{H}_I \supset \frac{\lambda}{4}(\bm{\pi}^2)^2$：与第 (a) 问完全相同（仅味指标范围变为 $1,\dots,N-1$）：
+    \begin{equation}
+      \begin{tikzpicture}[baseline=-0.5ex, scale=0.6]
+        \draw[scalar] (-0.9,-0.9) node[below left] {$i$} -- (0.9,0.9) node[above right] {$l$};
+        \draw[scalar] (-0.9,0.9) node[above left] {$k$} -- (0.9,-0.9) node[below right] {$j$};
+        \node[vertex] at (0,0) {};
+      \end{tikzpicture}
+      = -2\mathrm{i}\lambda\left(\delta^{ij}\delta^{kl}+\delta^{il}\delta^{jk}+\delta^{ik}\delta^{jl}\right).
+    \end{equation}
+    \item 由 $\mathcal{H}_I \supset \frac{\lambda}{2}\sigma^2\bm{\pi}^2$：两个 $\sigma$ 场有 $2!$ 种缩并方式，两个 $\pi$ 场有 $2!$ 种缩并方式，共 $2!\times 2!=4$ 种，故
+    \begin{equation}
+      \begin{tikzpicture}[baseline=-0.5ex, scale=0.6]
+        \draw[sigma] (0,0) -- (-0.9,0.9);
+        \draw[sigma] (0,0) -- (0.9,0.9);
+        \draw[scalar] (0,0) -- (-0.9,-0.9) node[below left] {$i$};
+        \draw[scalar] (0,0) -- (0.9,-0.9) node[below right] {$j$};
+        \node[vertex] at (0,0) {};
+      \end{tikzpicture}
+      = \left(-\mathrm{i}\frac{\lambda}{2}\right)\cdot 2!\cdot 2!\,\delta^{ij}
+      = -2\mathrm{i}\lambda\,\delta^{ij}.
+    \end{equation}
+    \item 由 $\mathcal{H}_I \supset \frac{\lambda}{4}\sigma^4$：四个 $\sigma$ 场有 $4!=24$ 种缩并方式，故
+    \begin{equation}
+      \begin{tikzpicture}[baseline=-0.5ex, scale=0.6]
+        \draw[sigma] (-0.9,-0.9) -- (0.9,0.9);
+        \draw[sigma] (-0.9,0.9) -- (0.9,-0.9);
+        \node[vertex] at (0,0) {};
+      \end{tikzpicture}
+      = \left(-\mathrm{i}\frac{\lambda}{4}\right)\cdot 4!
+      = -6\mathrm{i}\lambda.
+    \end{equation}
+  \end{itemize}
+\end{itemize}
+
+\paragraph{(c) 过程 $\pi^i(p_1)\pi^j(p_2)\to\pi^k(p_3)\pi^l(p_4)$ 的领头阶散射振幅。}
+注意两个三次顶角相乘的量级为 $(\sqrt{\lambda})^2=\lambda$，与单个四次接触顶角同阶，因此 $\mathcal{O}(\lambda)$ 阶共有四个树图（$s$ 道、$t$ 道、$u$ 道 $\sigma$ 交换图与四点接触图）：
+\begin{equation}
+  \mathrm{i}\mathcal{M} =
+  % s-channel
+  \begin{tikzpicture}[baseline=-0.5ex, scale=0.55]
+    \draw[scalar] (-0.9,-1) node[below] {$i$} -- (0,-0.45);
+    \draw[scalar] (0.9,-1) node[below] {$j$} -- (0,-0.45);
+    \draw[sigma] (0,-0.45) -- (0,0.45);
+    \draw[scalar] (0,0.45) -- (-0.9,1) node[above] {$k$};
+    \draw[scalar] (0,0.45) -- (0.9,1) node[above] {$l$};
+    \node[vertex] at (0,-0.45) {};
+    \node[vertex] at (0,0.45) {};
+  \end{tikzpicture}
+  \;+\;
+  % t-channel
+  \begin{tikzpicture}[baseline=-0.5ex, scale=0.55]
+    \draw[scalar] (-1,-0.9) node[below] {$i$} -- (-0.5,0);
+    \draw[scalar] (-1,0.9) node[above] {$k$} -- (-0.5,0);
+    \draw[sigma] (-0.5,0) -- (0.5,0);
+    \draw[scalar] (0.5,0) -- (1,-0.9) node[below] {$j$};
+    \draw[scalar] (0.5,0) -- (1,0.9) node[above] {$l$};
+    \node[vertex] at (-0.5,0) {};
+    \node[vertex] at (0.5,0) {};
+  \end{tikzpicture}
+  \;+\;
+  % u-channel
+  \begin{tikzpicture}[baseline=-0.5ex, scale=0.55]
+    \draw[scalar] (-1,-0.9) node[below] {$i$} -- (-0.5,0);
+    \draw[scalar] (1,-0.9) node[below] {$j$} -- (0.5,0);
+    \draw[sigma] (-0.5,0) -- (0.5,0);
+    \draw[scalar] (-0.5,0) -- (1,0.9) node[above] {$l$};
+    \draw[scalar] (0.5,0) -- (-1,0.9) node[above] {$k$};
+    \node[vertex] at (-0.5,0) {};
+    \node[vertex] at (0.5,0) {};
+  \end{tikzpicture}
+  \;+\;
+  % contact
+  \begin{tikzpicture}[baseline=-0.5ex, scale=0.55]
+    \draw[scalar] (-0.9,-0.9) node[below] {$i$} -- (0.9,0.9) node[above] {$l$};
+    \draw[scalar] (-0.9,0.9) node[above] {$k$} -- (0.9,-0.9) node[below] {$j$};
+    \node[vertex] at (0,0) {};
+  \end{tikzpicture}.
+\end{equation}
+定义曼德尔斯塔姆变量 $s=(p_1+p_2)^2$、$t=(p_1-p_3)^2$、$u=(p_1-p_4)^2$。由第 (b) 问的费曼规则逐项写出四个图的贡献（树图传播子中的 $\mathrm{i}\epsilon$ 在远离极点处可略去）：
+\begin{align}
+  \mathrm{i}\mathcal{M}_s &= (-2\mathrm{i}\sqrt{\lambda}\mu\,\delta^{ij})\frac{\mathrm{i}}{s-2\mu^2}(-2\mathrm{i}\sqrt{\lambda}\mu\,\delta^{kl})
+  = \frac{-4\mathrm{i}\lambda\mu^2}{s-2\mu^2}\delta^{ij}\delta^{kl}, \\
+  \mathrm{i}\mathcal{M}_t &= (-2\mathrm{i}\sqrt{\lambda}\mu\,\delta^{ik})\frac{\mathrm{i}}{t-2\mu^2}(-2\mathrm{i}\sqrt{\lambda}\mu\,\delta^{jl})
+  = \frac{-4\mathrm{i}\lambda\mu^2}{t-2\mu^2}\delta^{ik}\delta^{jl}, \\
+  \mathrm{i}\mathcal{M}_u &= (-2\mathrm{i}\sqrt{\lambda}\mu\,\delta^{il})\frac{\mathrm{i}}{u-2\mu^2}(-2\mathrm{i}\sqrt{\lambda}\mu\,\delta^{jk})
+  = \frac{-4\mathrm{i}\lambda\mu^2}{u-2\mu^2}\delta^{il}\delta^{jk}, \\
+  \mathrm{i}\mathcal{M}_{\mathrm{contact}} &= -2\mathrm{i}\lambda\left(\delta^{ij}\delta^{kl}+\delta^{ik}\delta^{jl}+\delta^{il}\delta^{jk}\right).
+\end{align}
+将四项相加，并按三个独立的克罗内克张量结构合并通分：
+\begin{align}
+  \mathrm{i}\mathcal{M}
+  &= -2\mathrm{i}\lambda\left[
+    \left(1 + \frac{2\mu^2}{s-2\mu^2}\right)\delta^{ij}\delta^{kl}
+  + \left(1 + \frac{2\mu^2}{t-2\mu^2}\right)\delta^{ik}\delta^{jl}
+  + \left(1 + \frac{2\mu^2}{u-2\mu^2}\right)\delta^{il}\delta^{jk}
+  \right] \nonumber\\
+  &= -2\mathrm{i}\lambda\left(
+    \frac{s}{s-2\mu^2}\delta^{ij}\delta^{kl}
+  + \frac{t}{t-2\mu^2}\delta^{ik}\delta^{jl}
+  + \frac{u}{u-2\mu^2}\delta^{il}\delta^{jk}
+  \right).
+\end{align}
+
+\subparagraph{1. 阈能处的精确抵消：}
+以特例 $\pi^1\pi^1\to\pi^2\pi^2$（$i=j=1,k=l=2$）为例，仅 $s$ 道图与接触图非零，振幅简化为 $\mathrm{i}\mathcal{M} = -2\mathrm{i}\lambda\frac{s}{s-2\mu^2}$。对一般情形，由于 $\pi$ 粒子无质量，在阈能处所有外动量 $\bm{p}_a = \bm{0}$，从而能量 $E_a = |\bm{p}_a| = 0$，即四动量 $p_a^\mu = 0$（$a=1,2,3,4$）。因此 $s=t=u=0$，代入总振幅立得
+\begin{equation}
+  \left.\mathrm{i}\mathcal{M}\right|_{\bm{p}_a=\bm{0}} = 0.
+\end{equation}
+这正是戈德斯通玻色子在软动量极限下散射振幅消失的\textbf{阿德勒零点（Adler zero）}。
+
+\subparagraph{2. $N=2$ 时 $\mathcal{O}(p^2)$ 阶项的抵消：}
+当 $N=2$ 时，仅有一种 $\pi$ 粒子（$i=j=k=l=1$），三个张量因子均为 $1$：
+\begin{equation}
+  \mathrm{i}\mathcal{M}
+  = -2\mathrm{i}\lambda\left(\frac{s}{s-2\mu^2} + \frac{t}{t-2\mu^2} + \frac{u}{u-2\mu^2}\right).
+\end{equation}
+在低能极限 $|s|,|t|,|u| \ll 2\mu^2$ 下按 $p^2/(2\mu^2)$ 做泰勒展开：
+\begin{equation}
+  \frac{s}{s-2\mu^2}
+  = -\frac{s}{2\mu^2}\cdot\frac{1}{1 - s/(2\mu^2)}
+  = -\frac{s}{2\mu^2} - \frac{s^2}{4\mu^4} + \mathcal{O}\!\left(\frac{p^6}{\mu^6}\right),
+\end{equation}
+对 $t,u$ 做同样展开后相加：
+\begin{equation}
+  \mathrm{i}\mathcal{M}
+  = \mathrm{i}\lambda\frac{s+t+u}{\mu^2}
+  + \frac{\mathrm{i}\lambda}{2\mu^4}(s^2+t^2+u^2)
+  + \mathcal{O}\!\left(\frac{p^6}{\mu^6}\right).
+\end{equation}
+因为外腿 $\pi$ 粒子全部在质壳上且无质量（$p_a^2 = 0$），曼德尔斯塔姆恒等式给出
+\begin{equation}
+  s + t + u = \sum_{a=1}^4 p_a^2 = 0.
+\end{equation}
+因此 $\mathcal{O}(p^2)$ 阶项精确抵消，领头非零振幅延迟至 $\mathcal{O}(p^4)$ 阶：
+\begin{equation}
+  \mathrm{i}\mathcal{M} = \frac{\mathrm{i}\lambda}{2\mu^4}(s^2+t^2+u^2) + \mathcal{O}\!\left(\frac{p^6}{\mu^6}\right).
+\end{equation}
+
+\paragraph{(d) 加入显式对称性破缺项 $\Delta V = -a\Phi^N$。}
+
+\subparagraph{1. 求新的势能极小值 $v$：}
+新的总势能为
+\begin{equation}
+  V(\Phi) = -\frac{1}{2}\mu^2\Phi^2 + \frac{\lambda}{4}(\Phi^2)^2 - a\Phi^N.
+\end{equation}
+对各分量求偏导令其为零：
+\begin{align}
+  \frac{\partial V}{\partial \Phi^i} &= (-\mu^2 + \lambda\Phi^2)\Phi^i = 0 \qquad (i=1,\dots,N-1), \\
+  \frac{\partial V}{\partial \Phi^N} &= (-\mu^2 + \lambda\Phi^2)\Phi^N - a = 0.
+\end{align}
+因 $a\neq 0$，极小值满足 $\Phi^i=0$（$i=1,\dots,N-1$）且 $\Phi^N=v$ 满足三次方程
+\begin{equation}
+  \lambda v^3 - \mu^2 v - a = 0
+  \iff \lambda v^2 - \mu^2 = \frac{a}{v}.
+  \label{eq:new-vev}
+\end{equation}
+设 $v_0 = \mu/\sqrt{\lambda}$ 为 $a=0$ 时的极小值，令 $v = v_0 + \delta v$ 并对式~\eqref{eq:new-vev} 按 $a$ 展开至一阶：
+\begin{equation}
+  \underbrace{(\lambda v_0^3 - \mu^2 v_0)}_{=0} + (3\lambda v_0^2 - \mu^2)\delta v - a + \mathcal{O}(a^2) = 0.
+\end{equation}
+代入 $\lambda v_0^2 = \mu^2$ 得 $2\mu^2\delta v = a + \mathcal{O}(a^2)$，故新极小值为
+\begin{equation}
+  v = \frac{\mu}{\sqrt{\lambda}} + \frac{a}{2\mu^2} + \mathcal{O}(a^2).
+\end{equation}
+
+\subparagraph{2. 在新极小值附近展开势能并读取质量谱：}
+仍然令 $\Phi^i(x)=\pi^i(x)$（$i=1,\dots,N-1$），$\Phi^N(x)=v+\sigma(x)$，利用第 (b) 问的展开式（暂不代入 $\lambda v^2=\mu^2$，而是保留精确关系~\eqref{eq:new-vev}）：
+\begin{align}
+  V &= \text{常数} + \underbrace{(\lambda v^3 - \mu^2 v - a)}_{=0}\sigma
+   + \frac{1}{2}(3\lambda v^2 - \mu^2)\sigma^2
+   + \frac{1}{2}(\lambda v^2 - \mu^2)\bm{\pi}^2 \nonumber\\
+  &\quad + \lambda v\sigma^3 + \lambda v\sigma\bm{\pi}^2
+   + \frac{\lambda}{4}\sigma^4 + \frac{\lambda}{2}\sigma^2\bm{\pi}^2 + \frac{\lambda}{4}(\bm{\pi}^2)^2.
+\end{align}
+由此直接读出 $\pi$ 与 $\sigma$ 的精确质量平方（对任意 $a$ 均成立）：
+\begin{align}
+  m_\pi^2 &= \lambda v^2 - \mu^2 = \frac{a}{v}
+  = \frac{\sqrt{\lambda}}{\mu}a + \mathcal{O}(a^2) \sim a, \\
+  m_\sigma^2 &= 3\lambda v^2 - \mu^2 = 2\lambda v^2 + m_\pi^2
+  = 2\mu^2 + 3m_\pi^2 = 2\mu^2 + \frac{3\sqrt{\lambda}}{\mu}a + \mathcal{O}(a^2).
+\end{align}
+特别地，我们得到了一个简洁而精确的关系：
+\begin{equation}
+  m_\sigma^2 - m_\pi^2 = 2\lambda v^2.
+  \label{eq:mass-diff}
+\end{equation}
+同时注意到，所有三次与四次相互作用顶角用 $v$ 表达时与第 (b) 问形式完全相同（例如 $\sigma\pi^i\pi^j$ 顶角仍为 $-2\mathrm{i}\lambda v\,\delta^{ij}$，四点 $\pi$ 顶角仍为 $-2\mathrm{i}\lambda(\delta^{ij}\delta^{kl}+\delta^{ik}\delta^{jl}+\delta^{il}\delta^{jk})$）。
+
+\subparagraph{3. 阈能处的 $\pi\pi$ 散射振幅：}
+与第 (c) 问完全类似地计算四个树图之和，仅需将 $\sigma$ 传播子分母中的 $2\mu^2$ 替换为 $m_\sigma^2$、三次顶角中的 $2\sqrt{\lambda}\mu$ 替换为 $2\lambda v$：
+\begin{equation}
+  \mathrm{i}\mathcal{M}
+  = -2\mathrm{i}\lambda\left[
+    \left(1 + \frac{2\lambda v^2}{s-m_\sigma^2}\right)\delta^{ij}\delta^{kl}
+  + \left(1 + \frac{2\lambda v^2}{t-m_\sigma^2}\right)\delta^{ik}\delta^{jl}
+  + \left(1 + \frac{2\lambda v^2}{u-m_\sigma^2}\right)\delta^{il}\delta^{jk}
+  \right].
+\end{equation}
+利用精确恒等式~\eqref{eq:mass-diff}（即 $2\lambda v^2 = m_\sigma^2 - m_\pi^2$）通分，分子恰好化简为 $s-m_\pi^2$ 等：
+\begin{equation}
+  \mathrm{i}\mathcal{M}
+  = -2\mathrm{i}\lambda\left(
+    \frac{s-m_\pi^2}{s-m_\sigma^2}\delta^{ij}\delta^{kl}
+  + \frac{t-m_\pi^2}{t-m_\sigma^2}\delta^{ik}\delta^{jl}
+  + \frac{u-m_\pi^2}{u-m_\sigma^2}\delta^{il}\delta^{jk}
+  \right).
+\end{equation}
+现在取阈能条件 $\bm{p}_1=\bm{p}_2=\bm{p}_3=\bm{p}_4=\bm{0}$。由于 $\pi$ 粒子已有质量 $m_\pi$，此时四个外动量均为 $p_a = (m_\pi,\bm{0})$，于是曼德尔斯塔姆变量为
+\begin{equation}
+  s = (p_1+p_2)^2 = 4m_\pi^2,
+  \qquad
+  t = (p_1-p_3)^2 = 0,
+  \qquad
+  u = (p_1-p_4)^2 = 0.
+\end{equation}
+代入散射振幅得
+\begin{equation}
+  \left.\mathrm{i}\mathcal{M}\right|_{\text{阈能}}
+  = -2\mathrm{i}\lambda\left(
+    \frac{3m_\pi^2}{4m_\pi^2 - m_\sigma^2}\delta^{ij}\delta^{kl}
+  + \frac{-m_\pi^2}{-m_\sigma^2}\delta^{ik}\delta^{jl}
+  + \frac{-m_\pi^2}{-m_\sigma^2}\delta^{il}\delta^{jk}
+  \right).
+\end{equation}
+将 $m_\pi^2 = \frac{\sqrt{\lambda}}{\mu}a + \mathcal{O}(a^2)$ 与 $m_\sigma^2 = 2\mu^2 + \mathcal{O}(a)$ 代入并展开至 $a$ 的领头阶：
+\begin{align}
+  \left.\mathrm{i}\mathcal{M}\right|_{\text{阈能}}
+  &= -2\mathrm{i}\lambda\frac{m_\pi^2}{2\mu^2}
+  \left(-3\delta^{ij}\delta^{kl} + \delta^{ik}\delta^{jl} + \delta^{il}\delta^{jk}\right)
+  + \mathcal{O}(a^2) \nonumber\\
+  &= \frac{\mathrm{i}\lambda m_\pi^2}{\mu^2}
+  \left(3\delta^{ij}\delta^{kl} - \delta^{ik}\delta^{jl} - \delta^{il}\delta^{jk}\right)
+  + \mathcal{O}(a^2) \nonumber\\
+  &= \frac{\mathrm{i}\lambda^{3/2}a}{\mu^3}
+  \left(3\delta^{ij}\delta^{kl} - \delta^{ik}\delta^{jl} - \delta^{il}\delta^{jk}\right)
+  + \mathcal{O}(a^2).
+\end{align}
+由此证得：加入显式对称性破缺项后，$\pi$ 粒子成为有质量的赝戈德斯通玻色子（$m_\pi^2 \propto a$），且阈能处的 $\pi\pi$ 散射振幅不再为零，其领头阶同样正比于 $a$。
+\end{answer}
+
+\clearpage
+
+% ============================================================
+% 习题 4.4
+% ============================================================
+\begin{problem}[4.4]
+\textbf{卢瑟福散射（Rutherford scattering）。}
+在最低阶下，电子在原子核库仑场中的散射截面无需量子化电磁场即可计算，只需将电磁场视为给定的经典外势 $A_\mu(x)$。相互作用哈密顿量为
+\begin{equation}
+  H_I = \int\mathrm{d}^3 x\, e\bar{\psi}\gamma^\mu\psi A_\mu,
+\end{equation}
+其中 $\psi(x)$ 为通常的量子化狄拉克（Dirac）场。
+\begin{enumerate}[label=(\alph*),leftmargin=2.6em]
+  \item 证明电子在局域经典外势中散射的最低阶 $T$ 矩阵元为
+  \begin{equation}
+    \Braket{p'|\mathrm{i}T|p} = -\mathrm{i}e\,\bar{u}(p')\gamma^\mu u(p)\cdot \widetilde{A}_\mu(p'-p),
+  \end{equation}
+  其中 $\widetilde{A}_\mu(q)$ 为 $A_\mu(x)$ 的四维傅里叶变换。
+  \item 若 $A_\mu(x)$ 与时间无关，其傅里叶变换包含能量 $\delta$ 函数，因此自然定义
+  \begin{equation}
+    \Braket{p'|\mathrm{i}T|p} \equiv \mathrm{i}\mathcal{M}\cdot (2\pi)\delta(E_f - E_i),
+  \end{equation}
+  其中 $E_i$ 与 $E_f$ 分别为粒子的初态和末态能量，并采用如下计算 $\mathcal{M}$ 的新费曼规则：
+  \begin{equation}
+    \begin{tikzpicture}[baseline=-0.5ex, scale=0.75]
+      \draw[fermion] (-0.7,-0.8) -- (0,0);
+      \draw[fermion] (0,0) -- (-0.7,0.8);
+      \draw[photon] (0,0) -- (1.4,0);
+      \node[vertex] at (0,0) {};
+      \draw[thick, fill=white] (1.4,0) circle (0.18);
+      \draw[thick] (1.4-0.127,-0.127) -- (1.4+0.127,0.127);
+      \draw[thick] (1.4-0.127,0.127) -- (1.4+0.127,-0.127);
+    \end{tikzpicture}
+    \;=\; -\mathrm{i}e\gamma^\mu \widetilde{A}_\mu(\bm{q}),
+  \end{equation}
+  其中 $\widetilde{A}_\mu(\bm{q})$ 为 $A_\mu(\bm{x})$ 的三维傅里叶变换。在此定义下，证明粒子在不含时局域外势中散射的截面公式为
+  \begin{equation}
+    \mathrm{d}\sigma = \frac{1}{v_i}\frac{1}{2E_i}\frac{\mathrm{d}^3 p_f}{(2\pi)^3}\frac{1}{2E_f}
+    \left|\mathcal{M}(p_i\to p_f)\right|^2 (2\pi)\delta(E_f - E_i),
+  \end{equation}
+  其中 $v_i$ 为粒子的初速度。对 $|\bm{p}_f|$ 积分，给出 $\mathrm{d}\sigma/\mathrm{d}\Omega$ 的简洁表达式。
+  \item 特殊化到库仑势 $A^0 = \frac{Ze}{4\pi r}$（$\bm{A}=\bm{0}$）中的电子散射，在非相对论极限下推导卢瑟福散射公式：
+  \begin{equation}
+    \frac{\mathrm{d}\sigma}{\mathrm{d}\Omega} = \frac{\alpha^2 Z^2}{4m^2 v^4\sin^4(\theta/2)}.
+  \end{equation}
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em,itemsep=0.35em,topsep=0.2em]
+  \item \textbf{自由狄拉克场的正则量子化与模式展开}：
+  \begin{align}
+    \psi_I(x) &= \int\frac{\mathrm{d}^3 q}{(2\pi)^3}\frac{1}{\sqrt{2E_{\bm{q}}}}
+    \sum_s \left(a_{\bm{q}}^s u^s(q)\mathrm{e}^{-\mathrm{i}q\cdot x}
+    + b_{\bm{q}}^{s\dag}v^s(q)\mathrm{e}^{\mathrm{i}q\cdot x}\right), \\
+    \bar{\psi}_I(x) &= \int\frac{\mathrm{d}^3 q}{(2\pi)^3}\frac{1}{\sqrt{2E_{\bm{q}}}}
+    \sum_s \left(b_{\bm{q}}^s\bar{v}^s(q)\mathrm{e}^{-\mathrm{i}q\cdot x}
+    + a_{\bm{q}}^{s\dag}\bar{u}^s(q)\mathrm{e}^{\mathrm{i}q\cdot x}\right),
+  \end{align}
+  其中电子算符满足反对易关系 $\{a_{\bm{p}}^r,a_{\bm{q}}^{s\dag}\}=(2\pi)^3\delta^{rs}\delta^{(3)}(\bm{p}-\bm{q})$，单电子态归一化为 $\Ket{p,s}=\sqrt{2E_{\bm{p}}}\,a_{\bm{p}}^{s\dag}\Ket{0}$。
+  \item \textbf{波包散射与截面的定义}：将入射粒子构造为以碰撞参数 $\bm{b}$（垂直于入射方向）平移的归一化波包 $\Ket{\phi_{\bm{b}}}$，散射截面定义为散射概率对碰撞参数平面的积分：$\mathrm{d}\sigma = \int\mathrm{d}^2 b\,\mathrm{d}P(\bm{b})$。
+  \item \textbf{复合 $\delta$ 函数的运算规则}：若 $g(x)$ 在积分区间内有唯一单零点 $x_0$，则 $\delta(g(x)) = \frac{1}{|g'(x_0)|}\delta(x-x_0)$。
+  \item \textbf{狄拉克旋量的非相对论极限}：在 Weyl 表示（或 Dirac 表示）下，当 $|\bm{p}|\ll m$ 时，有
+  \begin{equation}
+    u^s(p) \approx \sqrt{m}\begin{pmatrix}\xi^s \\ \xi^s\end{pmatrix}\quad (\text{Weyl 表示}),
+    \qquad
+    \bar{u}^{s'}(p')\gamma^0 u^s(p) = u^{s'\dag}(p')u^s(p) \approx 2m\,\delta^{s's},
+  \end{equation}
+  其中 $\xi^s$ 为两分量归一化泡利旋量（$\xi^{s'\dag}\xi^s = \delta^{s's}$）。
+  \item \textbf{海维赛德--洛伦兹（Heaviside--Lorentz）自然单位制中的精细结构常数}：$\alpha = \frac{e^2}{4\pi}$，故 $e^4 = 16\pi^2\alpha^2$。
+\end{enumerate}
+\end{prereq}
+
+\begin{answer}
+\paragraph{(a) 最低阶 $T$ 矩阵元的推导。}
+将 $S$ 矩阵按耦合常数 $e$ 展开至一阶：
+\begin{equation}
+  S = 1 + \mathrm{i}T
+  = T\exp\left(-\mathrm{i}\int_{-\infty}^{\infty}\mathrm{d}t\,H_I(t)\right)
+  = 1 - \mathrm{i}e\int\mathrm{d}^4 x\,T\{\bar{\psi}_I(x)\gamma^\mu\psi_I(x)\}A_\mu(x) + \mathcal{O}(e^2).
+\end{equation}
+因为 $A_\mu(x)$ 是经典的 $c$ 数外场，它不参与算符的编时与缩并。设初态电子为 $\Ket{p,s}=\sqrt{2E_{\bm{p}}}\,a_{\bm{p}}^{s\dag}\Ket{0}$，末态电子为 $\Ket{p',s'}=\sqrt{2E_{\bm{p}'}}\,a_{\bm{p}'}^{s'\dag}\Ket{0}$（为简洁计，下文在不引起混淆时简记为 $\Ket{p}$ 与 $\Ket{p'}$）。
+
+按威克定理展开 $\Braket{p'|T\{\bar{\psi}_I(x)\gamma^\mu\psi_I(x)\}|p}$，其中仅场算符自缩并的项与 $\Braket{p'|p}$ 成正比（对 $p'\neq p$ 为零，且由正规序消去）；唯一的连通贡献来自 $\psi_I$ 的正频部分湮灭初态电子、$\bar{\psi}_I$ 的负频部分产生末态电子：
+\begin{align}
+  \psi_I^+(x)\Ket{p,s}
+  &= \int\frac{\mathrm{d}^3 q}{(2\pi)^3}\frac{\sqrt{2E_{\bm{p}}}}{\sqrt{2E_{\bm{q}}}}
+  \sum_r u^r(q)\mathrm{e}^{-\mathrm{i}q\cdot x}\{a_{\bm{q}}^r,a_{\bm{p}}^{s\dag}\}\Ket{0}
+  = u^s(p)\mathrm{e}^{-\mathrm{i}p\cdot x}\Ket{0}, \\
+  \Bra{p',s'}\bar{\psi}_I^-(x)
+  &= \int\frac{\mathrm{d}^3 q}{(2\pi)^3}\frac{\sqrt{2E_{\bm{p}'}}}{\sqrt{2E_{\bm{q}}}}
+  \sum_r \Bra{0}\{a_{\bm{p}'}^{s'},a_{\bm{q}}^{r\dag}\}\bar{u}^r(q)\mathrm{e}^{\mathrm{i}q\cdot x}
+  = \Bra{0}\bar{u}^{s'}(p')\mathrm{e}^{\mathrm{i}p'\cdot x}.
+\end{align}
+将两式代回一阶 $T$ 矩阵元：
+\begin{align}
+  \Braket{p'|\mathrm{i}T|p}
+  &= -\mathrm{i}e\int\mathrm{d}^4 x\,\bar{u}(p')\gamma^\mu u(p)\,\mathrm{e}^{\mathrm{i}(p'-p)\cdot x}A_\mu(x) \nonumber\\
+  &= -\mathrm{i}e\,\bar{u}(p')\gamma^\mu u(p)\cdot \widetilde{A}_\mu(p'-p),
+\end{align}
+其中四维傅里叶变换定义为
+\begin{equation}
+  \widetilde{A}_\mu(q) \equiv \int\mathrm{d}^4 x\,\mathrm{e}^{\mathrm{i}q\cdot x}A_\mu(x).
+\end{equation}
+
+\paragraph{(b) 不含时外势的截面公式与 $\mathrm{d}\sigma/\mathrm{d}\Omega$。}
+
+\subparagraph{1. 能量 $\delta$ 函数的分离与外势顶角规则：}
+当 $A_\mu(x) = A_\mu(\bm{x})$ 不含时间 $t=x^0$ 时，记动量转移四矢为 $q = p'-p = (E_f - E_i, \bm{q})$，其中 $\bm{q}=\bm{p}'-\bm{p}$。因为 $q\cdot x = (E_f - E_i)t - \bm{q}\cdot\bm{x}$，四维傅里叶变换可分离变量为
+\begin{equation}
+  \widetilde{A}_\mu(p'-p)
+  = \left(\int_{-\infty}^{\infty}\mathrm{d}t\,\mathrm{e}^{\mathrm{i}(E_f-E_i)t}\right)
+    \left(\int\mathrm{d}^3 x\,\mathrm{e}^{-\mathrm{i}\bm{q}\cdot\bm{x}}A_\mu(\bm{x})\right)
+  = (2\pi)\delta(E_f - E_i)\,\widetilde{A}_\mu(\bm{q}),
+\end{equation}
+其中 $\widetilde{A}_\mu(\bm{q}) \equiv \int\mathrm{d}^3 x\,\mathrm{e}^{-\mathrm{i}\bm{q}\cdot\bm{x}}A_\mu(\bm{x})$ 为三维傅里叶变换。与 $\Braket{p'|\mathrm{i}T|p} \equiv \mathrm{i}\mathcal{M}\cdot(2\pi)\delta(E_f-E_i)$ 比较，立即得到
+\begin{equation}
+  \mathrm{i}\mathcal{M} = -\mathrm{i}e\,\bar{u}(p')\gamma^\mu u(p)\,\widetilde{A}_\mu(\bm{q}),
+\end{equation}
+这正是将外势顶角赋予因子 $-\mathrm{i}e\gamma^\mu\widetilde{A}_\mu(\bm{q})$ 的费曼规则。
+
+\subparagraph{2. 用波包方法严格推导截面公式：}
+取入射粒子的平均动量 $\bm{p}_i$ 沿 $z$ 轴正方向，构造横向碰撞参数为 $\bm{b}=(b_x,b_y,0)$ 的入射波包态：
+\begin{equation}
+  \Ket{\phi_{\bm{b}}}
+  = \int\frac{\mathrm{d}^3 k}{(2\pi)^3}\frac{1}{\sqrt{2E_{\bm{k}}}}\phi(\bm{k})\mathrm{e}^{-\mathrm{i}\bm{b}\cdot\bm{k}}\Ket{\bm{k}},
+\end{equation}
+其中波包振幅 $\phi(\bm{k})$ 尖锐地集中在 $\bm{p}_i$ 附近，且满足归一化条件
+\begin{equation}
+  \Braket{\phi_{\bm{b}}|\phi_{\bm{b}}}
+  = \int\frac{\mathrm{d}^3 k}{(2\pi)^3}|\phi(\bm{k})|^2 = 1.
+\end{equation}
+该波包散射到末态动量元 $\mathrm{d}^3 p_f$ 内的概率为
+\begin{equation}
+  \mathrm{d}P(\bm{b})
+  = \frac{\mathrm{d}^3 p_f}{(2\pi)^3 2E_f}\left|\Braket{\bm{p}_f|\mathrm{i}T|\phi_{\bm{b}}}\right|^2.
+\end{equation}
+按散射截面的定义，对碰撞参数平面 $\bm{b}$ 积分：
+\begin{align}
+  \mathrm{d}\sigma
+  &= \int\mathrm{d}^2 b\,\mathrm{d}P(\bm{b}) \nonumber\\
+  &= \frac{\mathrm{d}^3 p_f}{(2\pi)^3 2E_f}\int\mathrm{d}^2 b
+     \int\frac{\mathrm{d}^3 k}{(2\pi)^3}\frac{\phi(\bm{k})}{\sqrt{2E_{\bm{k}}}}
+     \int\frac{\mathrm{d}^3 \bar{k}}{(2\pi)^3}\frac{\phi^*(\bar{\bm{k}})}{\sqrt{2E_{\bar{\bm{k}}}}}
+     \mathrm{e}^{-\mathrm{i}\bm{b}\cdot(\bm{k}-\bar{\bm{k}})}
+     \Braket{\bm{p}_f|\mathrm{i}T|\bm{k}}\Braket{\bm{p}_f|\mathrm{i}T|\bar{\bm{k}}}^*.
+\end{align}
+先执行对 $\bm{b}$ 的二维积分，产生横向动量 $\delta$ 函数：
+\begin{equation}
+  \int\mathrm{d}^2 b\,\mathrm{e}^{-\mathrm{i}\bm{b}\cdot(\bm{k}_\perp-\bar{\bm{k}}_\perp)}
+  = (2\pi)^2\delta^{(2)}(\bm{k}_\perp - \bar{\bm{k}}_\perp).
+\end{equation}
+再将 $\Braket{\bm{p}_f|\mathrm{i}T|\bm{k}} = \mathrm{i}\mathcal{M}(\bm{k}\to\bm{p}_f)(2\pi)\delta(E_f-E_{\bm{k}})$ 与共轭式代入：
+\begin{align}
+  \mathrm{d}\sigma
+  &= \frac{\mathrm{d}^3 p_f}{(2\pi)^3 2E_f}
+     \int\frac{\mathrm{d}^3 k}{(2\pi)^3}\frac{\phi(\bm{k})}{\sqrt{2E_{\bm{k}}}}
+     \int\frac{\mathrm{d}^2\bar{k}_\perp\,\mathrm{d}\bar{k}_z}{(2\pi)^3}
+     \frac{\phi^*(\bar{\bm{k}})}{\sqrt{2E_{\bar{\bm{k}}}}}
+     (2\pi)^2\delta^{(2)}(\bm{k}_\perp - \bar{\bm{k}}_\perp) \nonumber\\
+  &\quad \times \mathcal{M}(\bm{k}\to\bm{p}_f)\mathcal{M}^*(\bar{\bm{k}}\to\bm{p}_f)
+     (2\pi)\delta(E_f - E_{\bm{k}})\,(2\pi)\delta(E_f - E_{\bar{\bm{k}}}).
+\end{align}
+用 $\delta^{(2)}(\bm{k}_\perp-\bar{\bm{k}}_\perp)$ 积去 $\bar{\bm{k}}_\perp$，设定 $\bar{\bm{k}}_\perp=\bm{k}_\perp$。接着在另一个 $\delta$ 函数中，由于外层已有 $\delta(E_f-E_{\bm{k}})$，故 $\delta(E_f-E_{\bar{\bm{k}}})=\delta(E_{\bm{k}}-E_{\bar{\bm{k}}})$。在 $\bar{\bm{k}}_\perp=\bm{k}_\perp$ 固定下，$E_{\bar{\bm{k}}}=\sqrt{\bm{k}_\perp^2+\bar{k}_z^2+m^2}$ 对 $\bar{k}_z$ 的导数为 $\frac{\partial E_{\bar{\bm{k}}}}{\partial \bar{k}_z}=\frac{\bar{k}_z}{E_{\bar{\bm{k}}}}$。因为入射波包集中于 $k_z\approx |\bm{p}_i|>0$，满足 $E_{\bar{\bm{k}}}=E_{\bm{k}}$ 且落在 $\phi^*(\bar{\bm{k}})$ 支集内的唯一零点是 $\bar{k}_z = k_z$，因此
+\begin{equation}
+  \delta(E_{\bm{k}} - E_{\bar{\bm{k}}})
+  = \frac{1}{|k_z/E_{\bm{k}}|}\delta(\bar{k}_z - k_z)
+  = \frac{1}{v_{\bm{k},z}}\delta(\bar{k}_z - k_z).
+\end{equation}
+核对 $(2\pi)$ 因子：$\frac{(2\pi)^2\cdot(2\pi)}{(2\pi)^3}=1$。完成对 $\bar{k}_z$ 的积分后得
+\begin{equation}
+  \mathrm{d}\sigma
+  = \frac{\mathrm{d}^3 p_f}{(2\pi)^3 2E_f}
+    \int\frac{\mathrm{d}^3 k}{(2\pi)^3}|\phi(\bm{k})|^2
+    \frac{1}{2E_{\bm{k}}}\frac{1}{v_{\bm{k},z}}
+    \left|\mathcal{M}(\bm{k}\to\bm{p}_f)\right|^2 (2\pi)\delta(E_f - E_{\bm{k}}).
+\end{equation}
+由于 $|\phi(\bm{k})|^2$ 尖锐地集中在 $\bm{p}_i$ 处且积分为 $1$，将其余缓变因子在 $\bm{k}=\bm{p}_i$ 处提出积分号（其中 $v_{\bm{p}_i,z}=v_i$），即证得
+\begin{equation}
+  \mathrm{d}\sigma
+  = \frac{1}{v_i}\frac{1}{2E_i}\frac{\mathrm{d}^3 p_f}{(2\pi)^3}\frac{1}{2E_f}
+    \left|\mathcal{M}(p_i\to p_f)\right|^2 (2\pi)\delta(E_f - E_i).
+\end{equation}
+
+\subparagraph{3. 对 $|\bm{p}_f|$ 积分求 $\mathrm{d}\sigma/\mathrm{d}\Omega$：}
+在球坐标下写 $\mathrm{d}^3 p_f = |\bm{p}_f|^2\,\mathrm{d}|\bm{p}_f|\,\mathrm{d}\Omega$。由质壳关系 $E_f^2 = |\bm{p}_f|^2 + m^2$ 微分得 $E_f\,\mathrm{d}E_f = |\bm{p}_f|\,\mathrm{d}|\bm{p}_f|$，即
+\begin{equation}
+  |\bm{p}_f|^2\,\mathrm{d}|\bm{p}_f| = |\bm{p}_f|E_f\,\mathrm{d}E_f.
+\end{equation}
+代入上式并对 $E_f$ 积分：
+\begin{align}
+  \frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}
+  &= \int_m^\infty \frac{1}{v_i}\frac{1}{2E_i}\frac{|\bm{p}_f|E_f\,\mathrm{d}E_f}{(2\pi)^3}\frac{1}{2E_f}
+     |\mathcal{M}|^2 (2\pi)\delta(E_f - E_i) \nonumber\\
+  &= \left.\frac{|\bm{p}_f|}{16\pi^2 v_i E_i}|\mathcal{M}|^2\right|_{E_f=E_i}.
+\end{align}
+当 $E_f = E_i$ 时，弹性散射条件给出 $|\bm{p}_f| = |\bm{p}_i|$；又初速度满足相对论关系 $v_i = |\bm{p}_i|/E_i$，故 $v_i E_i = |\bm{p}_i| = |\bm{p}_f|$，分子分母精确约去，得到极其简洁的结果：
+\begin{equation}
+  \frac{\mathrm{d}\sigma}{\mathrm{d}\Omega} = \frac{|\mathcal{M}|^2}{16\pi^2}.
+\end{equation}
+
+\paragraph{(c) 库仑势与非相对论极限下的卢瑟福散射公式。}
+
+\subparagraph{1. 计算库仑势的三维傅里叶变换：}
+对静库仑势 $A^0(\bm{x}) = A_0(\bm{x}) = \frac{Ze}{4\pi r}$、$\bm{A}(\bm{x})=\bm{0}$，引入屏蔽参数 $\eta > 0$（汤川势正则化）并在最后取 $\eta\to 0^+$：
+\begin{align}
+  \widetilde{A}_0(\bm{q})
+  &= \lim_{\eta\to 0^+}\int\mathrm{d}^3 x\,\mathrm{e}^{-\mathrm{i}\bm{q}\cdot\bm{x}}\frac{Ze}{4\pi r}\mathrm{e}^{-\eta r} \nonumber\\
+  &= \lim_{\eta\to 0^+}\frac{Ze}{4\pi}\int_0^\infty r^2\,\mathrm{d}r\int_0^{2\pi}\mathrm{d}\varphi
+     \int_{-1}^{1}\mathrm{d}(\cos\vartheta)\,\frac{\mathrm{e}^{-\mathrm{i}|\bm{q}|r\cos\vartheta - \eta r}}{r} \nonumber\\
+  &= \lim_{\eta\to 0^+}\frac{Ze}{2}\int_0^\infty r\,\mathrm{d}r\,\mathrm{e}^{-\eta r}
+     \left[\frac{\mathrm{e}^{-\mathrm{i}|\bm{q}|r} - \mathrm{e}^{\mathrm{i}|\bm{q}|r}}{-\mathrm{i}|\bm{q}|r}\right] \nonumber\\
+  &= \lim_{\eta\to 0^+}\frac{Ze}{2\mathrm{i}|\bm{q}|}\int_0^\infty\mathrm{d}r\,
+     \left(\mathrm{e}^{(\mathrm{i}|\bm{q}|-\eta)r} - \mathrm{e}^{(-\mathrm{i}|\bm{q}|-\eta)r}\right) \nonumber\\
+  &= \lim_{\eta\to 0^+}\frac{Ze}{2\mathrm{i}|\bm{q}|}
+     \left(\frac{1}{\eta - \mathrm{i}|\bm{q}|} - \frac{1}{\eta + \mathrm{i}|\bm{q}|}\right) \nonumber\\
+  &= \lim_{\eta\to 0^+}\frac{Ze}{2\mathrm{i}|\bm{q}|}\cdot\frac{2\mathrm{i}|\bm{q}|}{\eta^2 + |\bm{q}|^2}
+   = \frac{Ze}{|\bm{q}|^2}.
+\end{align}
+
+\subparagraph{2. 非相对论极限下的振幅与自旋求和平均：}
+因 $\bm{A}=\bm{0}$，仅 $\mu=0$ 分量非零。利用 $\bar{u}^{s'}(p')\gamma^0 u^s(p) = u^{s'\dag}(p')(\gamma^0)^2 u^s(p) = u^{s'\dag}(p')u^s(p)$，得
+\begin{equation}
+  \mathcal{M}(s\to s') = -e\,u^{s'\dag}(p')u^s(p)\,\widetilde{A}_0(\bm{q})
+  = -\frac{Ze^2}{|\bm{q}|^2}\,u^{s'\dag}(p')u^s(p).
+\end{equation}
+在非相对论极限 $|\bm{p}|,|\bm{p}'|\ll m$ 下，$u^s(p) \approx \sqrt{m}\begin{pmatrix}\xi^s \\ \xi^s\end{pmatrix}$（Weyl 表示），故
+\begin{equation}
+  u^{s'\dag}(p')u^s(p) \approx m(\xi^{s'\dag}\xi^s + \xi^{s'\dag}\xi^s) = 2m\,\delta^{s's}.
+\end{equation}
+由此 $\mathcal{M}(s\to s') = -\frac{2mZe^2}{|\bm{q}|^2}\delta^{s's}$。对非极化入射电子束，对初态自旋求平均并对末态自旋求和：
+\begin{equation}
+  \overline{|\mathcal{M}|^2}
+  = \frac{1}{2}\sum_{s=1}^2\sum_{s'=1}^2 |\mathcal{M}(s\to s')|^2
+  = \frac{1}{2}\sum_{s=1}^2 \left(\frac{2mZe^2}{|\bm{q}|^2}\right)^2
+  = \frac{4m^2 Z^2 e^4}{|\bm{q}|^4}.
+\end{equation}
+（注：由于非相对论极限下自旋守恒，对确定极化态仅对末态自旋求和亦得完全相同的结果。）
+
+\subparagraph{3. 用散射角 $\theta$ 与速度 $v$ 表达动量转移并导出卢瑟福公式：}
+因弹性散射满足 $|\bm{p}'|=|\bm{p}|\equiv p$，设 $\bm{p}'$ 与 $\bm{p}$ 的夹角（散射角）为 $\theta$，则动量转移的平方为
+\begin{equation}
+  |\bm{q}|^2 = |\bm{p}' - \bm{p}|^2
+  = |\bm{p}'|^2 + |\bm{p}|^2 - 2|\bm{p}'||\bm{p}|\cos\theta
+  = 2p^2(1 - \cos\theta)
+  = 4p^2\sin^2\!\left(\frac{\theta}{2}\right).
+\end{equation}
+在非相对论极限下 $p \approx mv$，故
+\begin{equation}
+  |\bm{q}|^2 = 4m^2 v^2\sin^2\!\left(\frac{\theta}{2}\right),
+  \qquad
+  |\bm{q}|^4 = 16m^4 v^4\sin^4\!\left(\frac{\theta}{2}\right).
+\end{equation}
+将其与 $\overline{|\mathcal{M}|^2}$ 一并代入第 (b) 问的微分截面公式，并利用 $e^4 = (4\pi\alpha)^2 = 16\pi^2\alpha^2$：
+\begin{align}
+  \frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}
+  &= \frac{\overline{|\mathcal{M}|^2}}{16\pi^2}
+   = \frac{1}{16\pi^2}\cdot\frac{4m^2 Z^2 (16\pi^2\alpha^2)}{16m^4 v^4\sin^4(\theta/2)} \nonumber\\
+  &= \frac{\alpha^2 Z^2}{4m^2 v^4\sin^4(\theta/2)}.
+\end{align}
+此即经典的卢瑟福散射公式。
+\end{answer}
+
+\end{document}

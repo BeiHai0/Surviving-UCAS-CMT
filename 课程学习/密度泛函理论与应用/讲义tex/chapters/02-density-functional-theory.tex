@@ -177,10 +177,14 @@ HF 方法严格计入了交换作用，但受限于单行列式试探波函数�
 多电子波函数包含 $3N$ 个空间坐标，随粒子数迅速爆炸。L.~H.~Thomas 与 E.~Fermi（1927）首次尝试绕开波函数，直接用三维空间中的电子数密度 $n(\bm{r})$ 表示总能量。
 
 \subsection{均匀电子气的局域动能与 Dirac 交换能}
-考虑边长为 $L$ 的三维立方盒中的无自旋极化、零温非相互作用均匀电子气。在周期边界条件下，允许波矢满足 $k_\alpha=2\pi m_\alpha/L$，每个波矢态占据 $k$ 空间体积 $(2\pi)^3/V$（$V=L^3$），并可容纳 2 个自旋态。填满半径为 $k_F$ 的费米球，粒子数密度与动能密度为
+考虑边长为 $L$ 的三维立方盒中的无自旋极化、零温非相互作用均匀电子气。在周期边界条件下，允许波矢满足 $k_\alpha=2\pi m_\alpha/L$，每个波矢态占据 $k$ 空间体积 $(2\pi)^3/V$（$V=L^3$），并可容纳 2 个自旋态。填满半径为 $k_F$ 的费米球，体系总电子数为
+\begin{equation}
+  N=2\sum_{|\bm{k}|\leq k_F}1=2\int_{|\bm{k}|\leq k_F}\frac{\mathrm{d}^3\bm{k}}{(2\pi)^3/V}=2V\int_{|\bm{k}|\leq k_F}\frac{\mathrm{d}^3\bm{k}}{(2\pi)^3}=\frac{V k_F^3}{3\pi^2}.
+\end{equation}
+两边同除以体积 $V$ 消去 $V$，得到粒子数密度 $n=N/V$ 与动能密度 $t=T/V$：
 \begin{align}
-  n&=2\int_{|\bm{k}|\leq k_F}\frac{\mathrm{d}^3\bm{k}}{(2\pi)^3}=\frac{k_F^3}{3\pi^2},\\
-  t&=2\int_{|\bm{k}|\leq k_F}\frac{k^2}{2}\frac{\mathrm{d}^3\bm{k}}{(2\pi)^3}=\frac{k_F^5}{10\pi^2}.
+  n&=\frac{N}{V}=2\int_{|\bm{k}|\leq k_F}\frac{\mathrm{d}^3\bm{k}}{(2\pi)^3}=\frac{k_F^3}{3\pi^2},\\
+  t&=\frac{T}{V}=2\int_{|\bm{k}|\leq k_F}\frac{k^2}{2}\frac{\mathrm{d}^3\bm{k}}{(2\pi)^3}=\frac{k_F^5}{10\pi^2}.
 \end{align}
 消去 $k_F=(3\pi^2 n)^{1/3}$，得 $t=C_F n^{5/3}$，其中 $C_F=\frac{3}{10}(3\pi^2)^{2/3}\approx 2.871$（使用硬壁方势阱态密度 $g(\varepsilon)=\frac{\pi}{4}(8m_e L^2/h^2)^{3/2}\varepsilon^{1/2}$ 积分可得完全相同的结果）。将每个局域微元视作同密度的均匀电子气，得到 \textbf{Thomas--Fermi 动能泛函}：
 \begin{equation}
@@ -240,100 +244,175 @@ Thomas--Fermi 理论是半经典近似，那么在严格量子力学中，电子
 \begin{proof}
   采用反证法。设两个外势 $v(\bm{r})$ 与 $v'(\bm{r})$ 之差不为常数，却产生相同的基态密度 $n_0(\bm{r})$，对应的哈密顿量、归一化基态与基态能量分别为 $\hat{H},\Ket{\Psi_0},E_0$ 和 $\hat{H}',\Ket{\Psi'_0},E'_0$。
 
-  首先说明 $\Ket{\Psi_0}$ 与 $\Ket{\Psi'_0}$ 必不相同（不能仅差整体相位）：若二者相同，将两本征方程相减得 $\sum_i[v(\bm{r}_i)-v'(\bm{r}_i)]\Psi_0=(E_0-E'_0)\Psi_0$，在波函数非零区域独立改变电子坐标即推出 $v-v'$ 为常数，与假设矛盾。
+  首先说明 $\Ket{\Psi_0}$ 与 $\Ket{\Psi'_0}$ 必为不同的量子态（不能仅差整体相位）：若二者相同，则 $\Psi_0$ 同时满足 $(\hat{T}_e+\hat{U}_{ee}+\hat{V})\Psi_0=E_0\Psi_0$ 与 $(\hat{T}_e+\hat{U}_{ee}+\hat{V}')\Psi_0=E'_0\Psi_0$。两式相减消去相同的 $\hat{T}_e$ 与 $\hat{U}_{ee}$，得
+  \begin{equation}
+    \sum_{i=1}^N\bigl[v(\bm{r}_i)-v'(\bm{r}_i)\bigr]\Psi_0(\bm{r}_1,\ldots,\bm{r}_N)=(E_0-E'_0)\Psi_0(\bm{r}_1,\ldots,\bm{r}_N).
+  \end{equation}
+  在 $\Psi_0\neq 0$ 的区域两边同除以 $\Psi_0$，有 $\sum_{i=1}^N[v(\bm{r}_i)-v'(\bm{r}_i)]=E_0-E'_0$。固定其余电子坐标 $\bm{r}_2,\ldots,\bm{r}_N$ 而仅改变 $\bm{r}_1$，可见 $v(\bm{r}_1)-v'(\bm{r}_1)=(E_0-E'_0)-\sum_{i=2}^N[v(\bm{r}_i)-v'(\bm{r}_i)]$ 为常数，这与 $v-v'$ 不为常数的假设矛盾。
 
-  由于基态非简并且 $\Ket{\Psi_0}\neq\Ket{\Psi'_0}$，由 Rayleigh--Ritz 变分原理得严格不等式：
+  由于基态非简并且 $\Ket{\Psi_0}\neq\Ket{\Psi'_0}$，将 $\Ket{\Psi'_0}$ 视为 $\hat{H}$ 的试探态，由 Rayleigh--Ritz 变分原理必有严格不等式 $E_0<\Braket{\Psi'_0|\hat{H}|\Psi'_0}$。利用 $\hat{H}=\hat{H}'+\hat{V}-\hat{V}'$、$\Braket{\Psi'_0|\hat{H}'|\Psi'_0}=E'_0$ 以及两基态共享同一密度 $n_0(\bm{r})$（故单体势期望值 $\Braket{\Psi'_0|\hat{V}-\hat{V}'|\Psi'_0}=\int[v(\bm{r})-v'(\bm{r})]n_0(\bm{r})\,\mathrm{d}^3\bm{r}$），得到
   \begin{align}
     E_0&<\Braket{\Psi'_0|\hat{H}|\Psi'_0}=\Braket{\Psi'_0|\hat{H}'+\hat{V}-\hat{V}'|\Psi'_0}=E'_0+\int\bigl(v(\bm{r})-v'(\bm{r})\bigr)n_0(\bm{r})\,\mathrm{d}^3\bm{r},\\
-    E'_0&<\Braket{\Psi_0|\hat{H}'|\Psi_0}=\Braket{\Psi_0|\hat{H}+\hat{V}'-\hat{V}|\Psi_0}=E_0+\int\bigl(v'(\bm{r})-v(\bm{r})\bigr)n_0(\bm{r})\,\mathrm{d}^3\bm{r}.
+    E'_0&<\Braket{\Psi_0|\hat{H}'|\Psi_0}=\Braket{\Psi_0|\hat{H}+\hat{V}'-\hat{V}|\Psi_0}=E_0+\int\bigl(v'(\bm{r})-v(\bm{r})\bigr)n_0(\bm{r})\,\mathrm{d}^3\bm{r},
   \end{align}
-  两式相加即得 $E_0+E'_0<E_0+E'_0$，矛盾。故外势由基态密度唯一确定（至多差常数）。
+  其中第二式由对调 $\hat{H}$ 与 $\hat{H}'$ 的角色同理得出。两式左右分别相加，积分项因密度相同而精确抵消，得 $E_0+E'_0<E'_0+E_0$，矛盾。故外势由基态密度唯一确定（至多差常数）。
 \end{proof}
 
 既然 $n_0(\bm{r})$ 唯一确定 $v(\bm{r})$，也就唯一确定了 $\hat{H}_v$、基态波函数 $\Ket{\Psi_0[n_0]}$ 以及体系的一切基态可观测量；特别地，基态总能量是密度的泛函。
 
-\subsection{Hohenberg--Kohn 第二定理与 Levy 约束搜索}
-HK 第二定理建立了密度的变分原理。原始证明要求试探密度 $n$ 是某个外势的基态密度（$v$-可表示性），M.~Levy（1979）与 E.~H.~Lieb 通过\textbf{约束搜索}将其推广到所有可由归一化反对称 $N$ 电子波函数生成的密度（$N$-可表示性），同时自然涵盖了基态简并情形。
-
-定义与外势无关的\textbf{普适泛函}（universal functional）：
+\subsection{Hohenberg--Kohn 第二定理与变分原理}
+由 HK 第一定理，任意可作为某外势基态的电子数密度 $n(\bm{r})$ 唯一决定对应的基态波函数 $\Ket{\Psi[n]}$，从而可将与外势无关的动能和电子间相互作用能写成电子数密度的\textbf{普适泛函}（universal functional）：
 \begin{equation}
-  F_{\mathrm{HK}}[n]=\inf_{\Psi\to n}\Braket{\Psi|\hat{T}_e+\hat{U}_{ee}|\Psi},
+  F_{\mathrm{HK}}[n]=\Braket{\Psi[n]|\hat{T}_e+\hat{U}_{ee}|\Psi[n]}.
 \end{equation}
-其中搜索遍历所有产生密度 $n$ 的合法 $N$ 电子反对称波函数。对给定外势 $v(\bm{r})$，定义总能量泛函
+对给定外势 $v(\bm{r})$，体系的总能量泛函为
 \begin{equation}
   E_v[n]=F_{\mathrm{HK}}[n]+\int v(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}.
 \end{equation}
 \begin{theorem}[Hohenberg--Kohn 第二定理]
-  对任意 $N$-可表示密度 $n(\bm{r})$，均有 $E_v[n]\geq E_0$，且等号在真实基态密度 $n_0(\bm{r})$ 处取得。
+  对任意允许的试探电子数密度 $n(\bm{r})$，均有 $E_v[n]\geq E_0$，且等号在真实基态电子数密度 $n_0(\bm{r})$ 处取得。
 \end{theorem}
 \begin{proof}
-  按两步取极小即可看出：
+  将试探电子数密度 $n(\bm{r})$ 对应的波函数 $\Ket{\Psi[n]}$ 直接作为真实哈密顿量 $\hat{H}_v=\hat{T}_e+\hat{U}_{ee}+\hat{V}$ 的试探态，由 Rayleigh--Ritz 变分原理立刻得到
   \begin{equation}
-    E_0=\inf_{\Psi}\Braket{\Psi|\hat{H}_v|\Psi}=\inf_n\left(\inf_{\Psi\to n}\Braket{\Psi|\hat{T}_e+\hat{U}_{ee}|\Psi}+\int v(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}\right)=\inf_n E_v[n].
+    E_v[n]=\Braket{\Psi[n]|\hat{T}_e+\hat{U}_{ee}+\hat{V}|\Psi[n]}=\Braket{\Psi[n]|\hat{H}_v|\Psi[n]}\geq\Braket{\Psi_0|\hat{H}_v|\Psi_0}=E_0,
   \end{equation}
-  因此对任意允许密度都有 $E_v[n]\geq E_0$，极小值恰在基态密度 $n_0$ 处达到。
+  当且仅当 $n(\bm{r})=n_0(\bm{r})$ 时取等号。
 \end{proof}
 
-结合粒子数约束 $\int n(\bm{r})\,\mathrm{d}^3\bm{r}=N$，基态密度满足 Euler--Lagrange 方程
+更一般地，M.~Levy（1979）将“对所有波函数求基态能量最小值”拆成\textbf{先按电子数密度分组、再比较各组}的两步（约束搜索）：先在所有给出同一电子数密度 $n(\bm{r})$ 的合法反对称波函数中找内部能量最小值 $F_{\mathrm{HK}}[n]=\min_{\Psi\to n}\Braket{\Psi|\hat{T}_e+\hat{U}_{ee}|\Psi}$，再对所有电子数密度 $n(\bm{r})$ 极小化 $E_v[n]$：
+\begin{equation}
+  E_0=\min_{\Psi}\Braket{\Psi|\hat{H}_v|\Psi}=\min_n\left(\min_{\Psi\to n}\Braket{\Psi|\hat{T}_e+\hat{U}_{ee}|\Psi}+\int v(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}\right)=\min_n E_v[n].
+\end{equation}
+这样无需假设试探电子数密度 $n(\bm{r})$ 一定是某个外势的基态电子数密度，也自然涵盖了基态简并的情形。
+
+结合粒子数约束 $\int n(\bm{r})\,\mathrm{d}^3\bm{r}=N$，基态电子数密度 $n_0(\bm{r})$ 满足 Euler--Lagrange 方程
 \begin{equation}
   \frac{\delta E_v[n]}{\delta n(\bm{r})}=v(\bm{r})+\frac{\delta F_{\mathrm{HK}}[n]}{\delta n(\bm{r})}=\mu.
 \end{equation}
 Hohenberg--Kohn 定理本身没有任何近似，但它并未给出 $F_{\mathrm{HK}}[n]$ 的显式表达式；直接对密度变分求解在实践上仍不可行。
 
 \section{Kohn--Sham 方程与总能量}
+在 Hohenberg--Kohn 框架下，电子总能量包含精确动能 $T_e[n]$、精确外势能 $E_{\mathrm{ext}}[n]$ 与精确电子间相互作用能 $U_{ee}[n]$ 三项；然而给定电子数密度 $n(\bm{r})$ 后，只有外势能可以直接精确计算，另外两项均依赖未知的多体波函数 $\Psi[n]$ 而无法直接求解。Kohn 与 Sham（1965）的核心思路是“拆大头、打包小头”：引入一个与真实体系具有相同密度 $n(\bm{r})$ 的无相互作用辅助体系（以单 Slater 行列式描述）来精确计算动能大头 $T_s[n]$，用经典库仑排斥能 $E_H[n]$ 扛住电子间相互作用的大头，再把两者的全部剩余多体差值打包进交换关联能泛函 $E_{xc}[n]$。
+
 \subsection{Kohn--Sham 能量分解与交换关联能}
-为克服 Thomas--Fermi 理论中动能泛函精度过低的困难，W.~Kohn 与 L.~J.~Sham（1965）提出引入一个\textbf{与真实相互作用体系具有相同基态密度 $n(\bm{r})$ 的辅助无相互作用电子体系}。设该辅助体系的动能为
+由 Hohenberg--Kohn 定理，真实多电子体系的电子总能量泛函可写为动能、外势能与电子间相互作用能之和：
 \begin{equation}
-  T_s[n]=\inf_{\Phi_{\mathrm{SD}}\to n}\Braket{\Phi_{\mathrm{SD}}|\hat{T}_e|\Phi_{\mathrm{SD}}}=-\frac{1}{2}\sum_{i=1}^N\int\phi_i^*(\bm{r})\nabla^2\phi_i(\bm{r})\,\mathrm{d}^3\bm{r},
+  E[n]=T_e[n]+E_{\mathrm{ext}}[n]+U_{ee}[n],
 \end{equation}
-它占据了真实动能绝大部分的精确量子力学贡献。将普适泛函 $F_{\mathrm{HK}}[n]$ 严格分解为
+其中三项的精确定义分别为多电子波函数 $\Ket{\Psi[n]}$ 对相应算符的期望值：
+\begin{align}
+  T_e[n]&=\Braket{\Psi[n]|\hat{T}_e|\Psi[n]}=\Braket{\Psi[n]|-\frac{1}{2}\sum_{i=1}^N\nabla_i^2|\Psi[n]},\\
+  E_{\mathrm{ext}}[n]&=\Braket{\Psi[n]|\hat{V}_{\mathrm{ext}}|\Psi[n]}=\int v_{\mathrm{ext}}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r},\\
+  U_{ee}[n]&=\Braket{\Psi[n]|\hat{U}_{ee}|\Psi[n]}=\Braket{\Psi[n]|\sum_{i<j}\frac{1}{\lvert\bm{r}_i-\bm{r}_j\rvert}|\Psi[n]}.
+\end{align}
+逐项审视这三项作为密度 $n(\bm{r})$ 泛函的可计算性：
+\begin{itemize}
+  \item \textbf{外势能} $E_{\mathrm{ext}}[n]=\int v_{\mathrm{ext}}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}$：形式\textbf{已知且精确}；
+  \item \textbf{电子间相互作用能} $U_{ee}[n]$：精确形式未知，但其主体是把电子视作连续经典电荷云时的静电排斥能（Hartree 能）
+  \begin{equation}
+    E_H[n]=\frac{1}{2}\iint\frac{n(\bm{r})n(\bm{r}')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}\,\mathrm{d}^3\bm{r}'.
+  \end{equation}
+  两者有三点本质区别：$U_{ee}[n]$ 来自反对称多体波函数且求和限定 $i<j$，严格无自相互作用并包含同自旋交换与瞬时关联回避；而 $E_H[n]$ 仅基于总密度，既丢掉了交换与关联效应，又多算了虚假自相互作用（如单电子氢原子中真实 $U_{ee}=0$，但 $E_H[n]=5/16\,E_h>0$）。因此可先拆出已知的 $E_H[n]$，剩下未知的非经典修正项 $U_{ee}[n]-E_H[n]$；
+  \item \textbf{真实电子动能} $T_e[n]$：精确密度表达式未知，且占总能量比重极大、对化学成键极为敏感（Thomas--Fermi 直接用 $C_F\int n^{5/3}\,\mathrm{d}^3\bm{r}$ 近似误差过大）。
+\end{itemize}
+
+为精确处理动能大头，W.~Kohn 与 L.~J.~Sham（1965）提出\textbf{引入一个无电子间相互作用的辅助参考体系}：设想 $N$ 个无相互作用电子在某个有效单体势 $v_{\mathrm{eff}}(\bm{r})$ 中运动，并恰好产生与真实相互作用体系完全相同的基态电子数密度 $n(\bm{r})$。由于电子间无相互作用，该辅助体系的基态波函数精确为 $N$ 个正交归一单电子轨道 $\{\phi_i(\bm{r})\}$ 构成的单 Slater 行列式 $\Phi_{\mathrm{SD}}(\bm{r}_1,\ldots,\bm{r}_N)=\frac{1}{\sqrt{N!}}\det[\phi_i(\bm{r}_j)]$。
+
+由于动能算符 $\hat{T}_e=\sum_{k=1}^N\hat{t}_k$（$\hat{t}_k=-\frac{1}{2}\nabla_k^2$）是单体算符之和，按 Slater--Condon 规则对 $\Phi_{\mathrm{SD}}$ 求 $3N$ 维期望值时，对每个 $\hat{t}_k$，其余 $N-1$ 个电子坐标的积分利用正交归一性 $\Braket{\phi_i|\phi_j}=\delta_{ij}$ 将不同排列间的交叉项全部消为零、相同排列的其余 $N-1$ 个积分全部化为 $1$；每个轨道 $\phi_i$ 落在第 $k$ 个坐标上共有 $(N-1)!$ 种排列，除以归一化因子 $N!$ 得 $\frac{1}{N}\sum_{i=1}^N\Braket{\phi_i|\hat{t}_k|\phi_i}$。再对 $k=1,\ldots,N$ 求和并把定积分哑变量统一记为 $\bm{r}$，即可将 $3N$ 维积分塌缩为单变量积分之和（电子数密度同理）：
 \begin{equation}
-  F_{\mathrm{HK}}[n]=T_s[n]+E_H[n]+E_{xc}[n],
+  n(\bm{r})=\sum_{i=1}^N|\phi_i(\bm{r})|^2,\qquad
+  T_s[n]=\Braket{\Phi_{\mathrm{SD}}|\hat{T}_e|\Phi_{\mathrm{SD}}}=-\frac{1}{2}\sum_{i=1}^N\int\phi_i^*(\bm{r})\nabla^2\phi_i(\bm{r})\,\mathrm{d}^3\bm{r}.
 \end{equation}
-由此定义\textbf{交换关联能泛函}：
+这一无相互作用动能 $T_s[n]$ 保留了轨道正交性、波函数节点与原子壳层结构，通常已占真实动能 $T_e[n]$ 的 $99\%$ 以上；其余约 $1\%$ 的关联动能差 $T_e[n]-T_s[n]$ 则并入交换关联能泛函处理。
+
+将 $T_e[n]=T_s[n]+(T_e[n]-T_s[n])$ 与 $U_{ee}[n]=E_H[n]+(U_{ee}[n]-E_H[n])$ 代回总能量泛函，并把两块未知的剩余多体项打包定义为\textbf{交换关联能泛函}：
 \begin{equation}
-  E_{xc}[n]\coloneqq\bigl(T_e[n]-T_s[n]\bigr)+\bigl(U_{ee}[n]-E_H[n]\bigr).
+  E_{xc}[n]\coloneqq\bigl(T_e[n]-T_s[n]\bigr)+\bigl(U_{ee}[n]-E_H[n]\bigr),
 \end{equation}
-可以看出，$E_{xc}[n]$ 集中吸收了四部分多体效应：
+于是普适泛函严格分解为 $F_{\mathrm{HK}}[n]=T_s[n]+E_H[n]+E_{xc}[n]$，总电子能量泛函写为轨道的泛函：
+\begin{equation}
+  E[\{\phi_i\}]=-\frac{1}{2}\sum_{i=1}^N\int\phi_i^*(\bm{r})\nabla^2\phi_i(\bm{r})\,\mathrm{d}^3\bm{r}+\int v_{\mathrm{ext}}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}+E_H[n]+E_{xc}[n].
+\end{equation}
+这一分解本身是严格恒等式，未引入任何近似；其核心价值在于把能量中占比最大、最难近似的动能大头 $T_s[n]$ 与经典库仑能 $E_H[n]$ 精确算准，从而只需对占比小得多的 $E_{xc}[n]$ 作近似。可以看出，$E_{xc}[n]$ 集中吸收了四部分多体效应：
 \begin{enumerate}
   \item 电子间的交换能（Pauli 反对称性）；
   \item 电子间的关联能（库仑瞬时回避）；
   \item 真实动能与无相互作用参考动能之差 $T_e[n]-T_s[n]$；
   \item 自相互作用修正（抵消经典 Hartree 能 $E_H[n]$ 中包含的虚假自相互作用）。
 \end{enumerate}
-总电子能量泛函写成轨道的泛函：
-\begin{equation}
-  E[\{\phi_i\}]=-\frac{1}{2}\sum_{i=1}^N\int\phi_i^*(\bm{r})\nabla^2\phi_i(\bm{r})\,\mathrm{d}^3\bm{r}+\int v_{\mathrm{ext}}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}+E_H[n]+E_{xc}[n],
-\end{equation}
-其中 $n(\bm{r})=\sum_{i=1}^N|\phi_i(\bm{r})|^2$。
 
 \subsection{轨道变分与 Kohn--Sham 方程}
-对正交归一约束 $\Braket{\phi_i|\phi_j}=\delta_{ij}$ 引入 Hermitian 乘子矩阵 $\Lambda_{ij}$，构造 $\mathcal{L}=E[\{\phi_i\}]-\sum_{ij}\Lambda_{ij}(\Braket{\phi_i|\phi_j}-\delta_{ij})$，对复共轭轨道 $\phi_i^*(\bm{r})$ 独立变分。动能项分部积分得 $-\frac{1}{2}\nabla^2\phi_i(\bm{r})$，任何密度泛函 $A[n]$ 按链式法则给出
+在正交归一约束 $\Braket{\phi_i|\phi_j}=\int\phi_i^*(\bm{r})\phi_j(\bm{r})\,\mathrm{d}^3\bm{r}=\delta_{ij}$ 下，引入 Hermitian 乘子矩阵 $\Lambda_{ij}$，构造拉格朗日泛函：
 \begin{equation}
-  \frac{\delta A[n]}{\delta\phi_i^*(\bm{r})}=\frac{\delta A[n]}{\delta n(\bm{r})}\frac{\partial n(\bm{r})}{\partial\phi_i^*(\bm{r})}=\frac{\delta A[n]}{\delta n(\bm{r})}\phi_i(\bm{r}).
+  \mathcal{L}[\{\phi_i\}]=E[\{\phi_i\}]-\sum_{k,j=1}^N\Lambda_{kj}\left(\int\phi_k^*(\bm{r})\phi_j(\bm{r})\,\mathrm{d}^3\bm{r}-\delta_{kj}\right).
 \end{equation}
-于是驻值条件为 $\hat{h}_s\phi_i=\sum_j\Lambda_{ij}\phi_j$。经占据子空间的酉变换将 $\Lambda$ 对角化，即得 \textbf{Kohn--Sham 方程}：
+将 $\phi_i$ 与 $\phi_i^*$ 视为独立变量，利用基本泛函导数关系 $\frac{\delta\phi_k^*(\bm{r}')}{\delta\phi_i^*(\bm{r})}=\delta_{ki}\delta^{(3)}(\bm{r}'-\bm{r})$ 与 $\frac{\delta\phi_k(\bm{r}')}{\delta\phi_i^*(\bm{r})}=0$，对 $\phi_i^*(\bm{r})$ 逐项求导并令 $\delta\mathcal{L}/\delta\phi_i^*(\bm{r})=0$：
+\begin{enumerate}
+  \item \textbf{动能项}：
+  \begin{align}
+    \frac{\delta T_s}{\delta\phi_i^*(\bm{r})}
+    &=-\frac{1}{2}\sum_{k=1}^N\int\frac{\delta\phi_k^*(\bm{r}')}{\delta\phi_i^*(\bm{r})}\nabla'^2\phi_k(\bm{r}')\,\mathrm{d}^3\bm{r}'\notag\\
+    &=-\frac{1}{2}\sum_{k=1}^N\int\delta_{ki}\delta^{(3)}(\bm{r}'-\bm{r})\nabla'^2\phi_k(\bm{r}')\,\mathrm{d}^3\bm{r}'=-\frac{1}{2}\nabla^2\phi_i(\bm{r}).
+  \end{align}
+  \item \textbf{三项密度泛函}（$E_{\mathrm{ext}}[n]$、$E_H[n]$、$E_{xc}[n]$）：由 $n(\bm{r}')=\sum_{k=1}^N\phi_k^*(\bm{r}')\phi_k(\bm{r}')$ 得 $\frac{\delta n(\bm{r}')}{\delta\phi_i^*(\bm{r})}=\delta^{(3)}(\bm{r}'-\bm{r})\phi_i(\bm{r}')$，按链式法则对任意密度泛函 $A[n]$ 有
+  \begin{equation}
+    \frac{\delta A[n]}{\delta\phi_i^*(\bm{r})}=\int\frac{\delta A[n]}{\delta n(\bm{r}')}\frac{\delta n(\bm{r}')}{\delta\phi_i^*(\bm{r})}\,\mathrm{d}^3\bm{r}'=\frac{\delta A[n]}{\delta n(\bm{r})}\phi_i(\bm{r}).
+  \end{equation}
+  再由 $\frac{\delta n(\bm{r}')}{\delta n(\bm{r})}=\delta^{(3)}(\bm{r}'-\bm{r})$ 分别求得三项对密度的泛函导数：
+  \begin{align}
+    \frac{\delta E_{\mathrm{ext}}}{\delta n(\bm{r})}
+    &=\frac{\delta}{\delta n(\bm{r})}\int v_{\mathrm{ext}}(\bm{r}')n(\bm{r}')\,\mathrm{d}^3\bm{r}'
+    =\int v_{\mathrm{ext}}(\bm{r}')\delta^{(3)}(\bm{r}'-\bm{r})\,\mathrm{d}^3\bm{r}'=v_{\mathrm{ext}}(\bm{r}),\\
+    \frac{\delta E_H}{\delta n(\bm{r})}
+    &=\frac{\delta}{\delta n(\bm{r})}\left(\frac{1}{2}\iint\frac{n(\bm{r}_1)n(\bm{r}_2)}{|\bm{r}_1-\bm{r}_2|}\,\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2\right)\notag\\
+    &=\frac{1}{2}\iint\frac{\delta^{(3)}(\bm{r}_1-\bm{r})n(\bm{r}_2)+n(\bm{r}_1)\delta^{(3)}(\bm{r}_2-\bm{r})}{|\bm{r}_1-\bm{r}_2|}\,\mathrm{d}^3\bm{r}_1\,\mathrm{d}^3\bm{r}_2\notag\\
+    &=\int\frac{n(\bm{r}')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}'\equiv v_H(\bm{r}),\\
+    \frac{\delta E_{xc}}{\delta n(\bm{r})}&\equiv v_{xc}(\bm{r}).
+  \end{align}
+  三项乘以 $\phi_i(\bm{r})$ 即分别给出 $v_{\mathrm{ext}}(\bm{r})\phi_i(\bm{r})$、$v_H(\bm{r})\phi_i(\bm{r})$ 与 $v_{xc}(\bm{r})\phi_i(\bm{r})$。
+  \item \textbf{正交归一约束项}：
+  \begin{align}
+    \frac{\delta}{\delta\phi_i^*(\bm{r})}\sum_{k,j=1}^N\Lambda_{kj}\int\phi_k^*(\bm{r}')\phi_j(\bm{r}')\,\mathrm{d}^3\bm{r}'
+    &=\sum_{k,j=1}^N\Lambda_{kj}\int\delta_{ki}\delta^{(3)}(\bm{r}'-\bm{r})\phi_j(\bm{r}')\,\mathrm{d}^3\bm{r}'\notag\\
+    &=\sum_{j=1}^N\Lambda_{ij}\phi_j(\bm{r}).
+  \end{align}
+\end{enumerate}
+合并各项，令单粒子有效势 $v_{\mathrm{eff}}(\bm{r})=v_{\mathrm{ext}}(\bm{r})+v_H(\bm{r})+v_{xc}(\bm{r})$，驻值条件为
+\begin{equation}
+  \left[-\frac{1}{2}\nabla^2+v_{\mathrm{eff}}(\bm{r})\right]\phi_i(\bm{r})=\sum_{j=1}^N\Lambda_{ij}\phi_j(\bm{r}).
+\end{equation}
+由于总电子数密度 $n(\bm{r})$ 与总能量泛函在占据轨道子空间的酉变换下保持不变，且 $\Lambda$ 为 Hermitian 矩阵，总可通过酉变换将 $\Lambda$ 对角化为 $\operatorname{diag}(\epsilon_1,\ldots,\epsilon_N)$，从而得到规范 \textbf{Kohn--Sham 方程}：
 \begin{equation}
   \boxed{\left[-\frac{1}{2}\nabla^2+v_{\mathrm{eff}}(\bm{r})\right]\phi_i(\bm{r})=\epsilon_i\phi_i(\bm{r}),}
   \label{eq:ks}
 \end{equation}
 其中单粒子有效势为
-\begin{equation}
-  v_{\mathrm{eff}}(\bm{r})=v_{\mathrm{ext}}(\bm{r})+v_H(\bm{r})+v_{xc}(\bm{r}),\qquad v_H(\bm{r})=\int\frac{n(\bm{r}')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}',\qquad v_{xc}(\bm{r})=\frac{\delta E_{xc}[n]}{\delta n(\bm{r})}.
-\end{equation}
-与 Hartree--Fock 方程相比，常规密度泛函的 $v_{xc}(\bm{r})$ 是局域乘法势（所有轨道共享同一势场），避免了非局域交换积分，使计算标度从 HF 的 $O(N^4)$ 降至 $O(N^3)$。对于无磁体系，可采用空间轨道并把自旋简并度并入占据数 $f_a\in[0,2]$，记 $n(\bm{r})=\sum_a f_a|\psi_a(\bm{r})|^2$。
+\begin{align}
+  v_{\mathrm{eff}}(\bm{r})&=v_{\mathrm{ext}}(\bm{r})+v_H(\bm{r})+v_{xc}(\bm{r}),\\
+  v_{\mathrm{ext}}(\bm{r})&=-\sum_{I=1}^M\frac{Z_I}{|\bm{r}-\bm{R}_I|},\qquad
+  v_H(\bm{r})=\int\frac{n(\bm{r}')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}',\qquad
+  v_{xc}(\bm{r})=\frac{\delta E_{xc}[n]}{\delta n(\bm{r})}.
+\end{align}
+与 Hartree--Fock 方程相比，常规密度泛函的 $v_{xc}(\bm{r})$ 是局域乘法势（所有轨道共享同一势场），避免了非局域交换积分，使计算标度从 HF 的 $O(N^4)$ 降至 $O(N^3)$。前文 $n(\bm{r})=\sum_{i=1}^N|\phi_i(\bm{r})|^2$ 是按 $N$ 个被占据的自旋轨道逐个求和；实际计算中常改按空间本征轨道 $\{\psi_a(\bm{r})\}$ 合并书写，并引入轨道\textbf{占据数} $f_a$（表示第 $a$ 个空间轨道上占据的电子数，满足 $\sum_a f_a=N$），等价地写为 $n(\bm{r})=\sum_a f_a|\psi_a(\bm{r})|^2$：对无磁（自旋简并）零温绝缘体或闭壳层分子，自旋向上与向下共用同一空间轨道，故满壳层轨道 $f_a=2$、空轨道 $f_a=0$；对自旋极化（磁性）体系，两自旋分量分开求解，取 $f_{a\sigma}\in\{0,1\}$；在有限温度或金属费米展宽计算中，费米能级附近的轨道可取分数占据数（$0<f_a<2$ 或 $0<f_{a\sigma}<1$）。
 
 \subsection{Kohn--Sham 总能量表达式}
-将式~\eqref{eq:ks} 左乘 $\psi_a^*$、积分并按占据数求和，得到能带结构能（本征值之和）：
+将 Kohn--Sham 方程~\eqref{eq:ks} 两边左乘 $\psi_a^*(\bm{r})$、对全空间积分，再乘以占据数 $f_a$ 并对所有占据轨道 $a$ 求和。利用 $\sum_a f_a|\psi_a(\bm{r})|^2=n(\bm{r})$，得到能带结构能（单粒子本征值之和）：
+\begin{align}
+  E_{\mathrm{BS}}\coloneqq\sum_a f_a\epsilon_a
+  &=\sum_a f_a\int\psi_a^*(\bm{r})\left[-\frac{1}{2}\nabla^2+v_{\mathrm{ext}}(\bm{r})+v_H(\bm{r})+v_{xc}(\bm{r})\right]\psi_a(\bm{r})\,\mathrm{d}^3\bm{r}\notag\\
+  &=T_s+\int v_{\mathrm{ext}}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}+\int v_H(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}+\int v_{xc}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}.
+\end{align}
+由于 $E_H[n]=\frac{1}{2}\iint\frac{n(\bm{r})n(\bm{r}')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}\,\mathrm{d}^3\bm{r}'$ 带系数 $\frac{1}{2}$，而 $v_H(\bm{r})=\int\frac{n(\bm{r}')}{|\bm{r}-\bm{r}'|}\,\mathrm{d}^3\bm{r}'$ 不带 $\frac{1}{2}$，故 $\int v_H(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}=2E_H[n]$，体现了 Hartree 静电排斥能的双重计数。移项解出动能与外势能之和：
 \begin{equation}
-  E_{\mathrm{BS}}\coloneqq\sum_a f_a\epsilon_a=T_s+\int v_{\mathrm{ext}}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}+2E_H[n]+\int v_{xc}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r},
+  T_s+\int v_{\mathrm{ext}}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}=\sum_a f_a\epsilon_a-2E_H[n]-\int v_{xc}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}.
 \end{equation}
-其中 $\int v_H(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}=2E_H[n]$ 体现了 Hartree 能的双重计数。将其代入总能量并加上核间排斥能 $E_{nn}$，得到自洽 Kohn--Sham 总能量公式：
+将其代回体系总能量 $U=T_s+\int v_{\mathrm{ext}}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}+E_H[n]+E_{xc}[n]+E_{nn}$，合并 $-2E_H[n]+E_H[n]=-E_H[n]$，即得自洽 Kohn--Sham 总能量公式：
 \begin{equation}
   U=\sum_a f_a\epsilon_a-E_H[n]+E_{xc}[n]-\int v_{xc}(\bm{r})n(\bm{r})\,\mathrm{d}^3\bm{r}+E_{nn}.
   \label{eq:ks-total-energy}
 \end{equation}
-可见与 HF 类似，KS 总能量同样需要从本征值之和中扣除双重计数项。
+由此可见：（1）物理上，与 HF 类似，KS 总能量不等于本征值之和，必须扣除被重复计数的 Hartree 能 $E_H[n]$，并将非线性交换关联项中不等价的 $\int v_{xc}n\,\mathrm{d}^3\bm{r}$ 替换为 $E_{xc}[n]$；（2）计算上，解完本征方程即可直接由 $\epsilon_a$ 算出总能量 $U$，无需再对波函数求二阶导数单独计算 $T_s$。
 
 \section{交换关联泛函的近似层次与选择}
 Kohn--Sham 框架把全部未知多体效应压缩进了 $E_{xc}[n]$。实际 DFT 计算的物理精度几乎完全取决于所选的交换关联近似。按 Perdew 的“雅各布天梯（Jacob's Ladder）”，常见近似逐级引入更丰富的局域与非局域信息。
@@ -356,7 +435,36 @@ Kohn--Sham 框架把全部未知多体效应压缩进了 $E_{xc}[n]$。实际 DF
     -0.0480+0.0311\ln r_s-0.0116 r_s+0.0020 r_s\ln r_s, & r_s<1,
   \end{cases}
 \end{equation}
-以及更光滑的 Perdew--Wang（PW92）参数化。对磁性体系，需推广为\textbf{局域自旋密度近似（LSDA）}，$E_{xc}^{\mathrm{LSDA}}[n_\uparrow,n_\downarrow]=\int n\varepsilon_{xc}^{\mathrm{unif}}(n_\uparrow,n_\downarrow)\,\mathrm{d}^3\bm{r}$，各自旋势为 $v_{xc,\sigma}=\delta E_{xc}/\delta n_\sigma$。
+以及更光滑的 Perdew--Wang（PW92）参数化。对磁性体系，需推广为\textbf{局域自旋密度近似（LSDA）}，$E_{xc}^{\mathrm{LSDA}}[n_\uparrow,n_\downarrow]=\int n\varepsilon_{xc}^{\mathrm{unif}}(n,\zeta)\,\mathrm{d}^3\bm{r}$（其中自旋极化度 $\zeta=(n_\uparrow-n_\downarrow)/n$），各自旋势为 $v_{xc}^\sigma=\delta E_{xc}^{\mathrm{LSDA}}/\delta n_\sigma$。对于交换能，利用精确的自旋标度关系 $E_x[n_\uparrow,n_\downarrow]=\frac{1}{2}\bigl(E_x[2n_\uparrow]+E_x[2n_\downarrow]\bigr)$，直接给出
+\begin{equation}
+  \varepsilon_x^{\mathrm{LSDA}}(n,\zeta)=\frac{1}{2}\Bigl[(1+\zeta)^{4/3}+(1-\zeta)^{4/3}\Bigr]\varepsilon_x^{\mathrm{unif}}(n),\qquad
+  v_x^\sigma(\bm{r})=-\left(\frac{6}{\pi}n_\sigma(\bm{r})\right)^{1/3}.
+\end{equation}
+
+\begin{example}[LSDA 局域交换能与自旋交换势的数值计算]
+  设某空间点处的自旋电子数密度为 $n_\uparrow=0.08\,\mathrm{bohr}^{-3}$，$n_\downarrow=0.02\,\mathrm{bohr}^{-3}$，求总密度 $n$、Wigner--Seitz 半径 $r_s$、自旋极化度 $\zeta$、每电子交换能 $\varepsilon_x(n,\zeta)$ 及各自旋交换势 $v_x^\uparrow,v_x^\downarrow$。
+
+  \textbf{解：} 在 Hartree 原子单位（$a_0=1\,\mathrm{bohr}$）下依次计算：
+  \begin{enumerate}
+    \item \textbf{总密度、$r_s$ 与自旋极化度 $\zeta$}：
+    \begin{align}
+      n&=n_\uparrow+n_\downarrow=0.08+0.02=0.10\,\mathrm{bohr}^{-3},\\
+      r_s&=\left(\frac{3}{4\pi n}\right)^{1/3}=\left(\frac{3}{0.4\pi}\right)^{1/3}\approx 1.3365\,\mathrm{bohr},\\
+      \zeta&=\frac{n_\uparrow-n_\downarrow}{n}=\frac{0.08-0.02}{0.10}=0.60.
+    \end{align}
+    \item \textbf{每电子交换能 $\varepsilon_x(n,\zeta)$}：先算无自旋极化值 $\varepsilon_x(n,0)=-\frac{3}{4}\left(\frac{3n}{\pi}\right)^{1/3}=-\frac{0.4582}{r_s}\approx -0.3428\,E_h$，再乘以自旋极化因子：
+    \begin{align}
+      \varepsilon_x(n,\zeta)&=\frac{1}{2}\bigl[(1+0.60)^{4/3}+(1-0.60)^{4/3}\bigr]\varepsilon_x(n,0)\notag\\
+      &\approx 1.0830\times(-0.3428)\approx -0.3713\,E_h\ (\approx -10.10\,\mathrm{eV}).
+    \end{align}
+    \item \textbf{各自旋交换势 $v_x^\uparrow,v_x^\downarrow$}：由 $v_x^\sigma=-\left(\frac{6}{\pi}n_\sigma\right)^{1/3}$ 得
+    \begin{align}
+      v_x^\uparrow&=-\left(\frac{6}{\pi}\times 0.08\right)^{1/3}\approx -0.5346\,E_h\ (\approx -14.55\,\mathrm{eV}),\\
+      v_x^\downarrow&=-\left(\frac{6}{\pi}\times 0.02\right)^{1/3}\approx -0.3368\,E_h\ (\approx -9.16\,\mathrm{eV}).
+    \end{align}
+  \end{enumerate}
+  可见自旋向上电子密度更高，同自旋交换吸引更强，其交换势 $v_x^\uparrow$ 也更负（且满足 $\frac{3}{4}(n_\uparrow v_x^\uparrow+n_\downarrow v_x^\downarrow)/n=-0.3713\,E_h=\varepsilon_x(n,\zeta)$）。
+\end{example}
 
 \begin{example}[氢原子的 LDA 能量分解与自相互作用误差]
   取氢原子精确 $1s$ 波函数 $\phi(\bm{r})=\pi^{-1/2}\mathrm{e}^{-r}$，数密度 $n(\bm{r})=\pi^{-1}\mathrm{e}^{-2r}$。在 Hartree 单位下直接积分可得：

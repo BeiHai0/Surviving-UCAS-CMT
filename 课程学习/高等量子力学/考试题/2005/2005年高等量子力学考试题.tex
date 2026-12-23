@@ -1,0 +1,420 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\coursename}{高等量子力学}
+\newcommand{\examtitle}{2005 年高等量子力学考试试题与详细解答}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.3em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{2005 年考试试题}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcounter{problem}
+\newenvironment{problem}[1][]
+  {\refstepcounter{problem}%
+   \par\bigskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 第\chinese{problem}题\if\relax\detokenize{#1}\relax\else（#1）\fi}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{prereq}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \colorbox{black!10}{\bfseries 所需基础知识}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{solution}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 详细解答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\allowdisplaybreaks[2]
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \examtitle}\par
+  \vspace{0.5em}
+  {\small 注：记号与排版规范与课程讲义保持一致，括号统一使用自动伸缩定界符。}
+\end{center}
+\vspace{0.5em}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 求出算符 $\hat g=\frac{1}{2}\left(\hat x\hat p+\hat p\hat x\right)$ 在坐标以及动量表象中的矩阵元 $\Braket{x'|\hat g|x}$ 和 $\Braket{p'|\hat g|p}$。
+  \item 证明一维谐振子的相干态 $\Ket{\alpha}$ 具有最小的不确定度（应考虑随时间演化）。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 正则对易关系 $\left[\hat x,\hat p\right]=\mathrm{i}\hbar\hat I$，坐标与动量本征态的正交归一性：$\Braket{x'|x}=\delta\left(x'-x\right)$、$\Braket{p'|p}=\delta\left(p'-p\right)$。
+  \item 动量算符在坐标表象中的矩阵元与坐标算符在动量表象中的矩阵元：
+  \begin{equation}
+  \Braket{x'|\hat p|x}=-\mathrm{i}\hbar\frac{\partial}{\partial x'}\delta\left(x'-x\right)
+  =\mathrm{i}\hbar\frac{\partial}{\partial x}\delta\left(x'-x\right),
+  \end{equation}
+  \begin{equation}
+  \Braket{p'|\hat x|p}=\mathrm{i}\hbar\frac{\partial}{\partial p'}\delta\left(p'-p\right)
+  =-\mathrm{i}\hbar\frac{\partial}{\partial p}\delta\left(p'-p\right).
+  \end{equation}
+  \item 一维谐振子哈密顿量 $\hat H=\hbar\omega\left(\hat a^\dag\hat a+\frac{1}{2}\right)$，位置与动量算符的升降算符表示：
+  \begin{equation}
+  \hat x=\sqrt{\frac{\hbar}{2m\omega}}\left(\hat a+\hat a^\dag\right),\qquad
+  \hat p=\mathrm{i}\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dag-\hat a\right).
+  \end{equation}
+  \item 相干态 $\Ket{\alpha}=\mathrm{e}^{-\left|\alpha\right|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\Ket{n}$ 满足 $\hat a\Ket{\alpha}=\alpha\Ket{\alpha}$、$\Bra{\alpha}\hat a^\dag=\alpha^*\Bra{\alpha}$。
+  \item 不确定度关系：$\left(\Delta x\right)^2=\Braket{\hat x^2}-\Braket{\hat x}^2$，$\left(\Delta p\right)^2=\Braket{\hat p^2}-\Braket{\hat p}^2$，Heisenberg 下界为 $\Delta x\cdot\Delta p\ge\frac{\hbar}{2}$。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) 算符 $\hat g=\frac{1}{2}\left(\hat x\hat p+\hat p\hat x\right)$ 在坐标表象与动量表象中的矩阵元。}
+
+\textbf{坐标表象：}利用 $\hat x$ 的厄米性及本征方程 $\Bra{x'}\hat x=x'\Bra{x'}$、$\hat x\Ket{x}=x\Ket{x}$，直接计算
+\begin{align}
+\Braket{x'|\hat g|x}
+&=\frac{1}{2}\left(\Braket{x'|\hat x\hat p|x}+\Braket{x'|\hat p\hat x|x}\right)\notag\\
+&=\frac{1}{2}\left(x'\Braket{x'|\hat p|x}+x\Braket{x'|\hat p|x}\right)\notag\\
+&=\frac{x'+x}{2}\Braket{x'|\hat p|x}.
+\end{align}
+代入 $\Braket{x'|\hat p|x}=-\mathrm{i}\hbar\frac{\partial}{\partial x'}\delta\left(x'-x\right)$，得
+\begin{equation}
+\Braket{x'|\hat g|x}=-\frac{\mathrm{i}\hbar}{2}\left(x'+x\right)\frac{\partial}{\partial x'}\delta\left(x'-x\right).
+\end{equation}
+（注：也可先用 $\hat p\hat x=\hat x\hat p-\mathrm{i}\hbar\hat I$ 化为 $\hat g=\hat x\hat p-\frac{\mathrm{i}\hbar}{2}\hat I$，从而 $\Braket{x'|\hat g|x}=-\mathrm{i}\hbar\left(x'\frac{\partial}{\partial x'}+\frac{1}{2}\right)\delta\left(x'-x\right)$，由分布恒等式 $\left(x'-x\right)\delta'\left(x'-x\right)=-\delta\left(x'-x\right)$ 可验证两式完全等价。）
+
+\textbf{动量表象：}同理，利用 $\Bra{p'}\hat p=p'\Bra{p'}$、$\hat p\Ket{p}=p\Ket{p}$ 及 $\Braket{p'|\hat x|p}=\mathrm{i}\hbar\frac{\partial}{\partial p'}\delta\left(p'-p\right)$：
+\begin{align}
+\Braket{p'|\hat g|p}
+&=\frac{1}{2}\left(\Braket{p'|\hat x\hat p|p}+\Braket{p'|\hat p\hat x|p}\right)\notag\\
+&=\frac{p'+p}{2}\Braket{p'|\hat x|p}\notag\\
+&=\frac{\mathrm{i}\hbar}{2}\left(p'+p\right)\frac{\partial}{\partial p'}\delta\left(p'-p\right).
+\end{align}
+
+\textbf{(2) 证明一维谐振子的相干态在任意时刻 $t$ 均具有最小不确定度。}
+
+设初始时刻 $t=0$ 系统处于相干态 $\Ket{\psi\left(0\right)}=\Ket{\alpha}$。在 Schrödinger 绘景下，时间演化算符为 $\hat U\left(t\right)=\mathrm{e}^{-\mathrm{i}\hat Ht/\hbar}$。将 $\Ket{\alpha}$ 按能量本征态 $\Ket{n}$（满足 $\hat H\Ket{n}=\hbar\omega\left(n+\frac{1}{2}\right)\Ket{n}$）展开，得 $t$ 时刻的态：
+\begin{align}
+\Ket{\psi\left(t\right)}
+&=\mathrm{e}^{-\mathrm{i}\hat Ht/\hbar}\Ket{\alpha}
+=\mathrm{e}^{-\left|\alpha\right|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\mathrm{e}^{-\mathrm{i}\omega\left(n+\frac{1}{2}\right)t}\Ket{n}\notag\\
+&=\mathrm{e}^{-\mathrm{i}\omega t/2}\cdot\mathrm{e}^{-\left|\alpha\right|^2/2}\sum_{n=0}^{\infty}\frac{\left(\alpha\mathrm{e}^{-\mathrm{i}\omega t}\right)^n}{\sqrt{n!}}\Ket{n}.
+\end{align}
+记 $\alpha\left(t\right)\equiv\alpha\mathrm{e}^{-\mathrm{i}\omega t}$，注意到 $\left|\alpha\left(t\right)\right|=\left|\alpha\right|$，上式即为
+\begin{equation}
+\Ket{\psi\left(t\right)}=\mathrm{e}^{-\mathrm{i}\omega t/2}\Ket{\alpha\left(t\right)}.
+\end{equation}
+这表明相干态在谐振子哈密顿量演化下始终保持为相干态（仅多出一个整体相位因子 $\mathrm{e}^{-\mathrm{i}\omega t/2}$），参数按 $\alpha\left(t\right)=\alpha\mathrm{e}^{-\mathrm{i}\omega t}$ 在复平面上匀速旋转。
+
+下面计算在态 $\Ket{\psi\left(t\right)}$ 中 $\hat x$、$\hat x^2$、$\hat p$、$\hat p^2$ 的期望值。由于整体相位在期望值中相互抵消，记 $\Braket{\hat A}_t\equiv\Braket{\psi\left(t\right)|\hat A|\psi\left(t\right)}=\Braket{\alpha\left(t\right)|\hat A|\alpha\left(t\right)}$。
+
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=0.25em]
+  \item 计算 $\Braket{\hat x}_t$ 与 $\Braket{\hat x^2}_t$：
+  \begin{equation}
+  \Braket{\hat x}_t=\sqrt{\frac{\hbar}{2m\omega}}\Braket{\alpha\left(t\right)|\left(\hat a+\hat a^\dag\right)|\alpha\left(t\right)}
+  =\sqrt{\frac{\hbar}{2m\omega}}\left(\alpha\left(t\right)+\alpha^*\left(t\right)\right).
+  \end{equation}
+  将 $\hat x^2$ 写成正规序（利用 $\hat a\hat a^\dag=\hat a^\dag\hat a+\hat I$）：
+  \begin{align}
+  \hat x^2
+  &=\frac{\hbar}{2m\omega}\left(\hat a^2+\hat a\hat a^\dag+\hat a^\dag\hat a+\left(\hat a^\dag\right)^2\right)\notag\\
+  &=\frac{\hbar}{2m\omega}\left(\hat a^2+2\hat a^\dag\hat a+\left(\hat a^\dag\right)^2+\hat I\right).
+  \end{align}
+  取期望值得
+  \begin{align}
+  \Braket{\hat x^2}_t
+  &=\frac{\hbar}{2m\omega}\left[\alpha\left(t\right)^2+2\alpha^*\left(t\right)\alpha\left(t\right)+\left(\alpha^*\left(t\right)\right)^2+1\right]\notag\\
+  &=\frac{\hbar}{2m\omega}\left[\left(\alpha\left(t\right)+\alpha^*\left(t\right)\right)^2+1\right].
+  \end{align}
+  从而位置方差为
+  \begin{equation}
+  \left(\Delta x\right)^2=\Braket{\hat x^2}_t-\Braket{\hat x}_t^2=\frac{\hbar}{2m\omega},
+  \qquad \Delta x=\sqrt{\frac{\hbar}{2m\omega}}.
+  \end{equation}
+
+  \item 计算 $\Braket{\hat p}_t$ 与 $\Braket{\hat p^2}_t$：
+  \begin{equation}
+  \Braket{\hat p}_t=\mathrm{i}\sqrt{\frac{m\hbar\omega}{2}}\Braket{\alpha\left(t\right)|\left(\hat a^\dag-\hat a\right)|\alpha\left(t\right)}
+  =\mathrm{i}\sqrt{\frac{m\hbar\omega}{2}}\left(\alpha^*\left(t\right)-\alpha\left(t\right)\right).
+  \end{equation}
+  将 $\hat p^2$ 写成正规序：
+  \begin{align}
+  \hat p^2
+  &=-\frac{m\hbar\omega}{2}\left(\left(\hat a^\dag\right)^2-\hat a^\dag\hat a-\hat a\hat a^\dag+\hat a^2\right)\notag\\
+  &=-\frac{m\hbar\omega}{2}\left(\left(\hat a^\dag\right)^2-2\hat a^\dag\hat a+\hat a^2-\hat I\right).
+  \end{align}
+  取期望值得
+  \begin{align}
+  \Braket{\hat p^2}_t
+  &=-\frac{m\hbar\omega}{2}\left[\left(\alpha^*\left(t\right)-\alpha\left(t\right)\right)^2-1\right]\notag\\
+  &=\Braket{\hat p}_t^2+\frac{m\hbar\omega}{2}.
+  \end{align}
+  从而动量方差为
+  \begin{equation}
+  \left(\Delta p\right)^2=\Braket{\hat p^2}_t-\Braket{\hat p}_t^2=\frac{m\hbar\omega}{2},
+  \qquad \Delta p=\sqrt{\frac{m\hbar\omega}{2}}.
+  \end{equation}
+\end{enumerate}
+将两者相乘，对任意时刻 $t$ 均有
+\begin{equation}
+\Delta x\cdot\Delta p=\sqrt{\frac{\hbar}{2m\omega}}\cdot\sqrt{\frac{m\hbar\omega}{2}}=\frac{\hbar}{2},
+\end{equation}
+恰好达到 Heisenberg 不确定度关系的下界，且不随时间扩散。证毕。
+\end{solution}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 写出 Heisenberg 以及 Interaction 绘景中的力学量算符及各自随时间演化的方程。
+  \item 选用合适的方法求出一维自由粒子的传播子 $K\left(x,t;x_0,t_0\right)$。
+  \item 已知初始时刻 $\psi\left(x,t_0\right)=\delta\left(x-\tilde x\right)$，利用上面的结果给出 $x$ 处 $t$ 时刻的波函数。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 时间演化算符 $\hat U\left(t,t_0\right)$ 满足 $\mathrm{i}\hbar\frac{\partial}{\partial t}\hat U\left(t,t_0\right)=\hat H\hat U\left(t,t_0\right)$，$\hat U\left(t_0,t_0\right)=\hat I$，且为幺正算符 $\hat U^\dag\hat U=\hat U\hat U^\dag=\hat I$。当 $\hat H$ 不显含时间时，$\hat U\left(t,t_0\right)=\mathrm{e}^{-\mathrm{i}\hat H\left(t-t_0\right)/\hbar}$。
+  \item 传播子的定义：$K\left(x,t;x_0,t_0\right)=\Braket{x|\hat U\left(t,t_0\right)|x_0}$，满足波函数演化公式
+  \begin{equation}
+  \psi\left(x,t\right)=\int_{-\infty}^{\infty}K\left(x,t;x_0,t_0\right)\psi\left(x_0,t_0\right)\,\mathrm{d}x_0.
+  \end{equation}
+  \item 动量表象完备性与平面波：$\int_{-\infty}^{\infty}\Ket{p}\Bra{p}\,\mathrm{d}p=\hat I$，$\Braket{x|p}=\frac{1}{\sqrt{2\pi\hbar}}\mathrm{e}^{\mathrm{i}px/\hbar}$。
+  \item 复高斯积分公式（$\operatorname{Re}a\ge 0, a\neq 0$）：
+  \begin{equation}
+  \int_{-\infty}^{\infty}\mathrm{e}^{-ap^2+bp}\,\mathrm{d}p=\sqrt{\frac{\pi}{a}}\,\mathrm{e}^{b^2/\left(4a\right)}.
+  \end{equation}
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) Heisenberg 绘景与 Interaction 绘景中的力学量算符及其时间演化方程。}
+
+设 Schrödinger 绘景中的力学量算符为 $\hat F_{\mathrm S}\left(t\right)$，总哈密顿量为 $\hat H=\hat H_0+\hat V$（设 $\hat H_0$ 不含时），三个绘景在初始时刻 $t_0$ 重合。
+
+\begin{itemize}
+  \item \textbf{Heisenberg 绘景（H 绘景）}：
+  力学量算符定义为
+  \begin{equation}
+  \hat F_{\mathrm H}\left(t\right)=\hat U^\dag\left(t,t_0\right)\hat F_{\mathrm S}\left(t\right)\hat U\left(t,t_0\right),
+  \end{equation}
+  其中 $\hat U\left(t,t_0\right)$ 为总哈密顿量 $\hat H$ 生成的时间演化算符。对时间求导，利用 $\frac{\partial \hat U}{\partial t}=\frac{1}{\mathrm{i}\hbar}\hat H\hat U$ 与 $\frac{\partial \hat U^\dag}{\partial t}=-\frac{1}{\mathrm{i}\hbar}\hat U^\dag\hat H$，得 Heisenberg 运动方程：
+  \begin{equation}
+  \frac{\mathrm{d}\hat F_{\mathrm H}\left(t\right)}{\mathrm{d}t}
+  =\frac{1}{\mathrm{i}\hbar}\left[\hat F_{\mathrm H}\left(t\right),\hat H_{\mathrm H}\left(t\right)\right]
+  +\left(\frac{\partial\hat F_{\mathrm S}}{\partial t}\right)_{\mathrm H},
+  \end{equation}
+  其中 $\hat H_{\mathrm H}\left(t\right)=\hat U^\dag\left(t,t_0\right)\hat H\hat U\left(t,t_0\right)$，$\left(\frac{\partial\hat F_{\mathrm S}}{\partial t}\right)_{\mathrm H}=\hat U^\dag\left(t,t_0\right)\frac{\partial\hat F_{\mathrm S}}{\partial t}\hat U\left(t,t_0\right)$。当 $\hat H$ 不含时时，$\hat H_{\mathrm H}=\hat H$。
+
+  \item \textbf{Interaction 绘景（I 绘景 / 相互作用绘景）}：
+  记自由时间演化算符 $\hat U_0\left(t,t_0\right)=\mathrm{e}^{-\mathrm{i}\hat H_0\left(t-t_0\right)/\hbar}$。力学量算符定义为
+  \begin{equation}
+  \hat F_{\mathrm I}\left(t\right)=\hat U_0^\dag\left(t,t_0\right)\hat F_{\mathrm S}\left(t\right)\hat U_0\left(t,t_0\right)
+  =\mathrm{e}^{\mathrm{i}\hat H_0\left(t-t_0\right)/\hbar}\hat F_{\mathrm S}\left(t\right)\mathrm{e}^{-\mathrm{i}\hat H_0\left(t-t_0\right)/\hbar}.
+  \end{equation}
+  对时间求导，得相互作用绘景中算符的时间演化方程：
+  \begin{equation}
+  \frac{\mathrm{d}\hat F_{\mathrm I}\left(t\right)}{\mathrm{d}t}
+  =\frac{1}{\mathrm{i}\hbar}\left[\hat F_{\mathrm I}\left(t\right),\hat H_0\right]
+  +\left(\frac{\partial\hat F_{\mathrm S}}{\partial t}\right)_{\mathrm I},
+  \end{equation}
+  其中 $\left(\frac{\partial\hat F_{\mathrm S}}{\partial t}\right)_{\mathrm I}=\hat U_0^\dag\left(t,t_0\right)\frac{\partial\hat F_{\mathrm S}}{\partial t}\hat U_0\left(t,t_0\right)$。（此时态矢的演化由相互作用 $\hat V_{\mathrm I}\left(t\right)$ 支配：$\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}t}\Ket{\psi_{\mathrm I}\left(t\right)}=\hat V_{\mathrm I}\left(t\right)\Ket{\psi_{\mathrm I}\left(t\right)}$。）
+\end{itemize}
+
+\textbf{(2) 求一维自由粒子的传播子 $K\left(x,t;x_0,t_0\right)$。}
+
+一维自由粒子哈密顿量 $\hat H=\frac{\hat p^2}{2m}$ 不含时，故时间演化算符为 $\hat U\left(t,t_0\right)=\mathrm{e}^{-\mathrm{i}\hat p^2\left(t-t_0\right)/\left(2m\hbar\right)}$。在动量表象中插入完备性关系 $\int_{-\infty}^{\infty}\Ket{p}\Bra{p}\,\mathrm{d}p=\hat I$：
+\begin{align}
+K\left(x,t;x_0,t_0\right)
+&=\Braket{x|\mathrm{e}^{-\mathrm{i}\frac{\hat p^2}{2m\hbar}\left(t-t_0\right)}|x_0}\notag\\
+&=\int_{-\infty}^{\infty}\Braket{x|p}\mathrm{e}^{-\mathrm{i}\frac{p^2}{2m\hbar}\left(t-t_0\right)}\Braket{p|x_0}\,\mathrm{d}p\notag\\
+&=\frac{1}{2\pi\hbar}\int_{-\infty}^{\infty}
+\exp\left[-\frac{\mathrm{i}\left(t-t_0\right)}{2m\hbar}p^2+\frac{\mathrm{i}\left(x-x_0\right)}{\hbar}p\right]\mathrm{d}p.
+\end{align}
+应用复高斯积分公式，取 $a=\frac{\mathrm{i}\left(t-t_0\right)}{2m\hbar}$、$b=\frac{\mathrm{i}\left(x-x_0\right)}{\hbar}$（为保证收敛令 $t-t_0\to t-t_0-\mathrm{i}0^+$），计算：
+\begin{equation}
+\sqrt{\frac{\pi}{a}}=\sqrt{\frac{2\pi m\hbar}{\mathrm{i}\left(t-t_0\right)}},\qquad
+\frac{b^2}{4a}=\frac{-\left(x-x_0\right)^2/\hbar^2}{4\cdot\frac{\mathrm{i}\left(t-t_0\right)}{2m\hbar}}
+=\frac{\mathrm{i}m\left(x-x_0\right)^2}{2\hbar\left(t-t_0\right)}.
+\end{equation}
+代入即得一维自由粒子传播子：
+\begin{equation}
+K\left(x,t;x_0,t_0\right)
+=\sqrt{\frac{m}{2\pi\mathrm{i}\hbar\left(t-t_0\right)}}
+\exp\left[\frac{\mathrm{i}m\left(x-x_0\right)^2}{2\hbar\left(t-t_0\right)}\right].
+\end{equation}
+
+\textbf{(3) 初始波函数为 $\psi\left(x,t_0\right)=\delta\left(x-\tilde x\right)$ 时 $t$ 时刻的波函数。}
+
+利用传播子演化公式与 $\delta$ 函数的筛选性质：
+\begin{align}
+\psi\left(x,t\right)
+&=\int_{-\infty}^{\infty}K\left(x,t;x_0,t_0\right)\psi\left(x_0,t_0\right)\,\mathrm{d}x_0\notag\\
+&=\int_{-\infty}^{\infty}K\left(x,t;x_0,t_0\right)\delta\left(x_0-\tilde x\right)\,\mathrm{d}x_0\notag\\
+&=K\left(x,t;\tilde x,t_0\right)\notag\\
+&=\sqrt{\frac{m}{2\pi\mathrm{i}\hbar\left(t-t_0\right)}}
+\exp\left[\frac{\mathrm{i}m\left(x-\tilde x\right)^2}{2\hbar\left(t-t_0\right)}\right].
+\end{align}
+这正体现了传播子 $K\left(x,t;\tilde x,t_0\right)$ 的物理意义：初始时刻严格局域于 $\tilde x$ 处的粒子在 $t$ 时刻演化到 $x$ 处的概率幅。
+\end{solution}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 利用形如 $\exp\left(\mathrm{i}\pi\hat J_x/2\right)\cdot\hat J_z\cdot\exp\left(-\mathrm{i}\pi\hat J_x/2\right)=\hat J_y$ 的公式，用 $\Ket{jm}_z$ 表示出 $\Ket{jm}_y$，用转动算符 $\hat R$ 写出（实际是求三个欧拉角）。
+  \item 利用 Wigner--Eckart 定理确定以下几种情况中哪几种 $\Braket{j'm'|\hat T_{\lambda\mu}|jm}$ 不为零：
+  \begin{enumerate}[label=(\alph*),leftmargin=2.4em,itemsep=0.15em]
+    \item $j'=j=1/2,\ \lambda=0$；
+    \item $j'=j=1/2,\ \lambda=1$；
+    \item $j'=j=1/2,\ \lambda=2$。
+  \end{enumerate}
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 角动量对易关系（取 $\hbar=1$）：$\left[\hat J_a,\hat J_b\right]=\mathrm{i}\sum_c\epsilon_{abc}\hat J_c$。
+  \item 有限转动算符的欧拉角分解（内禀 $z$--$y'$--$z''$ 约定）：
+  \begin{equation}
+  \hat R\left(\alpha,\beta,\gamma\right)=\mathrm{e}^{-\mathrm{i}\alpha\hat J_z}\mathrm{e}^{-\mathrm{i}\beta\hat J_y}\mathrm{e}^{-\mathrm{i}\gamma\hat J_z}.
+  \end{equation}
+  \item Baker--Hausdorff 展开给出角动量算符的绕轴转动公式：
+  \begin{equation}
+  \mathrm{e}^{-\mathrm{i}\theta\hat J_a}\hat J_b\mathrm{e}^{\mathrm{i}\theta\hat J_a}=\hat J_b\cos\theta+\sum_c\epsilon_{abc}\hat J_c\sin\theta\qquad\left(a\neq b\right).
+  \end{equation}
+  \item Wigner--Eckart 定理：$\Braket{j'm'|\hat T_{\lambda\mu}|jm}=C_{jm,\lambda\mu}^{j'm'}\Braket{j'\|\hat T_\lambda\|j}$，其非零必要条件为 $\left|j-\lambda\right|\le j'\le j+\lambda$ 且 $m'=m+\mu$。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) 用 $\hat R\left(\alpha,\beta,\gamma\right)$ 与 $\Ket{jm}_z$ 表示 $\Ket{jm}_y$。}
+
+首先验证题给公式：由 $\left[\hat J_x,\hat J_z\right]=-\mathrm{i}\hat J_y$ 及 Baker--Hausdorff 展开，有
+\begin{equation}
+\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_x}\hat J_z\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}
+=\hat J_z\cos\frac{\pi}{2}+\hat J_y\sin\frac{\pi}{2}=\hat J_y.
+\end{equation}
+将上式两边作用在态 $\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_x}\Ket{jm}_z$ 上：
+\begin{equation}
+\hat J_y\left(\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_x}\Ket{jm}_z\right)
+=\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_x}\hat J_z\Ket{jm}_z
+=m\left(\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_x}\Ket{jm}_z\right).
+\end{equation}
+又因 $\left[\hat J^2,\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_x}\right]=0$，该态同时是 $\hat J^2$ 本征值为 $j\left(j+1\right)$ 的归一化本征态。因此（不计整体相位因子）：
+\begin{equation}
+\Ket{jm}_y=\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_x}\Ket{jm}_z.
+\end{equation}
+接下来将绕 $x$ 轴转动算符 $\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_x}$ 写成欧拉角形式 $\hat R\left(\alpha,\beta,\gamma\right)=\mathrm{e}^{-\mathrm{i}\alpha\hat J_z}\mathrm{e}^{-\mathrm{i}\beta\hat J_y}\mathrm{e}^{-\mathrm{i}\gamma\hat J_z}$。
+利用 $\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_z}\hat J_y\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_z}=-\hat J_x$（因为 $-\mathrm{i}\left[\hat J_z,\hat J_y\right]=-\hat J_x$），对其取指数函数得
+\begin{equation}
+\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_x}
+=\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\left(-\hat J_x\right)}
+=\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_z}\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_y}\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_z}
+=\hat R\left(\frac{\pi}{2},\frac{\pi}{2},-\frac{\pi}{2}\right).
+\end{equation}
+因此三个欧拉角为 $\alpha=\frac{\pi}{2}$、$\beta=\frac{\pi}{2}$、$\gamma=-\frac{\pi}{2}$，且
+\begin{equation}
+\Ket{jm}_y=\hat R\left(\frac{\pi}{2},\frac{\pi}{2},-\frac{\pi}{2}\right)\Ket{jm}_z.
+\end{equation}
+（注：由于 $\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_z}\Ket{jm}_z=\mathrm{e}^{\mathrm{i}m\pi/2}\Ket{jm}_z$ 仅引入相位因子，若不计相位，也可取 $\gamma=0$，即 $\Ket{jm}_y=\mathrm{e}^{\mathrm{i}m\pi/2}\hat R\left(\frac{\pi}{2},\frac{\pi}{2},0\right)\Ket{jm}_z$。）
+
+\textbf{(2) 利用 Wigner--Eckart 定理判断矩阵元 $\Braket{j'm'|\hat T_{\lambda\mu}|jm}$ 是否可能不为零。}
+
+已知 $j'=j=1/2$，三角不等式 $\left|j-\lambda\right|\le j'\le j+\lambda$ 化为
+\begin{equation}
+\left|\frac{1}{2}-\lambda\right|\le\frac{1}{2}\le\frac{1}{2}+\lambda \iff \lambda\le 1.
+\end{equation}
+逐一检验：
+\begin{enumerate}[label=(\alph*),leftmargin=2.4em,itemsep=0.2em]
+  \item $j'=j=1/2,\ \lambda=0$：$\left|\frac{1}{2}-0\right|=\frac{1}{2}\le\frac{1}{2}\le\frac{1}{2}+0$，满足三角不等式，故矩阵元\textbf{可能不为零}（当 $m'=m$ 且约化矩阵元非零时）。
+  \item $j'=j=1/2,\ \lambda=1$：$\left|\frac{1}{2}-1\right|=\frac{1}{2}\le\frac{1}{2}\le\frac{1}{2}+1=\frac{3}{2}$，满足三角不等式，故矩阵元\textbf{可能不为零}（当 $m'=m+\mu$ 且约化矩阵元非零时）。
+  \item $j'=j=1/2,\ \lambda=2$：$\left|\frac{1}{2}-2\right|=\frac{3}{2}>\frac{1}{2}$，不满足三角不等式，C--G 系数恒为零，故矩阵元\textbf{恒为零}。
+\end{enumerate}
+综上，情况 \textbf{(a)} 和 \textbf{(b)} 可能不为零，情况 \textbf{(c)} 恒为零。
+\end{solution}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 求出 Lippmann--Schwinger 方程的两种形式（自由与全 Green Function）。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 散射体系总哈密顿量 $\hat H=\hat H_0+\hat V$，自由态 $\Ket{\bm k}$ 与散射态 $\Ket{\psi_{\bm k}^\pm}$ 满足同一连续谱能量的本征方程：
+  \begin{equation}
+  \hat H_0\Ket{\bm k}=E_k\Ket{\bm k},\qquad \hat H\Ket{\psi_{\bm k}^\pm}=E_k\Ket{\psi_{\bm k}^\pm}.
+  \end{equation}
+  \item 自由 Green 算符与全 Green 算符的定义（$\varepsilon\to 0^+$）：
+  \begin{equation}
+  \hat G_0^\pm\left(E_k\right)=\frac{1}{E_k-\hat H_0\pm\mathrm{i}\varepsilon},\qquad
+  \hat G^\pm\left(E_k\right)=\frac{1}{E_k-\hat H\pm\mathrm{i}\varepsilon}.
+  \end{equation}
+  \item 算符恒等式（Dyson 方程）：$\hat G^\pm=\hat G_0^\pm+\hat G_0^\pm\hat V\hat G^\pm=\hat G_0^\pm+\hat G^\pm\hat V\hat G_0^\pm$。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{第一步：推导自由 Green 算符形式的 Lippmann--Schwinger 方程。}
+
+将总本征方程 $\left(E_k-\hat H_0-\hat V\right)\Ket{\psi_{\bm k}^\pm}=0$ 改写为
+\begin{equation}
+\left(E_k-\hat H_0\right)\Ket{\psi_{\bm k}^\pm}=\hat V\Ket{\psi_{\bm k}^\pm}.
+\end{equation}
+由于 $\left(E_k-\hat H_0\right)\Ket{\bm k}=0$，上式等价于
+\begin{equation}
+\left(E_k-\hat H_0\right)\left(\Ket{\psi_{\bm k}^\pm}-\Ket{\bm k}\right)=\hat V\Ket{\psi_{\bm k}^\pm}.
+\end{equation}
+因为 $E_k$ 位于 $\hat H_0$ 的连续谱内，$\left(E_k-\hat H_0\right)$ 不可直接求逆。引入无穷小虚部 $\pm\mathrm{i}\varepsilon$（$\varepsilon\to 0^+$）以确定出射（$+$）或入射（$-$）球面波边界条件，用自由 Green 算符 $\hat G_0^\pm\left(E_k\right)=\left(E_k-\hat H_0\pm\mathrm{i}\varepsilon\right)^{-1}$ 左乘两边，并移项得\textbf{第一种形式（自由 Green 算符形式）}：
+\begin{equation}
+\Ket{\psi_{\bm k}^\pm}=\Ket{\bm k}+\frac{1}{E_k-\hat H_0\pm\mathrm{i}\varepsilon}\hat V\Ket{\psi_{\bm k}^\pm}
+=\Ket{\bm k}+\hat G_0^\pm\left(E_k\right)\hat V\Ket{\psi_{\bm k}^\pm}.
+\label{eq:2005-ls-1}
+\end{equation}
+
+\textbf{第二步：推导全 Green 算符形式的 Lippmann--Schwinger 方程。}
+
+从 $\left(E_k-\hat H\right)\Ket{\psi_{\bm k}^\pm}=0$ 与 $\left(E_k-\hat H\right)\Ket{\bm k}=\left(E_k-\hat H_0-\hat V\right)\Ket{\bm k}=-\hat V\Ket{\bm k}$ 两式相减，得
+\begin{equation}
+\left(E_k-\hat H\right)\left(\Ket{\psi_{\bm k}^\pm}-\Ket{\bm k}\right)=\hat V\Ket{\bm k}.
+\end{equation}
+同样引入 $\pm\mathrm{i}\varepsilon$（$\varepsilon\to 0^+$），用全 Green 算符 $\hat G^\pm\left(E_k\right)=\left(E_k-\hat H\pm\mathrm{i}\varepsilon\right)^{-1}$ 左乘两边，移项得\textbf{第二种形式（全 Green 算符形式）}：
+\begin{equation}
+\Ket{\psi_{\bm k}^\pm}=\Ket{\bm k}+\frac{1}{E_k-\hat H\pm\mathrm{i}\varepsilon}\hat V\Ket{\bm k}
+=\Ket{\bm k}+\hat G^\pm\left(E_k\right)\hat V\Ket{\bm k}.
+\label{eq:2005-ls-2}
+\end{equation}
+（注：也可由式 \eqref{eq:2005-ls-1} 与 Dyson 方程 $\hat G^\pm=\hat G_0^\pm+\hat G^\pm\hat V\hat G_0^\pm$ 直接互推：将式 \eqref{eq:2005-ls-1} 代入 $\hat G^\pm\hat V\Ket{\bm k}$ 即可验证两式完全等价。）
+\end{solution}
+
+% ============================================================
+\begin{problem}[原卷不详]
+原卷第五题内容缺失（标注“不详”），故此处留空。
+\end{problem}
+
+\end{document}

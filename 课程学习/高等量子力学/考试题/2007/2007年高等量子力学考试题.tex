@@ -1,0 +1,396 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\coursename}{高等量子力学}
+\newcommand{\examtitle}{2007 年高等量子力学考试试题与详细解答}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.3em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{2007 年考试试题}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcounter{problem}
+\newenvironment{problem}[1][]
+  {\refstepcounter{problem}%
+   \par\bigskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 第\chinese{problem}题\if\relax\detokenize{#1}\relax\else（#1）\fi}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{prereq}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \colorbox{black!10}{\bfseries 所需基础知识}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{solution}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 详细解答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\allowdisplaybreaks[2]
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \examtitle}\par
+  \vspace{0.5em}
+  {\small 注：记号与排版规范与课程讲义保持一致，括号统一使用自动伸缩定界符。}
+\end{center}
+\vspace{0.5em}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 求相干态表达式（使用归一化条件）。
+  \item 求 $\exp\left(-x\hat a^\dag\right)\hat a\exp\left(x\hat a^\dag\right)\Ket{\alpha}$（$\Ket{\alpha}$ 为相干态）。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 谐振子升降算符对易关系 $\left[\hat a,\hat a^\dag\right]=\hat I$，以及数态基完备性 $\sum_{n=0}^{\infty}\Ket{n}\Bra{n}=\hat I$、$\Bra{n}=\Bra{0}\hat a^n/\sqrt{n!}$。
+  \item 相干态定义：$\hat a\Ket{\alpha}=\alpha\Ket{\alpha}$，$\Braket{\alpha|\alpha}=1$（$\alpha\in\mathbb{C}$）。
+  \item Baker--Hausdorff 算符展开公式：
+  \begin{equation}
+  \mathrm{e}^{\hat A}\hat B\mathrm{e}^{-\hat A}
+  =\hat B+\left[\hat A,\hat B\right]+\frac{1}{2!}\left[\hat A,\left[\hat A,\hat B\right]\right]+\cdots.
+  \end{equation}
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) 推导归一化相干态表达式。}
+
+在粒子数表象中展开相干态 $\Ket{\alpha}$：
+\begin{equation}
+\Ket{\alpha}=\sum_{n=0}^{\infty}\Ket{n}\Braket{n|\alpha}
+=\sum_{n=0}^{\infty}\Ket{n}\Braket{0|\frac{\hat a^n}{\sqrt{n!}}|\alpha}
+=\Braket{0|\alpha}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\Ket{n}.
+\end{equation}
+利用归一化条件 $\Braket{\alpha|\alpha}=1$ 与数态正交归一性 $\Braket{n'|n}=\delta_{n'n}$：
+\begin{equation}
+1=\Braket{\alpha|\alpha}
+=\left|\Braket{0|\alpha}\right|^2\sum_{n=0}^{\infty}\frac{\left(\left|\alpha\right|^2\right)^n}{n!}
+=\left|\Braket{0|\alpha}\right|^2\mathrm{e}^{\left|\alpha\right|^2}.
+\end{equation}
+解得 $\left|\Braket{0|\alpha}\right|=\mathrm{e}^{-\left|\alpha\right|^2/2}$。选定相位使 $\Braket{0|\alpha}>0$，即得归一化相干态表达式：
+\begin{equation}
+\Ket{\alpha}=\mathrm{e}^{-\left|\alpha\right|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\Ket{n}
+=\mathrm{e}^{-\left|\alpha\right|^2/2}\mathrm{e}^{\alpha\hat a^\dag}\Ket{0}.
+\end{equation}
+
+\textbf{(2) 计算 $\exp\left(-x\hat a^\dag\right)\hat a\exp\left(x\hat a^\dag\right)\Ket{\alpha}$。}
+
+应用 Baker--Hausdorff 公式，取 $\hat A=-x\hat a^\dag$、$\hat B=\hat a$：
+\begin{align}
+\left[\hat A,\hat B\right]&=\left[-x\hat a^\dag,\hat a\right]=-x\left[\hat a^\dag,\hat a\right]=x\hat I,\\
+\left[\hat A,\left[\hat A,\hat B\right]\right]&=\left[-x\hat a^\dag,x\hat I\right]=0.
+\end{align}
+高阶嵌套对易子全部为零，故展开式在第二项严格截断：
+\begin{equation}
+\mathrm{e}^{-x\hat a^\dag}\hat a\mathrm{e}^{x\hat a^\dag}=\hat a+x\hat I.
+\end{equation}
+将其作用在相干态 $\Ket{\alpha}$ 上，利用 $\hat a\Ket{\alpha}=\alpha\Ket{\alpha}$，得
+\begin{equation}
+\mathrm{e}^{-x\hat a^\dag}\hat a\mathrm{e}^{x\hat a^\dag}\Ket{\alpha}
+=\left(\hat a+x\hat I\right)\Ket{\alpha}
+=\left(\alpha+x\right)\Ket{\alpha}.
+\end{equation}
+\end{solution}
+
+% ============================================================
+\begin{problem}
+分别推导出 H 绘景和 I 绘景的态及算符随时间演化的表达式。
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item Schrödinger 绘景（S 绘景）中态矢满足 $\mathrm{i}\hbar\frac{\partial}{\partial t}\Ket{\psi_{\mathrm S}\left(t\right)}=\hat H\Ket{\psi_{\mathrm S}\left(t\right)}$，其解由时间演化算符 $\hat U\left(t,t_0\right)$ 给出：$\Ket{\psi_{\mathrm S}\left(t\right)}=\hat U\left(t,t_0\right)\Ket{\psi_{\mathrm S}\left(t_0\right)}$，其中 $\mathrm{i}\hbar\frac{\partial}{\partial t}\hat U\left(t,t_0\right)=\hat H\hat U\left(t,t_0\right)$，$\hat U\left(t_0,t_0\right)=\hat I$。
+  \item 物理可观测量在各绘景下的期望值必须相等：$\Braket{\psi_{\mathrm S}\left(t\right)|\hat F_{\mathrm S}\left(t\right)|\psi_{\mathrm S}\left(t\right)}=\Braket{\psi_{\mathrm H}\left(t\right)|\hat F_{\mathrm H}\left(t\right)|\psi_{\mathrm H}\left(t\right)}=\Braket{\psi_{\mathrm I}\left(t\right)|\hat F_{\mathrm I}\left(t\right)|\psi_{\mathrm I}\left(t\right)}$。
+  \item 相互作用绘景将哈密顿量分解为 $\hat H=\hat H_0+\hat V$（设 $\hat H_0$ 不含时），自由演化算符为 $\hat U_0\left(t,t_0\right)=\mathrm{e}^{-\mathrm{i}\hat H_0\left(t-t_0\right)/\hbar}$。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+设初始时刻 $t_0$ 三个绘景重合：$\Ket{\psi_{\mathrm H}}=\Ket{\psi_{\mathrm I}\left(t_0\right)}=\Ket{\psi_{\mathrm S}\left(t_0\right)}$，$\hat F_{\mathrm H}\left(t_0\right)=\hat F_{\mathrm I}\left(t_0\right)=\hat F_{\mathrm S}\left(t_0\right)$。
+
+\textbf{一、Heisenberg 绘景（H 绘景）}
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.25em]
+  \item \textbf{态的演化}：由定义 $\Ket{\psi_{\mathrm H}\left(t\right)}=\hat U^\dag\left(t,t_0\right)\Ket{\psi_{\mathrm S}\left(t\right)}=\hat U^\dag\left(t,t_0\right)\hat U\left(t,t_0\right)\Ket{\psi_{\mathrm S}\left(t_0\right)}=\Ket{\psi_{\mathrm S}\left(t_0\right)}$，故 H 绘景中态矢不随时间变化：
+  \begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}t}\Ket{\psi_{\mathrm H}}=0.
+  \end{equation}
+  \item \textbf{算符的演化}：由期望值不变性得 $\hat F_{\mathrm H}\left(t\right)=\hat U^\dag\left(t,t_0\right)\hat F_{\mathrm S}\left(t\right)\hat U\left(t,t_0\right)$。对时间 $t$ 求导：
+  \begin{align}
+  \frac{\mathrm{d}\hat F_{\mathrm H}\left(t\right)}{\mathrm{d}t}
+  &=\frac{\partial\hat U^\dag}{\partial t}\hat F_{\mathrm S}\hat U
+  +\hat U^\dag\frac{\partial\hat F_{\mathrm S}}{\partial t}\hat U
+  +\hat U^\dag\hat F_{\mathrm S}\frac{\partial\hat U}{\partial t}\notag\\
+  &=\left(-\frac{1}{\mathrm{i}\hbar}\hat U^\dag\hat H\right)\hat F_{\mathrm S}\hat U
+  +\hat U^\dag\frac{\partial\hat F_{\mathrm S}}{\partial t}\hat U
+  +\hat U^\dag\hat F_{\mathrm S}\left(\frac{1}{\mathrm{i}\hbar}\hat H\hat U\right).
+  \end{align}
+  在第一项与第三项中插入 $\hat U\hat U^\dag=\hat I$，记 $\hat H_{\mathrm H}\left(t\right)=\hat U^\dag\hat H\hat U$、$\left(\frac{\partial\hat F_{\mathrm S}}{\partial t}\right)_{\mathrm H}=\hat U^\dag\frac{\partial\hat F_{\mathrm S}}{\partial t}\hat U$，即得 Heisenberg 运动方程：
+  \begin{equation}
+  \frac{\mathrm{d}\hat F_{\mathrm H}\left(t\right)}{\mathrm{d}t}
+  =\frac{1}{\mathrm{i}\hbar}\left[\hat F_{\mathrm H}\left(t\right),\hat H_{\mathrm H}\left(t\right)\right]
+  +\left(\frac{\partial\hat F_{\mathrm S}}{\partial t}\right)_{\mathrm H}.
+  \end{equation}
+\end{enumerate}
+
+\textbf{二、Interaction 绘景（I 绘景 / 相互作用绘景）}
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.25em]
+  \item \textbf{态的演化}：定义 $\Ket{\psi_{\mathrm I}\left(t\right)}=\hat U_0^\dag\left(t,t_0\right)\Ket{\psi_{\mathrm S}\left(t\right)}=\mathrm{e}^{\mathrm{i}\hat H_0\left(t-t_0\right)/\hbar}\Ket{\psi_{\mathrm S}\left(t\right)}$。两边乘以 $\mathrm{i}\hbar$ 并对 $t$ 求导：
+  \begin{align}
+  \mathrm{i}\hbar\frac{\partial}{\partial t}\Ket{\psi_{\mathrm I}\left(t\right)}
+  &=\mathrm{i}\hbar\left(\frac{\mathrm{i}}{\hbar}\hat H_0\hat U_0^\dag\right)\Ket{\psi_{\mathrm S}\left(t\right)}
+  +\hat U_0^\dag\left(\mathrm{i}\hbar\frac{\partial}{\partial t}\Ket{\psi_{\mathrm S}\left(t\right)}\right)\notag\\
+  &=-\hat H_0\hat U_0^\dag\Ket{\psi_{\mathrm S}\left(t\right)}
+  +\hat U_0^\dag\left(\hat H_0+\hat V\right)\Ket{\psi_{\mathrm S}\left(t\right)}\notag\\
+  &=\hat U_0^\dag\hat V\hat U_0\Ket{\psi_{\mathrm I}\left(t\right)}
+  =\hat V_{\mathrm I}\left(t\right)\Ket{\psi_{\mathrm I}\left(t\right)},
+  \end{align}
+  其中 $\hat V_{\mathrm I}\left(t\right)=\hat U_0^\dag\left(t,t_0\right)\hat V\hat U_0\left(t,t_0\right)$。上式称为 Tomonaga--Schwinger 方程，其形式解由 Dyson 时间排序级数给出：
+  \begin{equation}
+  \Ket{\psi_{\mathrm I}\left(t\right)}=\hat U_{\mathrm I}\left(t,t_0\right)\Ket{\psi_{\mathrm I}\left(t_0\right)},\qquad
+  \hat U_{\mathrm I}\left(t,t_0\right)=\mathcal{T}\exp\left[-\frac{\mathrm{i}}{\hbar}\int_{t_0}^{t}\hat V_{\mathrm I}\left(t'\right)\,\mathrm{d}t'\right].
+  \end{equation}
+  \item \textbf{算符的演化}：由期望值不变性得 $\hat F_{\mathrm I}\left(t\right)=\hat U_0^\dag\left(t,t_0\right)\hat F_{\mathrm S}\left(t\right)\hat U_0\left(t,t_0\right)$。对时间 $t$ 求导（步骤与 H 绘景完全平行，仅将 $\hat U,\hat H$ 换为 $\hat U_0,\hat H_0$）：
+  \begin{equation}
+  \frac{\mathrm{d}\hat F_{\mathrm I}\left(t\right)}{\mathrm{d}t}
+  =\frac{1}{\mathrm{i}\hbar}\left[\hat F_{\mathrm I}\left(t\right),\hat H_0\right]
+  +\left(\frac{\partial\hat F_{\mathrm S}}{\partial t}\right)_{\mathrm I}.
+  \end{equation}
+\end{enumerate}
+\end{solution}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item $j_1=1/2,\ j_2=3/2$，手算两个任意耦合态基矢的表达式（一个可直接写，一个需要算）。
+  \item 用 Wigner--Eckart 定理证明 $\Braket{jm|\hat T_{2\mu}|jm}=0$，其中 $j=1/2$。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 角动量耦合范围：$J=\left|j_1-j_2\right|,\ldots,j_1+j_2$；对 $j_1=1/2,j_2=3/2$，有 $J=1,2$。
+  \item 降算符作用公式：$\hat J_-\Ket{j,m}=\sqrt{\left(j+m\right)\left(j-m+1\right)}\Ket{j,m-1}$，且 $\hat J_-=\hat J_{1-}+\hat J_{2-}$。
+  \item Wigner--Eckart 定理：$\Braket{j'm'|\hat T_{\lambda\mu}|jm}=C_{jm,\lambda\mu}^{j'm'}\Braket{j'\|\hat T_\lambda\|j}$，非零必要条件为 $\left|j-\lambda\right|\le j'\le j+\lambda$。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) 耦合 $j_1=1/2,j_2=3/2$ 的两个耦合态基矢（取 $\Ket{2,2}$ 与 $\Ket{2,1}$）。}
+
+记非耦合基矢为 $\Ket{m_1,m_2}\equiv\Ket{\frac{1}{2},m_1}_1\otimes\Ket{\frac{3}{2},m_2}_2$。
+
+\begin{itemize}
+  \item \textbf{直接写出的基矢 $\Ket{2,2}$}：总磁量子数 $M=2$ 唯一对应 $m_1=\frac{1}{2},m_2=\frac{3}{2}$。按 Condon--Shortley 相位约定取正号，得
+  \begin{equation}
+  \Ket{2,2}=\Ket{\frac{1}{2},\frac{3}{2}}.
+  \end{equation}
+  \item \textbf{需要计算的基矢 $\Ket{2,1}$}：对 $\Ket{2,2}=\Ket{\frac{1}{2},\frac{3}{2}}$ 两边同时作用降算符 $\hat J_-=\hat J_{1-}+\hat J_{2-}$。
+
+  左边为
+  \begin{equation}
+  \hat J_-\Ket{2,2}=\sqrt{\left(2+2\right)\left(2-2+1\right)}\Ket{2,1}=2\Ket{2,1}.
+  \end{equation}
+  右边逐项计算：
+  \begin{align}
+  \hat J_{1-}\Ket{\frac{1}{2},\frac{1}{2}}_1
+  &=\sqrt{\left(\frac{1}{2}+\frac{1}{2}\right)\left(\frac{1}{2}-\frac{1}{2}+1\right)}\Ket{\frac{1}{2},-\frac{1}{2}}_1
+  =\Ket{\frac{1}{2},-\frac{1}{2}}_1,\\
+  \hat J_{2-}\Ket{\frac{3}{2},\frac{3}{2}}_2
+  &=\sqrt{\left(\frac{3}{2}+\frac{3}{2}\right)\left(\frac{3}{2}-\frac{3}{2}+1\right)}\Ket{\frac{3}{2},\frac{1}{2}}_2
+  =\sqrt{3}\Ket{\frac{3}{2},\frac{1}{2}}_2.
+  \end{align}
+  因此右边为
+  \begin{equation}
+  \left(\hat J_{1-}+\hat J_{2-}\right)\Ket{\frac{1}{2},\frac{3}{2}}
+  =\Ket{-\frac{1}{2},\frac{3}{2}}+\sqrt{3}\Ket{\frac{1}{2},\frac{1}{2}}.
+  \end{equation}
+  两边比较并除以 $2$，即得归一化耦合基矢：
+  \begin{equation}
+  \Ket{2,1}=\frac{1}{2}\Ket{-\frac{1}{2},\frac{3}{2}}+\frac{\sqrt{3}}{2}\Ket{\frac{1}{2},\frac{1}{2}}.
+  \end{equation}
+  （检验归一化：$\left(\frac{1}{2}\right)^2+\left(\frac{\sqrt{3}}{2}\right)^2=\frac{1}{4}+\frac{3}{4}=1$。）
+\end{itemize}
+
+\textbf{(2) 证明当 $j=1/2$ 时 $\Braket{jm|\hat T_{2\mu}|jm}=0$。}
+
+应用 Wigner--Eckart 定理，对 $\lambda=2$、$j'=j=1/2$ 有
+\begin{equation}
+\Braket{\frac{1}{2},m|\hat T_{2\mu}|\frac{1}{2},m}
+=C_{\frac{1}{2}m,2\mu}^{\frac{1}{2}m}\Braket{\frac{1}{2}\|\hat T_2\|\frac{1}{2}}.
+\end{equation}
+检验 C--G 系数 $C_{\frac{1}{2}m,2\mu}^{\frac{1}{2}m}$ 的三角不等式条件 $\left|j-\lambda\right|\le j'\le j+\lambda$：
+\begin{equation}
+\left|\frac{1}{2}-2\right|=\frac{3}{2},\qquad \frac{1}{2}+2=\frac{5}{2}.
+\end{equation}
+由于 $j'=\frac{1}{2}<\frac{3}{2}$，不满足三角不等式，故 C--G 系数恒为零：$C_{\frac{1}{2}m,2\mu}^{\frac{1}{2}m}=0$。因此对任意 $m,\mu$ 均有
+\begin{equation}
+\Braket{\frac{1}{2},m|\hat T_{2\mu}|\frac{1}{2},m}=0.
+\end{equation}
+（物理意义：自旋为 $1/2$ 的粒子或原子核不可能具有非零电四极矩。）
+\end{solution}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 写出 $\hat G^+,\ \hat G_0^+$ 的表达式。
+  \item 推导证明 $\hat G^+=\hat G_0^++\hat G_0^+\hat V\hat G^+$。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 散射体系总哈密顿量分解为 $\hat H=\hat H_0+\hat V$。
+  \item 算符求逆恒等式：若 $\hat A$ 与 $\hat B$ 均可逆，则
+  \begin{equation}
+  \hat B^{-1}-\hat A^{-1}=\hat A^{-1}\left(\hat A-\hat B\right)\hat B^{-1}=\hat B^{-1}\left(\hat A-\hat B\right)\hat A^{-1}.
+  \end{equation}
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) 写出出射全 Green 算符 $\hat G^+$ 与自由 Green 算符 $\hat G_0^+$ 的表达式。}
+
+对给定能量 $E$，引入正无穷小量 $\varepsilon\to 0^+$，自由与全出射 Green 算符分别为
+\begin{equation}
+\hat G_0^+\left(E\right)=\lim_{\varepsilon\to 0^+}\frac{1}{E-\hat H_0+\mathrm{i}\varepsilon},\qquad
+\hat G^+\left(E\right)=\lim_{\varepsilon\to 0^+}\frac{1}{E-\hat H+\mathrm{i}\varepsilon}.
+\end{equation}
+
+\textbf{(2) 推导证明 Dyson 方程 $\hat G^+=\hat G_0^++\hat G_0^+\hat V\hat G^+$。}
+
+记 $\hat A=E-\hat H_0+\mathrm{i}\varepsilon$，$\hat B=E-\hat H+\mathrm{i}\varepsilon$，则 $\hat A^{-1}=\hat G_0^+$，$\hat B^{-1}=\hat G^+$，且
+\begin{equation}
+\hat A-\hat B=\left(E-\hat H_0+\mathrm{i}\varepsilon\right)-\left(E-\hat H+\mathrm{i}\varepsilon\right)=\hat H-\hat H_0=\hat V.
+\end{equation}
+利用算符恒等式 $\hat B^{-1}=\hat A^{-1}\hat A\hat B^{-1}=\hat A^{-1}\left[\hat B+\left(\hat A-\hat B\right)\right]\hat B^{-1}$：
+\begin{align}
+\hat G^+
+&=\hat B^{-1}
+=\hat A^{-1}\hat B\hat B^{-1}+\hat A^{-1}\left(\hat A-\hat B\right)\hat B^{-1}\notag\\
+&=\hat A^{-1}+\hat A^{-1}\left(\hat A-\hat B\right)\hat B^{-1}\notag\\
+&=\hat G_0^++\hat G_0^+\hat V\hat G^+.
+\end{align}
+取极限 $\varepsilon\to 0^+$，即证 $\hat G^+=\hat G_0^++\hat G_0^+\hat V\hat G^+$。
+\end{solution}
+
+% ============================================================
+\begin{problem}
+设全同费米子系统的哈密顿量为 $\hat H=\sum_i \hat h_0\left(i\right)+\frac{1}{2}\sum_{i\neq j}V_0\delta^{\left(3\right)}\left(\bm r_i-\bm r_j\right)$（原卷简记为 $\hat H=\sum_n E_n+\frac{1}{2}\sum V_0\delta\left(\bm r-\bm r_0\right)$，其中 $E_n$ 为自由费米子单粒子能量本征值）：
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 写出其二次量子化形式；
+  \item 写出粒子数算符 $\hat N$ 的二次量子化形式；
+  \item 求 $\left[\hat N,\hat H\right]$。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 费米子产生、湮灭算符反对易关系：
+  \begin{equation}
+  \left\{\hat c_\alpha,\hat c_\beta^\dag\right\}=\delta_{\alpha\beta},\qquad
+  \left\{\hat c_\alpha,\hat c_\beta\right\}=\left\{\hat c_\alpha^\dag,\hat c_\beta^\dag\right\}=0.
+  \end{equation}
+  \item 粒子数算符与单个产生/湮灭算符的对易关系：
+  \begin{equation}
+  \left[\hat N,\hat c_\alpha^\dag\right]=\hat c_\alpha^\dag,\qquad
+  \left[\hat N,\hat c_\alpha\right]=-\hat c_\alpha.
+  \end{equation}
+  \item 对易子的乘积求导法则：$\left[\hat A,\hat B\hat C\right]=\left[\hat A,\hat B\right]\hat C+\hat B\left[\hat A,\hat C\right]$。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) 哈密顿量的二次量子化形式。}
+
+在自由费米子单粒子本征态基 $\left\{\phi_n\left(\bm r\right)\right\}$（对应能量 $E_n$，此处 $n$ 综合标记动量与自旋量子数）下，展开费米场算符 $\hat\psi\left(\bm r\right)=\sum_n\phi_n\left(\bm r\right)\hat c_n$：
+\begin{equation}
+\hat H=\sum_n E_n\hat c_n^\dag\hat c_n
++\frac{1}{2}\sum_{n_1,n_2,n_3,n_4}V_{n_1 n_2,n_3 n_4}\hat c_{n_1}^\dag\hat c_{n_2}^\dag\hat c_{n_4}\hat c_{n_3},
+\end{equation}
+其中两体相互作用矩阵元为
+\begin{equation}
+V_{n_1 n_2,n_3 n_4}
+=\int\int\phi_{n_1}^*\left(\bm r\right)\phi_{n_2}^*\left(\bm r'\right)V_0\delta^{\left(3\right)}\left(\bm r-\bm r'\right)\phi_{n_3}\left(\bm r\right)\phi_{n_4}\left(\bm r'\right)\,\mathrm{d}^3\bm r\,\mathrm{d}^3\bm r'
+=V_0\int\phi_{n_1}^*\left(\bm r\right)\phi_{n_2}^*\left(\bm r\right)\phi_{n_3}\left(\bm r\right)\phi_{n_4}\left(\bm r\right)\,\mathrm{d}^3\bm r.
+\end{equation}
+（在盒归一化平面波表象下，即 $\hat H=\sum_{\bm k,\sigma}E_{\bm k}\hat c_{\bm k\sigma}^\dag\hat c_{\bm k\sigma}+\frac{V_0}{2V}\sum_{\sigma,\sigma'}\sum_{\bm k_1+\bm k_2=\bm k_3+\bm k_4}\hat c_{\bm k_1\sigma}^\dag\hat c_{\bm k_2\sigma'}^\dag\hat c_{\bm k_3\sigma'}\hat c_{\bm k_4\sigma}$。）
+
+\textbf{(2) 粒子数算符 $\hat N$ 的二次量子化形式。}
+
+\begin{equation}
+\hat N=\sum_n\hat c_n^\dag\hat c_n=\int\hat\psi^\dag\left(\bm r\right)\hat\psi\left(\bm r\right)\,\mathrm{d}^3\bm r.
+\end{equation}
+
+\textbf{(3) 计算对易子 $\left[\hat N,\hat H\right]$。}
+
+先证明基本对易关系 $\left[\hat N,\hat c_m^\dag\right]=\hat c_m^\dag$ 与 $\left[\hat N,\hat c_m\right]=-\hat c_m$。对任意指标 $n,m$，利用费米反对易关系：
+\begin{align}
+\left[\hat c_n^\dag\hat c_n,\hat c_m^\dag\right]
+&=\hat c_n^\dag\left\{\hat c_n,\hat c_m^\dag\right\}-\left\{\hat c_n^\dag,\hat c_m^\dag\right\}\hat c_n
+=\delta_{nm}\hat c_n^\dag,\\
+\left[\hat c_n^\dag\hat c_n,\hat c_m\right]
+&=\hat c_n^\dag\left\{\hat c_n,\hat c_m\right\}-\left\{\hat c_n^\dag,\hat c_m\right\}\hat c_n
+=-\delta_{nm}\hat c_n.
+\end{align}
+对 $n$ 求和即得 $\left[\hat N,\hat c_m^\dag\right]=\hat c_m^\dag$、$\left[\hat N,\hat c_m\right]=-\hat c_m$。
+
+下面分别计算 $\hat N$ 与自由项 $\hat H_0$、相互作用项 $\hat U$ 的对易子：
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=0.25em]
+  \item 与自由项的对易子：
+  \begin{equation}
+  \left[\hat N,\hat c_n^\dag\hat c_n\right]
+  =\left[\hat N,\hat c_n^\dag\right]\hat c_n+\hat c_n^\dag\left[\hat N,\hat c_n\right]
+  =\hat c_n^\dag\hat c_n-\hat c_n^\dag\hat c_n=0,
+  \end{equation}
+  故 $\left[\hat N,\hat H_0\right]=0$。
+  \item 与两体相互作用项的对易子：反复使用乘积求导法则，
+  \begin{align}
+  \left[\hat N,\hat c_{n_1}^\dag\hat c_{n_2}^\dag\hat c_{n_4}\hat c_{n_3}\right]
+  &=\left[\hat N,\hat c_{n_1}^\dag\right]\hat c_{n_2}^\dag\hat c_{n_4}\hat c_{n_3}
+  +\hat c_{n_1}^\dag\left[\hat N,\hat c_{n_2}^\dag\right]\hat c_{n_4}\hat c_{n_3}\notag\\
+  &\quad+\hat c_{n_1}^\dag\hat c_{n_2}^\dag\left[\hat N,\hat c_{n_4}\right]\hat c_{n_3}
+  +\hat c_{n_1}^\dag\hat c_{n_2}^\dag\hat c_{n_4}\left[\hat N,\hat c_{n_3}\right]\notag\\
+  &=\left(1+1-1-1\right)\hat c_{n_1}^\dag\hat c_{n_2}^\dag\hat c_{n_4}\hat c_{n_3}=0,
+  \end{align}
+  故 $\left[\hat N,\hat U\right]=0$。
+\end{enumerate}
+综上，
+\begin{equation}
+\left[\hat N,\hat H\right]=0.
+\end{equation}
+\textbf{物理意义}：哈密顿量中每一项都包含相等数目的产生算符与湮灭算符，因此总粒子数算符 $\hat N$ 与 $\hat H$ 对易，系统总粒子数守恒。
+\end{solution}
+
+\end{document}

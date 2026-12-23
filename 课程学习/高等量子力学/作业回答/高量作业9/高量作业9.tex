@@ -1,0 +1,516 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+\usepackage[inline]{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ============================================================
+% 基本信息
+% ============================================================
+\newcommand{\coursename}{高等量子力学}
+\newcommand{\assignmentnumber}{第 9 次作业}
+\newcommand{\teachername}{\underline{\makebox[2.8cm][c]{金彪}}}
+\newcommand{\studentname}{\underline{\makebox[2.8cm][c]{林照翔}}}
+\newcommand{\studentid}{\underline{\makebox[3.0cm][c]{202628001207046}}}
+
+% ============================================================
+% 页面样式
+% ============================================================
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{\assignmentnumber}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+% 列表参数
+% ============================================================
+\setlist[enumerate,1]{
+  label=(\alph*),
+  leftmargin=3.2em,
+  itemsep=0.55em,
+  topsep=0.45em
+}
+
+\newlist{inlineenum}{enumerate*}{1}
+\setlist[inlineenum,1]{
+  label=(\alph*),
+  labelsep=0.5em,
+  itemjoin={；\quad},
+  itemjoin*={；\quad}
+}
+
+% ============================================================
+% 题目与回答空间
+% ============================================================
+\newcounter{problem}
+\newenvironment{problem}
+  {\refstepcounter{problem}%
+   \par\medskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 题目\chinese{problem}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{answer}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{4pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 回答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\smallskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\newcommand{\answerspace}[1]{\par\vspace*{#1}}
+
+\allowdisplaybreaks[2]
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}}
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \coursename\quad \assignmentnumber}\par
+  \vspace{0.7em}
+  \small
+  教师：\teachername\qquad
+  姓名：\studentname\qquad
+  学号：\studentid
+\end{center}
+\vspace{0.4em}
+
+\setcounter{problem}{46}
+
+% ============================================================
+% 题目四十七
+% ============================================================
+\begin{problem}
+\begin{enumerate}
+\item 写出粒子数为 $N$ 的自由电子系统基态 $\Ket{g}$ 的粒子数表象。
+\item 写出任意与基态仅差一个单粒子态的激发态 $\Ket{e_1}$ 的粒子数表象。
+\item 写出任意与基态仅差两个单粒子态的激发态 $\Ket{e_2}$ 的粒子数表象。
+\item 计算总动量算符在激发态 $\Ket{e_2}$ 上的平均值。
+\end{enumerate}
+\end{problem}
+\begin{answer}
+自由电子为自旋 $s = \frac{1}{2}$ 的全同费米子。取动量与自旋共同构成的单粒子本征态作为完备正交归一基矢，记单粒子态指标为 $\nu \equiv (\bm{k}_\nu, \sigma_\nu)$（其中 $\sigma_\nu \in \{\uparrow, \downarrow\}$），相应的单粒子能量为 $\varepsilon_\nu = \frac{\hbar^2 k_\nu^2}{2m}$。由于费米子产生与湮灭算符满足反对易关系
+\begin{equation}
+\{\hat{c}_\mu, \hat{c}_\nu^\dag\} = \delta_{\mu\nu}, \qquad
+\{\hat{c}_\mu, \hat{c}_\nu\} = \{\hat{c}_\mu^\dag, \hat{c}_\nu^\dag\} = 0,
+\end{equation}
+粒子数表象态矢的符号依赖于单粒子态的排列顺序。为此，将所有单粒子态按能量非降序固定排列为 $\nu = 1, 2, \dots, N, N+1, \dots$，即 $\varepsilon_1 \le \varepsilon_2 \le \dots \le \varepsilon_N \le \varepsilon_{N+1} \le \dots$，并规定标准排序的 Fock 态为
+\begin{equation}
+\Ket{n_1, n_2, \dots} \equiv (\hat{c}_1^\dag)^{n_1} (\hat{c}_2^\dag)^{n_2} \cdots \Ket{0}, \qquad n_\nu \in \{0, 1\},
+\end{equation}
+其中 $\Ket{0}$ 为真空态，产生算符按指标从小到大自左向右排列。对于总粒子数为 $N$ 的系统，满足约束 $\sum_\nu n_\nu = N$。
+
+\begin{enumerate}
+\item \textbf{基态 $\Ket{g}$ 的粒子数表象。}
+由泡利不相容原理，每个单粒子态最多占据 $1$ 个电子。系统总能量最低时，电子依序填满能量最低的 $N$ 个单粒子态（即费米海）。记费米波矢为 $k_F$（为表述简洁，假设基态为闭壳层非简并态，即 $|\bm{k}_\nu| \le k_F$ 对应 $\nu = 1, \dots, N$，而 $|\bm{k}_\nu| > k_F$ 对应 $\nu > N$；若最外层费米壳层未填满，则只需从 $|\bm{k}| = k_F$ 的态中任选若干个使总粒子数恰为 $N$，以下推导形式完全相同）。基态的粒子数分布为
+\begin{equation}
+n_\nu^{(g)} =
+\begin{cases}
+1, & \nu \le N \quad (|\bm{k}_\nu| \le k_F), \\
+0, & \nu > N \quad (|\bm{k}_\nu| > k_F),
+\end{cases}
+\qquad \sum_\nu n_\nu^{(g)} = N.
+\end{equation}
+因此在粒子数表象下，基态写为
+\begin{equation}
+\Ket{g} = \Ket{1_1, 1_2, \dots, 1_N, 0_{N+1}, 0_{N+2}, \dots}
+= \hat{c}_1^\dag \hat{c}_2^\dag \cdots \hat{c}_N^\dag \Ket{0}
+= \left(\prod_{\nu=1}^{N} \hat{c}_\nu^\dag\right)\Ket{0}.
+\end{equation}
+
+\item \textbf{与基态仅差一个单粒子态的激发态 $\Ket{e_1}$。}
+所谓“与基态仅差一个单粒子态”，是指在保持总粒子数 $N$ 不变的前提下，将一个电子从费米海内某个已占据态 $\alpha \equiv (\bm{k}_\alpha, \sigma_\alpha)$（$1 \le \alpha \le N$）激发到费米海外某个未占据态 $\beta \equiv (\bm{k}_\beta, \sigma_\beta)$（$\beta > N$）。此时粒子数分布为
+\begin{equation}
+n_\nu^{(e_1)} = n_\nu^{(g)} - \delta_{\nu,\alpha} + \delta_{\nu,\beta}.
+\end{equation}
+按标准排序，其粒子数表象为
+\begin{equation}
+\Ket{e_1} = \Ket{1_1, \dots, 1_{\alpha-1}, 0_\alpha, 1_{\alpha+1}, \dots, 1_N, 0_{N+1}, \dots, 0_{\beta-1}, 1_\beta, 0_{\beta+1}, \dots}.
+\end{equation}
+下面严格确定其与 $\hat{c}_\beta^\dag \hat{c}_\alpha \Ket{g}$ 之间的符号关系。利用反对易关系逐次移动算符：
+\begin{align}
+\hat{c}_\beta^\dag \hat{c}_\alpha \Ket{g}
+&= \hat{c}_\beta^\dag \hat{c}_\alpha \bigl(\hat{c}_1^\dag \cdots \hat{c}_{\alpha-1}^\dag \hat{c}_\alpha^\dag \hat{c}_{\alpha+1}^\dag \cdots \hat{c}_N^\dag \Ket{0}\bigr) \nonumber \\
+&= (-1)^{\alpha - 1} \hat{c}_\beta^\dag \bigl(\hat{c}_1^\dag \cdots \hat{c}_{\alpha-1}^\dag (\hat{c}_\alpha \hat{c}_\alpha^\dag) \hat{c}_{\alpha+1}^\dag \cdots \hat{c}_N^\dag \Ket{0}\bigr).
+\end{align}
+由于 $\hat{c}_\alpha \hat{c}_\alpha^\dag = 1 - \hat{c}_\alpha^\dag \hat{c}_\alpha$，且其右侧不再含有 $\hat{c}_\alpha^\dag$，故 $\hat{c}_\alpha$ 可直接向右穿过其余算符并湮灭真空态 $\Ket{0}$，因此该步等价于乘以 $1$。接着将 $\hat{c}_\beta^\dag$（由于 $\beta > N$）向右穿过剩余的 $N - 1$ 个产生算符移至标准排序位置，产生因子 $(-1)^{N - 1}$：
+\begin{equation}
+\hat{c}_\beta^\dag \hat{c}_\alpha \Ket{g}
+= (-1)^{(\alpha - 1) + (N - 1)} \hat{c}_1^\dag \cdots \hat{c}_{\alpha-1}^\dag \hat{c}_{\alpha+1}^\dag \cdots \hat{c}_N^\dag \hat{c}_\beta^\dag \Ket{0}
+= (-1)^{N - \alpha} \Ket{e_1},
+\end{equation}
+其中利用了 $(-1)^{N + \alpha - 2} = (-1)^{N - \alpha}$（指数之差 $2(\alpha - 1)$ 为偶数）。因此，标准排序的激发态 $\Ket{e_1}$ 也可写作
+\begin{equation}
+\Ket{e_1} = (-1)^{N - \alpha} \hat{c}_\beta^\dag \hat{c}_\alpha \Ket{g}
+\qquad (1 \le \alpha \le N,\; \beta > N).
+\end{equation}
+
+\item \textbf{与基态仅差两个单粒子态的激发态 $\Ket{e_2}$。}
+同理，保持总粒子数 $N$ 不变，将两个电子分别从费米海内两个互异的已占据态 $\alpha_1, \alpha_2$（不妨设 $1 \le \alpha_1 < \alpha_2 \le N$）激发到费米海外两个互异的未占据态 $\beta_1, \beta_2$（不妨设 $N < \beta_1 < \beta_2$）。粒子数分布为
+\begin{equation}
+n_\nu^{(e_2)} = n_\nu^{(g)} - \delta_{\nu,\alpha_1} - \delta_{\nu,\alpha_2} + \delta_{\nu,\beta_1} + \delta_{\nu,\beta_2}.
+\end{equation}
+按标准排序，其粒子数表象为
+\begin{equation}
+\Ket{e_2} = \Ket{1_1, \dots, 0_{\alpha_1}, \dots, 0_{\alpha_2}, \dots, 1_N, 0_{N+1}, \dots, 1_{\beta_1}, \dots, 1_{\beta_2}, \dots}.
+\end{equation}
+计算 $\hat{c}_{\beta_1}^\dag \hat{c}_{\beta_2}^\dag \hat{c}_{\alpha_2} \hat{c}_{\alpha_1} \Ket{g}$ 与标准排序态 $\Ket{e_2}$ 的符号关系：
+\begin{enumerate}[label=(\roman*), leftmargin=2.8em, itemsep=0.35em]
+\item $\hat{c}_{\alpha_1}$ 向右穿过 $\alpha_1 - 1$ 个产生算符并消去 $\hat{c}_{\alpha_1}^\dag$，产生符号 $(-1)^{\alpha_1 - 1}$；
+\item 在余下的 $N - 1$ 个产生算符中，$\hat{c}_{\alpha_2}^\dag$ 位于第 $\alpha_2 - 1$ 个位置，故 $\hat{c}_{\alpha_2}$ 向右穿过 $\alpha_2 - 2$ 个产生算符并消去 $\hat{c}_{\alpha_2}^\dag$，产生符号 $(-1)^{\alpha_2 - 2}$；
+\item 余下 $N - 2$ 个产生算符的指标均小于 $\beta_1 < \beta_2$。先将 $\hat{c}_{\beta_2}^\dag$ 向右穿过这 $N - 2$ 个算符置于最右端，产生符号 $(-1)^{N - 2}$；
+\item 再将 $\hat{c}_{\beta_1}^\dag$ 向右穿过这 $N - 2$ 个算符置于 $\hat{c}_{\beta_2}^\dag$ 左侧，又产生符号 $(-1)^{N - 2}$。
+\end{enumerate}
+总的符号因子为
+\begin{equation}
+(-1)^{(\alpha_1 - 1) + (\alpha_2 - 2) + 2(N - 2)} = (-1)^{\alpha_1 + \alpha_2 - 3} = (-1)^{\alpha_1 + \alpha_2 + 1}.
+\end{equation}
+因此，标准排序的双粒子-双空穴激发态写为
+\begin{equation}
+\Ket{e_2} = (-1)^{\alpha_1 + \alpha_2 + 1} \hat{c}_{\beta_1}^\dag \hat{c}_{\beta_2}^\dag \hat{c}_{\alpha_2} \hat{c}_{\alpha_1} \Ket{g}
+\qquad (1 \le \alpha_1 < \alpha_2 \le N < \beta_1 < \beta_2).
+\end{equation}
+（注：若将产生与湮灭算符顺序同时反写为 $\hat{c}_{\beta_2}^\dag \hat{c}_{\beta_1}^\dag \hat{c}_{\alpha_1} \hat{c}_{\alpha_2}$，因产生算符间和湮灭算符间各交换一次共产生 $(-1)^2 = +1$，符号保持不变。）
+
+\item \textbf{总动量算符在激发态 $\Ket{e_2}$ 上的平均值。}
+在二次量子化表象下，总动量算符为单粒子算符，表达为
+\begin{equation}
+\hat{\bm{P}} = \sum_\nu (\hbar\bm{k}_\nu)\,\hat{c}_\nu^\dag \hat{c}_\nu = \sum_\nu (\hbar\bm{k}_\nu)\,\hat{n}_\nu.
+\end{equation}
+粒子数表象态矢 $\Ket{e_2}$ 是每个单粒子粒子数算符 $\hat{n}_\nu$ 的共同本征态，满足 $\hat{n}_\nu \Ket{e_2} = n_\nu^{(e_2)} \Ket{e_2}$ 且已归一化 $\Braket{e_2|e_2} = 1$。因此，
+\begin{align}
+\Braket{e_2|\hat{\bm{P}}|e_2}
+&= \sum_\nu (\hbar\bm{k}_\nu)\Braket{e_2|\hat{n}_\nu|e_2}
+ = \sum_\nu (\hbar\bm{k}_\nu)\, n_\nu^{(e_2)} \nonumber \\
+&= \sum_\nu (\hbar\bm{k}_\nu)\bigl(n_\nu^{(g)} - \delta_{\nu,\alpha_1} - \delta_{\nu,\alpha_2} + \delta_{\nu,\beta_1} + \delta_{\nu,\beta_2}\bigr) \nonumber \\
+&= \sum_{\nu=1}^{N} (\hbar\bm{k}_\nu) + \hbar(\bm{k}_{\beta_1} + \bm{k}_{\beta_2} - \bm{k}_{\alpha_1} - \bm{k}_{\alpha_2}) \nonumber \\
+&= \Braket{g|\hat{\bm{P}}|g} + \hbar(\bm{k}_{\beta_1} + \bm{k}_{\beta_2} - \bm{k}_{\alpha_1} - \bm{k}_{\alpha_2}).
+\end{align}
+对于自由电子的闭壳层基态（费米面在动量空间具有反演对称性 $\bm{k} \leftrightarrow -\bm{k}$），所有被占据态的动量两两抵消（$\bm{k} = \bm{0}$ 态自身贡献为零），故基态总动量为
+\begin{equation}
+\Braket{g|\hat{\bm{P}}|g} = \sum_{|\bm{k}| \le k_F,\,\sigma} \hbar\bm{k} = \bm{0}.
+\end{equation}
+由此得到总动量算符在激发态 $\Ket{e_2}$ 上的平均值为
+\begin{equation}
+\Braket{e_2|\hat{\bm{P}}|e_2} = \hbar\bigl(\bm{k}_{\beta_1} + \bm{k}_{\beta_2} - \bm{k}_{\alpha_1} - \bm{k}_{\alpha_2}\bigr).
+\end{equation}
+\textit{物理意义：}该结果等于两个被激发电子的动量 $\hbar\bm{k}_{\beta_1} + \hbar\bm{k}_{\beta_2}$ 与费米海内留下的两个空穴的有效动量 $(-\hbar\bm{k}_{\alpha_1}) + (-\hbar\bm{k}_{\alpha_2})$ 之和。（若基态因壳层未填满而不具反演对称性，则保留 $\Braket{g|\hat{\bm{P}}|g}$ 一项即可。）
+\end{enumerate}
+\end{answer}
+\clearpage
+
+% ============================================================
+% 题目四十八
+% ============================================================
+\begin{problem}
+设一自旋为零的全同玻色子体系哈密顿算符为：
+\begin{equation}
+\hat{H} = \sum_{\bm{k}} E_k \hat{a}_{\bm{k}}^\dag \hat{a}_{\bm{k}}
++ \frac{1}{2} \sum_{\bm{k}_1, \bm{k}_2, \bm{k}_3, \bm{k}_4} V_{\bm{k}_1, \bm{k}_2; \bm{k}_3, \bm{k}_4} \hat{a}_{\bm{k}_1}^\dag \hat{a}_{\bm{k}_2}^\dag \hat{a}_{\bm{k}_3} \hat{a}_{\bm{k}_4}.
+\end{equation}
+求 $[\hat{\bm{P}}, \hat{H}]$，其中 $\hat{\bm{P}} = \sum_{\bm{k}} (\hbar\bm{k})\,\hat{a}_{\bm{k}}^\dag \hat{a}_{\bm{k}}$ 为总动量算符，$E_k = \dfrac{\hbar^2 k^2}{2m}$。
+\end{problem}
+\begin{answer}
+自旋为零的全同玻色子产生与湮灭算符满足正则对易关系
+\begin{equation}
+[\hat{a}_{\bm{k}}, \hat{a}_{\bm{k}'}^\dag] = \delta_{\bm{k}, \bm{k}'}, \qquad
+[\hat{a}_{\bm{k}}, \hat{a}_{\bm{k}'}] = [\hat{a}_{\bm{k}}^\dag, \hat{a}_{\bm{k}'}^\dag] = 0.
+\end{equation}
+\textbf{第一步：计算总动量算符与单个产生、湮灭算符的对易子。}
+利用算符恒等式 $[AB, C] = A[B, C] + [A, C]B$，先计算单模粒子数算符 $\hat{n}_{\bm{k}} = \hat{a}_{\bm{k}}^\dag \hat{a}_{\bm{k}}$ 与 $\hat{a}_{\bm{q}}^\dag$、$\hat{a}_{\bm{q}}$ 的对易子：
+\begin{align}
+[\hat{a}_{\bm{k}}^\dag \hat{a}_{\bm{k}}, \hat{a}_{\bm{q}}^\dag]
+&= \hat{a}_{\bm{k}}^\dag [\hat{a}_{\bm{k}}, \hat{a}_{\bm{q}}^\dag]
+ + [\hat{a}_{\bm{k}}^\dag, \hat{a}_{\bm{q}}^\dag]\hat{a}_{\bm{k}}
+ = \hat{a}_{\bm{k}}^\dag \delta_{\bm{k}, \bm{q}} + 0
+ = \delta_{\bm{k}, \bm{q}}\,\hat{a}_{\bm{k}}^\dag, \\
+[\hat{a}_{\bm{k}}^\dag \hat{a}_{\bm{k}}, \hat{a}_{\bm{q}}]
+&= \hat{a}_{\bm{k}}^\dag [\hat{a}_{\bm{k}}, \hat{a}_{\bm{q}}]
+ + [\hat{a}_{\bm{k}}^\dag, \hat{a}_{\bm{q}}]\hat{a}_{\bm{k}}
+ = 0 + (-\delta_{\bm{k}, \bm{q}})\hat{a}_{\bm{k}}
+ = -\delta_{\bm{k}, \bm{q}}\,\hat{a}_{\bm{k}}.
+\end{align}
+对 $\bm{k}$ 求和并乘以 $\hbar\bm{k}$，即得
+\begin{align}
+[\hat{\bm{P}}, \hat{a}_{\bm{q}}^\dag]
+&= \sum_{\bm{k}} (\hbar\bm{k})\,[\hat{a}_{\bm{k}}^\dag \hat{a}_{\bm{k}}, \hat{a}_{\bm{q}}^\dag]
+ = \sum_{\bm{k}} (\hbar\bm{k})\,\delta_{\bm{k}, \bm{q}}\,\hat{a}_{\bm{k}}^\dag
+ = \hbar\bm{q}\,\hat{a}_{\bm{q}}^\dag, \\
+[\hat{\bm{P}}, \hat{a}_{\bm{q}}]
+&= \sum_{\bm{k}} (\hbar\bm{k})\,[\hat{a}_{\bm{k}}^\dag \hat{a}_{\bm{k}}, \hat{a}_{\bm{q}}]
+ = -\sum_{\bm{k}} (\hbar\bm{k})\,\delta_{\bm{k}, \bm{q}}\,\hat{a}_{\bm{k}}
+ = -\hbar\bm{q}\,\hat{a}_{\bm{q}}.
+\end{align}
+
+\textbf{第二步：计算动能项的对易子 $[\hat{\bm{P}}, \hat{H}_0]$。}
+记 $\hat{H}_0 = \sum_{\bm{q}} E_q \hat{a}_{\bm{q}}^\dag \hat{a}_{\bm{q}}$（$E_q = \frac{\hbar^2 q^2}{2m}$）。利用算符恒等式 $[A, BC] = [A, B]C + B[A, C]$：
+\begin{align}
+[\hat{\bm{P}}, \hat{a}_{\bm{q}}^\dag \hat{a}_{\bm{q}}]
+&= [\hat{\bm{P}}, \hat{a}_{\bm{q}}^\dag]\hat{a}_{\bm{q}}
+ + \hat{a}_{\bm{q}}^\dag[\hat{\bm{P}}, \hat{a}_{\bm{q}}] \nonumber \\
+&= (\hbar\bm{q}\,\hat{a}_{\bm{q}}^\dag)\hat{a}_{\bm{q}}
+ + \hat{a}_{\bm{q}}^\dag(-\hbar\bm{q}\,\hat{a}_{\bm{q}})
+ = \bm{0}.
+\end{align}
+对 $\bm{q}$ 求和得
+\begin{equation}
+[\hat{\bm{P}}, \hat{H}_0] = \sum_{\bm{q}} E_q [\hat{\bm{P}}, \hat{a}_{\bm{q}}^\dag \hat{a}_{\bm{q}}] = \bm{0}.
+\end{equation}
+
+\textbf{第三步：计算相互作用项的对易子 $[\hat{\bm{P}}, \hat{V}]$。}
+记 $\hat{V} = \frac{1}{2}\sum_{\bm{k}_1, \bm{k}_2, \bm{k}_3, \bm{k}_4} V_{\bm{k}_1, \bm{k}_2; \bm{k}_3, \bm{k}_4}\hat{a}_{\bm{k}_1}^\dag \hat{a}_{\bm{k}_2}^\dag \hat{a}_{\bm{k}_3} \hat{a}_{\bm{k}_4}$。反复应用导子法则 $[A, BC] = [A, B]C + B[A, C]$，得
+\begin{align}
+[\hat{\bm{P}}, \hat{a}_{\bm{k}_1}^\dag \hat{a}_{\bm{k}_2}^\dag \hat{a}_{\bm{k}_3} \hat{a}_{\bm{k}_4}]
+&= [\hat{\bm{P}}, \hat{a}_{\bm{k}_1}^\dag]\hat{a}_{\bm{k}_2}^\dag \hat{a}_{\bm{k}_3} \hat{a}_{\bm{k}_4}
+ + \hat{a}_{\bm{k}_1}^\dag [\hat{\bm{P}}, \hat{a}_{\bm{k}_2}^\dag]\hat{a}_{\bm{k}_3} \hat{a}_{\bm{k}_4} \nonumber \\
+&\quad + \hat{a}_{\bm{k}_1}^\dag \hat{a}_{\bm{k}_2}^\dag [\hat{\bm{P}}, \hat{a}_{\bm{k}_3}]\hat{a}_{\bm{k}_4}
+ + \hat{a}_{\bm{k}_1}^\dag \hat{a}_{\bm{k}_2}^\dag \hat{a}_{\bm{k}_3}[\hat{\bm{P}}, \hat{a}_{\bm{k}_4}] \nonumber \\
+&= (\hbar\bm{k}_1 + \hbar\bm{k}_2 - \hbar\bm{k}_3 - \hbar\bm{k}_4)\,
+   \hat{a}_{\bm{k}_1}^\dag \hat{a}_{\bm{k}_2}^\dag \hat{a}_{\bm{k}_3} \hat{a}_{\bm{k}_4}.
+\end{align}
+因此，对于一般的两体相互作用矩阵元 $V_{\bm{k}_1, \bm{k}_2; \bm{k}_3, \bm{k}_4}$，有
+\begin{equation}
+[\hat{\bm{P}}, \hat{H}]
+= [\hat{\bm{P}}, \hat{H}_0] + [\hat{\bm{P}}, \hat{V}]
+= \frac{1}{2} \sum_{\bm{k}_1, \bm{k}_2, \bm{k}_3, \bm{k}_4}
+  \hbar(\bm{k}_1 + \bm{k}_2 - \bm{k}_3 - \bm{k}_4)\,
+  V_{\bm{k}_1, \bm{k}_2; \bm{k}_3, \bm{k}_4}\,
+  \hat{a}_{\bm{k}_1}^\dag \hat{a}_{\bm{k}_2}^\dag \hat{a}_{\bm{k}_3} \hat{a}_{\bm{k}_4}.
+\end{equation}
+
+\textbf{第四步：平移不变两体相互作用的情形。}
+若两体相互作用具有空间平移不变性，即仅依赖于两粒子的相对位置 $V(\bm{r}_1, \bm{r}_2) = V(\bm{r}_1 - \bm{r}_2)$，在箱归一化平面波基 $\Braket{\bm{r}|\bm{k}} = \Omega^{-1/2}\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{r}}$ 下，矩阵元为
+\begin{equation}
+V_{\bm{k}_1, \bm{k}_2; \bm{k}_3, \bm{k}_4}
+= \frac{1}{\Omega^2} \iint \mathrm{e}^{-\mathrm{i}(\bm{k}_1\cdot\bm{r}_1 + \bm{k}_2\cdot\bm{r}_2)}\,
+  V(\bm{r}_1 - \bm{r}_2)\,
+  \mathrm{e}^{\mathrm{i}(\bm{k}_3\cdot\bm{r}_1 + \bm{k}_4\cdot\bm{r}_2)}\,
+  \mathrm{d}\bm{r}_1\,\mathrm{d}\bm{r}_2.
+\end{equation}
+作变量代换 $\bm{r} = \bm{r}_1 - \bm{r}_2$，$\bm{R} = \bm{r}_2$（雅可比行列式为 $1$），则相位因子整理为
+\begin{equation}
+-(\bm{k}_1 - \bm{k}_3)\cdot\bm{r}_1 - (\bm{k}_2 - \bm{k}_4)\cdot\bm{r}_2
+= -(\bm{k}_1 - \bm{k}_3)\cdot\bm{r} - (\bm{k}_1 + \bm{k}_2 - \bm{k}_3 - \bm{k}_4)\cdot\bm{R}.
+\end{equation}
+先对 $\bm{R}$ 积分给出 $\Omega\,\delta_{\bm{k}_1 + \bm{k}_2,\,\bm{k}_3 + \bm{k}_4}$（在连续极限下为 $(2\pi)^3\delta(\bm{k}_1 + \bm{k}_2 - \bm{k}_3 - \bm{k}_4)$），故
+\begin{equation}
+V_{\bm{k}_1, \bm{k}_2; \bm{k}_3, \bm{k}_4}
+= \delta_{\bm{k}_1 + \bm{k}_2,\,\bm{k}_3 + \bm{k}_4}\,\tilde{V}(\bm{k}_1 - \bm{k}_3),
+\qquad
+\tilde{V}(\bm{q}) \equiv \frac{1}{\Omega}\int V(\bm{r})\,\mathrm{e}^{-\mathrm{i}\bm{q}\cdot\bm{r}}\,\mathrm{d}\bm{r}.
+\end{equation}
+（注：若两体矩阵元采用 $\Braket{\bm{k}_1,\bm{k}_2|\hat{V}|\bm{k}_4,\bm{k}_3}$ 约定，仅 $\tilde{V}$ 的自变量变为 $\bm{k}_1 - \bm{k}_4$，克罗内克符号仍为 $\delta_{\bm{k}_1 + \bm{k}_2,\,\bm{k}_3 + \bm{k}_4}$。）由于 $(\bm{k}_1 + \bm{k}_2 - \bm{k}_3 - \bm{k}_4)\,\delta_{\bm{k}_1 + \bm{k}_2,\,\bm{k}_3 + \bm{k}_4} = \bm{0}$，代入上式得
+\begin{equation}
+[\hat{\bm{P}}, \hat{H}] = \bm{0}.
+\end{equation}
+\textit{物理意义：}由海森堡运动方程 $\frac{\mathrm{d}\hat{\bm{P}}}{\mathrm{d}t} = \frac{1}{\mathrm{i}\hbar}[\hat{\bm{P}}, \hat{H}]$ 可知，当体系具有空间平移不变性（两体相互作用仅依赖于相对坐标）时，总动量算符与哈密顿量对易，体系总动量守恒。
+\end{answer}
+\clearpage
+
+% ============================================================
+% 题目四十九
+% ============================================================
+\begin{problem}
+设一自旋为 $\dfrac{1}{2}$ 的全同费米子体系哈密顿算符为：
+\begin{equation}
+\hat{H} = \sum_{i,j} E_{ij}\bigl(\hat{c}_{i\uparrow}^\dag \hat{c}_{j\uparrow} + \hat{c}_{i\downarrow}^\dag \hat{c}_{j\downarrow}\bigr)
++ \frac{U}{2}\sum_i \bigl(\hat{c}_{i\uparrow}^\dag \hat{c}_{i\uparrow}\hat{c}_{i\downarrow}^\dag \hat{c}_{i\downarrow}
++ \hat{c}_{i\downarrow}^\dag \hat{c}_{i\downarrow}\hat{c}_{i\uparrow}^\dag \hat{c}_{i\uparrow}\bigr).
+\end{equation}
+求 $[\hat{H}, \hat{N}]$，其中 $\hat{N} = \sum_i \bigl(\hat{c}_{i\uparrow}^\dag \hat{c}_{i\uparrow} + \hat{c}_{i\downarrow}^\dag \hat{c}_{i\downarrow}\bigr)$ 为粒子数算符。（提示：可利用算符恒等式 $[A, BC] = \{A, B\}C - B\{A, C\}$。）
+\end{problem}
+\begin{answer}
+全同费米子产生与湮灭算符满足正则反对易关系
+\begin{equation}
+\{\hat{c}_{i\sigma}, \hat{c}_{j\sigma'}^\dag\} = \delta_{ij}\delta_{\sigma\sigma'}, \qquad
+\{\hat{c}_{i\sigma}, \hat{c}_{j\sigma'}\} = \{\hat{c}_{i\sigma}^\dag, \hat{c}_{j\sigma'}^\dag\} = 0,
+\end{equation}
+其中 $i, j$ 为格点（或单粒子轨道）指标，$\sigma, \sigma' \in \{\uparrow, \downarrow\}$ 为自旋指标。先验证题目所提示的算符恒等式：
+\begin{equation}
+\{A, B\}C - B\{A, C\} = (AB + BA)C - B(AC + CA) = ABC - BCA = [A, BC].
+\end{equation}
+将总粒子数算符的哑指标改写为 $l, \sigma'$ 以免与哈密顿量中的指标混淆：
+\begin{equation}
+\hat{N} = \sum_{l, \sigma'} \hat{c}_{l\sigma'}^\dag \hat{c}_{l\sigma'} = \sum_{l, \sigma'} \hat{n}_{l\sigma'},
+\qquad \hat{n}_{l\sigma'} \equiv \hat{c}_{l\sigma'}^\dag \hat{c}_{l\sigma'}.
+\end{equation}
+
+\textbf{第一步：计算单个产生、湮灭算符与 $\hat{N}$ 的对易子。}
+应用恒等式 $[A, BC] = \{A, B\}C - B\{A, C\}$ 及费米子反对易关系：
+\begin{align}
+[\hat{c}_{i\sigma}^\dag, \hat{c}_{l\sigma'}^\dag \hat{c}_{l\sigma'}]
+&= \{\hat{c}_{i\sigma}^\dag, \hat{c}_{l\sigma'}^\dag\}\hat{c}_{l\sigma'}
+ - \hat{c}_{l\sigma'}^\dag \{\hat{c}_{i\sigma}^\dag, \hat{c}_{l\sigma'}\} \nonumber \\
+&= 0 - \hat{c}_{l\sigma'}^\dag (\delta_{il}\delta_{\sigma\sigma'})
+ = -\delta_{il}\delta_{\sigma\sigma'}\,\hat{c}_{i\sigma}^\dag,
+\end{align}
+\begin{align}
+[\hat{c}_{j\sigma}, \hat{c}_{l\sigma'}^\dag \hat{c}_{l\sigma'}]
+&= \{\hat{c}_{j\sigma}, \hat{c}_{l\sigma'}^\dag\}\hat{c}_{l\sigma'}
+ - \hat{c}_{l\sigma'}^\dag \{\hat{c}_{j\sigma}, \hat{c}_{l\sigma'}\} \nonumber \\
+&= (\delta_{jl}\delta_{\sigma\sigma'})\hat{c}_{l\sigma'} - 0
+ = \delta_{jl}\delta_{\sigma\sigma'}\,\hat{c}_{j\sigma}.
+\end{align}
+对指标 $l$ 和 $\sigma'$ 求和，立即得到
+\begin{align}
+[\hat{c}_{i\sigma}^\dag, \hat{N}]
+&= \sum_{l, \sigma'} \bigl(-\delta_{il}\delta_{\sigma\sigma'}\,\hat{c}_{i\sigma}^\dag\bigr)
+ = -\hat{c}_{i\sigma}^\dag, \\
+[\hat{c}_{j\sigma}, \hat{N}]
+&= \sum_{l, \sigma'} \bigl(\delta_{jl}\delta_{\sigma\sigma'}\,\hat{c}_{j\sigma}\bigr)
+ = \hat{c}_{j\sigma}.
+\end{align}
+
+\textbf{第二步：计算单粒子项与 $\hat{N}$ 的对易子。}
+记 $\hat{H}_0 = \sum_{i,j,\sigma} E_{ij}\hat{c}_{i\sigma}^\dag \hat{c}_{j\sigma}$。利用算符恒等式 $[AB, C] = A[B, C] + [A, C]B$：
+\begin{align}
+[\hat{c}_{i\sigma}^\dag \hat{c}_{j\sigma}, \hat{N}]
+&= \hat{c}_{i\sigma}^\dag [\hat{c}_{j\sigma}, \hat{N}]
+ + [\hat{c}_{i\sigma}^\dag, \hat{N}]\hat{c}_{j\sigma} \nonumber \\
+&= \hat{c}_{i\sigma}^\dag \hat{c}_{j\sigma} - \hat{c}_{i\sigma}^\dag \hat{c}_{j\sigma}
+ = 0.
+\end{align}
+对 $i, j, \sigma$ 求和，得到
+\begin{equation}
+[\hat{H}_0, \hat{N}]
+= \sum_{i,j} E_{ij}\bigl([\hat{c}_{i\uparrow}^\dag \hat{c}_{j\uparrow}, \hat{N}]
++ [\hat{c}_{i\downarrow}^\dag \hat{c}_{j\downarrow}, \hat{N}]\bigr) = 0.
+\end{equation}
+特别地，取 $j = i$，立即得到任意单态粒子数算符均与总粒子数算符对易：
+\begin{equation}
+[\hat{n}_{i\sigma}, \hat{N}] = [\hat{c}_{i\sigma}^\dag \hat{c}_{i\sigma}, \hat{N}] = 0.
+\end{equation}
+
+\textbf{第三步：计算在位相互作用项与 $\hat{N}$ 的对易子。}
+记相互作用项为 $\hat{H}_U = \frac{U}{2}\sum_i (\hat{n}_{i\uparrow}\hat{n}_{i\downarrow} + \hat{n}_{i\downarrow}\hat{n}_{i\uparrow})$。再次利用 $[AB, C] = A[B, C] + [A, C]B$ 与 $[\hat{n}_{i\sigma}, \hat{N}] = 0$：
+\begin{align}
+[\hat{n}_{i\uparrow}\hat{n}_{i\downarrow}, \hat{N}]
+&= \hat{n}_{i\uparrow}[\hat{n}_{i\downarrow}, \hat{N}]
+ + [\hat{n}_{i\uparrow}, \hat{N}]\hat{n}_{i\downarrow} = 0, \\
+[\hat{n}_{i\downarrow}\hat{n}_{i\uparrow}, \hat{N}]
+&= \hat{n}_{i\downarrow}[\hat{n}_{i\uparrow}, \hat{N}]
+ + [\hat{n}_{i\downarrow}, \hat{N}]\hat{n}_{i\uparrow} = 0.
+\end{align}
+对 $i$ 求和得
+\begin{equation}
+[\hat{H}_U, \hat{N}]
+= \frac{U}{2}\sum_i \bigl([\hat{n}_{i\uparrow}\hat{n}_{i\downarrow}, \hat{N}]
++ [\hat{n}_{i\downarrow}\hat{n}_{i\uparrow}, \hat{N}]\bigr) = 0.
+\end{equation}
+
+\textbf{结论：}综合以上两部分的结果，得
+\begin{equation}
+[\hat{H}, \hat{N}] = [\hat{H}_0, \hat{N}] + [\hat{H}_U, \hat{N}] = 0.
+\end{equation}
+\textit{物理意义：}该哈密顿量（即 Hubbard 模型）中的每一项都包含等数目的产生算符与湮灭算符，具有整体 $\mathrm{U}(1)$ 规范对称性，因此体系总粒子数是守恒量。
+\end{answer}
+\clearpage
+
+% ============================================================
+% 题目五十
+% ============================================================
+\begin{problem}
+设一全同玻色子系统哈密顿算符的场算符表达式为
+\begin{equation}
+\hat{H} = \int \hat{\psi}^\dag(\bm{r})\left(-\frac{\hbar^2 \nabla^2}{2\mu}\right)\hat{\psi}(\bm{r})\,\mathrm{d}\bm{r}
++ \frac{1}{2}\iint \hat{\psi}^\dag(\bm{r})\hat{\psi}^\dag(\bm{r}')\,v(\bm{r} - \bm{r}')\,\hat{\psi}(\bm{r}')\hat{\psi}(\bm{r})\,\mathrm{d}\bm{r}\,\mathrm{d}\bm{r}'.
+\end{equation}
+利用场算符的性质，计算 $[\hat{\psi}^\dag(\bm{r}), \hat{H}]$。（原题记号 $\hat{\psi}^\dag(\hat{\bm{r}})$ 中坐标变量按惯例理解为 $\bm{r}$。）
+\end{problem}
+\begin{answer}
+全同玻色子的等时场算符满足如下正则对易关系：
+\begin{equation}
+[\hat{\psi}(\bm{r}), \hat{\psi}^\dag(\bm{r}')] = \delta(\bm{r} - \bm{r}'), \qquad
+[\hat{\psi}(\bm{r}), \hat{\psi}(\bm{r}')] = [\hat{\psi}^\dag(\bm{r}), \hat{\psi}^\dag(\bm{r}')] = 0.
+\end{equation}
+由对易子的反对称性，有
+\begin{equation}
+[\hat{\psi}^\dag(\bm{r}), \hat{\psi}(\bm{r}')] = -[\hat{\psi}(\bm{r}'), \hat{\psi}^\dag(\bm{r})] = -\delta(\bm{r}' - \bm{r}) = -\delta(\bm{r} - \bm{r}').
+\end{equation}
+
+为避免积分哑变量与外坐标 $\bm{r}$ 冲突，将哈密顿算符写为 $\hat{H} = \hat{H}_0 + \hat{V}$，其中
+\begin{align}
+\hat{H}_0 &= \int \hat{\psi}^\dag(\bm{r}')\left(-\frac{\hbar^2 \nabla_{\bm{r}'}^2}{2\mu}\right)\hat{\psi}(\bm{r}')\,\mathrm{d}\bm{r}', \\
+\hat{V} &= \frac{1}{2}\iint \hat{\psi}^\dag(\bm{r}_1)\hat{\psi}^\dag(\bm{r}_2)\,v(\bm{r}_1 - \bm{r}_2)\,\hat{\psi}(\bm{r}_2)\hat{\psi}(\bm{r}_1)\,\mathrm{d}\bm{r}_1\,\mathrm{d}\bm{r}_2.
+\end{align}
+
+\textbf{第一步：计算动能项的对易子 $[\hat{\psi}^\dag(\bm{r}), \hat{H}_0]$。}
+由于微分算符 $\nabla_{\bm{r}'}^2$ 仅对 $\bm{r}'$ 求导，不对 $\bm{r}$ 求导，它可与 $\hat{\psi}^\dag(\bm{r})$ 交换位置。利用 $[A, BC] = [A, B]C + B[A, C]$ 与 $[\hat{\psi}^\dag(\bm{r}), \hat{\psi}^\dag(\bm{r}')] = 0$：
+\begin{align}
+[\hat{\psi}^\dag(\bm{r}), \hat{H}_0]
+&= \int \left[\hat{\psi}^\dag(\bm{r}),\, \hat{\psi}^\dag(\bm{r}')\left(-\frac{\hbar^2 \nabla_{\bm{r}'}^2}{2\mu}\hat{\psi}(\bm{r}')\right)\right]\mathrm{d}\bm{r}' \nonumber \\
+&= \int \hat{\psi}^\dag(\bm{r}')\left(-\frac{\hbar^2 \nabla_{\bm{r}'}^2}{2\mu}\right)\bigl[\hat{\psi}^\dag(\bm{r}), \hat{\psi}(\bm{r}')\bigr]\,\mathrm{d}\bm{r}' \nonumber \\
+&= \int \hat{\psi}^\dag(\bm{r}')\left(-\frac{\hbar^2 \nabla_{\bm{r}'}^2}{2\mu}\right)\bigl(-\delta(\bm{r}' - \bm{r})\bigr)\,\mathrm{d}\bm{r}' \nonumber \\
+&= \frac{\hbar^2}{2\mu}\int \hat{\psi}^\dag(\bm{r}')\,\nabla_{\bm{r}'}^2 \delta(\bm{r}' - \bm{r})\,\mathrm{d}\bm{r}'.
+\end{align}
+假设场算符在空间无穷远处趋于零（或满足周期性边界条件），对 $\bm{r}'$ 连续进行两次分部积分，两次边界项均消失，且两次负号相消：
+\begin{align}
+[\hat{\psi}^\dag(\bm{r}), \hat{H}_0]
+&= -\frac{\hbar^2}{2\mu}\int \bigl(\nabla_{\bm{r}'}\hat{\psi}^\dag(\bm{r}')\bigr)\cdot\bigl(\nabla_{\bm{r}'}\delta(\bm{r}' - \bm{r})\bigr)\,\mathrm{d}\bm{r}' \nonumber \\
+&= \frac{\hbar^2}{2\mu}\int \bigl(\nabla_{\bm{r}'}^2 \hat{\psi}^\dag(\bm{r}')\bigr)\,\delta(\bm{r}' - \bm{r})\,\mathrm{d}\bm{r}' \nonumber \\
+&= \frac{\hbar^2 \nabla^2}{2\mu}\,\hat{\psi}^\dag(\bm{r})
+ = -\left(-\frac{\hbar^2 \nabla^2}{2\mu}\right)\hat{\psi}^\dag(\bm{r}).
+\end{align}
+
+\textbf{第二步：计算相互作用项的对易子 $[\hat{\psi}^\dag(\bm{r}), \hat{V}]$。}
+因为 $v(\bm{r}_1 - \bm{r}_2)$ 是普通 $c$-数函数，且 $\hat{\psi}^\dag(\bm{r})$ 与 $\hat{\psi}^\dag(\bm{r}_1)$、$\hat{\psi}^\dag(\bm{r}_2)$ 均对易，反复利用 $[A, BC] = [A, B]C + B[A, C]$ 得
+\begin{align}
+&\bigl[\hat{\psi}^\dag(\bm{r}),\, \hat{\psi}^\dag(\bm{r}_1)\hat{\psi}^\dag(\bm{r}_2)\hat{\psi}(\bm{r}_2)\hat{\psi}(\bm{r}_1)\bigr] \nonumber \\
+&\quad = \hat{\psi}^\dag(\bm{r}_1)\hat{\psi}^\dag(\bm{r}_2)\bigl[\hat{\psi}^\dag(\bm{r}),\, \hat{\psi}(\bm{r}_2)\hat{\psi}(\bm{r}_1)\bigr] \nonumber \\
+&\quad = \hat{\psi}^\dag(\bm{r}_1)\hat{\psi}^\dag(\bm{r}_2)\Bigl([\hat{\psi}^\dag(\bm{r}), \hat{\psi}(\bm{r}_2)]\hat{\psi}(\bm{r}_1)
+       + \hat{\psi}(\bm{r}_2)[\hat{\psi}^\dag(\bm{r}), \hat{\psi}(\bm{r}_1)]\Bigr) \nonumber \\
+&\quad = -\hat{\psi}^\dag(\bm{r}_1)\hat{\psi}^\dag(\bm{r}_2)\Bigl(\delta(\bm{r} - \bm{r}_2)\hat{\psi}(\bm{r}_1)
+       + \delta(\bm{r} - \bm{r}_1)\hat{\psi}(\bm{r}_2)\Bigr).
+\end{align}
+代回双重积分，并分别利用 $\delta(\bm{r} - \bm{r}_2)$ 积去 $\bm{r}_2$、利用 $\delta(\bm{r} - \bm{r}_1)$ 积去 $\bm{r}_1$：
+\begin{align}
+[\hat{\psi}^\dag(\bm{r}), \hat{V}]
+&= -\frac{1}{2}\iint v(\bm{r}_1 - \bm{r}_2)\,\hat{\psi}^\dag(\bm{r}_1)\hat{\psi}^\dag(\bm{r}_2)\delta(\bm{r} - \bm{r}_2)\hat{\psi}(\bm{r}_1)\,\mathrm{d}\bm{r}_1\,\mathrm{d}\bm{r}_2 \nonumber \\
+&\quad -\frac{1}{2}\iint v(\bm{r}_1 - \bm{r}_2)\,\hat{\psi}^\dag(\bm{r}_1)\hat{\psi}^\dag(\bm{r}_2)\delta(\bm{r} - \bm{r}_1)\hat{\psi}(\bm{r}_2)\,\mathrm{d}\bm{r}_1\,\mathrm{d}\bm{r}_2 \nonumber \\
+&= -\frac{1}{2}\int v(\bm{r}_1 - \bm{r})\,\hat{\psi}^\dag(\bm{r}_1)\hat{\psi}^\dag(\bm{r})\hat{\psi}(\bm{r}_1)\,\mathrm{d}\bm{r}_1 \nonumber \\
+&\quad -\frac{1}{2}\int v(\bm{r} - \bm{r}_2)\,\hat{\psi}^\dag(\bm{r})\hat{\psi}^\dag(\bm{r}_2)\hat{\psi}(\bm{r}_2)\,\mathrm{d}\bm{r}_2.
+\end{align}
+将两项的积分哑变量统一改记为 $\bm{r}'$，并在第一项中利用玻色场产生算符的对易关系
+$\hat{\psi}^\dag(\bm{r}')\hat{\psi}^\dag(\bm{r}) = \hat{\psi}^\dag(\bm{r})\hat{\psi}^\dag(\bm{r}')$，得
+\begin{equation}
+[\hat{\psi}^\dag(\bm{r}), \hat{V}]
+= -\frac{1}{2}\int \bigl[v(\bm{r}' - \bm{r}) + v(\bm{r} - \bm{r}')\bigr]\,
+  \hat{\psi}^\dag(\bm{r})\hat{\psi}^\dag(\bm{r}')\hat{\psi}(\bm{r}')\,\mathrm{d}\bm{r}'.
+\end{equation}
+对于全同粒子间的对称两体相互作用势，有 $v(\bm{r} - \bm{r}') = v(\bm{r}' - \bm{r})$，故上式化简为
+\begin{equation}
+[\hat{\psi}^\dag(\bm{r}), \hat{V}]
+= -\int \hat{\psi}^\dag(\bm{r})\hat{\psi}^\dag(\bm{r}')\,v(\bm{r} - \bm{r}')\,\hat{\psi}(\bm{r}')\,\mathrm{d}\bm{r}'
+= -\hat{\psi}^\dag(\bm{r})\int v(\bm{r} - \bm{r}')\,\hat{\psi}^\dag(\bm{r}')\hat{\psi}(\bm{r}')\,\mathrm{d}\bm{r}'.
+\end{equation}
+（注意算符顺序：$\hat{\psi}^\dag(\bm{r})$ 必须置于粒子密度算符 $\hat{\psi}^\dag(\bm{r}')\hat{\psi}(\bm{r}')$ 的左侧，因为它在 $\bm{r}' = \bm{r}$ 处与 $\hat{\psi}(\bm{r}')$ 不对易。）
+
+\textbf{第三步：合并结果。}
+将动能项与相互作用项的对易子相加，得到最终结果：
+\begin{equation}
+[\hat{\psi}^\dag(\bm{r}), \hat{H}]
+= \frac{\hbar^2 \nabla^2}{2\mu}\,\hat{\psi}^\dag(\bm{r})
+- \hat{\psi}^\dag(\bm{r})\int v(\bm{r} - \bm{r}')\,\hat{\psi}^\dag(\bm{r}')\hat{\psi}(\bm{r}')\,\mathrm{d}\bm{r}'.
+\end{equation}
+\textit{交叉检验：}若相互作用势为实函数，对已知的海森堡方程结果
+\begin{equation}
+[\hat{\psi}(\bm{r}), \hat{H}]
+= -\frac{\hbar^2 \nabla^2}{2\mu}\,\hat{\psi}(\bm{r})
++ \left(\int v(\bm{r} - \bm{r}')\,\hat{\psi}^\dag(\bm{r}')\hat{\psi}(\bm{r}')\,\mathrm{d}\bm{r}'\right)\hat{\psi}(\bm{r})
+\end{equation}
+两端取厄米共轭，并利用 $[\hat{\psi}^\dag(\bm{r}), \hat{H}] = -[\hat{\psi}(\bm{r}), \hat{H}]^\dag$，所得结果与上式完全一致。
+\end{answer}
+\end{document}

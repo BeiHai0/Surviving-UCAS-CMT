@@ -1,0 +1,450 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\coursename}{高等量子力学}
+\newcommand{\examtitle}{2011 年中科院高等量子力学（1）考试试题与详细解答}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.3em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{2011 年考试试题（金彪，2011.11.10）}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcounter{problem}
+\newenvironment{problem}[1][]
+  {\refstepcounter{problem}%
+   \par\bigskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 第\chinese{problem}题\if\relax\detokenize{#1}\relax\else（#1）\fi}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{prereq}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \colorbox{black!10}{\bfseries 所需基础知识}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{solution}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 详细解答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\allowdisplaybreaks[2]
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \examtitle}\par
+  \vspace{0.5em}
+  {\small 授课教师：金彪\qquad 考试日期：2011.11.10\qquad 注：记号与排版规范与课程讲义保持一致。}
+\end{center}
+\vspace{0.5em}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 写出下列算符在 $x$ 表象中的矩阵元：
+  \begin{enumerate}[label=(\alph*),leftmargin=2.4em,itemsep=0.15em]
+    \item $\frac{1}{2}\left(\hat x\hat p+\hat p\hat x\right)$；\qquad
+    (b) $\exp\left(-\mathrm{i}a\hat x\right)$；\qquad
+    (c) $\exp\left(-\mathrm{i}b\hat p\right)$。
+  \end{enumerate}
+  \item 写出两种相干态的表达式。
+  \item 导出相干态的完备性关系。
+  \item 求出粒子数算符 $\hat N=\hat a^\dag\hat a$ 在相干态表象中的表示。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 坐标表象与动量表象的基本关系：$\Braket{x'|x}=\delta\left(x'-x\right)$，$\Braket{x'|p}=\frac{1}{\sqrt{2\pi\hbar}}\mathrm{e}^{\mathrm{i}px'/\hbar}$，$\Braket{x'|\hat p|x}=-\mathrm{i}\hbar\frac{\partial}{\partial x'}\delta\left(x'-x\right)$，以及动量完备性 $\int_{-\infty}^{\infty}\Ket{p}\Bra{p}\,\mathrm{d}p=\hat I$。
+  \item 相干态 $\Ket{\alpha}$ 满足 $\hat a\Ket{\alpha}=\alpha\Ket{\alpha}$，位移算符 $\hat D\left(\alpha\right)=\mathrm{e}^{\alpha\hat a^\dag-\alpha^*\hat a}$。
+  \item 复平面极坐标积分与 Gamma 函数：$\alpha=r\mathrm{e}^{\mathrm{i}\theta}$，$\mathrm{d}^2\alpha=\mathrm{d}\left(\operatorname{Re}\alpha\right)\,\mathrm{d}\left(\operatorname{Im}\alpha\right)=r\,\mathrm{d}r\,\mathrm{d}\theta$，$\int_0^{\infty}t^n\mathrm{e}^{-t}\,\mathrm{d}t=n!$。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) 三个算符在 $x$ 表象中的矩阵元。}
+\begin{enumerate}[label=(\alph*),leftmargin=2.4em,itemsep=0.25em]
+  \item 对 $\frac{1}{2}\left(\hat x\hat p+\hat p\hat x\right)$，利用 $\Bra{x'}\hat x=x'\Bra{x'}$、$\hat x\Ket{x}=x\Ket{x}$ 及 $\Braket{x'|\hat p|x}=-\mathrm{i}\hbar\frac{\partial}{\partial x'}\delta\left(x'-x\right)$：
+  \begin{equation}
+  \Braket{x'|\frac{1}{2}\left(\hat x\hat p+\hat p\hat x\right)|x}
+  =\frac{x'+x}{2}\Braket{x'|\hat p|x}
+  =-\frac{\mathrm{i}\hbar}{2}\left(x'+x\right)\frac{\partial}{\partial x'}\delta\left(x'-x\right).
+  \end{equation}
+  \item 对 $\exp\left(-\mathrm{i}a\hat x\right)$，利用 $\hat x\Ket{x}=x\Ket{x}$ 得 $\mathrm{e}^{-\mathrm{i}a\hat x}\Ket{x}=\mathrm{e}^{-\mathrm{i}ax}\Ket{x}$，故
+  \begin{equation}
+  \Braket{x'|\exp\left(-\mathrm{i}a\hat x\right)|x}=\mathrm{e}^{-\mathrm{i}ax}\Braket{x'|x}=\mathrm{e}^{-\mathrm{i}ax}\delta\left(x'-x\right).
+  \end{equation}
+  \item 对 $\exp\left(-\mathrm{i}b\hat p\right)$，插入动量表象完备性关系：
+  \begin{align}
+  \Braket{x'|\exp\left(-\mathrm{i}b\hat p\right)|x}
+  &=\int_{-\infty}^{\infty}\Braket{x'|p}\mathrm{e}^{-\mathrm{i}bp}\Braket{p|x}\,\mathrm{d}p\notag\\
+  &=\frac{1}{2\pi\hbar}\int_{-\infty}^{\infty}\mathrm{e}^{\mathrm{i}p\left(x'-x-\hbar b\right)/\hbar}\,\mathrm{d}p
+  =\delta\left(x'-x-\hbar b\right).
+  \end{align}
+\end{enumerate}
+
+\textbf{(2) 相干态的两种常见表达式。}
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=0.2em]
+  \item \textbf{粒子数表象展开式}：
+  \begin{equation}
+  \Ket{\alpha}=\mathrm{e}^{-\left|\alpha\right|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\Ket{n}.
+  \end{equation}
+  \item \textbf{位移算符（指数算符）作用在真空态上的表达式}：
+  \begin{equation}
+  \Ket{\alpha}=\hat D\left(\alpha\right)\Ket{0}=\mathrm{e}^{\alpha\hat a^\dag-\alpha^*\hat a}\Ket{0}
+  =\mathrm{e}^{-\left|\alpha\right|^2/2}\mathrm{e}^{\alpha\hat a^\dag}\Ket{0}.
+  \end{equation}
+\end{enumerate}
+
+\textbf{(3) 导出相干态的完备性关系。}
+
+考虑在复平面 $\mathbb{C}$ 上对投影算符 $\Ket{\alpha}\Bra{\alpha}$ 积分 $\hat I_{\mathrm c}\equiv\frac{1}{\pi}\int_{\mathbb{C}}\Ket{\alpha}\Bra{\alpha}\,\mathrm{d}^2\alpha$，其中 $\mathrm{d}^2\alpha=\mathrm{d}\left(\operatorname{Re}\alpha\right)\,\mathrm{d}\left(\operatorname{Im}\alpha\right)$。将相干态按数态基展开并改用极坐标 $\alpha=r\mathrm{e}^{\mathrm{i}\theta}$（$r\in\left[0,\infty\right)$，$\theta\in\left[0,2\pi\right)$，$\mathrm{d}^2\alpha=r\,\mathrm{d}r\,\mathrm{d}\theta$）：
+\begin{align}
+\frac{1}{\pi}\int_{\mathbb{C}}\Ket{\alpha}\Bra{\alpha}\,\mathrm{d}^2\alpha
+&=\frac{1}{\pi}\sum_{n=0}^{\infty}\sum_{m=0}^{\infty}\frac{\Ket{n}\Bra{m}}{\sqrt{n!m!}}
+\int_0^{\infty}\int_0^{2\pi}\mathrm{e}^{-r^2}r^{n+m}\mathrm{e}^{\mathrm{i}\left(n-m\right)\theta}\,r\,\mathrm{d}r\,\mathrm{d}\theta.
+\end{align}
+先对角度 $\theta$ 积分，利用 $\int_0^{2\pi}\mathrm{e}^{\mathrm{i}\left(n-m\right)\theta}\,\mathrm{d}\theta=2\pi\delta_{nm}$：
+\begin{equation}
+\frac{1}{\pi}\int_{\mathbb{C}}\Ket{\alpha}\Bra{\alpha}\,\mathrm{d}^2\alpha
+=\sum_{n=0}^{\infty}\frac{\Ket{n}\Bra{n}}{n!}\int_0^{\infty}\mathrm{e}^{-r^2}r^{2n}\cdot 2r\,\mathrm{d}r.
+\end{equation}
+作变量代换 $t=r^2$（$\mathrm{d}t=2r\,\mathrm{d}r$），利用 Gamma 函数 $\int_0^{\infty}t^n\mathrm{e}^{-t}\,\mathrm{d}t=n!$：
+\begin{equation}
+\frac{1}{\pi}\int_{\mathbb{C}}\Ket{\alpha}\Bra{\alpha}\,\mathrm{d}^2\alpha
+=\sum_{n=0}^{\infty}\frac{\Ket{n}\Bra{n}}{n!}\cdot n!
+=\sum_{n=0}^{\infty}\Ket{n}\Bra{n}=\hat I.
+\end{equation}
+这就导出了相干态的完备性（过完备性）关系：
+\begin{equation}
+\frac{1}{\pi}\int_{\mathbb{C}}\Ket{\alpha}\Bra{\alpha}\,\mathrm{d}^2\alpha=\hat I.
+\end{equation}
+
+\textbf{(4) 粒子数算符 $\hat N=\hat a^\dag\hat a$ 在相干态表象中的表示。}
+
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=0.25em]
+  \item \textbf{矩阵元表示}：利用 $\Bra{\alpha'}\hat a^\dag=\alpha'^*\Bra{\alpha'}$ 与 $\hat a\Ket{\alpha}=\alpha\Ket{\alpha}$，得
+  \begin{equation}
+  \Braket{\alpha'|\hat N|\alpha}=\Braket{\alpha'|\hat a^\dag\hat a|\alpha}
+  =\alpha'^*\alpha\Braket{\alpha'|\alpha}
+  =\alpha'^*\alpha\exp\left(-\frac{1}{2}\left|\alpha'\right|^2-\frac{1}{2}\left|\alpha\right|^2+\alpha'^*\alpha\right).
+  \end{equation}
+  \item \textbf{微分算符表示}：对任意态 $\Ket{\psi}$，在 Bargmann（全纯）相干态波函数 $f\left(\alpha^*\right)\equiv\mathrm{e}^{\left|\alpha\right|^2/2}\Braket{\alpha|\psi}=\sum_{n=0}^{\infty}\frac{\left(\alpha^*\right)^n}{\sqrt{n!}}\Braket{n|\psi}$ 中，有
+  \begin{equation}
+  \mathrm{e}^{\left|\alpha\right|^2/2}\Braket{\alpha|\hat a^\dag|\psi}=\alpha^* f\left(\alpha^*\right),\qquad
+  \mathrm{e}^{\left|\alpha\right|^2/2}\Braket{\alpha|\hat a|\psi}=\frac{\partial}{\partial\alpha^*}f\left(\alpha^*\right).
+  \end{equation}
+  因此粒子数算符 $\hat N=\hat a^\dag\hat a$ 对应微分算符
+  \begin{equation}
+  \hat N\longleftrightarrow \alpha^*\frac{\partial}{\partial\alpha^*}.
+  \end{equation}
+  若直接作用于 $\psi\left(\alpha,\alpha^*\right)\equiv\Braket{\alpha|\psi}=\mathrm{e}^{-\left|\alpha\right|^2/2}f\left(\alpha^*\right)$，则因 $\frac{\partial}{\partial\alpha^*}\left(\mathrm{e}^{\alpha^*\alpha/2}\psi\right)=\mathrm{e}^{\alpha^*\alpha/2}\left(\frac{\partial}{\partial\alpha^*}+\frac{\alpha}{2}\right)\psi$，有
+  \begin{equation}
+  \Braket{\alpha|\hat N|\psi}=\alpha^*\left(\frac{\partial}{\partial\alpha^*}+\frac{\alpha}{2}\right)\Braket{\alpha|\psi}.
+  \end{equation}
+\end{enumerate}
+\end{solution}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 已知 $\hat H$ 不含时，写出在海森堡表象中力学量 $\hat F$ 的表示，并推导出 $\hat F$ 随时间演化的运动方程。
+  \item 在能量表象中求自由粒子系统的传播子。
+  \item 写出传播子的组合规则。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 当 $\hat H$ 不含时时，时间演化算符为 $\hat U\left(t,t_0\right)=\mathrm{e}^{-\mathrm{i}\hat H\left(t-t_0\right)/\hbar}$。
+  \item 一维自由粒子哈密顿量 $\hat H=\frac{\hat p^2}{2m}$，每个能量 $E>0$ 对应两个简并本征态 $\Ket{E,\pm}$（对应动量 $p=\pm\sqrt{2mE}$），满足能量归一化 $\Braket{E',\sigma'|E,\sigma}=\delta\left(E'-E\right)\delta_{\sigma'\sigma}$。
+  \item 坐标表象完备性 $\int_{-\infty}^{\infty}\Ket{x_1}\Bra{x_1}\,\mathrm{d}x_1=\hat I$ 与时间演化算符群性质 $\hat U\left(t_2,t_0\right)=\hat U\left(t_2,t_1\right)\hat U\left(t_1,t_0\right)$。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) 海森堡绘景中 $\hat F$ 的表示及其运动方程。}
+
+取初始时刻 $t_0=0$，由于 $\hat H$ 不含时，时间演化算符为 $\hat U\left(t\right)=\mathrm{e}^{-\mathrm{i}\hat Ht/\hbar}$。海森堡绘景中力学量算符的表示为
+\begin{equation}
+\hat F_{\mathrm H}\left(t\right)=\mathrm{e}^{\mathrm{i}\hat Ht/\hbar}\hat F_{\mathrm S}\left(t\right)\mathrm{e}^{-\mathrm{i}\hat Ht/\hbar}.
+\end{equation}
+对时间 $t$ 求导：
+\begin{align}
+\frac{\mathrm{d}\hat F_{\mathrm H}\left(t\right)}{\mathrm{d}t}
+&=\frac{\mathrm{i}}{\hbar}\hat H\mathrm{e}^{\mathrm{i}\hat Ht/\hbar}\hat F_{\mathrm S}\left(t\right)\mathrm{e}^{-\mathrm{i}\hat Ht/\hbar}
++\mathrm{e}^{\mathrm{i}\hat Ht/\hbar}\frac{\partial\hat F_{\mathrm S}\left(t\right)}{\partial t}\mathrm{e}^{-\mathrm{i}\hat Ht/\hbar}
+-\frac{\mathrm{i}}{\hbar}\mathrm{e}^{\mathrm{i}\hat Ht/\hbar}\hat F_{\mathrm S}\left(t\right)\mathrm{e}^{-\mathrm{i}\hat Ht/\hbar}\hat H\notag\\
+&=\frac{1}{\mathrm{i}\hbar}\left[\hat F_{\mathrm H}\left(t\right),\hat H\right]+\left(\frac{\partial\hat F_{\mathrm S}}{\partial t}\right)_{\mathrm H}.
+\end{align}
+若 $\hat F_{\mathrm S}$ 不显含时间，则简化为 $\frac{\mathrm{d}\hat F_{\mathrm H}\left(t\right)}{\mathrm{d}t}=\frac{1}{\mathrm{i}\hbar}\left[\hat F_{\mathrm H}\left(t\right),\hat H\right]$。
+
+\textbf{(2) 在能量表象中求一维自由粒子系统的传播子。}
+
+一维自由粒子能量本征值 $E=\frac{p^2}{2m}\ge 0$ 具有二重简并，记 $\sigma=\pm$ 对应 $p=\pm\sqrt{2mE}$。由 $\mathrm{d}E=\frac{\left|p\right|}{m}\,\mathrm{d}p$ 可知能量归一化本征态与动量归一化本征态的关系为
+\begin{equation}
+\Ket{E,\sigma}=\sqrt{\frac{m}{\left|p\right|}}\Ket{p},\qquad
+\Braket{x|E,\sigma}=\sqrt{\frac{m}{2\pi\hbar\sqrt{2mE}}}\,\mathrm{e}^{\mathrm{i}\sigma\sqrt{2mE}\,x/\hbar}.
+\end{equation}
+插入能量表象的完备性关系 $\sum_{\sigma=\pm}\int_0^{\infty}\Ket{E,\sigma}\Bra{E,\sigma}\,\mathrm{d}E=\hat I$：
+\begin{align}
+K\left(x,t;x_0,t_0\right)
+&=\Braket{x|\mathrm{e}^{-\mathrm{i}\hat H\left(t-t_0\right)/\hbar}|x_0}\notag\\
+&=\sum_{\sigma=\pm}\int_0^{\infty}\Braket{x|E,\sigma}\mathrm{e}^{-\mathrm{i}E\left(t-t_0\right)/\hbar}\Braket{E,\sigma|x_0}\,\mathrm{d}E\notag\\
+&=\sum_{\sigma=\pm}\int_0^{\infty}\frac{m}{2\pi\hbar\sqrt{2mE}}
+\exp\left[\frac{\mathrm{i}\sigma\sqrt{2mE}\left(x-x_0\right)}{\hbar}-\frac{\mathrm{i}E\left(t-t_0\right)}{\hbar}\right]\mathrm{d}E.
+\end{align}
+对 $\sigma=+$ 令 $p=+\sqrt{2mE}\in\left(0,\infty\right)$，对 $\sigma=-$ 令 $p=-\sqrt{2mE}\in\left(-\infty,0\right)$，均有 $\frac{m}{\sqrt{2mE}}\,\mathrm{d}E=\mathrm{d}\left(\sqrt{2mE}\right)=\left|\mathrm{d}p\right|$，故两支积分合并为对全动量轴的积分：
+\begin{equation}
+K\left(x,t;x_0,t_0\right)
+=\frac{1}{2\pi\hbar}\int_{-\infty}^{\infty}\exp\left[-\frac{\mathrm{i}\left(t-t_0\right)}{2m\hbar}p^2+\frac{\mathrm{i}\left(x-x_0\right)}{\hbar}p\right]\mathrm{d}p.
+\end{equation}
+计算复高斯积分，最终得到一维自由粒子传播子：
+\begin{equation}
+K\left(x,t;x_0,t_0\right)
+=\sqrt{\frac{m}{2\pi\mathrm{i}\hbar\left(t-t_0\right)}}
+\exp\left[\frac{\mathrm{i}m\left(x-x_0\right)^2}{2\hbar\left(t-t_0\right)}\right].
+\end{equation}
+
+\textbf{(3) 传播子的组合规则。}
+
+利用 $\hat U\left(t_2,t_0\right)=\hat U\left(t_2,t_1\right)\hat U\left(t_1,t_0\right)$ 与完备性 $\int_{-\infty}^{\infty}\Ket{x_1}\Bra{x_1}\,\mathrm{d}x_1=\hat I$，得传播子的组合规则（Chapman--Kolmogorov 关系）：
+\begin{align}
+K\left(x_2,t_2;x_0,t_0\right)
+&=\Braket{x_2|\hat U\left(t_2,t_1\right)\hat U\left(t_1,t_0\right)|x_0}\notag\\
+&=\int_{-\infty}^{\infty}\Braket{x_2|\hat U\left(t_2,t_1\right)|x_1}\Braket{x_1|\hat U\left(t_1,t_0\right)|x_0}\,\mathrm{d}x_1\notag\\
+&=\int_{-\infty}^{\infty}K\left(x_2,t_2;x_1,t_1\right)K\left(x_1,t_1;x_0,t_0\right)\,\mathrm{d}x_1.
+\end{align}
+\end{solution}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 已知密度算符：
+  \begin{align*}
+  \hat\rho_1&=\frac{1}{3}\left(2\Ket{u}\Bra{u}+\Ket{u}\Bra{v}+\Ket{v}\Bra{u}+\Ket{v}\Bra{v}\right),\\
+  \hat\rho_2&=\frac{1}{3}\left(\Ket{u}\Bra{u}+\sqrt{2}\Ket{u}\Bra{v}+\sqrt{2}\Ket{v}\Bra{u}+2\Ket{v}\Bra{v}\right),
+  \end{align*}
+  其中 $\Ket{u},\Ket{v}$ 是表象基矢。
+  \begin{enumerate}[label=(\alph*),leftmargin=2.4em,itemsep=0.15em]
+    \item 写出密度算符 $\hat\rho_1,\hat\rho_2$ 的密度矩阵，并判断它们是纯态还是混合态。
+    \item 求力学量算符 $\hat F=\Ket{u}\Bra{u}+\Ket{v}\Bra{v}$ 在 $\hat\rho_1,\hat\rho_2$ 下的平均值。
+  \end{enumerate}
+  \item 已知两体态 $\Ket{\psi\left(1,2\right)}=\Ket{\uparrow}_1\otimes\Ket{\uparrow}_2+\Ket{\downarrow}_1\otimes\Ket{\downarrow}_2$（原卷称“混合态”，实际为未归一化的两体纠缠纯态），其中 $\Ket{\uparrow}_i,\Ket{\downarrow}_i$ 分别是量子系统 $i$ 的基矢。
+  \begin{enumerate}[label=(\alph*),leftmargin=2.4em,itemsep=0.15em]
+    \item 求出密度算符 $\hat\rho\left(1,2\right)$ 与密度矩阵 $\rho\left(1,2\right)$。
+    \item 求出约化密度算符 $\hat\rho\left(1\right)$ 及其约化密度矩阵。
+  \end{enumerate}
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 纯态判据：$\mathrm{Tr}\left(\rho^2\right)=1$（等价于 $\rho^2=\rho$）；混合态判据：$\mathrm{Tr}\left(\rho^2\right)<1$。
+  \item 力学量平均值：$\Braket{\hat F}=\mathrm{Tr}\left(\hat\rho\hat F\right)$。
+  \item 两体纯态 $\Ket{\Psi}$ 的归一化密度算符：$\hat\rho\left(1,2\right)=\frac{\Ket{\Psi}\Bra{\Psi}}{\Braket{\Psi|\Psi}}$；子系统 1 的约化密度算符由对子系统 2 求偏迹得到：$\hat\rho\left(1\right)=\mathrm{Tr}_2\,\hat\rho\left(1,2\right)=\sum_{k}\Bra{k}_2\hat\rho\left(1,2\right)\Ket{k}_2$。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1)(a) 写出 $\rho_1,\rho_2$ 并判断纯态或混合态。}
+
+在正交归一基 $\left\{\Ket{u},\Ket{v}\right\}$ 下，直接读出密度矩阵：
+\begin{equation}
+\rho_1=\frac{1}{3}\left(\begin{matrix}
+2 & 1\\
+1 & 1
+\end{matrix}\right),\qquad
+\rho_2=\frac{1}{3}\left(\begin{matrix}
+1 & \sqrt{2}\\
+\sqrt{2} & 2
+\end{matrix}\right).
+\end{equation}
+分别计算 $\rho_1^2$ 与 $\rho_2^2$ 及其迹：
+\begin{align}
+\rho_1^2&=\frac{1}{9}\left(\begin{matrix}2 & 1\\ 1 & 1\end{matrix}\right)\left(\begin{matrix}2 & 1\\ 1 & 1\end{matrix}\right)
+=\frac{1}{9}\left(\begin{matrix}5 & 3\\ 3 & 2\end{matrix}\right),\qquad
+\mathrm{Tr}\left(\rho_1^2\right)=\frac{5+2}{9}=\frac{7}{9}<1,\\
+\rho_2^2&=\frac{1}{9}\left(\begin{matrix}1 & \sqrt{2}\\ \sqrt{2} & 2\end{matrix}\right)\left(\begin{matrix}1 & \sqrt{2}\\ \sqrt{2} & 2\end{matrix}\right)
+=\frac{1}{9}\left(\begin{matrix}3 & 3\sqrt{2}\\ 3\sqrt{2} & 6\end{matrix}\right)=\rho_2,\qquad
+\mathrm{Tr}\left(\rho_2^2\right)=\frac{3+6}{9}=1.
+\end{align}
+因此：\textbf{$\hat\rho_1$ 是混合态，$\hat\rho_2$ 是纯态}（事实上 $\hat\rho_2=\Ket{\chi}\Bra{\chi}$，其中 $\Ket{\chi}=\frac{1}{\sqrt{3}}\Ket{u}+\sqrt{\frac{2}{3}}\Ket{v}$）。
+
+\textbf{(1)(b) 求 $\hat F=\Ket{u}\Bra{u}+\Ket{v}\Bra{v}$ 在 $\hat\rho_1,\hat\rho_2$ 下的平均值。}
+
+在基 $\left\{\Ket{u},\Ket{v}\right\}$ 中，$\hat F=\Ket{u}\Bra{u}+\Ket{v}\Bra{v}=\hat I$ 即为单位算符，矩阵为 $F=\left(\begin{matrix}1 & 0\\ 0 & 1\end{matrix}\right)$。故
+\begin{equation}
+\Braket{\hat F}_1=\mathrm{Tr}\left(\rho_1 F\right)=\mathrm{Tr}\,\rho_1=\frac{2+1}{3}=1,\qquad
+\Braket{\hat F}_2=\mathrm{Tr}\left(\rho_2 F\right)=\mathrm{Tr}\,\rho_2=\frac{1+2}{3}=1.
+\end{equation}
+
+\textbf{(2)(a) 求出密度算符 $\hat\rho\left(1,2\right)$ 与密度矩阵 $\rho\left(1,2\right)$。}
+
+先将题给态归一化：$\Braket{\psi\left(1,2\right)|\psi\left(1,2\right)}=1+1=2$，故归一化态为
+\begin{equation}
+\Ket{\tilde\psi\left(1,2\right)}=\frac{1}{\sqrt{2}}\left(\Ket{\uparrow}_1\Ket{\uparrow}_2+\Ket{\downarrow}_1\Ket{\downarrow}_2\right).
+\end{equation}
+由此得密度算符：
+\begin{align}
+\hat\rho\left(1,2\right)
+&=\Ket{\tilde\psi\left(1,2\right)}\Bra{\tilde\psi\left(1,2\right)}\notag\\
+&=\frac{1}{2}\left(\Ket{\uparrow}_1\Bra{\uparrow}_1\otimes\Ket{\uparrow}_2\Bra{\uparrow}_2
++\Ket{\uparrow}_1\Bra{\downarrow}_1\otimes\Ket{\uparrow}_2\Bra{\downarrow}_2\right.\notag\\
+&\qquad\left.+\Ket{\downarrow}_1\Bra{\uparrow}_1\otimes\Ket{\downarrow}_2\Bra{\uparrow}_2
++\Ket{\downarrow}_1\Bra{\downarrow}_1\otimes\Ket{\downarrow}_2\Bra{\downarrow}_2\right).
+\end{align}
+按直积基顺序 $\left\{\Ket{\uparrow\uparrow},\Ket{\uparrow\downarrow},\Ket{\downarrow\uparrow},\Ket{\downarrow\downarrow}\right\}$ 写出 $4\times 4$ 密度矩阵：
+\begin{equation}
+\rho\left(1,2\right)=\frac{1}{2}\left(\begin{matrix}
+1 & 0 & 0 & 1\\
+0 & 0 & 0 & 0\\
+0 & 0 & 0 & 0\\
+1 & 0 & 0 & 1
+\end{matrix}\right).
+\end{equation}
+
+\textbf{(2)(b) 求出约化密度算符 $\hat\rho\left(1\right)$ 及其约化密度矩阵。}
+
+对子系统 2 求偏迹，利用 $\Braket{\uparrow_2|\uparrow_2}=\Braket{\downarrow_2|\downarrow_2}=1$ 及 $\Braket{\uparrow_2|\downarrow_2}=\Braket{\downarrow_2|\uparrow_2}=0$：
+\begin{align}
+\hat\rho\left(1\right)
+&=\mathrm{Tr}_2\,\hat\rho\left(1,2\right)
+=\Bra{\uparrow}_2\hat\rho\left(1,2\right)\Ket{\uparrow}_2+\Bra{\downarrow}_2\hat\rho\left(1,2\right)\Ket{\downarrow}_2\notag\\
+&=\frac{1}{2}\Ket{\uparrow}_1\Bra{\uparrow}_1+\frac{1}{2}\Ket{\downarrow}_1\Bra{\downarrow}_1.
+\end{align}
+在子系统 1 的基 $\left\{\Ket{\uparrow}_1,\Ket{\downarrow}_1\right\}$ 下，约化密度矩阵为
+\begin{equation}
+\rho\left(1\right)=\left(\begin{matrix}
+\frac{1}{2} & 0\\
+0 & \frac{1}{2}
+\end{matrix}\right).
+\end{equation}
+（可见 $\mathrm{Tr}\left[\rho\left(1\right)^2\right]=\frac{1}{2}<1$，子系统 1 处于最大混合态，这正体现了原两体态的最大纠缠特性。）
+\end{solution}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 证明 $\hat L_+\Ket{j,m}=\sqrt{\left(j-m\right)\left(j+m+1\right)}\Ket{j,m+1}$（取 $\hbar=1$）。
+  \item 已知 $\hat{\bm J}\cdot\bm n=\mathrm{e}^{-\mathrm{i}\varphi\hat J_z}\mathrm{e}^{-\mathrm{i}\theta\hat J_y}\hat J_z\mathrm{e}^{\mathrm{i}\theta\hat J_y}\mathrm{e}^{\mathrm{i}\varphi\hat J_z}$：
+  \begin{enumerate}[label=(\alph*),leftmargin=2.4em,itemsep=0.15em]
+    \item 用 $\hat R\left(\alpha,\beta,\gamma\right)$ 和 $\Ket{j,m}_z$ 表示 $\hat{\bm J}\cdot\bm n$ 的本征态 $\Ket{j,m}_{\bm n}$；
+    \item 用 $\hat R\left(\alpha,\beta,\gamma\right)$ 和 $\Ket{j,m}_y$ 表示出 $\Ket{j,m}_z$。
+  \end{enumerate}
+  \item 已知 Wigner--Eckart 定理：$\Braket{j'm'|\hat T_{3\mu}|jm}=\Braket{j'\|\hat T_3\|j}\Braket{jm3\mu|j'm'}$。说明当 $j$ 取什么值时平均值 $\Braket{jm|\hat T_{3\mu}|jm}$（即 $j'=j$）恒为零，取何值时不恒为零，分别举两个例子。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 角动量升、降算符的定义与性质（取 $\hbar=1$）：$\hat L_\pm=\hat L_x\pm\mathrm{i}\hat L_y$，满足 $\hat L_+^\dag=\hat L_-$、$\left[\hat L_z,\hat L_\pm\right]=\pm\hat L_\pm$、$\left[\hat L^2,\hat L_\pm\right]=0$ 以及恒等式
+  \begin{equation}
+  \hat L_-\hat L_+=\hat L^2-\hat L_z^2-\hat L_z.
+  \end{equation}
+  \item 欧拉角转动算符：$\hat R\left(\alpha,\beta,\gamma\right)=\mathrm{e}^{-\mathrm{i}\alpha\hat J_z}\mathrm{e}^{-\mathrm{i}\beta\hat J_y}\mathrm{e}^{-\mathrm{i}\gamma\hat J_z}$。
+  \item Wigner--Eckart 定理中的三角不等式：对 $\lambda=3$ 且 $j'=j$，C--G 系数 $\Braket{jm3\mu|jm}$ 非零的必要条件是 $\left|j-3\right|\le j\le j+3$。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) 证明 $\hat L_+\Ket{j,m}=\sqrt{\left(j-m\right)\left(j+m+1\right)}\Ket{j,m+1}$。}
+
+先检验 $\hat L_+\Ket{j,m}$ 的量子数：
+\begin{align}
+\hat L^2\left(\hat L_+\Ket{j,m}\right)&=\hat L_+\hat L^2\Ket{j,m}=j\left(j+1\right)\left(\hat L_+\Ket{j,m}\right),\\
+\hat L_z\left(\hat L_+\Ket{j,m}\right)&=\left(\hat L_+\hat L_z+\hat L_+\right)\Ket{j,m}=\left(m+1\right)\left(\hat L_+\Ket{j,m}\right).
+\end{align}
+因此 $\hat L_+\Ket{j,m}$ 必正比于归一化本征态 $\Ket{j,m+1}$，设
+\begin{equation}
+\hat L_+\Ket{j,m}=c_{jm}^+\Ket{j,m+1}.
+\end{equation}
+计算该态的模方，利用 $\hat L_+^\dag=\hat L_-$ 与 $\hat L_-\hat L_+=\hat L^2-\hat L_z^2-\hat L_z$：
+\begin{align}
+\left|c_{jm}^+\right|^2
+&=\Braket{j,m|\hat L_+^\dag\hat L_+|j,m}
+=\Braket{j,m|\hat L_-\hat L_+|j,m}\notag\\
+&=\Braket{j,m|\left(\hat L^2-\hat L_z^2-\hat L_z\right)|j,m}\notag\\
+&=j\left(j+1\right)-m^2-m
+=j^2-m^2+j-m\notag\\
+&=\left(j-m\right)\left(j+m+1\right).
+\end{align}
+按 Condon--Shortley 相位约定取 $c_{jm}^+$ 为非负实数，即得
+\begin{equation}
+c_{jm}^+=\sqrt{\left(j-m\right)\left(j+m+1\right)},\qquad
+\hat L_+\Ket{j,m}=\sqrt{\left(j-m\right)\left(j+m+1\right)}\Ket{j,m+1}.
+\end{equation}
+证毕。
+
+\textbf{(2)(a) 用 $\hat R\left(\alpha,\beta,\gamma\right)$ 和 $\Ket{j,m}_z$ 表示 $\Ket{j,m}_{\bm n}$。}
+
+记 $\hat U\equiv\mathrm{e}^{-\mathrm{i}\varphi\hat J_z}\mathrm{e}^{-\mathrm{i}\theta\hat J_y}=\hat R\left(\varphi,\theta,0\right)$，则题给关系式为 $\hat{\bm J}\cdot\bm n=\hat U\hat J_z\hat U^\dag$。将其作用在态 $\hat U\Ket{j,m}_z$ 上：
+\begin{equation}
+\left(\hat{\bm J}\cdot\bm n\right)\left(\hat U\Ket{j,m}_z\right)
+=\hat U\hat J_z\hat U^\dag\hat U\Ket{j,m}_z
+=\hat U\hat J_z\Ket{j,m}_z
+=m\left(\hat U\Ket{j,m}_z\right).
+\end{equation}
+又因 $\left[\hat J^2,\hat U\right]=0$，$\hat U\Ket{j,m}_z$ 仍是 $\hat J^2$ 本征值为 $j\left(j+1\right)$ 的归一化本征态。因此（不计整体相位）：
+\begin{equation}
+\Ket{j,m}_{\bm n}=\hat R\left(\varphi,\theta,0\right)\Ket{j,m}_z.
+\end{equation}
+（若引入任意第三欧拉角 $\gamma$，则 $\hat R\left(\varphi,\theta,\gamma\right)\Ket{j,m}_z=\mathrm{e}^{-\mathrm{i}\gamma m}\Ket{j,m}_{\bm n}$，仅差一个相位因子。）
+
+\textbf{(2)(b) 用 $\hat R\left(\alpha,\beta,\gamma\right)$ 和 $\Ket{j,m}_y$ 表示 $\Ket{j,m}_z$。}
+
+由 $\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}\hat J_y\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_x}=\hat J_z$ 可知 $\Ket{j,m}_z=\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}\Ket{j,m}_y$。再利用 $\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_z}\hat J_y\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_z}=\hat J_x$，得
+\begin{equation}
+\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}
+=\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_z}\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_y}\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_z}
+=\hat R\left(-\frac{\pi}{2},\frac{\pi}{2},\frac{\pi}{2}\right).
+\end{equation}
+因此
+\begin{equation}
+\Ket{j,m}_z=\hat R\left(-\frac{\pi}{2},\frac{\pi}{2},\frac{\pi}{2}\right)\Ket{j,m}_y.
+\end{equation}
+
+\textbf{(3) 判断三阶球张量 $\hat T_{3\mu}$ 的平均值 $\Braket{jm|\hat T_{3\mu}|jm}$ 何时恒为零、何时不恒为零。}
+
+由 Wigner--Eckart 定理，$\Braket{jm|\hat T_{3\mu}|jm}=\Braket{j\|\hat T_3\|j}\Braket{jm3\mu|jm}$。C--G 系数 $\Braket{jm3\mu|jm}$ 非零的三角不等式条件为
+\begin{equation}
+\left|j-3\right|\le j\le j+3.
+\end{equation}
+右边 $j\le j+3$ 恒成立；左边 $\left|j-3\right|\le j$ 等价于 $3-j\le j$，即
+\begin{equation}
+2j\ge 3\iff j\ge\frac{3}{2}.
+\end{equation}
+由此得出结论：
+\begin{itemize}
+  \item \textbf{当 $j<\frac{3}{2}$（即 $j=0,\frac{1}{2},1$）时}，不满足三角不等式，C--G 系数恒为零，故平均值 $\Braket{jm|\hat T_{3\mu}|jm}$ \textbf{恒为零}。
+  \emph{两个例子}：$j=0$、$j=\frac{1}{2}$（或 $j=1$）。
+  \item \textbf{当 $j\ge\frac{3}{2}$（即 $j=\frac{3}{2},2,\frac{5}{2},3,\ldots$）时}，满足三角不等式，当 $\mu=0$ 且约化矩阵元 $\Braket{j\|\hat T_3\|j}\neq 0$ 时，平均值 $\Braket{jm|\hat T_{3\mu}|jm}$ \textbf{不恒为零}。
+  \emph{两个例子}：$j=\frac{3}{2}$、$j=2$（物理上，如自旋 $j\ge 3/2$ 的原子核可具有非零磁八极矩）。
+\end{itemize}
+\end{solution}
+
+\end{document}

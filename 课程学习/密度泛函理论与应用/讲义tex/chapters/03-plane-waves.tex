@@ -8,7 +8,7 @@
 \begin{equation}
   \psi_{n\bm{k}}(\bm{r})=\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{r}}u_{n\bm{k}}(\bm{r}),\qquad u_{n\bm{k}}(\bm{r}+\bm{L})=u_{n\bm{k}}(\bm{r}),
 \end{equation}
-其中 $n$ 为能带指标。对含 $N_1\times N_2\times N_3$ 个原胞的宏观晶体施加 Born--von Karman 周期边界条件 $\psi(\bm{r}+N_i\bm{a}_i)=\psi(\bm{r})$，给出离散波矢 $\bm{k}=\sum_{i=1}^3 (m_i/N_i)\bm{b}_i$（$m_i\in\mathbb{Z}$）。由于 $\bm{k}$ 与 $\bm{k}+\bm{G}$ 给出相同的平移相位，所有独立波矢可限制在第一布里渊区（BZ）内，无穷大晶体的电子结构问题由此约化为单原胞内按 $\bm{k}$ 标记的一族本征问题。
+其中 $n$ 为能带指标，波矢 $\bm{k}$ 是晶体离散平移对称性的好量子数（决定波函数每平移一个晶格矢量 $\bm{L}$ 所积累的相位 $\bm{k}\cdot\bm{L}$）；物理上 $\hbar\bm{k}$ 称为\textbf{晶体动量（准动量）}，它在电子与晶格发生布拉格散射时按模 $\hbar\bm{G}$ 守恒，并决定电子波包的群速度 $\bm{v}_n(\bm{k})=\frac{1}{\hbar}\nabla_{\bm{k}}E_n(\bm{k})$。对含 $N_1\times N_2\times N_3$ 个原胞的宏观晶体施加 Born--von Karman 周期边界条件 $\psi(\bm{r}+N_i\bm{a}_i)=\psi(\bm{r})$，给出离散波矢 $\bm{k}=\sum_{i=1}^3 (m_i/N_i)\bm{b}_i$（$m_i\in\mathbb{Z}$）。由于 $\bm{k}$ 与 $\bm{k}+\bm{G}$ 给出相同的平移相位，所有独立波矢可不重不漏地限制在第一布里渊区（BZ）内，无穷大晶体的电子结构问题由此约化为单原胞内按 $\bm{k}\in\mathrm{BZ}$ 标记的一族本征问题。
 
 将原胞周期函数 $u_{n\bm{k}}(\bm{r})$ 作 Fourier 展开，自然得到原胞归一化的\textbf{平面波基组}：
 \begin{align}
@@ -101,22 +101,50 @@ Hartree 势对密度是线性的，芯价贡献可直接分离；但交换关联
 \end{equation}
 对于实函数（如密度 $n(\bm{r})$），有 $n(-\bm{G})=n^*(\bm{G})$。
 
-将平面波展开 $\psi_{n\bm{k}}(\bm{r})=\Omega^{-1/2}\sum_{\bm{G}}c_{n\bm{k}}(\bm{G})\mathrm{e}^{\mathrm{i}(\bm{k}+\bm{G})\cdot\bm{r}}$ 代入 Kohn--Sham 方程，左乘 $\chi_{\bm{k}+\bm{G}}^*(\bm{r})$ 并在原胞内积分，逐项可得：
+从实空间 Kohn--Sham 方程出发：
+\begin{equation}
+  \left[-\frac{1}{2}\nabla^2+v_{\mathrm{loc}}(\bm{r})+v_H(\bm{r})+v_{xc}(\bm{r})+\hat{V}_{\mathrm{NL}}\right]\psi_{n\bm{k}}(\bm{r})=\epsilon_{n\bm{k}}\psi_{n\bm{k}}(\bm{r}).
+\end{equation}
+由 Bloch 定理，$\psi_{n\bm{k}}(\bm{r})=\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{r}}u_{n\bm{k}}(\bm{r})$ 中的原胞周期部分 $u_{n\bm{k}}(\bm{r})$ 可按倒格矢 $\bm{G}'$ 展开为 Fourier 级数 $u_{n\bm{k}}(\bm{r})=\frac{1}{\sqrt{\Omega}}\sum_{\bm{G}'}c_{n\bm{k}}(\bm{G}')\mathrm{e}^{\mathrm{i}\bm{G}'\cdot\bm{r}}$，乘回 $\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{r}}$ 即得
+\begin{equation}
+  \psi_{n\bm{k}}(\bm{r})=\frac{1}{\sqrt{\Omega}}\sum_{\bm{G}'}c_{n\bm{k}}(\bm{G}')\mathrm{e}^{\mathrm{i}(\bm{k}+\bm{G}')\cdot\bm{r}}.
+\end{equation}
+因 $\mathrm{e}^{\mathrm{i}\bm{G}'\cdot\bm{L}}=1$，各项自动满足 Bloch 平移条件，故固定 $\bm{k}$ 后仅需对离散倒格矢 $\bm{G}'$ 求和、且所有积分均可在单个原胞 $\Omega$ 内完成。将该展开式代入方程两边，再左乘 $\frac{1}{\sqrt{\Omega}}\mathrm{e}^{-\mathrm{i}(\bm{k}+\bm{G})\cdot\bm{r}}$ 并在原胞 $\Omega$ 内积分，利用正交归一性 $\frac{1}{\Omega}\int_\Omega\mathrm{e}^{\mathrm{i}(\bm{G}'-\bm{G})\cdot\bm{r}}\,\mathrm{d}^3\bm{r}=\delta_{\bm{G}\bm{G}'}$，逐项化简如下：
 \begin{itemize}
-  \item \textbf{动能项}（在倒空间严格对角）：$\Braket{\chi_{\bm{k}+\bm{G}}|-\frac{1}{2}\nabla^2|\chi_{\bm{k}+\bm{G}'}}=\frac{1}{2}|\bm{k}+\bm{G}|^2\delta_{\bm{G}\bm{G}'}$。
-  \item \textbf{局域有效势} $v_s^{\mathrm{loc}}(\bm{r})=v_{\mathrm{loc}}(\bm{r})+v_H(\bm{r})+v_{xc}(\bm{r})$：
+  \item \textbf{方程右端（本征值项）}：
   \begin{equation}
-    \Braket{\chi_{\bm{k}+\bm{G}}|v_s^{\mathrm{loc}}|\chi_{\bm{k}+\bm{G}'}}=\frac{1}{\Omega}\int_\Omega v_s^{\mathrm{loc}}(\bm{r})\mathrm{e}^{-\mathrm{i}(\bm{G}-\bm{G}')\cdot\bm{r}}\,\mathrm{d}^3\bm{r}=v_s^{\mathrm{loc}}(\bm{G}-\bm{G}').
+    \epsilon_{n\bm{k}}\sum_{\bm{G}'}c_{n\bm{k}}(\bm{G}')\frac{1}{\Omega}\int_\Omega\mathrm{e}^{\mathrm{i}(\bm{G}'-\bm{G})\cdot\bm{r}}\,\mathrm{d}^3\bm{r}
+    =\epsilon_{n\bm{k}}\sum_{\bm{G}'}c_{n\bm{k}}(\bm{G}')\delta_{\bm{G}\bm{G}'}=\epsilon_{n\bm{k}}c_{n\bm{k}}(\bm{G}).
   \end{equation}
-  其中单原子局域离子势平移叠加后分解为结构因子与形状因子之积：
+  \item \textbf{动能项}（在倒空间严格对角）：因 $-\frac{1}{2}\nabla^2\mathrm{e}^{\mathrm{i}(\bm{k}+\bm{G}')\cdot\bm{r}}=\frac{1}{2}|\bm{k}+\bm{G}'|^2\mathrm{e}^{\mathrm{i}(\bm{k}+\bm{G}')\cdot\bm{r}}$，直接得
   \begin{equation}
-    v_{\mathrm{loc}}(\bm{G})=\sum_\kappa S_\kappa(\bm{G})v_{\mathrm{loc}}^\kappa(\bm{G}),\qquad S_\kappa(\bm{G})=\sum_{I\in\kappa}\mathrm{e}^{-\mathrm{i}\bm{G}\cdot\bm{R}_I},
+    \sum_{\bm{G}'}c_{n\bm{k}}(\bm{G}')\frac{1}{2}|\bm{k}+\bm{G}'|^2\cdot\frac{1}{\Omega}\int_\Omega\mathrm{e}^{\mathrm{i}(\bm{G}'-\bm{G})\cdot\bm{r}}\,\mathrm{d}^3\bm{r}
+    =\sum_{\bm{G}'}\frac{1}{2}|\bm{k}+\bm{G}|^2\delta_{\bm{G}\bm{G}'}c_{n\bm{k}}(\bm{G}').
   \end{equation}
-  而 Hartree 势由倒空间 Poisson 方程直接给出（$\bm{G}\neq\bm{0}$）：
+  \item \textbf{局域有效势} $v_s^{\mathrm{loc}}(\bm{r})=v_{\mathrm{loc}}(\bm{r})+v_H(\bm{r})+v_{xc}(\bm{r})$：相位因子中的 $\bm{k}$ 精确抵消，化为 Fourier 卷积：
+  \begin{align}
+    &\sum_{\bm{G}'}c_{n\bm{k}}(\bm{G}')\frac{1}{\Omega}\int_\Omega\mathrm{e}^{-\mathrm{i}(\bm{k}+\bm{G})\cdot\bm{r}}v_s^{\mathrm{loc}}(\bm{r})\mathrm{e}^{\mathrm{i}(\bm{k}+\bm{G}')\cdot\bm{r}}\,\mathrm{d}^3\bm{r}\notag\\
+    &\qquad=\sum_{\bm{G}'}c_{n\bm{k}}(\bm{G}')\frac{1}{\Omega}\int_\Omega v_s^{\mathrm{loc}}(\bm{r})\mathrm{e}^{-\mathrm{i}(\bm{G}-\bm{G}')\cdot\bm{r}}\,\mathrm{d}^3\bm{r}=\sum_{\bm{G}'}v_s^{\mathrm{loc}}(\bm{G}-\bm{G}')c_{n\bm{k}}(\bm{G}').
+  \end{align}
+  （等价地，将 $v_s^{\mathrm{loc}}(\bm{r})=\sum_{\bm{G}''}v_s^{\mathrm{loc}}(\bm{G}'')\mathrm{e}^{\mathrm{i}\bm{G}''\cdot\bm{r}}$ 代入积分，由 $\delta_{\bm{G}''+\bm{G}',\bm{G}}$ 同样锁定 $\bm{G}''=\bm{G}-\bm{G}'$。）三类局域势各自的 Fourier 分量求法如下：
+  \begin{enumerate}
+    \item \textbf{Hartree 势 $v_H(\bm{G})$}：由静电 Poisson 方程 $\nabla^2 v_H(\bm{r})=-4\pi n(\bm{r})$，两边代入 Fourier 级数 $v_H(\bm{r})=\sum_{\bm{G}}v_H(\bm{G})\mathrm{e}^{\mathrm{i}\bm{G}\cdot\bm{r}}$ 与 $n(\bm{r})=\sum_{\bm{G}}n(\bm{G})\mathrm{e}^{\mathrm{i}\bm{G}\cdot\bm{r}}$，作用 $\nabla^2$ 拉下 $-G^2$，逐分量对比系数即得（$\bm{G}\neq\bm{0}$）：
+    \begin{equation}
+      -G^2 v_H(\bm{G})=-4\pi n(\bm{G})\quad\Longrightarrow\quad v_H(\bm{G})=\frac{4\pi n(\bm{G})}{G^2}.
+    \end{equation}
+    \item \textbf{局域离子赝势 $v_{\mathrm{loc}}(\bm{G})$}：晶体中总局域离子势为所有原胞平移 $\bm{L}$ 与胞内各类原子 $\kappa$（位置 $\bm{R}_I$）的叠加：$v_{\mathrm{loc}}(\bm{r})=\sum_{\bm{L}}\sum_\kappa\sum_{I\in\kappa}v_{\mathrm{loc}}^\kappa(\bm{r}-\bm{R}_I-\bm{L})$。作原胞 Fourier 变换时，将 $\sum_{\bm{L}}\int_\Omega$ 合并为全空间积分 $\int_{\mathbb{R}^3}$，再作平移换元 $\bm{r}'=\bm{r}-\bm{R}_I-\bm{L}$（利用 $\mathrm{e}^{-\mathrm{i}\bm{G}\cdot\bm{L}}=1$），自然分解为\textbf{结构因子}与\textbf{原子形状因子}之积：
+    \begin{align}
+      v_{\mathrm{loc}}(\bm{G})
+      &=\frac{1}{\Omega}\sum_\kappa\sum_{I\in\kappa}\int_{\mathbb{R}^3}v_{\mathrm{loc}}^\kappa(\bm{r}-\bm{R}_I)\mathrm{e}^{-\mathrm{i}\bm{G}\cdot\bm{r}}\,\mathrm{d}^3\bm{r}\notag\\
+      &=\sum_\kappa\underbrace{\left(\sum_{I\in\kappa}\mathrm{e}^{-\mathrm{i}\bm{G}\cdot\bm{R}_I}\right)}_{S_\kappa(\bm{G})}\underbrace{\left(\frac{1}{\Omega}\int_{\mathbb{R}^3}v_{\mathrm{loc}}^\kappa(\bm{r}')\mathrm{e}^{-\mathrm{i}\bm{G}\cdot\bm{r}'}\,\mathrm{d}^3\bm{r}'\right)}_{v_{\mathrm{loc}}^\kappa(\bm{G})}.
+    \end{align}
+    \item \textbf{交换关联势 $v_{xc}(\bm{G})$}：由于 $v_{xc}[n](\bm{r})$ 是密度的非线性函数，无法在倒空间直接写为 $n(\bm{G})$ 的简单代数式，须先在实空间网格上算出 $v_{xc}(\bm{r})$，再作 Fourier 变换 $v_{xc}(\bm{G})=\frac{1}{\Omega}\int_\Omega v_{xc}(\bm{r})\mathrm{e}^{-\mathrm{i}\bm{G}\cdot\bm{r}}\,\mathrm{d}^3\bm{r}$。
+  \end{enumerate}
+  \item \textbf{非局域赝势}：代入 KB 可分离形式，直接给出
   \begin{equation}
-    v_H(\bm{G})=\frac{4\pi n(\bm{G})}{G^2}.
+    V_{\bm{G}\bm{G}'}^{\mathrm{NL}}(\bm{k})=\Braket{\chi_{\bm{k}+\bm{G}}|\hat{V}_{\mathrm{NL}}|\chi_{\bm{k}+\bm{G}'}}=\sum_{ab}\Braket{\chi_{\bm{k}+\bm{G}}|\beta_a}D_{ab}\Braket{\beta_b|\chi_{\bm{k}+\bm{G}'}},
   \end{equation}
-  \item \textbf{非局域赝势}：由 KB 投影子直接得到 $V_{\bm{G}\bm{G}'}^{\mathrm{NL}}(\bm{k})=\sum_{ab}\Braket{\chi_{\bm{k}+\bm{G}}|\beta_a}D_{ab}\Braket{\beta_b|\chi_{\bm{k}+\bm{G}'}}$.
+  其中每个内积 $\Braket{\chi_{\bm{k}+\bm{G}}|\beta_a}=\frac{1}{\sqrt{\Omega}}\int\mathrm{e}^{-\mathrm{i}(\bm{k}+\bm{G})\cdot\bm{r}}\beta_a(\bm{r})\,\mathrm{d}^3\bm{r}$ 即局域投影子在波矢 $\bm{k}+\bm{G}$ 处的 Fourier 变换。
 \end{itemize}
 由此得到\textbf{动量空间 Kohn--Sham 方程}：
 \begin{align}
@@ -188,11 +216,15 @@ Hartree 势对密度是线性的，芯价贡献可直接分离；但交换关联
 可见对给定 $E_{\mathrm{cut}}$，$N_{\mathrm{PW}}$ 与晶胞体积 $\Omega$ 成正比；而同一元素的不同结构（只要赝势相同）通常可使用相同的 $E_{\mathrm{cut}}$。对于模守恒赝势，提高 $E_{\mathrm{cut}}$ 严格扩大变分空间，总能量随 $E_{\mathrm{cut}}$ 单调下降并收敛（对于 PAW/USPP，因存在增广网格与投影近似，能量收敛曲线可能呈轻微非单调）。由于密度 $n(\bm{r})\propto|\psi(\bm{r})|^2$ 包含最高 $2G_{\max}$ 的波矢分量，电荷密度 FFT 网格对应的能量尺度至少需取 $4E_{\mathrm{cut}}$（PAW/USPP 常需更密增广网格）。
 
 \subsection{布里渊区积分与 \texorpdfstring{$k$}{k} 点抽样}
-周期体系的电子密度与每原胞总能量涉及对第一布里渊区的积分，数值上离散为有限 $k$ 点加权和：
+\textbf{第一布里渊区（First Brillouin Zone, BZ）}是倒格子空间的 Wigner--Seitz 原胞（体积 $\Omega_{\mathrm{BZ}}=(2\pi)^3/\Omega$），囊括了晶体中全部平移不等价的波矢 $\bm{k}$；在晶体点群操作（旋转、镜面、反演）与时间反演对称性（$E_n(\bm{k})=E_n(-\bm{k})$）下，将第一布里渊区进一步折叠约化得到的最小不等价子区域称为\textbf{不可约布里渊区（Irreducible Brillouin Zone, IBZ）}，对 IBZ 施加全部点群操作即可无重叠地铺满整个第一布里渊区。注意区分\textbf{一般倒胞}与\textbf{第一布里渊区}：由倒格基矢直接张成的平行六面体/平行四边形倒胞（如 $q_i\in(-\frac{1}{2},\frac{1}{2}]$）与 1BZ 体积相等，且可通过平移倒格矢 $\bm{G}$ 一一对应（做 $k$ 点积分与数权重完全等价）；倒胞便于用分数坐标生成均匀网格，但一般不具完整点群对称性（如石墨烯倒胞为 $60^\circ$ 菱形），而 1BZ 完整保留晶体全部点群对称性（石墨烯 1BZ 为正六边形），便于标注高对称点与能带路径。仅当倒格基矢两两正交时（正方/矩形、简立方/正交晶格），以原点为中心的倒胞才恰好与 1BZ 重合。
+
+由 Born--von Karman 周期边界条件，沿三基矢方向含 $N_1\times N_2\times N_3$ 个原胞的晶体（总原胞数 $N_{\mathrm{cell}}=N_1N_2N_3$）给出的允许波矢为 $\bm{k}=\sum_{i=1}^3(m_i/N_i)\bm{b}_i$；因波矢相差倒格矢等价，每方向 $m_i$ 只取 $N_i$ 个独立整数，故第一布里渊区内独立 $\bm{k}$ 点总数恰好等于原胞数 $N_{\mathrm{cell}}$。相应地，周期体系的电子密度与每原胞总能量涉及对第一布里渊区的连续平均。数值上先在全 BZ 内取均匀的 $N_1\times N_2\times N_3$ 网格（共 $N_k=N_1N_2N_3$ 个离散 $\bm{k}$ 点，物理上等价于对 $N_1\times N_2\times N_3$ 超胞施加周期边界条件）作算术平均；再将对称等价的 $\bm{k}$ 点合并同类项，只需对 IBZ 内的不等价代表点作加权求和：
 \begin{equation}
-  \frac{1}{\Omega_{\mathrm{BZ}}}\int_{\mathrm{BZ}}A(\bm{k})\,\mathrm{d}^3\bm{k}\approx\sum_{\bm{k}\in\mathrm{IBZ}}w_{\bm{k}}A(\bm{k}),\qquad \sum_{\bm{k}}w_{\bm{k}}=1.
+  \frac{1}{\Omega_{\mathrm{BZ}}}\int_{\mathrm{BZ}}A(\bm{k})\,\mathrm{d}^3\bm{k}
+  \approx\frac{1}{N_k}\sum_{\bm{k}\in\mathrm{BZ}}A(\bm{k})
+  =\sum_{\bm{k}\in\mathrm{IBZ}}w_{\bm{k}}A(\bm{k}),\qquad \sum_{\bm{k}\in\mathrm{IBZ}}w_{\bm{k}}=1,
 \end{equation}
-利用晶体点群与时间反演对称性，可将全布里渊区均匀网格约化到不可约布里渊区（IBZ），大幅减少计算量。常用的两类均匀网格为：
+其中权重 $w_{\bm{k}}=(\text{与 }\bm{k}\text{ 对称等价的网格点数})/N_k$（因此后文涉及 $w_{\bm{k}}$ 的 $\sum_{\bm{k}}$ 均指对 IBZ 中不等价 $\bm{k}$ 点求和）。常用的两类均匀网格为：
 \begin{itemize}
   \item \textbf{Monkhorst--Pack（MP）网格}（1976）：
   \begin{equation}
@@ -203,7 +235,7 @@ Hartree 势对密度是线性的，芯价贡献可直接分离；但交换关联
     \bm{k}_{n_1,n_2,n_3}=\sum_{i=1}^3\frac{n_i}{N_i}\bm{b}_i,\qquad n_i=0,1,\ldots,N_i-1.
   \end{equation}
 \end{itemize}
-当 $N_i$ 为奇数时两类网格等价；$N_i$ 为偶数时 MP 网格相对 $\Gamma$ 点平移了半个步长。对于\textbf{六方、菱方、面心立方和面心正交}晶格，偶数 MP 网格会破坏晶格点群对称性，必须使用 $\Gamma$-中心网格。确定各方向网格密度时，应保持倒空间间距均匀：$N_1:N_2:N_3\approx |\bm{b}_1|:|\bm{b}_2|:|\bm{b}_3|$，经验上可先取 $N_i|\bm{a}_i|\approx 20\text{--}40\,\text{\AA}$（金属与态密度计算需更密网格）。
+一般而言，均匀采样网格可统一写作 $\bm{k}=\sum_{i=1}^3\frac{n_i+s_i}{N_i}\bm{b}_i$，由网格密度 $(N_1,N_2,N_3)$ 与原点平移量 $\bm{s}=(s_1,s_2,s_3)$ 共同确定：在数学上，对周期函数作等距数值积分允许任意整体平移采样节点；在物理上，平移量 $\bm{s}$ 对应对 $N_1\times N_2\times N_3$ 超胞施加\textbf{扭曲周期边界条件} $\psi(\bm{r}+N_i\bm{a}_i)=\mathrm{e}^{\mathrm{i}2\pi s_i}\psi(\bm{r})$（宏观极限下边界相位不影响体性质）。其中 $\Gamma$-中心网格以及奇数 $N_i$ 的 MP 网格均取 $s_i=0$，对应普通周期边界条件 $\psi(\bm{r}+N_i\bm{a}_i)=+\psi(\bm{r})$，二者完全重合；而偶数 $N_i$ 的 MP 网格相对 $\Gamma$ 点平移半个步长（$s_i=1/2$），对应\textbf{反周期边界条件} $\psi(\bm{r}+N_i\bm{a}_i)=-\psi(\bm{r})$。对正方、简立方和体心立方等晶格，偶数 MP 网格既保持对称性又能用更少不可约点获得更高积分精度；但对\textbf{六方、菱方、面心立方和面心正交}晶格，偶数 MP 网格会破坏晶格点群对称性，必须使用 $\Gamma$-中心网格。确定各方向网格密度时，应保持倒空间间距均匀：$N_1:N_2:N_3\approx |\bm{b}_1|:|\bm{b}_2|:|\bm{b}_3|$，经验上可先取 $N_i|\bm{a}_i|\approx 20\text{--}40\,\text{\AA}$（金属与态密度计算需更密网格）。
 
 \begin{figure}[htbp]
   \centering
@@ -215,13 +247,50 @@ Hartree 势对密度是线性的，芯价贡献可直接分离；但交换关联
 \begin{example}[二维正方与六方石墨烯的不可约 $k$ 点及奇偶网格对比]
   \begin{enumerate}
     \item \textbf{正方晶格 $4\times 4$ 网格}：MP 网格共有 16 个点，分数坐标取自 $\{\pm\frac{1}{8},\pm\frac{3}{8}\}^2$，经 $C_{4v}$ 对称性约化剩 3 个不可约点：$(\frac{1}{8},\frac{1}{8})$（权重 $1/4$）、$(\frac{3}{8},\frac{3}{8})$（权重 $1/4$）和 $(\frac{3}{8},\frac{1}{8})$（权重 $1/2$）。若改用 $4\times 4$ $\Gamma$-中心网格（坐标取自 $\{0,\frac{1}{4},\frac{1}{2},\frac{3}{4}\}^2\equiv\{0,\pm\frac{1}{4},\frac{1}{2}\}^2$），则约化为 6 个不可约点：$(0,0)$（$1/16$）、$(\frac{1}{4},0)$（$1/4$）、$(\frac{1}{2},0)$（$1/8$）、$(\frac{1}{4},\frac{1}{4})$（$1/4$）、$(\frac{1}{2},\frac{1}{4})$（$1/4$）、$(\frac{1}{2},\frac{1}{2})$（$1/16$）。
-    \item \textbf{六方石墨烯（图~\ref{fig:graphene-bz}）的 $3\times 3\times 1$ 与 $4\times 4\times 1$ MP 网格对比}：设 $\bm{k}=q_1\bm{b}_1+q_2\bm{b}_2$。因 $|\bm{b}_1|=|\bm{b}_2|$ 且 $\angle(\bm{b}_1,\bm{b}_2)=60^\circ$，有 $|\bm{k}|^2\propto q_1^2+q_2^2+q_1q_2$，六重旋转 $C_6$ 将 $\bm{b}_1\to\bm{b}_2,\bm{b}_2\to\bm{b}_2-\bm{b}_1$，即分数坐标按 $(q_1,q_2)\mapsto(-q_2,q_1+q_2)$ 变换（模 $1$ 等价），镜面反射包含 $(q_1,q_2)\mapsto(q_2,q_1)$ 与 $(-q_2,-q_1)$。
+    \item \textbf{六方石墨烯（图~\ref{fig:graphene-bz}）的 MP 与 $\Gamma$-中心取样详细对比}：设 $\bm{k}=q_1\bm{b}_1+q_2\bm{b}_2$（二维体系 $q_3=0$）。因 $|\bm{b}_1|=|\bm{b}_2|$ 且 $\angle(\bm{b}_1,\bm{b}_2)=60^\circ$，有模长不变量 $|\bm{k}|^2\propto q_1^2+q_2^2+q_1q_2$；完整六角点群 $D_{6h}$ 的 12 个平面操作由六重旋转 $C_6:(q_1,q_2)\mapsto(-q_2,q_1+q_2)\pmod 1$ 与镜面 $(q_1,q_2)\mapsto(q_2,q_1)$ 生成。
     \begin{itemize}
-      \item \textbf{$3\times 3\times 1$ MP 网格}（9 个点，$q_i\in\{-\frac{1}{3},0,\frac{1}{3}\}$）：完整保持 $D_{6h}$ 六角对称性，约化为 \textbf{3 个不可约 $k$ 点}：$\Gamma=(0,0,0)$（1 个点，权重 $1/9$）、$(\frac{1}{3},0,0)$（$C_6$ 生成 6 个等价点，权重 $6/9=2/3$）、以及狄拉克点 $K=(\frac{1}{3},\frac{1}{3},0)$（2 个不等价角点 $(\frac{1}{3},\frac{1}{3})$ 与 $(-\frac{1}{3},-\frac{1}{3})$，权重 $2/9$）。
-      \item \textbf{$4\times 4\times 1$ MP 网格}（16 个点，$q_i\in\{\pm\frac{1}{8},\pm\frac{3}{8}\}$）：将 $(\frac{1}{8},\frac{1}{8})$ 作 $C_6$ 旋转得 $(-\frac{1}{8},\frac{1}{4})$，已不在原网格中！可见\textbf{偶数 MP 网格破坏了六角晶格的 $C_3/C_6$ 旋转对称性}，仅保留反演与两条镜面的 $D_{2h}$ 子群，导致 16 个点分裂为 \textbf{6 个不可约 $k$ 点}：$(\frac{1}{8},\frac{1}{8},0)$（权重 $1/8$）、$(\frac{1}{8},-\frac{1}{8},0)$（权重 $1/8$）、$(\frac{3}{8},\frac{3}{8},0)$（权重 $1/8$）、$(\frac{3}{8},-\frac{3}{8},0)$（权重 $1/8$）、$(\frac{3}{8},\frac{1}{8},0)$（权重 $1/4$）、$(\frac{3}{8},-\frac{1}{8},0)$（权重 $1/4$），且同时漏掉了 $\Gamma$ 点与狄拉克 $K$ 点。反之，若采用 $4\times 4\times 1$ $\Gamma$-中心网格，则保持完整六角对称，仅需 4 个不可约点：$(0,0,0)$（$1/16$）、$(\frac{1}{4},0,0)$（$3/8$）、$(\frac{1}{2},0,0)$（$3/16$）、$(\frac{1}{4},\frac{1}{4},0)$（$3/8$）。此外，石墨烯用 $N\times N$ 网格收敛总能量时，仅当 $N$ 为 3 的倍数才采样到 $K$ 点，能量随 $N$ 呈现显著的周期-3 振荡。
+      \item \textbf{$3\times 3\times 1$ 网格（奇数网格，MP 与 $\Gamma$-中心完全重合）}：分数坐标 $q_1,q_2\in\{-\frac{1}{3},0,\frac{1}{3}\}$ 共 9 点，在 $D_{6h}$ 的 12 个操作下封闭，约化为 \textbf{3 个不可约 $k$ 点}：$\Gamma(0,0)$（1 点，权重 $1/9$）、$(\frac{1}{3},0)$（等价点 $\pm(\frac{1}{3},0),\pm(0,\frac{1}{3}),\pm(\frac{1}{3},-\frac{1}{3})$ 共 6 点，权重 $2/3$）、以及狄拉克点 $K(\frac{1}{3},\frac{1}{3})$（等价点 $(\frac{1}{3},\frac{1}{3}),(-\frac{1}{3},-\frac{1}{3})$ 共 2 点，权重 $2/9$；图示见附录图~\ref{fig:graphene-mp-3vs4}a）。
+      \item \textbf{$4\times 4\times 1$ MP 网格（破坏六角对称，16 点 $\to$ 6 个不可约点）}：按 MP 公式取 $q_1,q_2\in\{-\frac{3}{8},-\frac{1}{8},\frac{1}{8},\frac{3}{8}\}$ 共 16 点。因 $C_6(\frac{1}{8},\frac{1}{8})=(-\frac{1}{8},\frac{1}{4})$ 落出原网格，\textbf{偶数 MP 网格破坏了 $C_3/C_6$ 旋转对称性}，仅保留反演与两条镜面的 $D_{2h}$ 子群（4 个操作：$(q_1,q_2)\mapsto\pm(q_1,q_2),\pm(q_2,q_1)$），同时漏掉了 $\Gamma$ 与 $K$ 点。全部 16 点按图~\ref{fig:graphene-4x4-compare}a 中的颜色与形状分为 6 组等价点：
+      \begin{center}
+        \small
+        \begin{tabular}{ccL{0.40\textwidth}c}
+          \toprule
+          图~\ref{fig:graphene-4x4-compare}a 标记 & 不可约代表点 & 全部等价 $k$ 点（略去 $q_3=0$） & 权重 $w_{\bm{k}}$ \\
+          \midrule
+          黑圆 & $(\frac{1}{8},-\frac{1}{8})$ & $(\frac{1}{8},-\frac{1}{8}),\ (-\frac{1}{8},\frac{1}{8})$（2 点） & $1/8$ \\
+          蓝圆 & $(\frac{1}{8},\frac{1}{8})$ & $(\frac{1}{8},\frac{1}{8}),\ (-\frac{1}{8},-\frac{1}{8})$（2 点） & $1/8$ \\
+          绿三角 & $(\frac{3}{8},-\frac{1}{8})$ & $\pm(\frac{3}{8},-\frac{1}{8}),\ \pm(-\frac{1}{8},\frac{3}{8})$（4 点） & $1/4$ \\
+          紫方 & $(\frac{3}{8},-\frac{3}{8})$ & $(\frac{3}{8},-\frac{3}{8}),\ (-\frac{3}{8},\frac{3}{8})$（2 点） & $1/8$ \\
+          橙菱形 & $(\frac{3}{8},\frac{1}{8})$ & $\pm(\frac{3}{8},\frac{1}{8}),\ \pm(\frac{1}{8},\frac{3}{8})$（4 点） & $1/4$ \\
+          红空圆 & $(\frac{3}{8},\frac{3}{8})$ & $(\frac{3}{8},\frac{3}{8}),\ (-\frac{3}{8},-\frac{3}{8})$（2 点） & $1/8$ \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+      \item \textbf{$4\times 4\times 1$ $\Gamma$-中心网格（保持完整 $D_{6h}$ 对称，16 点 $\to$ 4 个不可约点）}：按 $\Gamma$-中心公式取 $q_1,q_2\in\{0,\frac{1}{4},\frac{1}{2},\frac{3}{4}\}\equiv\{-\frac{1}{4},0,\frac{1}{4},\frac{1}{2}\}$ 共 16 点（注意 $-\frac{1}{2}\equiv+\frac{1}{2}$）。该网格在全部 12 个 $D_{6h}$ 对称操作下严格封闭，折回第一布里渊区后呈完整六重对称（图~\ref{fig:graphene-4x4-compare}b），16 点合并为 4 组等价点：
+      \begin{center}
+        \small
+        \begin{tabular}{ccL{0.39\textwidth}c}
+          \toprule
+          图中标记 & 不可约代表点 & 全部等价 $k$ 点（折回第一 BZ，略去 $q_3=0$） & 权重 $w_{\bm{k}}$ \\
+          \midrule
+          黑方 & $\Gamma(0,0)$ & $(0,0)$（1 点） & $1/16$ \\
+          蓝圆 & $(\frac{1}{4},0)$ & $\pm(\frac{1}{4},0),\ \pm(0,\frac{1}{4}),\ \pm(-\frac{1}{4},\frac{1}{4})$（6 点） & $3/8$ \\
+          绿菱形 & $(\frac{1}{4},\frac{1}{4})$ & $\pm(\frac{1}{4},\frac{1}{4}),\ \pm(-\frac{1}{4},\frac{1}{2}),\ \pm(\frac{1}{2},-\frac{1}{4})$（6 点） & $3/8$ \\
+          红三角 & $M(\frac{1}{2},0)$ & $(\frac{1}{2},0),\ (0,\frac{1}{2}),\ (-\frac{1}{2},\frac{1}{2})$（3 点） & $3/16$ \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+      此外，石墨烯用 $N\times N$ $\Gamma$-中心网格收敛总能量时，仅当 $N$ 为 3 的倍数才精确命中狄拉克点 $K(\frac{1}{3},\frac{1}{3})$，因此能量随 $N$ 呈现显著的周期-3 振荡。
     \end{itemize}
   \end{enumerate}
 \end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/graphene_4x4_mp_vs_gamma.pdf}
+  \caption{石墨烯 $4\times 4\times 1$ 网格下两种 $k$ 点取法对比（黑正六边形为第一 BZ，红虚线为倒胞，同色同形代表对称等价 $k$ 点）：（a）MP 网格破坏 $C_3/C_6$ 旋转对称，16 点分裂为 6 组不可约点且漏掉 $\Gamma$；（b）$\Gamma$-中心网格（边界点已按倒格矢折回第一 BZ）保持完整 $D_{6h}$ 六重对称，16 点约化为 4 组不可约点}
+  \label{fig:graphene-4x4-compare}
+\end{figure}
 
 能带结构计算则沿布里渊区高对称路径（如石墨烯的 $\Gamma\text{--}K\text{--}M\text{--}\Gamma$）在固定自洽电荷密度下作非自洽求解。选取路径时须依据\textbf{含原子的实际空间群对称性}而非仅看 Bravais 格子，以免遗漏因对称性破缺而不等价的高对称点或带边极值。
 
@@ -249,19 +318,76 @@ Hartree 势对密度是线性的，芯价贡献可直接分离；但交换关联
   \end{tabular}
 \end{table}
 
-计算原子受力时，对参数 $\bm{R}_I$ 求全导数：
+原子核 $I$ 所受的力定义为体系总能量对核坐标的负全导数：$\bm{F}_I=-\mathrm{d}U/\mathrm{d}\bm{R}_I$。当原子核发生微小位移时，总能量 $U\bigl[\{\psi_a(\bm{R})\};\bm{R}\bigr]$ 通过两条途径变化：一是核坐标 $\bm{R}_I$ \textbf{显式}出现在离子赝势 $\hat{V}_{\mathrm{ion}}(\bm{R})$ 与核间排斥能 $E_{\mathrm{ion}}(\bm{R})$ 中；二是电子波函数 $\psi_a(\bm{r};\bm{R})$（以及电子密度 $n(\bm{r};\bm{R})$）会随核移动而\textbf{隐式}弛豫。
+
+先看单态本征问题 $\hat{H}(\lambda)\Ket{\psi(\lambda)}=E(\lambda)\Ket{\psi(\lambda)}$（归一化 $\Braket{\psi|\psi}=1$）的求导法则。利用乘积法则对参数 $\lambda$ 求全导数：
 \begin{equation}
-  \bm{F}_I=-\frac{\mathrm{d}U}{\mathrm{d}\bm{R}_I}=-\frac{\partial U}{\partial\bm{R}_I}-\sum_a f_a\left(\Braket{\frac{\partial\psi_a}{\partial\bm{R}_I}|\frac{\delta U}{\delta\Bra{\psi_a}}}+\mathrm{c.c.}\right).
+  \frac{\mathrm{d}E}{\mathrm{d}\lambda}
+  =\frac{\mathrm{d}}{\mathrm{d}\lambda}\Braket{\psi|\hat{H}|\psi}
+  =\Braket{\frac{\partial\psi}{\partial\lambda}|\hat{H}|\psi}+\Braket{\psi|\frac{\partial\hat{H}}{\partial\lambda}|\psi}+\Braket{\psi|\hat{H}|\frac{\partial\psi}{\partial\lambda}}.
 \end{equation}
-当轨道已达到 Kohn--Sham 变分极小（$\frac{\delta U}{\delta\Bra{\psi_a}}=\hat{h}_s\Ket{\psi_a}=\epsilon_a\Ket{\psi_a}$）时，括号中的隐式导数项化为
+因 $\hat{H}$ 为 Hermitian 算符且 $E$ 为实数，有 $\hat{H}\Ket{\psi}=E\Ket{\psi}$ 及 $\Bra{\psi}\hat{H}=E\Bra{\psi}$，首尾两项合为
 \begin{equation}
-  \sum_a f_a\epsilon_a\left(\Braket{\frac{\partial\psi_a}{\partial\bm{R}_I}|\psi_a}+\Braket{\psi_a|\frac{\partial\psi_a}{\partial\bm{R}_I}}\right)=\sum_a f_a\epsilon_a\frac{\partial}{\partial\bm{R}_I}\Braket{\psi_a|\psi_a}=0.
+  E\left(\Braket{\frac{\partial\psi}{\partial\lambda}|\psi}+\Braket{\psi|\frac{\partial\psi}{\partial\lambda}}\right)=E\frac{\partial}{\partial\lambda}\Braket{\psi|\psi}=E\frac{\partial(1)}{\partial\lambda}=0.
 \end{equation}
-这就是 \textbf{Hellmann--Feynman 定理}：在自洽极小点，总能量对核坐标的导数仅剩哈密顿量显式依赖核坐标的部分，
+因此波函数随参数的隐式变化项严格消去，仅剩哈密顿量的显式偏导：
 \begin{equation}
-  \bm{F}_I=-g_s\sum_{n\bm{k}}w_{\bm{k}}f_{n\bm{k}}\Braket{\psi_{n\bm{k}}|\nabla_{\bm{R}_I}\hat{V}_{\mathrm{ion}}|\psi_{n\bm{k}}}-\nabla_{\bm{R}_I}E_{\mathrm{ion}}.
+  \frac{\mathrm{d}E}{\mathrm{d}\lambda}=\Braket{\psi|\frac{\partial\hat{H}}{\partial\lambda}|\psi}.
 \end{equation}
-特别地，固定晶胞的平面波基函数 $\mathrm{e}^{\mathrm{i}(\bm{k}+\bm{G})\cdot\bm{r}}$ 不随原子核移动，因此\textbf{平面波方法不存在由原子中心基函数移动引起的 Pulay 力}（注意这并非因为电子密度不随核移动，而是因为基组与核位置无关且展开系数处于变分驻点）。不过当晶胞体积或形状变化时，截断球内包含的平面波数目会发生跳变，从而引入 \textbf{Pulay 应力}，因此应力与晶格优化通常需要比静态能量更高的 $E_{\mathrm{cut}}$。实践中可通过中心有限差分 $F_{I\alpha}\approx-[U(R_{I\alpha}+h)-U(R_{I\alpha}-h)]/(2h)$（$h\sim 0.01\text{--}0.02\,a_0$）检验解析力的正确性。
+
+将同样思路直接用于 Kohn--Sham 总能量
+\begin{equation}
+  U\bigl[\{\psi_a(\bm{R})\};\bm{R}\bigr]=T_s[\{\psi_a\}]+\sum_a f_a\Braket{\psi_a|\hat{V}_{\mathrm{ion}}(\bm{R})|\psi_a}+E_H[n]+E_{xc}[n]+E_{\mathrm{ion}}(\bm{R}),
+\end{equation}
+其中各项物理量对核坐标 $\bm{R}=\{\bm{R}_I\}$ 的依赖关系归纳如下（固定占据数 $f_a$）：
+\begin{center}
+  \small
+  \begin{tabular}{L{0.26\textwidth}L{0.28\textwidth}L{0.34\textwidth}}
+    \toprule
+    物理量 / 能量项 & 物理含义 & 对核坐标 $\bm{R}_I$ 的依赖方式 \\
+    \midrule
+    $\psi_a(\bm{r};\bm{R})$ & KS 单电子轨道（归一化） & 绝热随核弛豫，\textbf{隐式}依赖 $\bm{R}$ \\
+    $n(\bm{r};\bm{R})=\sum_a f_a|\psi_a|^2$ & 电子数密度 & 通过 $\psi_a$ \textbf{隐式}依赖 $\bm{R}$ \\
+    $T_s[\{\psi_a\}]$ & 无相互作用电子动能 & 不显式含 $\bm{R}_I$，仅通过 $\psi_a$ \textbf{隐式}依赖 \\
+    $\sum_a f_a\Braket{\psi_a|\hat{V}_{\mathrm{ion}}(\bm{R})|\psi_a}$ & 电子--离子相互作用能 & \textbf{显式}（经 $\hat{V}_{\mathrm{ion}}$）且\textbf{隐式}（经 $\psi_a$）依赖 \\
+    $E_H[n],\ E_{xc}[n]$ & Hartree 能与交换关联能 & 不显式含 $\bm{R}_I$，仅通过 $n$ \textbf{隐式}依赖 \\
+    $E_{\mathrm{ion}}(\bm{R})$ & 离子--离子库仑排斥能 & \textbf{仅显式}依赖 $\bm{R}$，与 $\psi_a$ 无关 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+据此对核坐标 $\bm{R}_I$ 逐项求全导数：
+\begin{enumerate}
+  \item \textbf{动能项}（不显式含 $\bm{R}_I$）：$\frac{\mathrm{d}T_s}{\mathrm{d}\bm{R}_I}=\sum_a f_a\left(\Braket{\frac{\partial\psi_a}{\partial\bm{R}_I}|-\frac{1}{2}\nabla^2|\psi_a}+\mathrm{c.c.}\right)$；
+  \item \textbf{电子--离子作用项}（既显式含 $\bm{R}_I$ 又通过 $\psi_a$ 隐式依赖）：
+  \begin{align}
+    \frac{\mathrm{d}}{\mathrm{d}\bm{R}_I}\sum_a f_a\Braket{\psi_a|\hat{V}_{\mathrm{ion}}|\psi_a}
+    &=\sum_a f_a\Braket{\psi_a|\nabla_{\bm{R}_I}\hat{V}_{\mathrm{ion}}|\psi_a}\notag\\
+    &\quad+\sum_a f_a\left(\Braket{\frac{\partial\psi_a}{\partial\bm{R}_I}|\hat{V}_{\mathrm{ion}}|\psi_a}+\mathrm{c.c.}\right);
+  \end{align}
+  \item \textbf{Hartree 能与交换关联能}（仅通过 $n(\bm{r};\bm{R})$ 隐式依赖，利用 $\frac{\delta(E_H+E_{xc})}{\delta n(\bm{r})}=v_H(\bm{r})+v_{xc}(\bm{r})$）：
+  \begin{align}
+    \frac{\mathrm{d}(E_H+E_{xc})}{\mathrm{d}\bm{R}_I}
+    &=\int\bigl(v_H(\bm{r})+v_{xc}(\bm{r})\bigr)\frac{\partial n(\bm{r})}{\partial\bm{R}_I}\,\mathrm{d}^3\bm{r}\notag\\
+    &=\sum_a f_a\left(\int\frac{\partial\psi_a^*(\bm{r})}{\partial\bm{R}_I}\bigl(v_H(\bm{r})+v_{xc}(\bm{r})\bigr)\psi_a(\bm{r})\,\mathrm{d}^3\bm{r}+\mathrm{c.c.}\right);
+  \end{align}
+  \item \textbf{核间排斥能}（仅显式依赖 $\bm{R}_I$）：$\nabla_{\bm{R}_I}E_{\mathrm{ion}}$。
+\end{enumerate}
+把前三项中所有含波函数导数 $\frac{\partial\psi_a^*}{\partial\bm{R}_I}$ 的项合并，括号内恰好凑出完整的 Kohn--Sham 有效哈密顿量 $\hat{h}_s=-\frac{1}{2}\nabla^2+\hat{V}_{\mathrm{ion}}+v_H+v_{xc}$。当轨道已自洽收敛满足 $\hat{h}_s\Ket{\psi_a}=\epsilon_a\Ket{\psi_a}$ 时，全部隐式导数项再次因归一化而精确抵消：
+\begin{align}
+  \sum_a f_a\left(\Braket{\frac{\partial\psi_a}{\partial\bm{R}_I}|\hat{h}_s|\psi_a}+\mathrm{c.c.}\right)
+  &=\sum_a f_a\epsilon_a\left(\Braket{\frac{\partial\psi_a}{\partial\bm{R}_I}|\psi_a}+\Braket{\psi_a|\frac{\partial\psi_a}{\partial\bm{R}_I}}\right)\notag\\
+  &=\sum_a f_a\epsilon_a\frac{\partial}{\partial\bm{R}_I}\Braket{\psi_a|\psi_a}=0.
+\end{align}
+这就是 \textbf{Hellmann--Feynman 定理}：在自洽极小点，无需计算波函数对核坐标的导数 $\partial\psi_a/\partial\bm{R}_I$，原子受力仅剩总能量显式依赖核坐标的两项（离子赝势导数与核间库仑排斥导数）：
+\begin{equation}
+  \bm{F}_I=\bm{F}_I^{\mathrm{HF}}=-g_s\sum_{n\bm{k}}w_{\bm{k}}f_{n\bm{k}}\Braket{\psi_{n\bm{k}}|\nabla_{\bm{R}_I}\hat{V}_{\mathrm{ion}}|\psi_{n\bm{k}}}-\nabla_{\bm{R}_I}E_{\mathrm{ion}}.
+\end{equation}
+
+\noindent\textbf{有限基组下的 Pulay 力与平面波的优势：}在实际数值计算中，波函数在有限基组 $\{\Ket{\chi_\mu}\}$ 中展开为 $\Ket{\psi_a}=\sum_\mu c_{\mu a}\Ket{\chi_\mu}$，对 $\bm{R}_I$ 求导包含两项：
+\begin{equation}
+  \frac{\partial\Ket{\psi_a}}{\partial\bm{R}_I}=\sum_\mu\frac{\partial c_{\mu a}}{\partial\bm{R}_I}\Ket{\chi_\mu}+\sum_\mu c_{\mu a}\frac{\partial\Ket{\chi_\mu}}{\partial\bm{R}_I}.
+\end{equation}
+第一项（展开系数变化）在基组子空间内已达变分驻点，仍严格消去；但若基函数本身随原子核移动（$\partial\Ket{\chi_\mu}/\partial\bm{R}_I\neq 0$，如绑定在原子上的局域原子轨道 LCAO 或 APW/LAPW），且基组不完备，第二项一般不为零，从而产生额外的\textbf{Pulay 力}（见第~\ref{chap:local-orbitals}~章）。相反，固定晶胞的平面波基函数 $\chi_{\bm{k}+\bm{G}}(\bm{r})=\Omega^{-1/2}\mathrm{e}^{\mathrm{i}(\bm{k}+\bm{G})\cdot\bm{r}}$ 完全独立于原子位置（$\partial\chi_{\bm{k}+\bm{G}}/\partial\bm{R}_I\equiv 0$），因此\textbf{平面波方法严格不存在 Pulay 力}（注意：这并非因为电子密度不随核移动，而是因为基函数与核位置无关且展开系数处于变分驻点）。不过当晶胞体积或形状变化时，倒格矢 $\bm{G}$ 与截断球内的平面波数目会随应变改变，从而引入 \textbf{Pulay 应力}，因此应力与晶格优化通常需要比静态能量更高的 $E_{\mathrm{cut}}$。实践中可通过中心有限差分 $F_{I\alpha}\approx-[U(R_{I\alpha}+h)-U(R_{I\alpha}-h)]/(2h)$（$h\sim 0.01\text{--}0.02\,a_0$）检验解析力的正确性。
 
 \subsection{结构优化、状态方程与数值求解}
 平衡晶格常数可通过一系列体积下的总能量拟合状态方程获得。除小应变区的二次抛物线拟合外，固体物理中广泛使用\textbf{三阶 Birch--Murnaghan 状态方程}（以立方晶格常数 $a$ 表示，$V\propto a^3$）：

@@ -1,80 +1,255 @@
 % !TeX program = xelatex
 % 编译：xelatex main.tex 两次。
-% 官方说明：https://journals.aps.org/revtex
-% reprint 为 PRB 双栏预览；改为 preprint 可切换为单栏稿件。
-\documentclass[aps,prb,reprint,superscriptaddress,amsmath,amssymb,floatfix]{revtex4-2}
+\documentclass[a4paper,11pt,UTF8,fontset=fandol]{ctexart}
 \usepackage{style}
 
-\begin{document}
-\title{四方晶格自旋单态超导配对的点群分类与节点结构}
-% 英文题目示例：
-% \title{Point-group classification and nodal structure of spin-singlet superconducting pairing on a tetragonal lattice}
-\author{作者姓名}
-\email{author@example.com}
-\affiliation{单位名称，所在城市，邮政编码，中国}
-% 多位作者按 \author、\email（可选）、\affiliation 的顺序继续添加。
-\hypersetup{pdftitle={四方晶格自旋单态超导配对的点群分类与节点结构}}
+\title{\textbf{含时哈密顿量下的时间演化算符、戴森级数与时序指数}}
+\author{林照翔}
+\date{\today}
 
-% REVTeX 要求摘要放在 \maketitle 之前。
-\begin{abstract}
-  % 完成正文后填写：研究问题、模型假设、方法和主要结果。
-  摘要待填写。
-\end{abstract}
-% 默认不显示关键词；需要时在文档类选项中加入 showkeys。
-\keywords{superconducting pairing, point groups, irreducible representations, gap nodes}
+\hypersetup{
+  pdftitle={含时哈密顿量下的时间演化算符、戴森级数与时序指数},
+  pdfauthor={林照翔}
+}
+
+\begin{document}
+
 \maketitle
+
+\begin{abstract}
+当量子系统的哈密顿量 $H(t)$ 显含时间且不同时刻互不对易（$[H(t_1),H(t_2)]\neq 0$）时，时间演化算符 $U(t,t_0)$ 无法直接写成积分哈密顿量的普通指数形式。本文从含时时间演化算符的微分方程出发，通过积分方程的逐次迭代导出戴森级数，再利用阶跃函数 $\theta(x)$ 解除多重积分中相互耦合的积分上限，最后借助 $n$ 阶置换群 $S_n$ 引入时序算符 $\mathcal{T}$，将戴森级数化简为紧凑的时序指数形式 $U(t,t_0)=\mathcal{T}\exp\bigl[-\frac{\mathrm{i}}{\hbar}\int_{\tau=t_0}^{\tau=t} \mathrm{d}\tau\,H(\tau)\bigr]$。文中结合置换群的对称化思想与高维积分区域的对称分割阐明了因子 $1/n!$ 的来源。
+
+\medskip
+\noindent\textbf{关键词：}时间演化算符；含时哈密顿量；戴森级数；置换群；时序算符
+\end{abstract}
 
 \section{引言}
 \label{sec:introduction}
-% 介绍研究问题；引用示例：\cite{SigristUeda1991}。
 
-\section{模型假设与配对函数}
-\label{sec:model}
-% 明确单带、平移对称、偶频、自旋单态和反演对称等假设。
-% 定义配对函数、正常态色散和准粒子能谱。
-% 独立公式使用 equation，多行推导使用 align，全文连续编号。
+在量子力学中，态矢随时间的演化由时间演化算符 $U(t,t_0)$ 决定：
+\begin{equation}
+  \Ket{\psi(t)} = U(t,t_0)\Ket{\psi(t_0)}.
+  \label{eq:state-evolution}
+\end{equation}
+如果系统的哈密顿量 $H$ 不显含时间，时间演化算符可以直接积分得到熟知的指数形式
+\begin{equation}
+  U(t,t_0) = \mathrm{e}^{-\mathrm{i}H(t-t_0)/\hbar}.
+  \label{eq:time-independent-U}
+\end{equation}
+然而在含时外场驱动、含时微扰论以及相互作用绘景等实际物理问题中，哈密顿量 $H(t)$ 显含时间，且不同时刻的哈密顿量一般互不对易，即 $[H(t_1),H(t_2)]\neq 0$。此时，若简单套用普通指数 $\exp\bigl[-\frac{\mathrm{i}}{\hbar}\int_{\tau=t_0}^{\tau=t} \mathrm{d}\tau\,H(\tau)\bigr]$，对其进行时间求导时，由于算符乘积的先后顺序不能任意交换，结果并不满足含时演化方程。
 
-\section{四方点群与配对函数的不可约表示}
-\label{sec:classification}
-\subsection{点群操作与特征标}
-% 明确群操作、共轭类和表示作用的约定。
-\subsection{配对基函数的构造与分类}
-% 利用生成元或投影算符，区分表示类别与具体基函数。
+为了得到含时情形下时间演化算符的精确形式，Dyson 提出了戴森级数与时序指数表示~\cite{Dyson1949}。这一推导的关键不仅在于将微分方程迭代展开，更在于如何利用 $n$ 阶置换群 $S_n$ 将带有嵌套积分上限的多重积分对称化，从而归约为简洁的指数形式~\cite{HtTEO,Sakurai}。本文系统整理这一推导过程，并阐明其物理含义。
 
-\section{对称性约束与能隙节点}
-\label{sec:nodes}
-\subsection{对称性强制零点的判据}
-% 完整推导保持动量不变的操作对配对函数的约束。
-\subsection{费米面上的节点与偶然节点}
-% 讨论费米面与配对零线的交点。
+\section{戴森级数的迭代推导}
+\label{sec:dyson-series}
 
-\section{方格晶格模型的示例}
-\label{sec:example}
-% 定义模型参数并展示节点结构。
-% 单栏图使用 figure，跨双栏图使用 figure*；宽公式使用 widetext。
-% \begin{figure}[tb]
-%   \centering
-%   \includegraphics[width=\columnwidth]{figures/nodes.pdf}
-%   \caption{说明参数、线型及节点的含义。}
-%   \label{fig:nodes}
-% \end{figure}
+由含时薛定谔方程 $\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}t}\Ket{\psi(t)} = H(t)\Ket{\psi(t)}$ 及式~\eqref{eq:state-evolution}，时间演化算符 $U(t,t_0)$ 满足微分方程与初始条件：
+\begin{align}
+  \mathrm{i}\hbar\frac{\mathrm{d}U(t,t_0)}{\mathrm{d}t} &= H(t)U(t,t_0), \label{eq:eom}\\
+  U(t_0,t_0) &= I, \label{eq:ic}
+\end{align}
+其中 $I$ 为恒等算符。下文默认考虑向前时间演化，即 $t \ge t_0$。
 
-\section{结论与讨论}
+将式~\eqref{eq:eom} 中的时间变量 $t$ 记为 $t_1$，移项后对 $t_1$ 从 $t_0$ 积分到 $t$：
+\begin{equation}
+  \int_{t_1=t_0}^{t_1=t} \mathrm{d}U(t_1,t_0)
+  = -\frac{\mathrm{i}}{\hbar} \int_{t_1=t_0}^{t_1=t} H(t_1)U(t_1,t_0)\,\mathrm{d}t_1.
+\end{equation}
+代入初始条件 $U(t_0,t_0)=I$，可将微分方程改写为等价的积分方程：
+\begin{equation}
+  U(t,t_0)
+  = I + \left(-\frac{\mathrm{i}}{\hbar}\right) \int_{t_1=t_0}^{t_1=t} H(t_1)U(t_1,t_0)\,\mathrm{d}t_1.
+  \label{eq:integral-eq}
+\end{equation}
+注意到右端被积函数中又出现了 $U(t_1,t_0)$，因而可以不断将式~\eqref{eq:integral-eq} 自身代入右端进行逐次迭代：
+\begin{align}
+  U(t,t_0)
+  &= I + \left(-\frac{\mathrm{i}}{\hbar}\right) \int_{t_1=t_0}^{t_1=t} H(t_1)U(t_1,t_0)\,\mathrm{d}t_1 \nonumber\\
+  &= I + \left(-\frac{\mathrm{i}}{\hbar}\right) \int_{t_1=t_0}^{t_1=t} H(t_1)
+     \left[ I + \left(-\frac{\mathrm{i}}{\hbar}\right) \int_{t_2=t_0}^{t_2=t_1} H(t_2)U(t_2,t_0)\,\mathrm{d}t_2 \right]\mathrm{d}t_1 \nonumber\\
+  &= I + \left(-\frac{\mathrm{i}}{\hbar}\right) \int_{t_1=t_0}^{t_1=t} H(t_1)\,\mathrm{d}t_1 \nonumber\\
+  &\quad + \left(-\frac{\mathrm{i}}{\hbar}\right)^2 \int_{t_1=t_0}^{t_1=t}\mathrm{d}t_1 \int_{t_2=t_0}^{t_2=t_1}\mathrm{d}t_2\,
+       H(t_1)H(t_2)U(t_2,t_0) \nonumber\\
+  &= \cdots \nonumber\\
+  &= I + \sum_{n=1}^{\infty} \left(-\frac{\mathrm{i}}{\hbar}\right)^n
+     \int_{t_1=t_0}^{t_1=t}\mathrm{d}t_1 \int_{t_2=t_0}^{t_2=t_1}\mathrm{d}t_2 \cdots \int_{t_n=t_0}^{t_n=t_{n-1}}\mathrm{d}t_n\,
+     H(t_1)H(t_2)\cdots H(t_n).
+  \label{eq:dyson-series}
+\end{align}
+
+式~\eqref{eq:dyson-series} 即为时间演化算符的\textbf{戴森级数}（Dyson series）。每一阶多重积分的积分区域都满足严格的时间顺序
+\begin{equation}
+  t \ge t_1 \ge t_2 \ge \cdots \ge t_n \ge t_0.
+  \label{eq:time-ordering-domain}
+\end{equation}
+当算符乘积 $H(t_1)H(t_2)\cdots H(t_n)$ 作用在初态 $\Ket{\psi(t_0)}$ 上时，最早时刻的 $H(t_n)$ 最先作用，随后依次作用 $H(t_{n-1}),\dots,H(t_1)$——也就是说，时间越晚的哈密顿量始终排在越左侧，这正好反映了量子演化的因果顺序。
+
+\section{引入阶跃函数解除积分上限的耦合}
+\label{sec:step-function}
+
+戴森级数~\eqref{eq:dyson-series} 虽然已经给出了解的显式展开，但各重积分的上限依次依赖于前一个积分变量（$t_2 \le t_1,\dots,t_n \le t_{n-1}$），形式上不够对称，也不便于进一步求和。为此，引入阶跃函数 $\theta(x)$：
+\begin{equation}
+  \theta(x) \equiv
+  \begin{cases}
+    1, & x > 0, \\
+    \dfrac{1}{2}, & x = 0, \\
+    0, & x < 0.
+  \end{cases}
+  \label{eq:heaviside}
+\end{equation}
+
+利用 $\theta(t_{k-1}-t_k)$ 可以把积分上限 $t_{k-1}$ 统一扩展到 $t$，因为当 $t_k > t_{k-1}$ 时阶跃函数为零，不会贡献积分值。由此，戴森级数可改写为：
+\begin{align}
+  U(t,t_0)
+  &= I + \sum_{n=1}^{\infty} \left(-\frac{\mathrm{i}}{\hbar}\right)^n
+     \int_{t_1=t_0}^{t_1=t}\mathrm{d}t_1 \int_{t_2=t_0}^{t_2=t_1}\mathrm{d}t_2 \cdots \int_{t_n=t_0}^{t_n=t_{n-1}}\mathrm{d}t_n\,
+     H(t_1)H(t_2)\cdots H(t_n) \nonumber\\
+  &= I + \sum_{n=1}^{\infty} \left(-\frac{\mathrm{i}}{\hbar}\right)^n
+     \int_{t_1=t_0}^{t_1=t}\mathrm{d}t_1 \int_{t_2=t_0}^{t_2=t}\mathrm{d}t_2\,\theta(t_1-t_2) \cdots
+     \int_{t_n=t_0}^{t_n=t}\mathrm{d}t_n\,\theta(t_{n-1}-t_n) \nonumber\\
+  &\qquad\qquad\qquad \times H(t_1)H(t_2)\cdots H(t_n) \nonumber\\
+  &= I + \sum_{n=1}^{\infty} \left(-\frac{\mathrm{i}}{\hbar}\right)^n
+     \int_{t_1=t_0}^{t_1=t}\mathrm{d}t_1 \int_{t_2=t_0}^{t_2=t}\mathrm{d}t_2 \cdots \int_{t_n=t_0}^{t_n=t}\mathrm{d}t_n\,
+     \theta(t_1-t_2)\theta(t_2-t_3)\cdots\theta(t_{n-1}-t_n) \nonumber\\
+  &\qquad\qquad\qquad \times H(t_1)H(t_2)\cdots H(t_n).
+  \label{eq:dyson-decoupled}
+\end{align}
+这样一来，全部 $n$ 个时间变量的积分区间都变为相同的 $[t_0,t]$，积分区域成为了完全对称的 $n$ 维超立方体 $[t_0,t]^n$。
+
+\section{置换群 \texorpdfstring{$S_n$}{Sn} 与时序算符}
+\label{sec:permutation-group}
+
+\subsection{时序算符的定义与物理含义}
+
+在式~\eqref{eq:dyson-decoupled} 中，积分区域 $[t_0,t]^n$ 关于变量 $(t_1,\dots,t_n)$ 完全对称，但被积函数只挑出了 $t_1 > t_2 > \cdots > t_n$ 这一种时间排序。为了把这种不对称性吸收进一个统一的操作中，引入 $n$ 阶置换群 $S_n$（共有 $|S_n|=n!$ 个元素）。群中的每个置换 $\sigma \in S_n$ 是指标集 $\{1,2,\dots,n\}$ 到自身的双射，可用双行记号表示为
+\begin{equation}
+  \sigma =
+  \begin{pmatrix}
+    1 & 2 & \cdots & n \\
+    \sigma(1) & \sigma(2) & \cdots & \sigma(n)
+  \end{pmatrix},
+\end{equation}
+其中 $\sigma(1),\sigma(2),\dots,\sigma(n)$ 是 $1,2,\dots,n$ 的一个排列。
+据此定义\textbf{时序算符}（time-ordering operator）$\mathcal{T}$：
+\begin{equation}
+  \begin{aligned}
+    \mathcal{T}\bigl[H(t_1)H(t_2)\cdots H(t_n)\bigr]
+    &\equiv \sum_{\sigma \in S_n}
+    \theta\bigl(t_{\sigma(1)} - t_{\sigma(2)}\bigr)
+    \theta\bigl(t_{\sigma(2)} - t_{\sigma(3)}\bigr)\cdots
+    \theta\bigl(t_{\sigma(n-1)} - t_{\sigma(n)}\bigr) \\
+    &\qquad \times H\bigl(t_{\sigma(1)}\bigr)H\bigl(t_{\sigma(2)}\bigr)\cdots H\bigl(t_{\sigma(n)}\bigr),
+  \end{aligned}
+  \label{eq:T-def}
+\end{equation}
+并约定 $\mathcal{T}[I] = I$、$\mathcal{T}[H(t_1)] = H(t_1)$。
+
+时序算符的作用非常直观。当 $t_1,t_2,\dots,t_n$ 互不相等时，它们一定可以唯一地按从大到小排列，即存在唯一的 $\sigma_0 \in S_n$ 使得
+\begin{equation}
+  t_{\sigma_0(1)} > t_{\sigma_0(2)} > \cdots > t_{\sigma_0(n)}.
+\end{equation}
+由阶跃函数的定义可知，在式~\eqref{eq:T-def} 对全部 $n!$ 个置换的求和中，只有 $\sigma = \sigma_0$ 这一项的阶跃函数乘积等于 $1$，其余所有项都为零。因此：
+\begin{equation}
+  \mathcal{T}\bigl[H(t_1)H(t_2)\cdots H(t_n)\bigr]
+  = H\bigl(t_{\sigma_0(1)}\bigr)H\bigl(t_{\sigma_0(2)}\bigr)\cdots H\bigl(t_{\sigma_0(n)}\bigr).
+  \label{eq:T-action}
+\end{equation}
+可见，$\mathcal{T}$ 的效果仅仅是把这 $n$ 个哈密顿量按照时间从大到小重新排好序：时间大的排在左边，时间小的排在右边。
+
+\subsection{利用 \texorpdfstring{$S_n$}{Sn} 对称化化简多重积分}
+
+记式~\eqref{eq:dyson-decoupled} 中第 $n$ 阶多重积分为
+\begin{equation}
+  \begin{aligned}
+    I_n(t,t_0)
+    &\equiv \int_{t_1=t_0}^{t_1=t}\mathrm{d}t_1 \int_{t_2=t_0}^{t_2=t}\mathrm{d}t_2 \cdots \int_{t_n=t_0}^{t_n=t}\mathrm{d}t_n\,
+    \theta(t_1-t_2)\theta(t_2-t_3)\cdots\theta(t_{n-1}-t_n) \\
+    &\qquad \times H(t_1)H(t_2)\cdots H(t_n).
+  \end{aligned}
+\end{equation}
+由于全部 $n$ 个积分变量的上下限完全相同，对哑变量作任意置换 $t_k \mapsto t_{\sigma(k)}$ 并重新调整积分次序，都不会改变积分的值。利用 $|S_n|=n!$ 对所有置换求平均，便有：
+\begin{align}
+  I_n(t,t_0)
+  &= \frac{1}{n!} \sum_{\sigma \in S_n}
+     \int_{t_1=t_0}^{t_1=t}\mathrm{d}t_1 \int_{t_2=t_0}^{t_2=t}\mathrm{d}t_2 \cdots \int_{t_n=t_0}^{t_n=t}\mathrm{d}t_n\,
+     \theta(t_1-t_2)\cdots\theta(t_{n-1}-t_n) \nonumber\\
+  &\qquad\qquad \times H(t_1)\cdots H(t_n) \nonumber\\
+  &= \frac{1}{n!} \sum_{\sigma \in S_n}
+     \int_{t_{\sigma(1)}=t_0}^{t_{\sigma(1)}=t}\mathrm{d}t_{\sigma(1)}
+     \int_{t_{\sigma(2)}=t_0}^{t_{\sigma(2)}=t}\mathrm{d}t_{\sigma(2)} \cdots
+     \int_{t_{\sigma(n)}=t_0}^{t_{\sigma(n)}=t}\mathrm{d}t_{\sigma(n)} \nonumber\\
+  &\qquad\qquad \times \theta\bigl(t_{\sigma(1)}-t_{\sigma(2)}\bigr)\cdots\theta\bigl(t_{\sigma(n-1)}-t_{\sigma(n)}\bigr)\,
+     H\bigl(t_{\sigma(1)}\bigr)\cdots H\bigl(t_{\sigma(n)}\bigr) \nonumber\\
+  &= \frac{1}{n!} \sum_{\sigma \in S_n}
+     \int_{t_1=t_0}^{t_1=t}\mathrm{d}t_1 \int_{t_2=t_0}^{t_2=t}\mathrm{d}t_2 \cdots \int_{t_n=t_0}^{t_n=t}\mathrm{d}t_n \nonumber\\
+  &\qquad\qquad \times \theta\bigl(t_{\sigma(1)}-t_{\sigma(2)}\bigr)\cdots\theta\bigl(t_{\sigma(n-1)}-t_{\sigma(n)}\bigr)\,
+     H\bigl(t_{\sigma(1)}\bigr)\cdots H\bigl(t_{\sigma(n)}\bigr) \nonumber\\
+  &= \frac{1}{n!}
+     \int_{t_1=t_0}^{t_1=t}\mathrm{d}t_1 \int_{t_2=t_0}^{t_2=t}\mathrm{d}t_2 \cdots \int_{t_n=t_0}^{t_n=t}\mathrm{d}t_n
+     \sum_{\sigma \in S_n}
+     \theta\bigl(t_{\sigma(1)}-t_{\sigma(2)}\bigr)\cdots\theta\bigl(t_{\sigma(n-1)}-t_{\sigma(n)}\bigr) \nonumber\\
+  &\qquad\qquad \times H\bigl(t_{\sigma(1)}\bigr)\cdots H\bigl(t_{\sigma(n)}\bigr) \nonumber\\
+  &= \frac{1}{n!}
+     \int_{t_1=t_0}^{t_1=t}\mathrm{d}t_1 \int_{t_2=t_0}^{t_2=t}\mathrm{d}t_2 \cdots \int_{t_n=t_0}^{t_n=t}\mathrm{d}t_n\,
+     \mathcal{T}\bigl[H(t_1)H(t_2)\cdots H(t_n)\bigr].
+  \label{eq:sym-result}
+\end{align}
+
+这一步也有很清晰的几何图像：$n$ 维超立方体 $[t_0,t]^n$ 可以按时间变量的大小顺序分成 $n!$ 个全等的区域 $t_{\sigma(1)} > t_{\sigma(2)} > \cdots > t_{\sigma(n)}$（对应 $S_n$ 中的 $n!$ 个置换）。原本的戴森级数只在其中 $t_1 > t_2 > \cdots > t_n$ 这一块上积分；而在整个超立方体上对 $\mathcal{T}[H(t_1)\cdots H(t_n)]$ 积分时，这 $n!$ 个区域给出的贡献完全相同，因此只需乘上因子 $\frac{1}{n!}$ 即可还原原积分。
+
+\section{时序指数形式}
+\label{sec:time-ordered-exp}
+
+按照线性规则，将时序算符 $\mathcal{T}$ 推广到积分幂次上，约定：
+\begin{align}
+  \mathcal{T}\left\{\left[\int_{\tau=t_0}^{\tau=t} \mathrm{d}\tau\,H(\tau)\right]^n\right\}
+  &= \mathcal{T}\left[\int_{t_1=t_0}^{t_1=t}\mathrm{d}t_1 \int_{t_2=t_0}^{t_2=t}\mathrm{d}t_2 \cdots \int_{t_n=t_0}^{t_n=t}\mathrm{d}t_n\,
+     H(t_1)H(t_2)\cdots H(t_n)\right] \nonumber\\
+  &\equiv \int_{t_1=t_0}^{t_1=t}\mathrm{d}t_1 \int_{t_2=t_0}^{t_2=t}\mathrm{d}t_2 \cdots \int_{t_n=t_0}^{t_n=t}\mathrm{d}t_n\,
+     \mathcal{T}\bigl[H(t_1)H(t_2)\cdots H(t_n)\bigr].
+  \label{eq:T-power-def}
+\end{align}
+将式~\eqref{eq:sym-result} 与式~\eqref{eq:T-power-def} 代入戴森级数~\eqref{eq:dyson-decoupled}，即可把时间演化算符整理为指数级数的形式：
+\begin{align}
+  U(t,t_0)
+  &= I + \sum_{n=1}^{\infty} \left(-\frac{\mathrm{i}}{\hbar}\right)^n \frac{1}{n!}
+     \int_{t_1=t_0}^{t_1=t}\mathrm{d}t_1 \int_{t_2=t_0}^{t_2=t}\mathrm{d}t_2 \cdots \int_{t_n=t_0}^{t_n=t}\mathrm{d}t_n\,
+     \mathcal{T}\bigl[H(t_1)H(t_2)\cdots H(t_n)\bigr] \nonumber\\
+  &= I + \sum_{n=1}^{\infty} \left(-\frac{\mathrm{i}}{\hbar}\right)^n \frac{1}{n!}
+     \mathcal{T}\left\{\left[\int_{\tau=t_0}^{\tau=t} \mathrm{d}\tau\,H(\tau)\right]^n\right\} \nonumber\\
+  &= \mathcal{T}\left\{ I + \sum_{n=1}^{\infty} \frac{1}{n!}
+     \left[-\frac{\mathrm{i}}{\hbar}\int_{\tau=t_0}^{\tau=t} \mathrm{d}\tau\,H(\tau)\right]^n \right\} \nonumber\\
+  &= \mathcal{T}\left\{ \sum_{n=0}^{\infty} \frac{1}{n!}
+     \left[-\frac{\mathrm{i}}{\hbar}\int_{\tau=t_0}^{\tau=t} \mathrm{d}\tau\,H(\tau)\right]^n \right\} \nonumber\\
+  &= \mathcal{T}\exp\left[-\frac{\mathrm{i}}{\hbar}\int_{\tau=t_0}^{\tau=t} \mathrm{d}\tau\,H(\tau)\right].
+  \label{eq:T-exp-derivation}
+\end{align}
+于是，含时哈密顿量下的时间演化算符最终可以简洁地写为：
+\begin{equation}
+  \boxed{
+    U(t,t_0) = \mathcal{T}\exp\left[-\frac{\mathrm{i}}{\hbar}\int_{\tau=t_0}^{\tau=t} \mathrm{d}\tau\,H(\tau)\right]
+  }
+  \label{eq:final-result}
+\end{equation}
+需要留意的是，这里的 $\mathcal{T}\exp[\cdots]$ 本质上是戴森级数的紧凑记号：应先将指数按幂级数展开，再在每一阶积分内按时间先后重新排列哈密顿量，而不能先算完积分再取普通矩阵指数。
+
+\section{结论}
 \label{sec:conclusion}
-% 总结结果、适用条件和局限。
 
-% 如需致谢，取消以下注释。
-% \begin{acknowledgments}
-% 致谢内容。
-% \end{acknowledgments}
+本文从含时薛定谔演化方程出发，系统整理了含时哈密顿量下时间演化算符的构造：通过积分方程逐次迭代得到时间有序的戴森级数；借助阶跃函数将耦合的积分上限统一为 $[t_0,t]$；最终利用 $n$ 阶置换群 $S_n$ 定义时序算符 $\mathcal{T}$，将多重积分对称化并写成紧凑的时序指数 $U(t,t_0)=\mathcal{T}\exp\bigl[-\frac{\mathrm{i}}{\hbar}\int_{\tau=t_0}^{\tau=t} \mathrm{d}\tau\,H(\tau)\bigr]$。这一过程不仅给出了含时量子演化的标准解析表达，也是相互作用绘景微扰论、$S$ 矩阵与多体格林函数展开的共同出发点。
 
-% 当前手写参考文献，无需 BibTeX。改用 .bib 时删除下方环境，使用：
-% \bibliographystyle{apsrev4-2}
-% \bibliography{references}
-\begin{thebibliography}{99}
-\bibitem[Sigrist and Ueda(1991)]{SigristUeda1991}
-M. Sigrist and K. Ueda,
-\href{https://doi.org/10.1103/RevModPhys.63.239}{Phenomenological theory of unconventional superconductivity},
-Rev. Mod. Phys. \textbf{63}, 239 (1991).
+\begin{thebibliography}{9}
+\bibitem{HtTEO}
+Bay Hexa，\href{https://wuli.wiki/online/HtTEO.html}{哈密顿量含时情况下时间演化算符的具体形式}，小时百科（wuli.wiki）。
+
+\bibitem{Dyson1949}
+F.\,J. Dyson,
+\href{https://doi.org/10.1103/PhysRev.75.486}{The Radiation Theories of Tomonaga, Schwinger, and Feynman},
+Phys. Rev. \textbf{75}, 486 (1949).
+
+\bibitem{Sakurai}
+J.\,J. Sakurai and J. Napolitano,
+\textit{Modern Quantum Mechanics}, 3rd ed. (Cambridge University Press, Cambridge, 2020), Chap.~5.
 \end{thebibliography}
+
 \end{document}

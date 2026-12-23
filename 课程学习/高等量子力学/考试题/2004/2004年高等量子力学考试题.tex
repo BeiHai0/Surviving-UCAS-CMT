@@ -1,0 +1,498 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\coursename}{高等量子力学}
+\newcommand{\examtitle}{2004 年高等量子力学考试试题与详细解答}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.3em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{2004 年考试试题}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcounter{problem}
+\newenvironment{problem}[1][]
+  {\refstepcounter{problem}%
+   \par\bigskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 第\chinese{problem}题\if\relax\detokenize{#1}\relax\else（#1）\fi}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{prereq}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \colorbox{black!10}{\bfseries 所需基础知识}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{solution}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 详细解答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\allowdisplaybreaks[2]
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \examtitle}\par
+  \vspace{0.5em}
+  {\small 注：记号与排版规范与课程讲义保持一致，括号统一使用自动伸缩定界符。}
+\end{center}
+\vspace{0.5em}
+
+% ============================================================
+\begin{problem}
+推导出相干态在粒子数表象中的归一化表达式。
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 一维谐振子产生、湮灭算符的对易关系：$\left[\hat a,\hat a^\dag\right]=\hat I$。
+  \item 粒子数表象基底 $\left\{\Ket{n}\right\}_{n=0}^{\infty}$ 的性质：
+  \begin{equation}
+  \hat N=\hat a^\dag\hat a,\qquad
+  \hat N\Ket{n}=n\Ket{n},\qquad
+  \Braket{n'|n}=\delta_{n'n},\qquad
+  \sum_{n=0}^{\infty}\Ket{n}\Bra{n}=\hat I,
+  \end{equation}
+  以及升降作用与基态构造：
+  \begin{equation}
+  \hat a\Ket{0}=0,\qquad
+  \Ket{n}=\frac{\left(\hat a^\dag\right)^n}{\sqrt{n!}}\Ket{0},\qquad
+  \Bra{n}=\Bra{0}\frac{\hat a^n}{\sqrt{n!}}.
+  \end{equation}
+  \item 相干态的定义：湮灭算符 $\hat a$ 的归一化本征态 $\Ket{\alpha}$，满足
+  \begin{equation}
+  \hat a\Ket{\alpha}=\alpha\Ket{\alpha},\qquad
+  \Braket{\alpha|\alpha}=1,\qquad
+  \alpha\in\mathbb{C}.
+  \end{equation}
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+利用粒子数表象基底的完备性关系 $\sum_{n=0}^{\infty}\Ket{n}\Bra{n}=\hat I$，将相干态 $\Ket{\alpha}$ 按数态基展开为
+\begin{equation}
+\Ket{\alpha}=\sum_{n=0}^{\infty}\Ket{n}\Braket{n|\alpha}.
+\end{equation}
+为求展开系数 $\Braket{n|\alpha}$，将 $\Bra{n}=\Bra{0}\hat a^n/\sqrt{n!}$ 代入，并反复应用本征方程 $\hat a\Ket{\alpha}=\alpha\Ket{\alpha}$：
+\begin{equation}
+\Braket{n|\alpha}
+=\Braket{0|\frac{\hat a^n}{\sqrt{n!}}|\alpha}
+=\frac{\alpha^n}{\sqrt{n!}}\Braket{0|\alpha}.
+\end{equation}
+将其代回展开式，得
+\begin{equation}
+\Ket{\alpha}=\Braket{0|\alpha}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\Ket{n}.
+\end{equation}
+接下来利用归一化条件 $\Braket{\alpha|\alpha}=1$ 确定系数 $\Braket{0|\alpha}$。对上式取厄米共轭，得
+\begin{equation}
+\Bra{\alpha}=\Braket{0|\alpha}^*\sum_{n'=0}^{\infty}\frac{\left(\alpha^*\right)^{n'}}{\sqrt{n'!}}\Bra{n'}.
+\end{equation}
+计算内积并利用正交归一性 $\Braket{n'|n}=\delta_{n'n}$：
+\begin{align}
+1=\Braket{\alpha|\alpha}
+&=\left|\Braket{0|\alpha}\right|^2\sum_{n'=0}^{\infty}\sum_{n=0}^{\infty}
+\frac{\left(\alpha^*\right)^{n'}\alpha^n}{\sqrt{n'!n!}}\Braket{n'|n}\notag\\
+&=\left|\Braket{0|\alpha}\right|^2\sum_{n=0}^{\infty}\frac{\left(\alpha^*\alpha\right)^n}{n!}\notag\\
+&=\left|\Braket{0|\alpha}\right|^2\sum_{n=0}^{\infty}\frac{\left(\left|\alpha\right|^2\right)^n}{n!}
+=\left|\Braket{0|\alpha}\right|^2\mathrm{e}^{\left|\alpha\right|^2}.
+\end{align}
+由此解得模长
+\begin{equation}
+\left|\Braket{0|\alpha}\right|=\mathrm{e}^{-\left|\alpha\right|^2/2}.
+\end{equation}
+忽略无关紧要的整体相位因子，按标准约定选取 $\Braket{0|\alpha}$ 为正实数，即 $\Braket{0|\alpha}=\mathrm{e}^{-\left|\alpha\right|^2/2}$。代回展开式即得相干态在粒子数表象中的归一化表达式：
+\begin{equation}
+\Ket{\alpha}=\mathrm{e}^{-\left|\alpha\right|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\Ket{n}.
+\end{equation}
+若进一步代入 $\Ket{n}=\left(\hat a^\dag\right)^n\Ket{0}/\sqrt{n!}$，还可写成指数算符作用在真空态上的形式：
+\begin{equation}
+\Ket{\alpha}=\mathrm{e}^{-\left|\alpha\right|^2/2}\mathrm{e}^{\alpha\hat a^\dag}\Ket{0}.
+\end{equation}
+\end{solution}
+
+% ============================================================
+\begin{problem}
+用 $D$--$L$ 方法推出波函数的一级修正和能量的二级修正（需记住定态非简并微扰中相应的表达式）。
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 定态非简并微扰论：设 $\hat H=\hat H_0+\lambda\hat H'$，未微扰本征方程为 $\hat H_0\Ket{n^{\left(0\right)}}=E_n^{\left(0\right)}\Ket{n^{\left(0\right)}}$，第 $n$ 能级非简并。将本征态与本征能量按 $\lambda$ 展开：
+  \begin{equation}
+  \Ket{n}=\Ket{n^{\left(0\right)}}+\lambda\Ket{n^{\left(1\right)}}+\lambda^2\Ket{n^{\left(2\right)}}+\cdots,\qquad
+  E_n=E_n^{\left(0\right)}+\lambda E_n^{\left(1\right)}+\lambda^2 E_n^{\left(2\right)}+\cdots,
+  \end{equation}
+  采用中间归一化 $\Braket{n^{\left(0\right)}|n}=1$，即 $\Braket{n^{\left(0\right)}|n^{\left(k\right)}}=0$（$k\ge 1$）。
+  \item 一级微扰方程与一级能量修正：
+  \begin{equation}
+  \left(\hat H_0-E_n^{\left(0\right)}\right)\Ket{n^{\left(1\right)}}=\left(E_n^{\left(1\right)}-\hat H'\right)\Ket{n^{\left(0\right)}},\qquad
+  E_n^{\left(1\right)}=\Braket{n^{\left(0\right)}|\hat H'|n^{\left(0\right)}}.
+  \end{equation}
+  \item 非简并微扰论的标准结果（求和形式）：
+  \begin{equation}
+  \Ket{n^{\left(1\right)}}=\sum_{m\neq n}\frac{\Braket{m^{\left(0\right)}|\hat H'|n^{\left(0\right)}}}{E_n^{\left(0\right)}-E_m^{\left(0\right)}}\Ket{m^{\left(0\right)}},\qquad
+  E_n^{\left(2\right)}=\Braket{n^{\left(0\right)}|\hat H'|n^{\left(1\right)}}
+  =\sum_{m\neq n}\frac{\left|\Braket{m^{\left(0\right)}|\hat H'|n^{\left(0\right)}}\right|^2}{E_n^{\left(0\right)}-E_m^{\left(0\right)}}.
+  \end{equation}
+  \item Dalgarno--Lewis（$D$--$L$）方法的核心思想：寻找一个辅助算符 $\hat F$，使其与 $\hat H_0$ 的对易子满足 $\left[\hat F,\hat H_0\right]\Ket{n^{\left(0\right)}}=\left(\hat H'-E_n^{\left(1\right)}\right)\Ket{n^{\left(0\right)}}$，从而把对全部中间态的无穷求和转化为算符期望值计算。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+我们从定态非简并微扰论的一级波函数修正与二级能量修正的求和表达式出发，利用 Dalgarno--Lewis 方法进行严格推导。
+
+假设可以找到一个线性算符 $\hat F$，使得对于给定的非简并态 $\Ket{n^{\left(0\right)}}$ 满足如下算符方程：
+\begin{equation}
+\left[\hat F,\hat H_0\right]\Ket{n^{\left(0\right)}}=\left(\hat H'-E_n^{\left(1\right)}\right)\Ket{n^{\left(0\right)}}.
+\label{eq:2004-dl-op}
+\end{equation}
+\textbf{第一步：推导波函数的一级修正 $\Ket{n^{\left(1\right)}}$。}
+
+用任意满足 $m\neq n$ 的未微扰本征左矢 $\Bra{m^{\left(0\right)}}$ 左乘式 \eqref{eq:2004-dl-op} 两边：
+\begin{align}
+\Braket{m^{\left(0\right)}|\left[\hat F,\hat H_0\right]|n^{\left(0\right)}}
+&=\Braket{m^{\left(0\right)}|\left(\hat H'-E_n^{\left(1\right)}\right)|n^{\left(0\right)}}.
+\end{align}
+由于 $\Braket{m^{\left(0\right)}|n^{\left(0\right)}}=0$（$m\neq n$），右边简化为 $\Braket{m^{\left(0\right)}|\hat H'|n^{\left(0\right)}}$。对于左边，展开对易子并利用 $\hat H_0$ 的厄米性及本征方程 $\hat H_0\Ket{n^{\left(0\right)}}=E_n^{\left(0\right)}\Ket{n^{\left(0\right)}}$、$\Bra{m^{\left(0\right)}}\hat H_0=E_m^{\left(0\right)}\Bra{m^{\left(0\right)}}$，得
+\begin{align}
+\Braket{m^{\left(0\right)}|\left(\hat F\hat H_0-\hat H_0\hat F\right)|n^{\left(0\right)}}
+&=\Braket{m^{\left(0\right)}|\hat F\hat H_0|n^{\left(0\right)}}-\Braket{m^{\left(0\right)}|\hat H_0\hat F|n^{\left(0\right)}}\notag\\
+&=\left(E_n^{\left(0\right)}-E_m^{\left(0\right)}\right)\Braket{m^{\left(0\right)}|\hat F|n^{\left(0\right)}}.
+\end{align}
+由于第 $n$ 能级非简并，对所有 $m\neq n$ 有 $E_n^{\left(0\right)}-E_m^{\left(0\right)}\neq 0$，故可两边同除以 $E_n^{\left(0\right)}-E_m^{\left(0\right)}$，得到
+\begin{equation}
+\frac{\Braket{m^{\left(0\right)}|\hat H'|n^{\left(0\right)}}}{E_n^{\left(0\right)}-E_m^{\left(0\right)}}
+=\Braket{m^{\left(0\right)}|\hat F|n^{\left(0\right)}}\qquad\left(m\neq n\right).
+\end{equation}
+将此关系代入一级波函数修正的标准表达式，并补全完备性关系 $\sum_{m}\Ket{m^{\left(0\right)}}\Bra{m^{\left(0\right)}}=\hat I$：
+\begin{align}
+\Ket{n^{\left(1\right)}}
+&=\sum_{m\neq n}\frac{\Braket{m^{\left(0\right)}|\hat H'|n^{\left(0\right)}}}{E_n^{\left(0\right)}-E_m^{\left(0\right)}}\Ket{m^{\left(0\right)}}\notag\\
+&=\sum_{m\neq n}\Ket{m^{\left(0\right)}}\Braket{m^{\left(0\right)}|\hat F|n^{\left(0\right)}}\notag\\
+&=\left(\sum_{m}\Ket{m^{\left(0\right)}}\Bra{m^{\left(0\right)}}-\Ket{n^{\left(0\right)}}\Bra{n^{\left(0\right)}}\right)\hat F\Ket{n^{\left(0\right)}}\notag\\
+&=\hat F\Ket{n^{\left(0\right)}}-\Braket{n^{\left(0\right)}|\hat F|n^{\left(0\right)}}\Ket{n^{\left(0\right)}}.
+\label{eq:2004-dl-psi1}
+\end{align}
+直接检验可知，式 \eqref{eq:2004-dl-psi1} 自动满足正交条件 $\Braket{n^{\left(0\right)}|n^{\left(1\right)}}=0$。
+
+\textbf{第二步：推导能量的二级修正 $E_n^{\left(2\right)}$。}
+
+将式 \eqref{eq:2004-dl-psi1} 代入二级能量修正公式 $E_n^{\left(2\right)}=\Braket{n^{\left(0\right)}|\hat H'|n^{\left(1\right)}}$，得
+\begin{align}
+E_n^{\left(2\right)}
+&=\Braket{n^{\left(0\right)}|\hat H'\hat F|n^{\left(0\right)}}
+-\Braket{n^{\left(0\right)}|\hat H'|n^{\left(0\right)}}\Braket{n^{\left(0\right)}|\hat F|n^{\left(0\right)}}\notag\\
+&=\Braket{n^{\left(0\right)}|\hat H'\hat F|n^{\left(0\right)}}
+-E_n^{\left(1\right)}\Braket{n^{\left(0\right)}|\hat F|n^{\left(0\right)}}.
+\label{eq:2004-dl-e2}
+\end{align}
+若利用 $\Braket{n^{\left(0\right)}|\hat H'|n^{\left(0\right)}}=E_n^{\left(1\right)}$ 写得更紧凑，则可记作
+\begin{equation}
+\Ket{n^{\left(1\right)}}=\left(\hat F-\Braket{\hat F}_0\right)\Ket{n^{\left(0\right)}},\qquad
+E_n^{\left(2\right)}=\Braket{\hat H'\hat F}_0-\Braket{\hat H'}_0\Braket{\hat F}_0,
+\end{equation}
+其中 $\Braket{\hat A}_0\equiv\Braket{n^{\left(0\right)}|\hat A|n^{\left(0\right)}}$ 表示在未微扰态 $\Ket{n^{\left(0\right)}}$ 中的期望值。
+
+\textbf{物理与数学意义}：Dalgarno--Lewis 方法将微扰论中对全部激发态（包括连续谱）的无穷求和，转化为求解微分方程（或算符方程）\eqref{eq:2004-dl-op} 及计算基态（或 $\Ket{n^{\left(0\right)}}$）期望值的问题，在氢原子 Stark 效应、范德瓦尔斯力等问题中可给出精确解析结果。
+\end{solution}
+
+% ============================================================
+\begin{problem}
+判断矩阵元，当
+\begin{enumerate}[label=\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item $j'=j=0$
+  \item $j'=j=1/2$
+  \item $j'=j=-1/2$
+\end{enumerate}
+是否可能不为零？
+\begin{enumerate}[label=\arabic*),start=4,leftmargin=2.4em,itemsep=0.2em]
+  \item 推导出当 $j_1=j_2=1/2$（原卷误作 $j'=j=1/2$）时的耦合表象基矢。
+\end{enumerate}
+\noindent{\small\itshape 注：原卷题干中省略了矩阵元的具体算符。结合本课程讲义与历年真题（2005、2006、2007、2011），此处考查 Wigner--Eckart 定理对不可约球张量算符 $\hat T_{\lambda\mu}$ 矩阵元 $\Braket{n'j'm'|\hat T_{\lambda\mu}|njm}$ 的选择定则。下面同时给出一般阶数 $\lambda$ 以及最常见的矢量算符（$\lambda=1$）与二阶张量算符（$\lambda=2$）的完整判断。}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 角动量量子数的允许取值：$j\in\left\{0,\frac{1}{2},1,\frac{3}{2},2,\ldots\right\}$，总是非负半整数或非负整数，不可能取负值。
+  \item Wigner--Eckart 定理：对任意 $\lambda$ 阶不可约球张量算符 $\hat T_{\lambda\mu}$，
+  \begin{equation}
+  \Braket{n'j'm'|\hat T_{\lambda\mu}|njm}=C_{jm,\lambda\mu}^{j'm'}\Braket{n'j'\|\hat T_\lambda\|nj}.
+  \end{equation}
+  矩阵元可能不为零的必要条件（三角不等式与磁量子数守恒）为：
+  \begin{equation}
+  \left|j-\lambda\right|\le j'\le j+\lambda,\qquad m'=m+\mu.
+  \end{equation}
+  特别地，当 $j'=j$ 时，三角不等式化为 $\left|j-\lambda\right|\le j\le j+\lambda$，等价于 $\lambda\le 2j$。
+  \item 两角动量耦合与阶梯算符作用：$\hat{\bm J}=\hat{\bm J}_1+\hat{\bm J}_2$，$\hat J_\pm=\hat J_{1\pm}+\hat J_{2\pm}$，且
+  \begin{equation}
+  \hat J_\pm\Ket{j,m}=\sqrt{\left(j\mp m\right)\left(j\pm m+1\right)}\Ket{j,m\pm 1}.
+  \end{equation}
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{第 1)--3) 问：利用 Wigner--Eckart 定理判断矩阵元 $\Braket{n'j'm'|\hat T_{\lambda\mu}|njm}$ 是否可能不为零。}
+
+当 $j'=j$ 时，三角条件为 $\left|j-\lambda\right|\le j\le j+\lambda$，即 $\lambda\le 2j$（且 $2j-\lambda$ 为非负整数，实际上因为 $\lambda$ 为非负整数，$j'=j$ 自动满足 $j+\lambda-j'=\lambda\in\mathbb{Z}_{\ge 0}$）。逐一分析如下：
+\begin{enumerate}[label=\arabic*),leftmargin=2.4em,itemsep=0.25em]
+  \item \textbf{当 $j'=j=0$ 时}：条件 $\lambda\le 2\times 0=0$ 给出 $\lambda=0$。
+  \begin{itemize}
+    \item 若算符为标量算符（$\lambda=0$），则矩阵元\textbf{可能不为零}（此时 $m'=m=\mu=0$）；
+    \item 若算符为矢量算符（$\lambda=1$，如 $\hat x,\hat{\bm r},\hat{\bm J}$）或任意高阶球张量算符（$\lambda\ge 1$），则不满足三角条件，C--G 系数 $C_{00,\lambda\mu}^{00}=0$，故矩阵元\textbf{恒为零}。
+  \end{itemize}
+  \item \textbf{当 $j'=j=1/2$ 时}：条件 $\lambda\le 2\times\frac{1}{2}=1$ 给出 $\lambda\in\left\{0,1\right\}$。
+  \begin{itemize}
+    \item 若算符为标量算符（$\lambda=0$）或矢量算符（$\lambda=1$），满足三角不等式，故矩阵元\textbf{可能不为零}（需同时满足 $m'=m+\mu$）；
+    \item 若算符为二阶或更高阶球张量算符（$\lambda\ge 2$），则不满足 $\lambda\le 1$，故矩阵元\textbf{恒为零}。
+  \end{itemize}
+  \item \textbf{当 $j'=j=-1/2$ 时}：角动量量子数 $j$ 必须是非负整数或非负半整数（$j\ge 0$），不存在 $j=-1/2$ 的角动量本征态，因此该矩阵元\textbf{无意义（不存在 / 恒为零）}。
+\end{enumerate}
+
+\textbf{第 4) 问：推导 $j_1=j_2=1/2$ 时的耦合表象基矢 $\Ket{J,M}$。}
+
+两个角动量 $j_1=1/2$、$j_2=1/2$ 耦合，总角动量量子数 $J$ 的取值为
+\begin{equation}
+J=\left|j_1-j_2\right|,\ldots,j_1+j_2=0,1.
+\end{equation}
+非耦合表象共有 $\left(2j_1+1\right)\left(2j_2+1\right)=4$ 个基矢，简记 $\Ket{\pm,\pm}\equiv\Ket{\frac{1}{2},\pm\frac{1}{2}}_1\otimes\Ket{\frac{1}{2},\pm\frac{1}{2}}_2$。耦合表象包含三重态（$J=1$，$M=1,0,-1$）和单重态（$J=0$，$M=0$），共 $3+1=4$ 个基矢。
+
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=0.3em]
+  \item \textbf{最高权重态 $\Ket{1,1}$}：在非耦合基中，满足 $m_1+m_2=1$ 的态唯一，即 $\Ket{+,+}$。按 Condon--Shortley 相位约定取正号，得
+  \begin{equation}
+  \Ket{1,1}=\Ket{+,+}.
+  \end{equation}
+  \item \textbf{用降算符 $\hat J_-=\hat J_{1-}+\hat J_{2-}$ 求 $\Ket{1,0}$}：在左边作用 $\hat J_-$：
+  \begin{equation}
+  \hat J_-\Ket{1,1}=\sqrt{\left(1+1\right)\left(1-1+1\right)}\Ket{1,0}=\sqrt{2}\Ket{1,0}.
+  \end{equation}
+  在右边作用 $\hat J_{1-}+\hat J_{2-}$，利用 $\hat J_{i-}\Ket{+}_i=\sqrt{\left(\frac{1}{2}+\frac{1}{2}\right)\left(\frac{1}{2}-\frac{1}{2}+1\right)}\Ket{-}_i=\Ket{-}_i$：
+  \begin{equation}
+  \left(\hat J_{1-}+\hat J_{2-}\right)\Ket{+,+}=\Ket{-,+}+\Ket{+,-}.
+  \end{equation}
+  两边比较并除以 $\sqrt{2}$，得
+  \begin{equation}
+  \Ket{1,0}=\frac{1}{\sqrt{2}}\left(\Ket{+,-}+\Ket{-,+}\right).
+  \end{equation}
+  \item \textbf{再次作用降算符 $\hat J_-$ 求 $\Ket{1,-1}$}：左边为
+  \begin{equation}
+  \hat J_-\Ket{1,0}=\sqrt{\left(1+0\right)\left(1-0+1\right)}\Ket{1,-1}=\sqrt{2}\Ket{1,-1}.
+  \end{equation}
+  右边为（注意到 $\hat J_{i-}\Ket{-}_i=0$）：
+  \begin{equation}
+  \left(\hat J_{1-}+\hat J_{2-}\right)\frac{1}{\sqrt{2}}\left(\Ket{+,-}+\Ket{-,+}\right)
+  =\frac{1}{\sqrt{2}}\left(\Ket{-,-}+\Ket{-,-}\right)=\sqrt{2}\Ket{-,-}.
+  \end{equation}
+  两边比较得
+  \begin{equation}
+  \Ket{1,-1}=\Ket{-,-}.
+  \end{equation}
+  \item \textbf{利用正交性与相位约定求单重态 $\Ket{0,0}$}：$\Ket{0,0}$ 位于 $M=0$ 的二维子空间 $\operatorname{span}\left\{\Ket{+,-},\Ket{-,+}\right\}$ 中，设
+  \begin{equation}
+  \Ket{0,0}=a\Ket{+,-}+b\Ket{-,+}.
+  \end{equation}
+  由正交条件 $\Braket{1,0|0,0}=0$，得
+  \begin{equation}
+  \frac{1}{\sqrt{2}}\left(a+b\right)=0\implies b=-a.
+  \end{equation}
+  由归一化条件 $\left|a\right|^2+\left|b\right|^2=2\left|a\right|^2=1$，得 $\left|a\right|=1/\sqrt{2}$。按 Condon--Shortley 相位约定，要求最大 $m_1$（即 $m_1=+1/2$）对应的系数 $a>0$，故 $a=1/\sqrt{2}$，$b=-1/\sqrt{2}$，即
+  \begin{equation}
+  \Ket{0,0}=\frac{1}{\sqrt{2}}\left(\Ket{+,-}-\Ket{-,+}\right).
+  \end{equation}
+  可验证 $\hat J_+\Ket{0,0}=\frac{1}{\sqrt{2}}\left(\Ket{+,+}-\Ket{+,+}\right)=0$，$\hat J_-\Ket{0,0}=\frac{1}{\sqrt{2}}\left(\Ket{-,-}-\Ket{-,-}\right)=0$，确为 $J=0$ 的本征态。
+\end{enumerate}
+\end{solution}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 证明在定态散射中……（原卷此处“不详”）
+  \item 对 $s=3/2$ 的两个全同费米子求非极化散射截面。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 全同粒子对称化公设：两个自旋为 $s$ 的全同粒子交换全部坐标（空间与自旋）时，总波函数乘以 $\left(-1\right)^{2s}$。对费米子（$s$ 为半整数），总波函数全反对称，交换本征值为 $-1$。
+  \item 两全同粒子耦合自旋态 $\Ket{S,M}$（$S=0,1,\ldots,2s$）的自旋交换本征值为 $\left(-1\right)^{2s-S}$。因此无论玻色子还是费米子，空间轨道波函数的交换本征值恒为 $\left(-1\right)^S$：
+  \begin{itemize}
+    \item 偶总自旋 $S$ 对应空间对称通道，微分散射截面 $\sigma_{\mathrm{sym}}\left(\theta,\varphi\right)=\left|f\left(\theta,\varphi\right)+f\left(\pi-\theta,\varphi+\pi\right)\right|^2$；
+    \item 奇总自旋 $S$ 对应空间反对称通道，微分散射截面 $\sigma_{\mathrm{asym}}\left(\theta,\varphi\right)=\left|f\left(\theta,\varphi\right)-f\left(\pi-\theta,\varphi+\pi\right)\right|^2$。
+  \end{itemize}
+  \item 非极化散射：入射粒子与靶粒子的初始自旋态等概率分布在全部 $\left(2s+1\right)^2$ 个独立自旋态上，总微分散射截面为各总自旋通道按简并度（权重）加权平均的结果。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{第 1) 问（注：原卷不详，此处补充定态散射最核心命题——Lippmann--Schwinger 态满足定态 Schrödinger 方程的证明，供参考）：}
+
+由 Lippmann--Schwinger 方程 $\Ket{\psi_{\bm k}^\pm}=\Ket{\bm k}+\left(E_k-\hat H_0\pm\mathrm{i}\varepsilon\right)^{-1}\hat V\Ket{\psi_{\bm k}^\pm}$（$\varepsilon\to 0^+$），两边左乘 $\left(E_k-\hat H_0\pm\mathrm{i}\varepsilon\right)$：
+\begin{equation}
+\left(E_k-\hat H_0\pm\mathrm{i}\varepsilon\right)\Ket{\psi_{\bm k}^\pm}
+=\left(E_k-\hat H_0\pm\mathrm{i}\varepsilon\right)\Ket{\bm k}+\hat V\Ket{\psi_{\bm k}^\pm}.
+\end{equation}
+利用 $\hat H_0\Ket{\bm k}=E_k\Ket{\bm k}$ 及 $\hat H=\hat H_0+\hat V$，移项整理得
+\begin{equation}
+\hat H\Ket{\psi_{\bm k}^\pm}=E_k\Ket{\psi_{\bm k}^\pm}\pm\mathrm{i}\varepsilon\left(\Ket{\psi_{\bm k}^\pm}-\Ket{\bm k}\right).
+\end{equation}
+取极限 $\varepsilon\to 0^+$，即证 $\hat H\Ket{\psi_{\bm k}^\pm}=E_k\Ket{\psi_{\bm k}^\pm}$。
+
+\textbf{第 2) 问：求 $s=3/2$ 的两个全同费米子的非极化散射截面。}
+
+设相互作用势与自旋无关且具有空间反演不变性 $V\left(-\bm r\right)=V\left(\bm r\right)$。两个 $s=3/2$ 的全同费米子，其自旋 Hilbert 空间的总维数为
+\begin{equation}
+N_{\mathrm{tot}}=\left(2s+1\right)^2=\left(2\times\frac{3}{2}+1\right)^2=4^2=16.
+\end{equation}
+将两粒子自旋耦合，总自旋量子数 $S$ 的可能取值为
+\begin{equation}
+S=\left|\frac{3}{2}-\frac{3}{2}\right|,\ldots,\frac{3}{2}+\frac{3}{2}=0,1,2,3.
+\end{equation}
+每个总自旋 $S$ 对应的简并度（态数）为 $2S+1$，分别计算并确定交换对称性：
+\begin{itemize}
+  \item $S=0$：简并度 $2\times 0+1=1$，自旋交换本征值 $\left(-1\right)^{3-0}=-1$（反对称），故空间对称；
+  \item $S=1$：简并度 $2\times 1+1=3$，自旋交换本征值 $\left(-1\right)^{3-1}=+1$（对称），故空间反对称；
+  \item $S=2$：简并度 $2\times 2+1=5$，自旋交换本征值 $\left(-1\right)^{3-2}=-1$（反对称），故空间对称；
+  \item $S=3$：简并度 $2\times 3+1=7$，自旋交换本征值 $\left(-1\right)^{3-3}=+1$（对称），故空间反对称。
+\end{itemize}
+检验总态数：$1+3+5+7=16$，无遗漏。
+
+据此统计空间对称与空间反对称通道的态数及权重：
+\begin{align}
+N_{\mathrm{sym}}&=1+5=6,\qquad &P_{\mathrm{sym}}&=\frac{N_{\mathrm{sym}}}{N_{\mathrm{tot}}}=\frac{6}{16}=\frac{3}{8},\\
+N_{\mathrm{asym}}&=3+7=10,\qquad &P_{\mathrm{asym}}&=\frac{N_{\mathrm{asym}}}{N_{\mathrm{tot}}}=\frac{10}{16}=\frac{5}{8}.
+\end{align}
+记直接散射振幅 $f_{\mathrm d}=f\left(\theta,\varphi\right)$，交换散射振幅 $f_{\mathrm x}=f\left(\pi-\theta,\varphi+\pi\right)$（对中心势即 $f\left(\theta\right)$ 与 $f\left(\pi-\theta\right)$）。在非极化条件下，全部 $16$ 个自旋态等概率出现，故非极化微分散射截面为
+\begin{align}
+\sigma_{\mathrm{unpol}}\left(\theta,\varphi\right)
+&=P_{\mathrm{sym}}\left|f_{\mathrm d}+f_{\mathrm x}\right|^2
++P_{\mathrm{asym}}\left|f_{\mathrm d}-f_{\mathrm x}\right|^2\notag\\
+&=\frac{3}{8}\left|f\left(\theta,\varphi\right)+f\left(\pi-\theta,\varphi+\pi\right)\right|^2
++\frac{5}{8}\left|f\left(\theta,\varphi\right)-f\left(\pi-\theta,\varphi+\pi\right)\right|^2.
+\end{align}
+展开交叉项后也可写成
+\begin{equation}
+\sigma_{\mathrm{unpol}}\left(\theta,\varphi\right)
+=\left|f_{\mathrm d}\right|^2+\left|f_{\mathrm x}\right|^2-\frac{1}{2}\operatorname{Re}\left(f_{\mathrm d}^*f_{\mathrm x}\right).
+\end{equation}
+（可对照一般公式：对任意自旋 $s$ 的全同费米子，有 $P_{\mathrm{sym}}=\frac{s}{2s+1}$、$P_{\mathrm{asym}}=\frac{s+1}{2s+1}$；代入 $s=3/2$ 得 $P_{\mathrm{sym}}=3/8$、$P_{\mathrm{asym}}=5/8$，完全吻合。）
+\end{solution}
+
+% ============================================================
+\begin{problem}
+$s=1/2$ 的全同费米子系统的哈密顿如下（原卷不详）：
+\begin{enumerate}[label=\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 给出哈密顿的二次量子化形式；
+  \item 给出基态表示；
+  \item 给出基态的能量一级修正。
+\end{enumerate}
+\noindent{\small\itshape 注：原卷哈密顿量具体形式缺失。结合本课程讲义第 5 章与 2006、2007 年同类型考题，下面以最标准的周期性边界条件（体积 $V$）下的 $s=1/2$ 接触相互作用费米气体 $\hat H=\sum_{i=1}^{N}\frac{\hat{\bm p}_i^2}{2m}+\frac{1}{2}V_0\sum_{i\neq j}\delta^{\left(3\right)}\left(\bm r_i-\bm r_j\right)$ 为例给出完整推导。}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 费米子产生、湮灭算符反对易关系：
+  \begin{equation}
+  \left\{\hat c_{\bm k\sigma},\hat c_{\bm k'\sigma'}^\dag\right\}=\delta_{\bm k\bm k'}\delta_{\sigma\sigma'},\qquad
+  \left\{\hat c_{\bm k\sigma},\hat c_{\bm k'\sigma'}\right\}=\left\{\hat c_{\bm k\sigma}^\dag,\hat c_{\bm k'\sigma'}^\dag\right\}=0.
+  \end{equation}
+  \item 费米场算符展开（盒归一化体积 $V$）：
+  \begin{equation}
+  \hat\psi_\sigma\left(\bm r\right)=\frac{1}{\sqrt{V}}\sum_{\bm k}\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}\hat c_{\bm k\sigma},\qquad
+  \hat\psi_\sigma^\dag\left(\bm r\right)=\frac{1}{\sqrt{V}}\sum_{\bm k}\mathrm{e}^{-\mathrm{i}\bm k\cdot\bm r}\hat c_{\bm k\sigma}^\dag.
+  \end{equation}
+  \item 单体与两体算符的二次量子化公式：
+  \begin{equation}
+  \hat T=\sum_{\sigma}\int_V \hat\psi_\sigma^\dag\left(\bm r\right)\left(-\frac{\hbar^2}{2m}\nabla^2\right)\hat\psi_\sigma\left(\bm r\right)\,\mathrm{d}^3\bm r,
+  \end{equation}
+  \begin{equation}
+  \hat U=\frac{1}{2}\sum_{\sigma,\sigma'}\int_V\int_V \hat\psi_\sigma^\dag\left(\bm r\right)\hat\psi_{\sigma'}^\dag\left(\bm r'\right)V\left(\bm r-\bm r'\right)\hat\psi_{\sigma'}\left(\bm r'\right)\hat\psi_\sigma\left(\bm r\right)\,\mathrm{d}^3\bm r\,\mathrm{d}^3\bm r'.
+  \end{equation}
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{第 1) 问：哈密顿量的二次量子化形式。}
+
+将场算符展开代入动能项 $\hat T$，利用正交关系 $\frac{1}{V}\int_V\mathrm{e}^{\mathrm{i}\left(\bm k-\bm k'\right)\cdot\bm r}\,\mathrm{d}^3\bm r=\delta_{\bm k\bm k'}$：
+\begin{align}
+\hat T
+&=\sum_{\sigma}\int_V\left(\frac{1}{\sqrt{V}}\sum_{\bm k'}\mathrm{e}^{-\mathrm{i}\bm k'\cdot\bm r}\hat c_{\bm k'\sigma}^\dag\right)
+\left(-\frac{\hbar^2}{2m}\nabla^2\right)
+\left(\frac{1}{\sqrt{V}}\sum_{\bm k}\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}\hat c_{\bm k\sigma}\right)\,\mathrm{d}^3\bm r\notag\\
+&=\sum_{\bm k,\sigma}\varepsilon_{\bm k}\hat c_{\bm k\sigma}^\dag\hat c_{\bm k\sigma},\qquad
+\varepsilon_{\bm k}=\frac{\hbar^2 k^2}{2m}.
+\end{align}
+对于两体接触相互作用 $V\left(\bm r-\bm r'\right)=V_0\delta^{\left(3\right)}\left(\bm r-\bm r'\right)$，先对 $\bm r'$ 积分：
+\begin{align}
+\hat U
+&=\frac{V_0}{2}\sum_{\sigma,\sigma'}\int_V \hat\psi_\sigma^\dag\left(\bm r\right)\hat\psi_{\sigma'}^\dag\left(\bm r\right)\hat\psi_{\sigma'}\left(\bm r\right)\hat\psi_\sigma\left(\bm r\right)\,\mathrm{d}^3\bm r\notag\\
+&=\frac{V_0}{2V^2}\sum_{\sigma,\sigma'}\sum_{\bm k_1,\bm k_2,\bm k_3,\bm k_4}\left(\int_V\mathrm{e}^{\mathrm{i}\left(\bm k_3+\bm k_4-\bm k_1-\bm k_2\right)\cdot\bm r}\,\mathrm{d}^3\bm r\right)
+\hat c_{\bm k_1\sigma}^\dag\hat c_{\bm k_2\sigma'}^\dag\hat c_{\bm k_3\sigma'}\hat c_{\bm k_4\sigma}\notag\\
+&=\frac{V_0}{2V}\sum_{\sigma,\sigma'}\sum_{\bm k_1+\bm k_2=\bm k_3+\bm k_4}
+\hat c_{\bm k_1\sigma}^\dag\hat c_{\bm k_2\sigma'}^\dag\hat c_{\bm k_3\sigma'}\hat c_{\bm k_4\sigma}.
+\end{align}
+因此总哈密顿量的二次量子化形式为
+\begin{equation}
+\hat H=\sum_{\bm k,\sigma}\frac{\hbar^2 k^2}{2m}\hat c_{\bm k\sigma}^\dag\hat c_{\bm k\sigma}
++\frac{V_0}{2V}\sum_{\sigma,\sigma'}\sum_{\bm k_1+\bm k_2=\bm k_3+\bm k_4}
+\hat c_{\bm k_1\sigma}^\dag\hat c_{\bm k_2\sigma'}^\dag\hat c_{\bm k_3\sigma'}\hat c_{\bm k_4\sigma}.
+\end{equation}
+
+\textbf{第 2) 问：无相互作用（$V_0=0$）时的基态表示。}
+
+根据 Pauli 不相容原理，每个动量-自旋态 $\left(\bm k,\sigma\right)$ 至多占据一个费米子。为使总动能最低，$N$ 个费米子填满费米球 $\left|\bm k\right|\le k_{\mathrm F}$ 内的全部状态（每种自旋 $\sigma=\uparrow,\downarrow$ 各填 $N/2$ 个态，假定 $N$ 为偶数且无自旋极化）。基态（Fermi 海）表示为
+\begin{equation}
+\Ket{\mathrm{FS}}=\prod_{\left|\bm k\right|\le k_{\mathrm F}}\hat c_{\bm k\uparrow}^\dag\hat c_{\bm k\downarrow}^\dag\Ket{0},
+\end{equation}
+其中 $\Ket{0}$ 为粒子数真空态，费米波矢 $k_{\mathrm F}$ 由总粒子数条件 $\sum_{\left|\bm k\right|\le k_{\mathrm F}}\sum_{\sigma}1=N$ 决定（热力学极限下 $k_{\mathrm F}=\left(3\pi^2 N/V\right)^{1/3}$）。
+
+\textbf{第 3) 问：基态能量的一级微扰修正。}
+
+将 $\hat U$ 视为微扰，基态能量的一级修正为
+\begin{equation}
+E_0^{\left(1\right)}=\Braket{\mathrm{FS}|\hat U|\mathrm{FS}}
+=\frac{V_0}{2V}\sum_{\sigma,\sigma'}\sum_{\bm k_1+\bm k_2=\bm k_3+\bm k_4}
+\Braket{\mathrm{FS}|\hat c_{\bm k_1\sigma}^\dag\hat c_{\bm k_2\sigma'}^\dag\hat c_{\bm k_3\sigma'}\hat c_{\bm k_4\sigma}|\mathrm{FS}}.
+\end{equation}
+矩阵元非零当且仅当湮灭的两个态与产生的两个态完全相同（配对），且均位于费米球内（$\left|\bm k\right|\le k_{\mathrm F}$）。共有两种配对方式：
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=0.2em]
+  \item \textbf{直接项（Hartree 项）}：$\left(\bm k_1,\sigma\right)=\left(\bm k_4,\sigma\right)$ 且 $\left(\bm k_2,\sigma'\right)=\left(\bm k_3,\sigma'\right)$，利用反对易关系化为 $\hat n_{\bm k_1\sigma}\hat n_{\bm k_2\sigma'}-\delta_{\bm k_1\bm k_2}\delta_{\sigma\sigma'}\hat n_{\bm k_1\sigma}$；
+  \item \textbf{交换项（Fock 项）}：$\left(\bm k_1,\sigma\right)=\left(\bm k_3,\sigma'\right)$ 且 $\left(\bm k_2,\sigma'\right)=\left(\bm k_4,\sigma\right)$，要求 $\sigma=\sigma'$，且交换两个湮灭算符产生负号 $-\hat n_{\bm k_1\sigma}\hat n_{\bm k_2\sigma}$（并排除 $\bm k_1=\bm k_2$ 的重复计数）。
+\end{enumerate}
+综合两项，利用 $\hat n_{\bm k\sigma}\Ket{\mathrm{FS}}=\theta\left(k_{\mathrm F}-\left|\bm k\right|\right)\Ket{\mathrm{FS}}$，得
+\begin{align}
+E_0^{\left(1\right)}
+&=\frac{V_0}{2V}\sum_{\left|\bm k_1\right|,\left|\bm k_2\right|\le k_{\mathrm F}}\sum_{\sigma,\sigma'}
+\left(1-\delta_{\sigma\sigma'}\right)\notag\\
+&=\frac{V_0}{2V}\sum_{\left|\bm k_1\right|\le k_{\mathrm F}}\sum_{\left|\bm k_2\right|\le k_{\mathrm F}}
+\left(\delta_{\sigma\uparrow}\delta_{\sigma'\downarrow}+\delta_{\sigma\downarrow}\delta_{\sigma'\uparrow}\right)\notag\\
+&=\frac{V_0}{2V}\cdot 2\cdot\left(\frac{N}{2}\right)\left(\frac{N}{2}\right)
+=\frac{V_0 N^2}{4V}.
+\end{align}
+可见对零程接触势，同自旋费米子的直接项与交换项精确抵消（Pauli 不相容原理禁止两个同自旋费米子出现在空间同一点），只有反平行自旋对贡献一级能量修正 $E_0^{\left(1\right)}=\frac{V_0 N^2}{4V}$。
+\end{solution}
+
+\end{document}

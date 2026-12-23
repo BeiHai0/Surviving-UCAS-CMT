@@ -1,0 +1,472 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[left=2.4cm,right=2.4cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,braket,bm}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\coursename}{高等量子力学}
+\newcommand{\examtitle}{2006 年高等量子力学考试试题与详细解答}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.3em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{2006 年考试试题}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcounter{problem}
+\newenvironment{problem}[1][]
+  {\refstepcounter{problem}%
+   \par\bigskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \setlength{\fboxrule}{0.8pt}%
+   \fbox{\bfseries 第\chinese{problem}题\if\relax\detokenize{#1}\relax\else（#1）\fi}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{prereq}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \colorbox{black!10}{\bfseries 所需基础知识}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip}
+
+\newenvironment{solution}
+  {\par\smallskip\noindent
+   \begingroup
+   \setlength{\fboxsep}{3.5pt}%
+   \colorbox{black}{\textcolor{white}{\bfseries 详细解答}}%
+   \endgroup
+   \quad\ignorespaces}
+  {\par\medskip\noindent\rule{\linewidth}{0.4pt}\medskip}
+
+\allowdisplaybreaks[2]
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \examtitle}\par
+  \vspace{0.5em}
+  {\small 注：记号与排版规范与课程讲义保持一致，括号统一使用自动伸缩定界符。}
+\end{center}
+\vspace{0.5em}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 设 $\hat H=a\hat p^2+b\hat x^2+\frac{c}{2}\left(\hat x\hat p+\hat p\hat x\right)$，$a,b,c$ 是参数。写出 $\hat H$ 的本征方程 $\hat H\Ket{E}=E\Ket{E}$ 在 $x$ 表象下和 $p$ 表象下的方程表达式（只需写出表达式）。
+  \item 在相干态表象中计算算符 $\hat g=\frac{1}{2}\left(\hat x\hat p+\hat p\hat x\right)$ 的平均值（已知 $\hat x$、$\hat p$ 和上升、下降算符的关系式）。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 坐标表象中：$\hat x\leftrightarrow x$，$\hat p\leftrightarrow -\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}x}$，波函数 $\psi_E\left(x\right)=\Braket{x|E}$。
+  \item 动量表象中：$\hat p\leftrightarrow p$，$\hat x\leftrightarrow \mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}p}$，波函数 $\phi_E\left(p\right)=\Braket{p|E}$。
+  \item 谐振子升降算符与 $\hat x,\hat p$ 的关系：
+  \begin{equation}
+  \hat x=\sqrt{\frac{\hbar}{2m\omega}}\left(\hat a+\hat a^\dag\right),\qquad
+  \hat p=\mathrm{i}\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dag-\hat a\right).
+  \end{equation}
+  \item 相干态 $\Ket{\alpha}$ 的本征性质：$\hat a\Ket{\alpha}=\alpha\Ket{\alpha}$，$\Bra{\alpha}\hat a^\dag=\alpha^*\Bra{\alpha}$，$\Braket{\alpha|\alpha}=1$。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) 写出 $\hat H\Ket{E}=E\Ket{E}$ 在 $x$ 表象和 $p$ 表象下的方程。}
+
+\textbf{$x$ 表象：}用 $\Bra{x}$ 左乘 $\hat H\Ket{E}=E\Ket{E}$，记 $\psi_E\left(x\right)=\Braket{x|E}$。利用 $\hat x\to x$、$\hat p\to -\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}x}$，计算交叉项：
+\begin{equation}
+\frac{1}{2}\left(\hat x\hat p+\hat p\hat x\right)\psi_E\left(x\right)
+=-\frac{\mathrm{i}\hbar}{2}\left[x\frac{\mathrm{d}\psi_E}{\mathrm{d}x}+\frac{\mathrm{d}}{\mathrm{d}x}\left(x\psi_E\right)\right]
+=-\mathrm{i}\hbar\left(x\frac{\mathrm{d}}{\mathrm{d}x}+\frac{1}{2}\right)\psi_E\left(x\right).
+\end{equation}
+因此，$x$ 表象下的本征方程为
+\begin{equation}
+\left[-a\hbar^2\frac{\mathrm{d}^2}{\mathrm{d}x^2}+bx^2-\mathrm{i}\hbar c\left(x\frac{\mathrm{d}}{\mathrm{d}x}+\frac{1}{2}\right)\right]\psi_E\left(x\right)=E\psi_E\left(x\right).
+\end{equation}
+
+\textbf{$p$ 表象：}用 $\Bra{p}$ 左乘 $\hat H\Ket{E}=E\Ket{E}$，记 $\phi_E\left(p\right)=\Braket{p|E}$。利用 $\hat p\to p$、$\hat x\to \mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}p}$，计算交叉项：
+\begin{equation}
+\frac{1}{2}\left(\hat x\hat p+\hat p\hat x\right)\phi_E\left(p\right)
+=\frac{\mathrm{i}\hbar}{2}\left[\frac{\mathrm{d}}{\mathrm{d}p}\left(p\phi_E\right)+p\frac{\mathrm{d}\phi_E}{\mathrm{d}p}\right]
+=\mathrm{i}\hbar\left(p\frac{\mathrm{d}}{\mathrm{d}p}+\frac{1}{2}\right)\phi_E\left(p\right).
+\end{equation}
+因此，$p$ 表象下的本征方程为
+\begin{equation}
+\left[ap^2-b\hbar^2\frac{\mathrm{d}^2}{\mathrm{d}p^2}+\mathrm{i}\hbar c\left(p\frac{\mathrm{d}}{\mathrm{d}p}+\frac{1}{2}\right)\right]\phi_E\left(p\right)=E\phi_E\left(p\right).
+\end{equation}
+
+\textbf{(2) 在相干态 $\Ket{\alpha}$ 中计算 $\hat g=\frac{1}{2}\left(\hat x\hat p+\hat p\hat x\right)$ 的平均值。}
+
+先将 $\hat g$ 用 $\hat a$ 和 $\hat a^\dag$ 表示：
+\begin{align}
+\hat x\hat p
+&=\sqrt{\frac{\hbar}{2m\omega}}\left(\hat a+\hat a^\dag\right)\cdot\mathrm{i}\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dag-\hat a\right)
+=\frac{\mathrm{i}\hbar}{2}\left(\hat a\hat a^\dag-\hat a^2+\left(\hat a^\dag\right)^2-\hat a^\dag\hat a\right),\\
+\hat p\hat x
+&=\mathrm{i}\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dag-\hat a\right)\cdot\sqrt{\frac{\hbar}{2m\omega}}\left(\hat a+\hat a^\dag\right)
+=\frac{\mathrm{i}\hbar}{2}\left(\hat a^\dag\hat a+\left(\hat a^\dag\right)^2-\hat a^2-\hat a\hat a^\dag\right).
+\end{align}
+两式相加除以 $2$，$\hat a\hat a^\dag$ 与 $\hat a^\dag\hat a$ 恰好抵消，得
+\begin{equation}
+\hat g=\frac{1}{2}\left(\hat x\hat p+\hat p\hat x\right)=\frac{\mathrm{i}\hbar}{2}\left[\left(\hat a^\dag\right)^2-\hat a^2\right].
+\label{eq:2006-g-op}
+\end{equation}
+取其在相干态 $\Ket{\alpha}$ 中的平均值：
+\begin{align}
+\Braket{\alpha|\hat g|\alpha}
+&=\frac{\mathrm{i}\hbar}{2}\Braket{\alpha|\left[\left(\hat a^\dag\right)^2-\hat a^2\right]|\alpha}
+=\frac{\mathrm{i}\hbar}{2}\left[\left(\alpha^*\right)^2-\alpha^2\right].
+\end{align}
+若记 $\alpha=\left|\alpha\right|\mathrm{e}^{\mathrm{i}\theta}$（或 $\alpha=u+\mathrm{i}v$，$u,v\in\mathbb{R}$），则 $\left(\alpha^*\right)^2-\alpha^2=-2\mathrm{i}\operatorname{Im}\left(\alpha^2\right)=-4\mathrm{i}uv$，故
+\begin{equation}
+\Braket{\alpha|\hat g|\alpha}=\hbar\operatorname{Im}\left(\alpha^2\right)=\hbar\left|\alpha\right|^2\sin\left(2\theta\right)=2\hbar uv,
+\end{equation}
+为实数（与 $\hat g$ 的厄米性一致）。
+\end{solution}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 写出 $\hat F=\frac{1}{2}\left(\hat x\hat p+\hat p\hat x\right)$ 在 Heisenberg 绘景下的算符表达式。
+  \item 在相干态下求 $\hat F$ 的平均值。
+  \item 给定 $\hat\rho=\frac{3}{4}\Ket{+}\Bra{+}+\frac{1}{4}\Ket{-}\Bra{-}$，$\Ket{+}$、$\Ket{-}$ 是 $\hat S^2,\hat s_z$ 的共同本征态，写出 $s_z$ 表象下 $\hat\rho$ 的矩阵，并判断 $\hat\rho$ 是否为密度矩阵，是纯态还是混态。
+  \item 计算 $\hat s_z$ 在 $\hat\rho$ 下的平均值。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item Heisenberg 绘景算符：$\hat F_{\mathrm H}\left(t\right)=\hat U^\dag\left(t\right)\hat F\hat U\left(t\right)$。对一维谐振子 $\hat H=\hbar\omega\left(\hat a^\dag\hat a+\frac{1}{2}\right)$，有
+  \begin{equation}
+  \hat a_{\mathrm H}\left(t\right)=\mathrm{e}^{\mathrm{i}\hat Ht/\hbar}\hat a\mathrm{e}^{-\mathrm{i}\hat Ht/\hbar}=\hat a\mathrm{e}^{-\mathrm{i}\omega t},\qquad
+  \hat a_{\mathrm H}^\dag\left(t\right)=\hat a^\dag\mathrm{e}^{\mathrm{i}\omega t}.
+  \end{equation}
+  \item 密度矩阵的充要条件：厄米性 $\rho^\dag=\rho$、半正定性（所有本征值 $\ge 0$）以及归一化条件 $\mathrm{Tr}\,\rho=1$。
+  \item 纯态与混合态判据：$\mathrm{Tr}\left(\rho^2\right)=1$ 为纯态；$\mathrm{Tr}\left(\rho^2\right)<1$ 为混合态。
+  \item 力学量在密度矩阵下的平均值：$\Braket{\hat A}=\mathrm{Tr}\left(\hat\rho\hat A\right)$。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) 写出 $\hat F=\frac{1}{2}\left(\hat x\hat p+\hat p\hat x\right)$ 在 Heisenberg 绘景下的算符表达式。}
+
+对一般不含时哈密顿量 $\hat H$，Heisenberg 绘景中的算符为
+\begin{equation}
+\hat F_{\mathrm H}\left(t\right)=\mathrm{e}^{\mathrm{i}\hat Ht/\hbar}\hat F\mathrm{e}^{-\mathrm{i}\hat Ht/\hbar}
+=\frac{1}{2}\left[\hat x_{\mathrm H}\left(t\right)\hat p_{\mathrm H}\left(t\right)+\hat p_{\mathrm H}\left(t\right)\hat x_{\mathrm H}\left(t\right)\right].
+\end{equation}
+对一维谐振子体系 $\hat H=\hbar\omega\left(\hat a^\dag\hat a+\frac{1}{2}\right)$，由式 \eqref{eq:2006-g-op} 知 $\hat F=\frac{\mathrm{i}\hbar}{2}\left[\left(\hat a^\dag\right)^2-\hat a^2\right]$。代入 $\hat a_{\mathrm H}\left(t\right)=\hat a\mathrm{e}^{-\mathrm{i}\omega t}$ 与 $\hat a_{\mathrm H}^\dag\left(t\right)=\hat a^\dag\mathrm{e}^{\mathrm{i}\omega t}$，得显式表达式：
+\begin{equation}
+\hat F_{\mathrm H}\left(t\right)
+=\frac{\mathrm{i}\hbar}{2}\left[\left(\hat a^\dag\right)^2\mathrm{e}^{2\mathrm{i}\omega t}-\hat a^2\mathrm{e}^{-2\mathrm{i}\omega t}\right].
+\end{equation}
+
+\textbf{(2) 在相干态 $\Ket{\alpha}$ 下求 $\hat F_{\mathrm H}\left(t\right)$ 的平均值。}
+
+直接利用 $\hat a\Ket{\alpha}=\alpha\Ket{\alpha}$ 与 $\Bra{\alpha}\hat a^\dag=\alpha^*\Bra{\alpha}$：
+\begin{equation}
+\Braket{\alpha|\hat F_{\mathrm H}\left(t\right)|\alpha}
+=\frac{\mathrm{i}\hbar}{2}\left[\left(\alpha^*\right)^2\mathrm{e}^{2\mathrm{i}\omega t}-\alpha^2\mathrm{e}^{-2\mathrm{i}\omega t}\right].
+\end{equation}
+记 $\alpha=\left|\alpha\right|\mathrm{e}^{\mathrm{i}\theta}$，则
+\begin{equation}
+\Braket{\alpha|\hat F_{\mathrm H}\left(t\right)|\alpha}
+=\frac{\mathrm{i}\hbar}{2}\left|\alpha\right|^2\left[\mathrm{e}^{2\mathrm{i}\left(\omega t-\theta\right)}-\mathrm{e}^{-2\mathrm{i}\left(\omega t-\theta\right)}\right]
+=-\hbar\left|\alpha\right|^2\sin\left(2\omega t-2\theta\right)
+=\hbar\left|\alpha\right|^2\sin\left(2\theta-2\omega t\right).
+\end{equation}
+
+\textbf{(3) 写出 $s_z$ 表象下 $\hat\rho$ 的矩阵，并判断其性质。}
+
+以 $\left\{\Ket{+},\Ket{-}\right\}$ 为基矢，计算矩阵元 $\rho_{ij}=\Braket{i|\hat\rho|j}$，得
+\begin{equation}
+\rho=\left(\begin{matrix}
+\Braket{+|\hat\rho|+} & \Braket{+|\hat\rho|-}\\
+\Braket{-|\hat\rho|+} & \Braket{-|\hat\rho|-}
+\end{matrix}\right)
+=\left(\begin{matrix}
+\frac{3}{4} & 0\\
+0 & \frac{1}{4}
+\end{matrix}\right).
+\end{equation}
+逐项检验密度矩阵条件：
+\begin{itemize}
+  \item \textbf{厄米性}：$\rho^\dag=\rho$，满足；
+  \item \textbf{半正定性}：特征值为 $\lambda_1=\frac{3}{4}>0$、$\lambda_2=\frac{1}{4}>0$，均非负，满足；
+  \item \textbf{归一化}：$\mathrm{Tr}\,\rho=\frac{3}{4}+\frac{1}{4}=1$，满足。
+\end{itemize}
+因此 $\hat\rho$ \textbf{是一个合法的密度矩阵}。
+
+计算 $\mathrm{Tr}\left(\rho^2\right)$ 判断纯态或混合态：
+\begin{equation}
+\rho^2=\left(\begin{matrix}
+\frac{9}{16} & 0\\
+0 & \frac{1}{16}
+\end{matrix}\right),\qquad
+\mathrm{Tr}\left(\rho^2\right)=\frac{9}{16}+\frac{1}{16}=\frac{10}{16}=\frac{5}{8}<1.
+\end{equation}
+因为 $\mathrm{Tr}\left(\rho^2\right)<1$（或 $\rho^2\neq\rho$），故 $\hat\rho$ 描述的是\textbf{混合态}。
+
+\textbf{(4) 计算 $\hat s_z$ 在 $\hat\rho$ 下的平均值。}
+
+在 $s_z$ 表象中，$\hat s_z=\frac{\hbar}{2}\left(\begin{matrix}1 & 0\\ 0 & -1\end{matrix}\right)$，故
+\begin{equation}
+\Braket{\hat s_z}=\mathrm{Tr}\left(\rho s_z\right)
+=\mathrm{Tr}\left[\left(\begin{matrix}\frac{3}{4} & 0\\ 0 & \frac{1}{4}\end{matrix}\right)\left(\begin{matrix}\frac{\hbar}{2} & 0\\ 0 & -\frac{\hbar}{2}\end{matrix}\right)\right]
+=\frac{3}{4}\cdot\frac{\hbar}{2}+\frac{1}{4}\cdot\left(-\frac{\hbar}{2}\right)
+=\frac{\hbar}{4}.
+\end{equation}
+\end{solution}
+
+% ============================================================
+\begin{problem}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 用 $\hat R\left(\alpha,\beta,\gamma\right)$ 和 $\Ket{jm}_y$ 表示 $\Ket{jm}_z$。
+  \item 用 Wigner--Eckart 定理证明 $\Braket{n'j'm'|\hat x|njm}=0$，已知 $j'=j=0$。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 欧拉角转动算符：$\hat R\left(\alpha,\beta,\gamma\right)=\mathrm{e}^{-\mathrm{i}\alpha\hat J_z}\mathrm{e}^{-\mathrm{i}\beta\hat J_y}\mathrm{e}^{-\mathrm{i}\gamma\hat J_z}$（取 $\hbar=1$）。
+  \item 绕 $x$ 轴转动 $-\frac{\pi}{2}$ 将 $y$ 轴转至 $z$ 轴：$\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}\hat J_y\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_x}=\hat J_z$。
+  \item 位置算符分量 $\hat x$ 可由一阶不可约球张量 $\hat T_{1\mu}$ 线性组合而成：$\hat x=\frac{1}{\sqrt{2}}\left(\hat T_{1,-1}-\hat T_{1,1}\right)$（其中 $\hat T_{1,\pm 1}=\mp\frac{\hat x\pm\mathrm{i}\hat y}{\sqrt{2}}$，$\hat T_{1,0}=\hat z$）。
+  \item Wigner--Eckart 定理：$\Braket{n'j'm'|\hat T_{\lambda\mu}|njm}=C_{jm,\lambda\mu}^{j'm'}\Braket{n'j'\|\hat T_\lambda\|nj}$。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) 用 $\hat R\left(\alpha,\beta,\gamma\right)$ 和 $\Ket{jm}_y$ 表示 $\Ket{jm}_z$。}
+
+由角动量对易关系 $\left[\hat J_x,\hat J_y\right]=\mathrm{i}\hat J_z$ 及 Baker--Hausdorff 展开，有
+\begin{equation}
+\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}\hat J_y\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_x}
+=\hat J_y\cos\frac{\pi}{2}+\hat J_z\sin\frac{\pi}{2}=\hat J_z.
+\end{equation}
+将上式两边作用在态 $\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}\Ket{jm}_y$ 上：
+\begin{equation}
+\hat J_z\left(\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}\Ket{jm}_y\right)
+=\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}\hat J_y\Ket{jm}_y
+=m\left(\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}\Ket{jm}_y\right).
+\end{equation}
+因此（不计整体相位因子）：
+\begin{equation}
+\Ket{jm}_z=\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}\Ket{jm}_y.
+\end{equation}
+下面将 $\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}$ 化为欧拉角形式。由 $\left[\hat J_z,\hat J_y\right]=-\mathrm{i}\hat J_x$ 得
+\begin{equation}
+\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_z}\hat J_y\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_z}
+=\hat J_y\cos\frac{\pi}{2}+\hat J_x\sin\frac{\pi}{2}=\hat J_x.
+\end{equation}
+两边取指数算符即得
+\begin{equation}
+\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}
+=\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_z}\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_y}\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_z}
+=\hat R\left(-\frac{\pi}{2},\frac{\pi}{2},\frac{\pi}{2}\right).
+\end{equation}
+因此
+\begin{equation}
+\Ket{jm}_z=\hat R\left(-\frac{\pi}{2},\frac{\pi}{2},\frac{\pi}{2}\right)\Ket{jm}_y.
+\end{equation}
+（注：也可等价写作 $\hat R\left(\frac{\pi}{2},-\frac{\pi}{2},-\frac{\pi}{2}\right)\Ket{jm}_y$，因 $\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}\hat J_x}=\left(\mathrm{e}^{\mathrm{i}\frac{\pi}{2}\hat J_x}\right)^\dag=\hat R^\dag\left(\frac{\pi}{2},\frac{\pi}{2},-\frac{\pi}{2}\right)$。）
+
+\textbf{(2) 证明当 $j'=j=0$ 时 $\Braket{n'j'm'|\hat x|njm}=0$。}
+
+位置算符 $\hat{\bm r}=\left(\hat x,\hat y,\hat z\right)$ 是矢量算符，其球张量分量为一阶不可约球张量（$\lambda=1$）：
+\begin{equation}
+\hat T_{1,1}=-\frac{\hat x+\mathrm{i}\hat y}{\sqrt{2}},\qquad
+\hat T_{1,0}=\hat z,\qquad
+\hat T_{1,-1}=\frac{\hat x-\mathrm{i}\hat y}{\sqrt{2}}.
+\end{equation}
+由此将 $\hat x$ 反解为
+\begin{equation}
+\hat x=\frac{1}{\sqrt{2}}\left(\hat T_{1,-1}-\hat T_{1,1}\right).
+\end{equation}
+对其取矩阵元并应用 Wigner--Eckart 定理（此时 $j'=j=0$，故 $m'=m=0$）：
+\begin{align}
+\Braket{n',0,0|\hat x|n,0,0}
+&=\frac{1}{\sqrt{2}}\left(\Braket{n',0,0|\hat T_{1,-1}|n,0,0}-\Braket{n',0,0|\hat T_{1,1}|n,0,0}\right)\notag\\
+&=\frac{1}{\sqrt{2}}\left(C_{00,1,-1}^{00}-C_{00,1,1}^{00}\right)\Braket{n',0\|\hat T_1\|n,0}.
+\end{align}
+对于 $\lambda=1$、$j=0$、$j'=0$，三角不等式 $\left|j-\lambda\right|\le j'\le j+\lambda$ 给出 $\left|0-1\right|=1\le j'\le 1$，而 $j'=0$ 不满足该条件（同时磁量子数条件 $m'=m+\mu$ 即 $0=0\pm 1$ 也不满足），因此 $C_{00,1,-1}^{00}=C_{00,1,1}^{00}=0$。从而严格证明
+\begin{equation}
+\Braket{n',0,0|\hat x|n,0,0}=0.
+\end{equation}
+\end{solution}
+
+% ============================================================
+\begin{problem}
+两种粒子可以分辨，自旋都是 $1/2$，相互作用 $\hat V\left(\bm r\right)=a\delta^{\left(3\right)}\left(\bm r\right)\hat{\bm S}_1\cdot\hat{\bm S}_2$，已知入射态为 $\Ket{W}=\left(\begin{matrix}1\\ 0\end{matrix}\right)\otimes\left(\begin{matrix}0\\ 1\end{matrix}\right)$，求：
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 非极化散射截面；
+  \item 微分散射截面（对应入射态 $\Ket{W}$）。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 自旋相关散射的一阶 Born 近似散射振幅（约化质量 $\mu$）：
+  \begin{equation}
+  f_{\omega_f,\omega_i}\left(\theta,\varphi\right)=-\frac{4\pi^2\mu}{\hbar^2}\Braket{\bm k_f,\omega_f|\hat V|\bm k_i,\omega_i}.
+  \end{equation}
+  \item 两自旋 $1/2$ 粒子的自旋耦合算符：$\hat{\bm S}_1\cdot\hat{\bm S}_2=\frac{1}{2}\left(\hat{\bm S}^2-\hat{\bm S}_1^2-\hat{\bm S}_2^2\right)$。在耦合表象 $\left\{\Ket{S,M}\right\}$ 中：
+  \begin{equation}
+  \hat{\bm S}_1\cdot\hat{\bm S}_2\Ket{1,M}=\frac{\hbar^2}{4}\Ket{1,M}\quad\left(M=1,0,-1\right),\qquad
+  \hat{\bm S}_1\cdot\hat{\bm S}_2\Ket{0,0}=-\frac{3\hbar^2}{4}\Ket{0,0}.
+  \end{equation}
+  \item 对确定初态 $\Ket{\omega_i}$ 且不探测末态自旋的微分散射截面（利用末态完备性 $\sum_{\omega_f}\Ket{\omega_f}\Bra{\omega_f}=\hat I$）：
+  \begin{equation}
+  \sigma_{\omega_i}=\sum_{\omega_f}\left|f_{\omega_f,\omega_i}\right|^2.
+  \end{equation}
+  \item 非极化微分散射截面（对 $4$ 个独立初态等概率平均）：
+  \begin{equation}
+  \sigma_{\mathrm{unpol}}=\frac{1}{4}\sum_{\omega_i}\sum_{\omega_f}\left|f_{\omega_f,\omega_i}\right|^2.
+  \end{equation}
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+先在一阶 Born 近似下计算从初自旋态 $\Ket{\omega_i}$ 到末自旋态 $\Ket{\omega_f}$ 的散射振幅。由于 $\hat V\left(\bm r\right)=a\delta^{\left(3\right)}\left(\bm r\right)\hat{\bm S}_1\cdot\hat{\bm S}_2$ 的空间部分与自旋部分可分离，得
+\begin{align}
+f_{\omega_f,\omega_i}\left(\theta,\varphi\right)
+&=-\frac{4\pi^2\mu}{\hbar^2}
+\left(\int\frac{\mathrm{e}^{-\mathrm{i}\bm k_f\cdot\bm r}}{\left(2\pi\right)^{3/2}}\,a\delta^{\left(3\right)}\left(\bm r\right)\,\frac{\mathrm{e}^{\mathrm{i}\bm k_i\cdot\bm r}}{\left(2\pi\right)^{3/2}}\,\mathrm{d}^3\bm r\right)
+\Braket{\omega_f|\hat{\bm S}_1\cdot\hat{\bm S}_2|\omega_i}\notag\\
+&=f_0\Braket{\omega_f|\hat{\bm S}_1\cdot\hat{\bm S}_2|\omega_i},\qquad
+f_0\equiv -\frac{\mu a}{2\pi\hbar^2}.
+\end{align}
+由于 $\delta$ 势为各向同性接触势，散射振幅与散射角 $\left(\theta,\varphi\right)$ 无关。
+
+\textbf{(1) 非极化微分散射截面。}
+
+利用末态完备性关系 $\sum_{\omega_f}\Ket{\omega_f}\Bra{\omega_f}=\hat I$ 与 $\hat{\bm S}_1\cdot\hat{\bm S}_2$ 的厄米性：
+\begin{align}
+\sigma_{\mathrm{unpol}}
+&=\frac{1}{4}\sum_{\omega_i,\omega_f}\left|f_0\right|^2\Braket{\omega_i|\hat{\bm S}_1\cdot\hat{\bm S}_2|\omega_f}\Braket{\omega_f|\hat{\bm S}_1\cdot\hat{\bm S}_2|\omega_i}\notag\\
+&=\frac{1}{4}\left|f_0\right|^2\sum_{\omega_i}\Braket{\omega_i|\left(\hat{\bm S}_1\cdot\hat{\bm S}_2\right)^2|\omega_i}
+=\frac{1}{4}\left|f_0\right|^2\mathrm{Tr}\left[\left(\hat{\bm S}_1\cdot\hat{\bm S}_2\right)^2\right].
+\end{align}
+在耦合表象 $\left\{\Ket{1,1},\Ket{1,0},\Ket{1,-1},\Ket{0,0}\right\}$ 中计算迹（$S=1$ 三重简并，本征值 $\frac{\hbar^2}{4}$；$S=0$ 非简并，本征值 $-\frac{3\hbar^2}{4}$）：
+\begin{equation}
+\mathrm{Tr}\left[\left(\hat{\bm S}_1\cdot\hat{\bm S}_2\right)^2\right]
+=3\left(\frac{\hbar^2}{4}\right)^2+1\cdot\left(-\frac{3\hbar^2}{4}\right)^2
+=\frac{3\hbar^4}{16}+\frac{9\hbar^4}{16}=\frac{3\hbar^4}{4}.
+\end{equation}
+代入 $\left|f_0\right|^2=\frac{\mu^2 a^2}{4\pi^2\hbar^4}$，得非极化微分散射截面：
+\begin{equation}
+\sigma_{\mathrm{unpol}}=\frac{1}{4}\cdot\frac{\mu^2 a^2}{4\pi^2\hbar^4}\cdot\frac{3\hbar^4}{4}=\frac{3\mu^2 a^2}{64\pi^2}.
+\end{equation}
+（总散射截面为 $\sigma_{\mathrm{t,unpol}}=4\pi\sigma_{\mathrm{unpol}}=\frac{3\mu^2 a^2}{16\pi}$。）
+
+\textbf{(2) 入射态为 $\Ket{W}=\Ket{\uparrow}_1\Ket{\downarrow}_2$ 时的微分散射截面。}
+
+将入射态 $\Ket{W}=\Ket{\uparrow\downarrow}$ 按耦合表象基矢展开：
+\begin{equation}
+\Ket{W}=\Ket{\uparrow\downarrow}=\frac{1}{\sqrt{2}}\left(\Ket{1,0}+\Ket{0,0}\right).
+\end{equation}
+对末态自旋求和（不探测末态自旋）：
+\begin{align}
+\sigma_W
+&=\sum_{\omega_f}\left|f_{\omega_f,W}\right|^2
+=\left|f_0\right|^2\Braket{W|\left(\hat{\bm S}_1\cdot\hat{\bm S}_2\right)^2|W}\notag\\
+&=\left|f_0\right|^2\left[\frac{1}{2}\left(\frac{\hbar^2}{4}\right)^2+\frac{1}{2}\left(-\frac{3\hbar^2}{4}\right)^2\right]\notag\\
+&=\left|f_0\right|^2\cdot\frac{1}{2}\left(\frac{\hbar^4}{16}+\frac{9\hbar^4}{16}\right)
+=\frac{5\hbar^4}{16}\left|f_0\right|^2.
+\end{align}
+代入 $\left|f_0\right|^2=\frac{\mu^2 a^2}{4\pi^2\hbar^4}$，得微分散射截面：
+\begin{equation}
+\sigma_W=\frac{5\mu^2 a^2}{64\pi^2}.
+\end{equation}
+\end{solution}
+
+% ============================================================
+\begin{problem}
+给定 $s=1/2$ 的全同电子系统的哈密顿量 $\hat H=\sum_{i}\frac{\hat{\bm p}_i^2}{2m}+\frac{1}{2}V_0\sum_{i\neq j}\delta^{\left(3\right)}\left(\bm r_i-\bm r_j\right)$（原卷简写为 $V_0\sum_i\delta\left(r_i-r_j\right)$，此处按标准两体相互作用补全对无序粒子对的求和因子 $\frac{1}{2}\sum_{i\neq j}$）：
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 写出 $\hat H$ 的二次量子化表达式；
+  \item 写出动量算符 $\hat{\bm P}$ 的二次量子化表达式；
+  \item 在微扰为 $0$ 时写出基态表达式；
+  \item 写出与基态相差一个粒子态的表达式；
+  \item 在 (4) 的激发态中求出 $\hat{\bm P}$ 的平均值。
+\end{enumerate}
+\end{problem}
+
+\begin{prereq}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
+  \item 盒归一化（体积 $V$）下的费米场算符展开：
+  \begin{equation}
+  \hat\psi_\sigma\left(\bm r\right)=\frac{1}{\sqrt{V}}\sum_{\bm k}\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}\hat c_{\bm k\sigma},\qquad
+  \left\{\hat c_{\bm k\sigma},\hat c_{\bm k'\sigma'}^\dag\right\}=\delta_{\bm k\bm k'}\delta_{\sigma\sigma'}.
+  \end{equation}
+  \item 单体算符 $\hat F=\sum_i\hat f_i$ 的二次量子化：$\hat F=\sum_{\sigma}\int_V\hat\psi_\sigma^\dag\left(\bm r\right)\hat f\hat\psi_\sigma\left(\bm r\right)\,\mathrm{d}^3\bm r$。
+  \item 粒子数算符 $\hat n_{\bm k\sigma}=\hat c_{\bm k\sigma}^\dag\hat c_{\bm k\sigma}$ 对费米海基态 $\Ket{\mathrm{FS}}$ 的作用：$\hat n_{\bm k\sigma}\Ket{\mathrm{FS}}=\Ket{\mathrm{FS}}$（$\left|\bm k\right|\le k_{\mathrm F}$），$\hat n_{\bm k\sigma}\Ket{\mathrm{FS}}=0$（$\left|\bm k\right|>k_{\mathrm F}$）。
+\end{enumerate}
+\end{prereq}
+
+\begin{solution}
+\textbf{(1) 哈密顿量 $\hat H$ 的二次量子化表达式。}
+
+与 2004 年第五题完全相同，将场算符展开代入动能项与两体接触相互作用项：
+\begin{align}
+\hat H
+&=\sum_{\sigma}\int_V\hat\psi_\sigma^\dag\left(\bm r\right)\left(-\frac{\hbar^2}{2m}\nabla^2\right)\hat\psi_\sigma\left(\bm r\right)\,\mathrm{d}^3\bm r
++\frac{V_0}{2}\sum_{\sigma,\sigma'}\int_V\hat\psi_\sigma^\dag\left(\bm r\right)\hat\psi_{\sigma'}^\dag\left(\bm r\right)\hat\psi_{\sigma'}\left(\bm r\right)\hat\psi_\sigma\left(\bm r\right)\,\mathrm{d}^3\bm r\notag\\
+&=\sum_{\bm k,\sigma}\frac{\hbar^2 k^2}{2m}\hat c_{\bm k\sigma}^\dag\hat c_{\bm k\sigma}
++\frac{V_0}{2V}\sum_{\sigma,\sigma'}\sum_{\bm k_1+\bm k_2=\bm k_3+\bm k_4}\hat c_{\bm k_1\sigma}^\dag\hat c_{\bm k_2\sigma'}^\dag\hat c_{\bm k_3\sigma'}\hat c_{\bm k_4\sigma}.
+\end{align}
+
+\textbf{(2) 总动量算符 $\hat{\bm P}=\sum_i\hat{\bm p}_i$ 的二次量子化表达式。}
+
+代入单体算符二次量子化公式（$\hat{\bm p}=-\mathrm{i}\hbar\nabla$）：
+\begin{align}
+\hat{\bm P}
+&=\sum_{\sigma}\int_V\hat\psi_\sigma^\dag\left(\bm r\right)\left(-\mathrm{i}\hbar\nabla\right)\hat\psi_\sigma\left(\bm r\right)\,\mathrm{d}^3\bm r\notag\\
+&=\sum_{\sigma}\frac{1}{V}\sum_{\bm k',\bm k}\left(\int_V\mathrm{e}^{-\mathrm{i}\bm k'\cdot\bm r}\left(-\mathrm{i}\hbar\nabla\right)\mathrm{e}^{\mathrm{i}\bm k\cdot\bm r}\,\mathrm{d}^3\bm r\right)\hat c_{\bm k'\sigma}^\dag\hat c_{\bm k\sigma}\notag\\
+&=\sum_{\bm k,\sigma}\hbar\bm k\,\hat c_{\bm k\sigma}^\dag\hat c_{\bm k\sigma}
+=\sum_{\bm k,\sigma}\hbar\bm k\,\hat n_{\bm k\sigma}.
+\end{align}
+
+\textbf{(3) 微扰 $V_0=0$ 时的基态表达式。}
+
+设系统总电子数为 $N$（偶数，非极化），基态为填满费米球 $\left|\bm k\right|\le k_{\mathrm F}$ 的 Fermi 海：
+\begin{equation}
+\Ket{\mathrm{FS}}=\prod_{\left|\bm k\right|\le k_{\mathrm F}}\hat c_{\bm k\uparrow}^\dag\hat c_{\bm k\downarrow}^\dag\Ket{0}.
+\end{equation}
+
+\textbf{(4) 与基态相差一个粒子的激发态（粒子-空穴激发态）表达式。}
+
+将费米海内的一个电子 $\left(\bm k_2,\sigma_2\right)$（$\left|\bm k_2\right|\le k_{\mathrm F}$）激发到费米面外的一个空态 $\left(\bm k_1,\sigma_1\right)$（$\left|\bm k_1\right|>k_{\mathrm F}$），所得归一化激发态为
+\begin{equation}
+\Ket{\Psi_{\bm k_1\sigma_1,\bm k_2\sigma_2}}=\hat c_{\bm k_1\sigma_1}^\dag\hat c_{\bm k_2\sigma_2}\Ket{\mathrm{FS}}\qquad
+\left(\left|\bm k_1\right|>k_{\mathrm F},\ \left|\bm k_2\right|\le k_{\mathrm F}\right).
+\end{equation}
+
+\textbf{(5) 在该激发态中求总动量 $\hat{\bm P}$ 的平均值。}
+
+由于 $\Ket{\Psi_{\bm k_1\sigma_1,\bm k_2\sigma_2}}$ 是每个粒子数算符 $\hat n_{\bm k\sigma}$ 的共同本征态，其占据数相对于 $\Ket{\mathrm{FS}}$ 仅在 $\left(\bm k_1,\sigma_1\right)$ 处增加 $1$、在 $\left(\bm k_2,\sigma_2\right)$ 处减少 $1$。利用费米海的中心反演对称性（$\sum_{\left|\bm k\right|\le k_{\mathrm F}}\bm k=\bm 0$），直接作用 $\hat{\bm P}$ 得
+\begin{align}
+\hat{\bm P}\Ket{\Psi_{\bm k_1\sigma_1,\bm k_2\sigma_2}}
+&=\left(\sum_{\left|\bm k\right|\le k_{\mathrm F},\,\sigma}\hbar\bm k+\hbar\bm k_1-\hbar\bm k_2\right)\Ket{\Psi_{\bm k_1\sigma_1,\bm k_2\sigma_2}}\notag\\
+&=\hbar\left(\bm k_1-\bm k_2\right)\Ket{\Psi_{\bm k_1\sigma_1,\bm k_2\sigma_2}}.
+\end{align}
+因此动量算符 $\hat{\bm P}$ 在该激发态中的平均值为
+\begin{equation}
+\Braket{\Psi_{\bm k_1\sigma_1,\bm k_2\sigma_2}|\hat{\bm P}|\Psi_{\bm k_1\sigma_1,\bm k_2\sigma_2}}
+=\hbar\left(\bm k_1-\bm k_2\right).
+\end{equation}
+\end{solution}
+
+\end{document}

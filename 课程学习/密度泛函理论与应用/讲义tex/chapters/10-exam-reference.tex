@@ -133,7 +133,7 @@
     \item \textbf{二维六方（$\angle(\bm{b}_1,\bm{b}_2)=60^\circ$，$D_{6h}$，12 个平面操作）}：$|\bm{k}|^2\propto q_1^2+q_2^2+q_1q_2$；先对代表点连续作 6 次 $C_6$ 旋转 $(q_1,q_2)\mapsto(-q_2,q_1+q_2)\pmod{1}$，再作镜面交换 $(q_1,q_2)\mapsto(q_2,q_1)$ 生成至多 12 个像（若旋转后的点不在原网格内——如偶数 MP 网格——则只能用仍使网格封闭的镜面/反演操作合并！）。
     \item \textbf{二维六方（$\angle(\bm{b}_1,\bm{b}_2)=120^\circ$ 约定）}：$|\bm{k}|^2\propto q_1^2+q_2^2-q_1q_2$，$C_6$ 旋转变为 $(q_1,q_2)\mapsto(q_1-q_2,q_1)\pmod{1}$。
   \end{itemize}
-  \item \textbf{核对总权重}：每组等价点个数除以总点数 $N_1N_2N_3$ 即该不可约点权重 $w_{\bm{k}}$，务必核查 $\sum w_{\bm{k}}=1$（即各组等价点数之和等于 $N_1N_2N_3$）。完整手算与作图示例（石墨烯 $3\times 3\times 1$ 与 $4\times 4\times 1$ MP 取样对比）见附录~\ref{chap:exercises} 第~\ref{prob:graphene-2018}~题及图~\ref{fig:graphene-mp-3vs4}。
+  \item \textbf{核对总权重与看图防错口诀}：每组等价点个数除以总点数 $N_1N_2N_3$ 即该不可约点权重 $w_{\bm{k}}$，务必核查 $\sum w_{\bm{k}}=1$（即各组等价点数之和等于 $N_1N_2N_3$）。若直接从第一 BZ 图上数边界点，牢记\textbf{归属折算系数}：内部点算 $1$，边上点（不含顶点）算 $\frac{1}{2}$，正方/矩形顶点算 $\frac{1}{4}$，六角 BZ 顶点（$K$ 点）算 $\frac{1}{3}$（例如正方 $4\times 4$ $\Gamma$-中心网格中，图上 $(\frac{1}{2},0)$ 组 4 边点计 $4\times\frac{1}{2}=2$，$(\frac{1}{2},\frac{1}{4})$ 组 8 边点计 $8\times\frac{1}{2}=4$，$(\frac{1}{2},\frac{1}{2})$ 组 4 角点计 $4\times\frac{1}{4}=1$）。完整手算与作图示例见第~\ref{chap:plane-waves}~章图~\ref{fig:graphene-4x4-compare} 及附录~\ref{chap:exercises} 第~\ref{prob:graphene-2018}~题。
 \end{enumerate}
 
 \section{五大标准计算流程图}
